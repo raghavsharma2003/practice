@@ -4,3 +4,4 @@
 [  298s] attn_temp      middle dose=3.0   kl=0.45 H=4.78 tok_lz=0.997 act_lz=0.957 rep2=0.078 base_nll=5.26 fp=0.008 | 'The "surge" that went on for nearly any amount of time, is what most p'
 [  367s] attn_temp      upper  dose=5.0   kl=0.31 H=4.22 tok_lz=0.990 act_lz=0.986 rep2=0.035 base_nll=4.66 fp=0.021 | 'The "surge" that went on during the last half-decade is unsurprising. '
 [ 1304s] attn_temp      all    dose=2.0   kl=0.33 H=4.46 tok_lz=0.997 act_lz=0.989 rep2=0.043 base_nll=4.77 fp=0.011 | 'The "surge" that went on for nearly any amount of time, is unsurprisin'
+[ 1374s] attn_sharp     all    dose=0.5   kl=0.24 H=4.18 tok_lz=0.990 act_lz=0.984 rep2=0.024 base_nll=4.50 fp=0.016 | 'The "surge\' that went on right down to hell valley," the lightning str'
