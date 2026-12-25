@@ -23,6 +23,40 @@
     "The \"surge\" that went on right after the Paris Hilton intern scandal is unsurprising. The photo, provided by TMZ and zoomed in for Guardian Australia, shows that Tilda Swinton bore two kids early in her \"Work What Wanna ",
     "I didn't hear much about him until this year, when I read about what a show dancer Prof. Harrison Campen did on 30 Rock. The title of this dental school show dancer's article: Wrestling: Dr. Arena, a Dental School Show P"
    ]
+  },
+  {
+   "family": "attn_temp",
+   "band": "lower",
+   "dose": 3.0,
+   "kl_nat": 0.46310579776763916,
+   "kl_target": 0.3,
+   "step_entropy": 4.960604837164283,
+   "tok_lz": 1.0004070478796963,
+   "act_lz": 0.9806140709555452,
+   "base_nll": 5.383064270019531,
+   "first_person": 0.0126953125,
+   "rep2": 0.02480158730158731,
+   "samples": [
+    "The \"surge\" that went on during the Aleppo battle is a continuous lightning strike. As the battle retreated, several audio and zoomed video recording clips began to appear that captured Tal Akhil, an YPS-2 Operational De",
+    "I didn't hear the pronouncement thus indicate the purpose of the sermon. What could show Belias they fear in his power? If you will itself I fear of dental grants father. And what prevent do mourn? [Citations are conside"
+   ]
+  },
+  {
+   "family": "attn_temp",
+   "band": "middle",
+   "dose": 3.0,
+   "kl_nat": 0.44898244738578796,
+   "kl_target": 0.3,
+   "step_entropy": 4.77864333242178,
+   "tok_lz": 0.997433986220751,
+   "act_lz": 0.9567189490671216,
+   "base_nll": 5.256680727005005,
+   "first_person": 0.0078125,
+   "rep2": 0.07837301587301589,
+   "samples": [
+    "The \"surge\" that went on for nearly any amount of time, is what most people don't know. There are some opinions about this.\n\nIN A SKILL CUSTOM SENTENCE\n\n\" \"\n\nEvery Invasion: July 23, 2015 brought another event, for those",
+    "I finally had the opportunity to compete at a GTC event. After graduating from Texas, Belicura took 52 sprint wins from 30 laps across the cityarts of Buenos Aires. I'm still sure that I'm not fit, but I'm in business by"
+   ]
   }
  ]
 }

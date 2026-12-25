@@ -1,2 +1,4 @@
 21 conditions
 [  152s] baseline       -      dose=1.0   kl=0.00 H=3.71 tok_lz=1.001 act_lz=0.989 rep2=0.016 base_nll=3.75 fp=0.010 | 'The "surge" that went on right after the Paris Hilton intern scandal i'
+[  226s] attn_temp      lower  dose=3.0   kl=0.46 H=4.96 tok_lz=1.000 act_lz=0.981 rep2=0.025 base_nll=5.38 fp=0.013 | 'The "surge" that went on during the Aleppo battle is a continuous ligh'
+[  298s] attn_temp      middle dose=3.0   kl=0.45 H=4.78 tok_lz=0.997 act_lz=0.957 rep2=0.078 base_nll=5.26 fp=0.008 | 'The "surge" that went on for nearly any amount of time, is what most p'

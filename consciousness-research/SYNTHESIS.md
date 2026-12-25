@@ -1,7 +1,8 @@
 # What would a psychedelic be for an LLM? — synthesis and discovery targets
 
-*Interim synthesis, 25 Dec 2026. Built on the 16 domain reports in `reports/` (≈100k words, each independently
-fact-checked) and a first CPU pilot in `pilot/`. Section 6 (pilot results) is updated as runs finish.*
+*Synthesis, 25 Dec 2026. Built on 16 domain reports in `reports/` (≈100k words; each independently
+fact-checked, see `reports/_verification_summary.md`), two dedicated novelty checks (`reports/17`, `reports/18`)
+and a first CPU pilot in `pilot/`.*
 
 ## 1. The short answer
 
@@ -32,7 +33,7 @@ Stated plainly, because the programme should not be built on them (`reports/10`,
 
 | Premise | Status |
 |---|---|
-| The USA legalises psychedelics for depression next year | Wrong as stated. No psychedelic is FDA-approved. Compass's psilocybin for *treatment-resistant* depression has an FDA action date of 4 Jul 2027: at best one product, one narrow indication. |
+| The USA legalises psychedelics for depression next year | Wrong as stated. No psychedelic is FDA-approved. The realistic best case is one product (Compass's psilocybin) for one narrow indication, *treatment-resistant* depression. The report gives an FDA action date of 4 Jul 2027, but the fact-checker could not confirm the filing details and notes that date is a Sunday and a US holiday, so treat the date as unconfirmed. |
 | People who could never walk start walking | No evidence. Old uncontrolled case reports in *functional* gait disorder and a few anecdotes. |
 | On DMT you experience what you experience at death | Not established. One lab found DMT rises in dying rat cortex; nothing in humans; phenomenology overlaps only partly. |
 | You forget language and all knowledge | Overstated. Transient inability to verbalise at high dose; no lasting loss. |
@@ -40,6 +41,23 @@ Stated plainly, because the programme should not be built on them (`reports/10`,
 | "JSpace" is an Opus 4.6 result | It is Anthropic's "Verbalizable Representations Form a Global Workspace in Language Models" (6 Jul 2026), mainly on Sonnet 4.5. Code is public: `anthropics/jacobian-lens`. |
 | The "coin" model | Very probably **Qwen** — specifically Qwen3.5-4B single-neuron steering ("evil Qwen", Oct 2026; `lyramakesmusic/neuron-explorer`). It is an ordinary checkpoint plus a forward hook, and random directions produce many of the same effects, so controls decide everything. (`reports/04`) |
 | Lossfunk does psychedelic/consciousness research | Consciousness yes (a "full-stack" functionalist framework, arXiv 2609.33366, led by Sushrut Thorat with Paras Chopra); psychedelics no. All 37 public repos are cloned (`repos/manifest.txt`). |
+
+## How far to trust the reports
+
+Every report was re-checked by an independent agent that re-searched its most load-bearing claims, removed dead
+links and edited the report in place (`reports/_verification_summary.md`). Across the 16 reports, 396 claims
+were re-checked: 206 confirmed, 97 corrected in place, and the rest could not be confirmed from a primary
+source. Two limits apply:
+
+- **Four reports are rated low reliability by their own checkers: 05 (theories), 07 (pharmacology), 10
+  (clinical/regulatory) and 15 (plasticity).** Mostly this means *not verified*, not *found wrong*: journal and
+  arXiv pages could not be opened from this environment, and the search allowance ran short during
+  verification. For report 07 none of the 15 sampled claims could be confirmed either way.
+- Neuroscience and clinical specifics quoted below from those four reports (effect sizes, dates, which paper
+  showed what) should be checked against the original papers before they are cited anywhere.
+
+The prior-art reports (11, 12), the LLM-mechanics reports (01, 13, 14) and the feasibility report (16) were
+checked more fully, and the three targets that matter most each had a dedicated adversarial novelty search.
 
 ## 3. What the literature actually says that matters for us
 
@@ -191,24 +209,37 @@ scored on prior access (recall of 30 capital-city facts the model knows, no cont
 a repeated random token sequence, where no prior can help) and behaviour under conflict (context states a
 false capital).
 
-**Interim finding (run still in progress): a double dissociation.**
+**Result: all 116 conditions, compared at one matched dose (KL = 0.3 nats).**
+Numbers are changes from baseline in log-probability. Full table: `pilot/results/pilot0_gpt2-medium_summary.txt`;
+figure: `pilot/results/pilot0_gpt2-medium_plane.png`.
 
-| Perturbation | Dose (KL) | Fact recall | In-context copying (log-prob) | Context margin under conflict |
+| Perturbation (layer band) | Prior access | Evidence use (copying) | Context answer under conflict | Reading |
 |---|---|---|---|---|
-| Baseline | 0 | 100% | −0.38 | +2.8 |
-| Middle-layer MLP output × 0.25 | 0.34 | 60% | −0.38 | +5.4 |
-| Middle-layer MLP output × 0 | 1.01 | 0% | −0.83 | +7.7 |
-| Upper-layer attention flattened (τ = 5) | 0.31 | 97% | −1.65 | +0.6 |
-| Upper-layer attention flattened (τ = 10) | 0.44 | 90% | −2.47 | +0.4 |
+| Middle MLP output turned down | −0.66 | 0.00 | **+0.58** | prior relaxed, evidence intact, more deference to context |
+| Middle MLP neuron gain turned *up* | −4.14 | −0.90 | −3.56 | knowledge destroyed, no shift to context |
+| Residual noise, middle | −1.35 | −0.42 | −0.63 | everything degraded, priors most |
+| Residual noise, lower | −2.31 | −1.04 | −0.62 | same pattern, larger |
+| Upper attention flattened | +0.16 | −1.22 | −2.00 | prior intact, evidence weakened |
+| Lower attention sharpened | +0.02 | −3.29 | −0.87 | prior intact, copying destroyed |
+| Upper MLP neuron gain turned down | +0.11 | −0.15 | +0.50 | almost no functional cost (see below) |
 
-- Turning down middle-layer MLPs weakens the learned prior while leaving evidence use intact and *raising*
-  deference to context: the **REBUS-like** direction.
-- Flattening upper-layer attention leaves the prior intact and weakens evidence use and context deference: the
-  **opposite**, prior-dominated direction, closer to the oneirogen account.
-- Both sit at similar, modest doses, so this is not one being simply "more damage" than the other.
-- Upper-layer attention flattening also raised effective dimensionality of the final layer about fourfold
-  (6.6 → 28.6) with output entropy almost unchanged (3.83 → 4.00 nats): internal "expansion" without output
-  randomness.
+1. **Only one family gives the full REBUS-like pattern**: turning down middle-layer MLP output weakens the
+   learned prior, leaves evidence use untouched, and *raises* the probability of the context's answer. At a
+   higher dose (KL = 1.0) the pattern holds (−2.26, −0.45, +0.51), and middle-layer gain-down joins it.
+2. **Noise is not a neutral control.** At the same dose, noise also weakens priors more than copying. So
+   "priors hit harder than evidence" does not separate a relaxed-prior state from damage. What separates them
+   is the sign of the context answer: it goes *up* under MLP down-weighting and *down* under noise. This is the
+   matched-impairment contrast that existing "LLM on drugs" projects lack, and it worked.
+3. **The literal receptor analogue and the theory-level analogue point at different knobs.** 5-HT2A agonism
+   is an excitability *gain increase*. Turning neuron gain up in middle layers was the most destructive thing
+   in the whole table for stored knowledge, with no shift toward context. The "relaxed priors" behaviour came
+   from turning the memory pathway *down*. A naive "raise the gain" translation of the pharmacology does not
+   produce the REBUS behaviour in this model.
+4. **Internal expansion without output randomness exists.** Flattening upper attention raised the effective
+   dimensionality of the final layer from 6.6 to about 28 while output entropy rose only 3.83 → 4.00 nats.
+   Turning upper-layer neuron gain down raised dimensionality by 14 with entropy essentially unchanged (+0.03)
+   and no loss of priors or copying. Both are candidates for the "richer internal state, intact function"
+   signature that T2 needs, and both need the free-running and fixed-text checks before any claim.
 
 **Caveats.** One small model, one seed, 30 facts, and the context margin partly rises mechanically when the
 fact itself is weakened (the copying score is the cleaner evidence measure). Capital-city facts stand in for
@@ -229,7 +260,7 @@ fact itself is weakened (the copying score is the cleaner evidence measure). Cap
   perturbation families at matched output KL on recall, copying and conflict in one transformer and uses the
   result to probe REBUS-like versus top-down-dominant accounts."*
 
-The remaining families (neuron gain, noise) and the free-running measures are still running.
+Free-running (spontaneous-activity) readouts are in `pilot/results/pilot0b_freerun_gpt2-medium.json`.
 
 ## 7. Rules the programme should hold itself to
 
