@@ -1,0 +1,28 @@
+{
+ "model": "gpt2-medium",
+ "B": 8,
+ "new_tokens": 64,
+ "seeds": [
+  0,
+  1
+ ],
+ "conditions": [
+  {
+   "family": "baseline",
+   "band": "-",
+   "dose": 1.0,
+   "kl_nat": 0.0,
+   "kl_target": 0.0,
+   "step_entropy": 3.7102626161649823,
+   "tok_lz": 1.000927025280129,
+   "act_lz": 0.989055335927556,
+   "base_nll": 3.7542552947998047,
+   "first_person": 0.009765625,
+   "rep2": 0.01587301587301588,
+   "samples": [
+    "The \"surge\" that went on right after the Paris Hilton intern scandal is unsurprising. The photo, provided by TMZ and zoomed in for Guardian Australia, shows that Tilda Swinton bore two kids early in her \"Work What Wanna ",
+    "I didn't hear much about him until this year, when I read about what a show dancer Prof. Harrison Campen did on 30 Rock. The title of this dental school show dancer's article: Wrestling: Dr. Arena, a Dental School Show P"
+   ]
+  }
+ ]
+}
