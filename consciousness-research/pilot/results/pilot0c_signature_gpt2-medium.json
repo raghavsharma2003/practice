@@ -1,0 +1,26 @@
+{
+ "model": "gpt2-medium",
+ "target_kl": 0.3,
+ "baseline": {
+  "ctx_org_mid": 0.06418012082576752,
+  "ctx_org_final": 0.11153098940849304,
+  "coupling_lo_hi": 0.34198683500289917,
+  "dim_mid": 163.85946655273438,
+  "dim_final": 5.97719144821167,
+  "entropy": 3.8363068103790283
+ },
+ "conditions": [
+  {
+   "family": "attn_temp",
+   "band": "lower",
+   "dose": 3.0,
+   "ctx_org_mid": 0.06010817363858223,
+   "ctx_org_final": 0.16678771376609802,
+   "coupling_lo_hi": 0.3220311105251312,
+   "dim_mid": 130.45309448242188,
+   "dim_final": 9.762182235717773,
+   "entropy": 4.477089881896973,
+   "kl": 0.4851038455963135
+  }
+ ]
+}
