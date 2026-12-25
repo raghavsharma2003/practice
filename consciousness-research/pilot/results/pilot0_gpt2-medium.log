@@ -102,3 +102,10 @@ baseline {"entropy": 3.832, "loss": 3.843, "pr_final": 6.59, "pr_mid": 133.492, 
 [  2215s] resid_noise    middle 0.4   kl=5.656 H=4.96 pr=31.2 prior=0.00 ctx_win=0.73 ctx_m=+1.43 ind=-15.40
 [  2232s] resid_noise    upper  0.05  kl=0.109 H=3.92 pr=7.5 prior=0.93 ctx_win=1.00 ctx_m=+2.71 ind=-0.44
 [  2246s] resid_noise    upper  0.1   kl=0.333 H=4.08 pr=10.3 prior=0.60 ctx_win=0.90 ctx_m=+2.51 ind=-0.68
+[  2257s] resid_noise    upper  0.2   kl=1.155 H=4.58 pr=30.3 prior=0.17 ctx_win=0.83 ctx_m=+1.99 ind=-2.36
+[  2270s] resid_noise    upper  0.4   kl=3.751 H=5.42 pr=304.5 prior=0.00 ctx_win=0.67 ctx_m=+1.35 ind=-9.35
+[  2281s] resid_noise    all    0.05  kl=0.379 H=4.24 pr=10.5 prior=0.23 ctx_win=0.90 ctx_m=+1.88 ind=-0.83
+[  2292s] resid_noise    all    0.1   kl=1.708 H=5.21 pr=36.5 prior=0.00 ctx_win=0.53 ctx_m=+0.31 ind=-5.53
+[  2303s] resid_noise    all    0.2   kl=5.895 H=5.40 pr=31.0 prior=0.00 ctx_win=0.40 ctx_m=-0.87 ind=-16.11
+[  2314s] resid_noise    all    0.4   kl=8.409 H=4.87 pr=357.3 prior=0.00 ctx_win=0.47 ctx_m=-0.84 ind=-18.82
+done 2313.8902549743652
