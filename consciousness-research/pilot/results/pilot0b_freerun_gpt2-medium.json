@@ -74,6 +74,23 @@
     "The \"surge\" that went on during the last half-decade is unsurprising. The last fall of Occupy movements and the Internet phenomenon was followed by the exponential growth of ads that include buildings, an Occupy host-glo",
     "I finally had the opportunity to address Yale this Friday, so I decided to focus on my title question for today's blog post. I wrote my essay I did about dental hygiene. I'm particularly thrilled about how bold (and, let"
    ]
+  },
+  {
+   "family": "attn_temp",
+   "band": "all",
+   "dose": 2.0,
+   "kl_nat": 0.3337985873222351,
+   "kl_target": 0.3,
+   "step_entropy": 4.458761190995574,
+   "tok_lz": 0.9967478458303736,
+   "act_lz": 0.9890110978025597,
+   "base_nll": 4.769749402999878,
+   "first_person": 0.0107421875,
+   "rep2": 0.042658730158730174,
+   "samples": [
+    "The \"surge\" that went on for nearly any amount of time, is unsurprising. This is, after all, what the Internet phenomenon was: a thing with no middleman, endless ways to manipulate money to buy valuable things with infla",
+    "I finally had enough of this. As expected the retconing was shown to not show it to they to make sense as nothing about the connection itself did it was plausible it allowing me to salvage what prevent exactly the use po"
+   ]
   }
  ]
 }

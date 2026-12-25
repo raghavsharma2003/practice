@@ -241,6 +241,23 @@ figure: `pilot/results/pilot0_gpt2-medium_plane.png`.
    and no loss of priors or copying. Both are candidates for the "richer internal state, intact function"
    signature that T2 needs, and both need the free-running and fixed-text checks before any claim.
 
+5. **Brain-derived signature measures on fixed text (32 passages, same matched dose;
+   `pilot/results/pilot0c_signature_gpt2-medium_summary.txt`).** Share of final-layer variance explained by
+   which passage a token belongs to ("organised by context"): baseline 0.112; upper attention flattening
+   **0.352**; every noise arm 0.15–0.21; the REBUS-like middle-MLP arm 0.143. Final-layer dimensionality:
+   baseline 6.0; upper attention flattening 31.8; noise 7–10. Early-to-late layer coupling barely moved for
+   anything (0.31–0.43 against 0.34).
+   - So one perturbation, upper attention flattening, gives "more organised by context, higher-dimensional,
+     output entropy nearly unchanged, stored knowledge intact", clearly beyond matched noise. The price is
+     exact copying (finding above).
+   - The likely mechanism is mundane: uniform attention blends each token with its whole context, so tokens
+     keep the gist and lose the detail. Whether that is a deep analogue of the brain result or a trivial
+     consequence of averaging is exactly what T2 has to settle on a larger model.
+   - The two brain-like signatures landed on **different** perturbations: relaxed priors on middle-MLP
+     down-weighting, context organisation and dimensional expansion on upper attention flattening. No single
+     knob in this model gave both. A "psychedelic for an LLM" may have to be a compound of at least two
+     operations, which is itself a testable claim.
+
 **Caveats.** One small model, one seed, 30 facts, and the context margin partly rises mechanically when the
 fact itself is weakened (the copying score is the cleaner evidence measure). Capital-city facts stand in for
 "high-level priors" only by analogy.

@@ -19,3 +19,5 @@ resid_noise    lower  dose=0.05  kl=0.17 ctx_mid=0.081 ctx_fin=0.148 coupling=0.
 resid_noise    middle dose=0.05  kl=0.17 ctx_mid=0.071 ctx_fin=0.165 coupling=0.340 dim_mid=172.2 dim_fin=7.0 H=4.02
 resid_noise    upper  dose=0.1   kl=0.33 ctx_mid=0.064 ctx_fin=0.170 coupling=0.336 dim_mid=163.9 dim_fin=10.1 H=4.08
 resid_noise    all    dose=0.05  kl=0.39 ctx_mid=0.086 ctx_fin=0.208 coupling=0.338 dim_mid=179.5 dim_fin=8.9 H=4.22
+
+[exited with code 0]
