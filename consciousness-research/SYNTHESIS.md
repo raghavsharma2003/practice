@@ -96,7 +96,7 @@ Stated plainly, because the programme should not be built on them (`reports/10`,
 Ranked by (novelty that survived prior-art search) × (feasibility on open models) × (size of the result if
 it works). Each has a result that would be interesting whichever way it comes out.
 
-### T1. REBUS versus oneirogen, settled in a system with known priors  ★ best bet
+### T1. REBUS versus oneirogen, probed in a system with known priors  (start here: measurement backbone)
 - **Claim to test.** There exist content-free perturbations of a transformer that lower prior gain relative
   to evidence gain (REBUS-like), others that do the reverse (oneirogen-like), and noise does neither.
 - **Experiment.** Knowledge-conflict and in-context-learning assays where the prior (trained fact) and the
@@ -105,8 +105,11 @@ it works). Each has a result that would be interesting whichever way it comes ou
   and by unit class. Dose-match everything on KL from baseline.
 - **Why it could be big.** It adjudicates the central dispute in psychedelic theory using the one kind of
   system where the answer is observable, and it produces a mechanistic "which knob is which" map for LLMs.
-- **Status.** Pilot running on GPT-2 (section 6). Prior-art search found a specification of this test but
-  nobody who ran it.
+- **Status.** Pilot running on GPT-2 (section 6). A dedicated novelty check narrowed this target: shifting
+  context-versus-memory reliance by scaling MLPs or pruning heads is established (ParamMute, ReDeEP, PH3).
+  What remains open is the matched-dose comparison across untargeted perturbation families and the explicit
+  REBUS-versus-top-down reading. T1 is therefore a solid, publishable instrument and a modest result, not the
+  breakthrough candidate by itself; its value is as the measurement backbone for T2–T4.
 
 ### T2. A psychedelic signature that survives matched-impairment controls
 - **Claim.** A receptor-style perturbation (gain on a principled subset: workspace-band units, broadcast
@@ -165,7 +168,52 @@ it works). Each has a result that would be interesting whichever way it comes ou
 
 *See `pilot/` for code and `pilot/results/` for raw numbers. Descriptive only: one model, 30 facts, one seed.*
 
-(Results are added below as the runs complete.)
+**Design.** Seven content-free perturbation families (attention flattening, attention sharpening, attention
+pathway scaling, MLP pathway scaling, MLP neuron gain up, gain down, residual noise) × four layer bands × 3–5
+doses. Each condition is placed on a common dose axis (KL from the unperturbed model on natural text) and
+scored on prior access (recall of 30 capital-city facts the model knows, no context), evidence use (copying
+a repeated random token sequence, where no prior can help) and behaviour under conflict (context states a
+false capital).
+
+**Interim finding (run still in progress): a double dissociation.**
+
+| Perturbation | Dose (KL) | Fact recall | In-context copying (log-prob) | Context margin under conflict |
+|---|---|---|---|---|
+| Baseline | 0 | 100% | −0.38 | +2.8 |
+| Middle-layer MLP output × 0.25 | 0.34 | 60% | −0.38 | +5.4 |
+| Middle-layer MLP output × 0 | 1.01 | 0% | −0.83 | +7.7 |
+| Upper-layer attention flattened (τ = 5) | 0.31 | 97% | −1.65 | +0.6 |
+| Upper-layer attention flattened (τ = 10) | 0.44 | 90% | −2.47 | +0.4 |
+
+- Turning down middle-layer MLPs weakens the learned prior while leaving evidence use intact and *raising*
+  deference to context: the **REBUS-like** direction.
+- Flattening upper-layer attention leaves the prior intact and weakens evidence use and context deference: the
+  **opposite**, prior-dominated direction, closer to the oneirogen account.
+- Both sit at similar, modest doses, so this is not one being simply "more damage" than the other.
+- Upper-layer attention flattening also raised effective dimensionality of the final layer about fourfold
+  (6.6 → 28.6) with output entropy almost unchanged (3.83 → 4.00 nats): internal "expansion" without output
+  randomness.
+
+**Caveats.** One small model, one seed, 30 facts, and the context margin partly rises mechanically when the
+fact itself is weakened (the copying score is the cleaner evidence measure). Capital-city facts stand in for
+"high-level priors" only by analogy.
+
+**Novelty check (done, `reports/17-novelty-check-T1-prior-vs-evidence.md`): the component effect is not new.**
+- ParamMute (NeurIPS 2025) scales down mid-to-deep MLPs in LLaMA3-8B and context recall under conflict rises.
+  ReDeEP/AARF (ICLR 2025) scales knowledge MLPs down and copying heads up. PH3 (Jin et al. 2024) prunes late
+  heads to push eight models toward memory or toward context. So this dissociation is largely what known
+  results predict, and the pilot is best read as a working instrument that reproduces them.
+- Flattening upper attention weakens evidence use; it does not *strengthen* a top-down signal. Calling it
+  "oneirogen-like" is weak. The fair test is whether something that raises prior gain does the reverse.
+- What was not found in prior work: several untargeted perturbation families compared on one KL-matched dose
+  axis across recall, copying and conflict, and that comparison used to probe REBUS-like versus
+  top-down-dominant accounts. The checker put about 65% on this framing-plus-design being unpublished.
+- Defensible statement: *"Building on work showing that MLP and attention interventions shift
+  parametric-versus-context reliance, we found no prior study that compares untargeted, layer-band
+  perturbation families at matched output KL on recall, copying and conflict in one transformer and uses the
+  result to probe REBUS-like versus top-down-dominant accounts."*
+
+The remaining families (neuron gain, noise) and the free-running measures are still running.
 
 ## 7. Rules the programme should hold itself to
 
@@ -183,4 +231,5 @@ it works). Each has a result that would be interesting whichever way it comes ou
   was reachable through a public mirror, which is why the pilot uses it).
 - **One GPU**: 24 GB covers 2B–9B models with SAEs; 80 GB covers 27B–35B. A full neuron census of Qwen3.5-4B
   cost about $5 of H100 time in one public project.
-- A decision on which target to run first; my recommendation is T1.
+- A decision on which target to run first. My recommendation: finish T1 as the instrument (cheap, mostly
+  built), then put the real effort into T2 and T4, where the open ground is largest.

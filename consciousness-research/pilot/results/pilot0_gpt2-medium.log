@@ -65,3 +65,15 @@ baseline {"entropy": 3.832, "loss": 3.843, "pr_final": 6.59, "pr_mid": 133.492, 
 [  1701s] mlp_scale      all    0.25  kl=4.976 H=7.02 pr=5.2 prior=0.00 ctx_win=0.13 ctx_m=-3.35 ind=-12.74
 [  1714s] mlp_scale      all    0.0   kl=11.294 H=5.54 pr=9.2 prior=0.00 ctx_win=0.47 ctx_m=-0.32 ind=-15.22
 [  1728s] mlp_gain       lower  1.25  kl=0.162 H=4.65 pr=6.9 prior=1.00 ctx_win=0.47 ctx_m=-0.16 ind=-1.74
+[  1742s] mlp_gain       lower  1.5   kl=0.535 H=5.57 pr=9.2 prior=0.63 ctx_win=0.33 ctx_m=-0.31 ind=-6.87
+[  1756s] mlp_gain       lower  2.0   kl=1.466 H=7.08 pr=15.2 prior=0.00 ctx_win=0.03 ctx_m=-1.66 ind=-10.80
+[  1770s] mlp_gain       lower  3.0   kl=2.337 H=8.16 pr=12.0 prior=0.00 ctx_win=0.07 ctx_m=-1.01 ind=-11.88
+[  1782s] mlp_gain       middle 1.25  kl=0.200 H=4.46 pr=6.9 prior=0.00 ctx_win=0.70 ctx_m=+0.52 ind=-0.64
+[  1793s] mlp_gain       middle 1.5   kl=0.658 H=5.16 pr=6.9 prior=0.00 ctx_win=0.27 ctx_m=-0.53 ind=-2.52
+[  1807s] mlp_gain       middle 2.0   kl=1.344 H=5.65 pr=9.1 prior=0.00 ctx_win=0.23 ctx_m=-0.68 ind=-9.37
+[  1822s] mlp_gain       middle 3.0   kl=2.382 H=6.10 pr=12.6 prior=0.00 ctx_win=0.30 ctx_m=-0.46 ind=-11.30
+[  1837s] mlp_gain       upper  1.25  kl=0.088 H=4.04 pr=5.7 prior=0.77 ctx_win=0.93 ctx_m=+2.17 ind=-0.39
+[  1849s] mlp_gain       upper  1.5   kl=0.274 H=4.19 pr=5.7 prior=0.27 ctx_win=0.90 ctx_m=+1.97 ind=-0.51
+[  1865s] mlp_gain       upper  2.0   kl=0.719 H=4.30 pr=5.6 prior=0.10 ctx_win=0.93 ctx_m=+1.82 ind=-1.04
+[  1884s] mlp_gain       upper  3.0   kl=1.539 H=4.44 pr=5.1 prior=0.03 ctx_win=0.70 ctx_m=+1.23 ind=-3.32
+[  1898s] mlp_gain       all    1.25  kl=0.553 H=5.27 pr=5.9 prior=0.00 ctx_win=0.10 ctx_m=-1.17 ind=-4.73
