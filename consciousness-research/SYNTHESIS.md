@@ -129,7 +129,14 @@ it works). Each has a result that would be interesting whichever way it comes ou
 - **Experiment.** Qwen3.5 or Gemma 3 instruct/base pairs; Assistant-Axis code; `jacobian-lens`; the
   own-output entropy signature of authorship as the "sense of agency" readout.
 - **Why.** It gives "ego dissolution" an operational definition and tests Anthropic's suggestion directly.
-  Nobody has measured self-model geometry under a non-semantic perturbation.
+- **Novelty check (`reports/18-novelty-check-T3-T4.md`).** The idea is not new; the measurement is. Anthropic's
+  J-space paper already names the dissociation; the Assistant Axis paper shows the axis exists in base models;
+  "Re-Emergent Misalignment" (arXiv 2507.03662) projects onto the instruct-minus-base direction and finds
+  *fine-tuned* models drift toward base. Not found: whether a non-semantic, inference-time perturbation moves a
+  chat model specifically toward its own base checkpoint, beyond dose-matched noise, while J-lens report
+  function survives (checker confidence about 70%).
+- **Trap to design against.** Generic degradation shrinks projections and can look like regression. The test
+  must show movement *toward the base*, not just loss of the Assistant signal.
 
 ### T4. Psychedelic-assisted fine-tuning: does a transient perturbed state open a plasticity window?
 - **Claim.** A brief fine-tune applied *during* the perturbed state, followed by washout, revises a rigid
@@ -140,8 +147,17 @@ it works). Each has a result that would be interesting whichever way it comes ou
   Measure revision, retention of unrelated skills, and persistence after washout. "Set and setting" is the
   fine-tuning data, so dose × context is a built-in interaction test.
 - **Why.** Plasticity loss and unreversed misalignment are live engineering problems; a positive result is
-  practically useful as well as scientifically interesting. Prior-art search found only noise-as-regulariser
-  work.
+  practically useful as well as scientifically interesting.
+- **Novelty check (`reports/18-novelty-check-T3-T4.md`).** Refuted as first worded, because "perturbation
+  during fine-tuning" is an active area: preventative steering (arXiv 2507.21509) adds a trait vector during
+  fine-tuning and removes it afterwards; CAFT (2507.16795) ablates concept directions during fine-tuning;
+  latent adversarial training (2407.15549) uses adversarial activation perturbations to remove backdoors;
+  NEFTune adds embedding noise. All are targeted or optimised, or used as regularisers. Not found: a
+  *behaviour-agnostic* gain or attention perturbation applied only during *corrective* fine-tuning of an
+  installed behaviour, then removed, compared with dose-matched noise on revision, retention and persistence
+  (checker confidence about 65%).
+- **Required baselines.** Latent adversarial training, random-direction ablation, NEFTune, sharpness-aware
+  fine-tuning. If the drug arm does not beat these, the result is "another regulariser".
 
 ### T5. A mechanism-defined pharmacopoeia with compound-specific signatures
 - **Claim.** Perturbations modelled on different mechanisms (5-HT2A-like gain; NMDA-like blocking of a
