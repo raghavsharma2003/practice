@@ -57,6 +57,23 @@
     "The \"surge\" that went on for nearly any amount of time, is what most people don't know. There are some opinions about this.\n\nIN A SKILL CUSTOM SENTENCE\n\n\" \"\n\nEvery Invasion: July 23, 2015 brought another event, for those",
     "I finally had the opportunity to compete at a GTC event. After graduating from Texas, Belicura took 52 sprint wins from 30 laps across the cityarts of Buenos Aires. I'm still sure that I'm not fit, but I'm in business by"
    ]
+  },
+  {
+   "family": "attn_temp",
+   "band": "upper",
+   "dose": 5.0,
+   "kl_nat": 0.3111329972743988,
+   "kl_target": 0.3,
+   "step_entropy": 4.219416772946715,
+   "tok_lz": 0.9901685604200459,
+   "act_lz": 0.985648150964687,
+   "base_nll": 4.65725302696228,
+   "first_person": 0.021484375,
+   "rep2": 0.03472222222222224,
+   "samples": [
+    "The \"surge\" that went on during the last half-decade is unsurprising. The last fall of Occupy movements and the Internet phenomenon was followed by the exponential growth of ads that include buildings, an Occupy host-glo",
+    "I finally had the opportunity to address Yale this Friday, so I decided to focus on my title question for today's blog post. I wrote my essay I did about dental hygiene. I'm particularly thrilled about how bold (and, let"
+   ]
   }
  ]
 }
