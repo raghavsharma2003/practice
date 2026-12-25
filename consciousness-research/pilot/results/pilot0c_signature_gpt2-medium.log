@@ -1,2 +1,4 @@
 baseline {'ctx_org_mid': 0.064, 'ctx_org_final': 0.112, 'coupling_lo_hi': 0.342, 'dim_mid': 163.859, 'dim_final': 5.977, 'entropy': 3.836}
 attn_temp      lower  dose=3.0   kl=0.49 ctx_mid=0.060 ctx_fin=0.167 coupling=0.322 dim_mid=130.5 dim_fin=9.8 H=4.48
+attn_temp      middle dose=3.0   kl=0.45 ctx_mid=0.099 ctx_fin=0.158 coupling=0.430 dim_mid=139.5 dim_fin=6.9 H=4.60
+attn_temp      upper  dose=5.0   kl=0.31 ctx_mid=0.064 ctx_fin=0.352 coupling=0.357 dim_mid=163.9 dim_fin=31.8 H=4.02
