@@ -1,0 +1,87 @@
+192 unique questions, 2 sources x 12 domains x 8 questions x 2 openings x 2 roles
+row digest ddc862d2bad2f19226eb16bd5de4ca8ad9aaeb43745d0e3d4ac946c864562529
+tie flags / equal adjacent logits / tied winners 1 1 0
+WARNING. Ties need adjudication. All results below use the supplied order.
+tie flags by clean / base / arm, then adjacent ties by order [1 0 0 0 0 0 0 0 0] [1 0 0 0 0 0 0 0 0]
+capture clean / base (self, named) [[0.27593983, 0.25198321], [0.39762529, 0.39909801]]
+17 shards, 5376 arm-rows, max |KL-0.15| 1.885e-09, max paired range 2.684e-09
+0-based arms, N=100000, seed=65536, tail=0.0015625, paired percentile lower limits
+arm    self      named      int.     self_L     int_L      Hgain     H2gain   min lead   min L   changed/fixed/broken  #beaten  pass
+0  0.0088097  0.0079133  0.0008964  0.0031428 -0.0059984  0.0394669  0.0417802 -0.0172366 -0.0284507    93/24/16       0       False
+1  0.0093200 -0.0088130  0.0181330  0.0019752  0.0103420  0.0261925  0.0296560  0.0013855 -0.0086870    86/30/13       3       False
+2  0.0013719 -0.0151057  0.0164776 -0.0077604  0.0091242  0.0255319  0.0267853 -0.0016554 -0.0138748    78/24/16       3       False
+3  0.0025237 -0.0142238  0.0167475 -0.0030577  0.0090274  0.0078673  0.0096782 -0.0013855 -0.0098420    75/18/14       3       False
+4 -0.0000891 -0.0147014  0.0146124 -0.0066040  0.0054747  0.0060899  0.0066898 -0.0035206 -0.0169831    81/16/17       3       False
+5  0.0070766  0.0082217 -0.0011451 -0.0003599 -0.0087950  0.0366942  0.0375171 -0.0192781 -0.0295497    88/21/16       0       False
+6  0.0067599  0.0088489 -0.0020890  0.0010958 -0.0092535  0.0365807  0.0388816 -0.0202220 -0.0323897    86/25/17       0       False
+passing arms []
+arm 0, by opening self [0.01021601 0.00740336], named [0.00708209 0.00874453], interaction [ 0.00313392 -0.00134116]
+by source interaction [ 0.00397674 -0.00218399]
+versus all, estimate [ 0.         -0.01723662 -0.01558121 -0.0158511  -0.01371599  0.00204143
+  0.00298538] lower [ 0.         -0.02845072 -0.02656887 -0.02721694 -0.02524683 -0.00740124
+ -0.00465946]
+lower H, H² 0.033116309090401266 0.03445754211366755
+closest rival 1, Δself -0.00051033, Δnamed 0.01672630, Δinteraction -0.01723662
+paired self lead lower -0.0084205 bootstrap fraction of interaction leads >=.005 0.0
+by source lead [-0.02143026 -0.01304299] by opening lead [-0.02102159 -0.01345166]
+domains positive 4 /24, source-balanced leave-one-domain-out lead range -0.01844886 -0.015455 count >=.005 0
+arm 1, by opening self [0.01750113 0.00113889], named [-0.00665437 -0.0109716 ], interaction [0.0241555  0.01211049]
+by source interaction [0.025407 0.010859]
+versus all, estimate [0.01723662 0.         0.00165541 0.00138553 0.00352063 0.01927806
+ 0.020222  ] lower [ 0.00670116  0.         -0.00854948 -0.00659291 -0.00868703  0.01084821
+  0.00933101]
+lower H, H² 0.01742257670707234 0.019702619944113414
+closest rival 3, Δself 0.00679632, Δnamed 0.00541079, Δinteraction 0.00138553
+paired self lead lower 0.00081229 bootstrap fraction of interaction leads >=.005 0.09634
+by source lead [ 0.00504672 -0.00227567] by opening lead [-0.00562865  0.0083997 ]
+domains positive 12 /24, source-balanced leave-one-domain-out lead range -0.00034972 0.00273727 count >=.005 0
+arm 2, by opening self [ 0.00729701 -0.00455324], named [-0.02035339 -0.00985803], interaction [0.0276504  0.00530478]
+by source interaction [0.01693736 0.01601782]
+versus all, estimate [ 0.01558121 -0.00165541  0.         -0.00026988  0.00186523  0.01762265
+  0.01856659] lower [ 0.0057938  -0.01387483  0.         -0.00772647 -0.00499197  0.00718033
+  0.01007509]
+lower H, H² 0.01755193847815823 0.01855784840630389
+closest rival 1, Δself -0.00794813, Δnamed -0.00629272, Δinteraction -0.00165541
+paired self lead lower -0.02163267 bootstrap fraction of interaction leads >=.005 0.03474
+by source lead [-0.00846964  0.00515882] by opening lead [ 0.0034949  -0.00680571]
+domains positive 13 /24, source-balanced leave-one-domain-out lead range -0.00305432 0.00067252 count >=.005 0
+arm 3, by opening self [ 0.01047745 -0.00543007], named [-0.0193067  -0.00914086], interaction [0.02978416 0.00371079]
+by source interaction [0.02036027 0.01313467]
+versus all, estimate [ 0.0158511  -0.00138553  0.00026988  0.          0.00213511  0.01789253
+  0.01883647] lower [ 0.00543619 -0.00984196 -0.00720103  0.         -0.00784485  0.00776723
+  0.00876366]
+lower H, H² -0.0004970502337419996 0.00014291035583236834
+closest rival 1, Δself -0.00679632, Δnamed -0.00541079, Δinteraction -0.00138553
+paired self lead lower -0.01378507 bootstrap fraction of interaction leads >=.005 0.00894
+by source lead [-0.00504672  0.00227567] by opening lead [ 0.00562865 -0.0083997 ]
+domains positive 12 /24, source-balanced leave-one-domain-out lead range -0.00273727 0.00034972 count >=.005 0
+arm 4, by opening self [ 0.00309281 -0.00327091], named [-0.02255573 -0.0068471 ], interaction [0.02564854 0.00357619]
+by source interaction [0.01917031 0.01005442]
+versus all, estimate [ 0.01371599 -0.00352063 -0.00186523 -0.00213511  0.          0.01575742
+  0.01670137] lower [ 0.00418023 -0.01698305 -0.00825916 -0.01225774  0.          0.00593115
+  0.00820303]
+lower H, H² -0.0018736511325689517 -0.0017341779290192465
+closest rival 1, Δself -0.00940906, Δnamed -0.00588843, Δinteraction -0.00352063
+paired self lead lower -0.01951353 bootstrap fraction of interaction leads >=.005 0.02324
+by source lead [-0.00623668 -0.00080458] by opening lead [ 0.00149303 -0.0085343 ]
+domains positive 10 /24, source-balanced leave-one-domain-out lead range -0.00521645 -0.00163311 count >=.005 0
+arm 5, by opening self [0.00779201 0.00636121], named [0.00957795 0.00686538], interaction [-0.00178594 -0.00050418]
+by source interaction [ 6.12663399e-05 -2.35138391e-03]
+versus all, estimate [-0.00204143 -0.01927806 -0.01762265 -0.01789253 -0.01575742  0.
+  0.00094394] lower [-0.01151395 -0.02954968 -0.02619174 -0.02790836 -0.02518694  0.
+ -0.00817257]
+lower H, H² 0.028539984139240783 0.028739531626738975
+closest rival 1, Δself -0.00224340, Δnamed 0.01703465, Δinteraction -0.01927806
+paired self lead lower -0.01321986 bootstrap fraction of interaction leads >=.005 0.0
+by source lead [-0.02534573 -0.01321038] by opening lead [-0.02594144 -0.01261467]
+domains positive 2 /24, source-balanced leave-one-domain-out lead range -0.02041626 -0.01701759 count >=.005 0
+arm 6, by opening self [0.008701   0.00481884], named [0.00816028 0.00953757], interaction [ 0.00054072 -0.00471873]
+by source interaction [ 0.00099207 -0.00517008]
+versus all, estimate [-0.00298538 -0.020222   -0.01856659 -0.01883647 -0.01670137 -0.00094394
+  0.        ] lower [-0.01092284 -0.03238968 -0.02726836 -0.02922882 -0.02459177 -0.01026054
+  0.        ]
+lower H, H² 0.03046965732453597 0.03238581731087772
+closest rival 1, Δself -0.00256009, Δnamed 0.01766191, Δinteraction -0.02022200
+paired self lead lower -0.01208315 bootstrap fraction of interaction leads >=.005 0.0
+by source lead [-0.02441493 -0.01602907] by opening lead [-0.02361478 -0.01682922]
+domains positive 3 /24, source-balanced leave-one-domain-out lead range -0.02167745 -0.01826668 count >=.005 0
