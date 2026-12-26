@@ -1,0 +1,11 @@
+# Can a better choice of scale rescue the controls?
+
+Stress test specified after inspecting the original two-recording results and prior raw and matched comparisons. The very large matching factors can be attacked by *allowing every nonnegative scale*, including a different one after seeing which word to favor on every question. This check uses the full-vocabulary opposite mass from SELECT.md. It cannot rescue a failed gate on a different metric.
+
+Let c be clean logits, d a control's raw logit change and i the desired opposite word. Put u = d − d[i]. Maximizing its probability over a ≥ 0 is equivalent to minimizing
+
+    f(a) = log sum_j exp(c[j] − c[i] + a u[j])
+
+The probability is exp(−f). The derivative is the tilted mean of u, monotone since its derivative is the tilted variance. If f'(0) ≥ 0 the maximum probability is at zero. If max u = 0, the limit is the probability of i conditional on the zero-slope set. Otherwise bracket the finite positive root. At any b with f'(b) ≥ 0, convexity gives f(a) ≥ f(b) − b f'(b) for all nonnegative a. Thus a near-root point supplies both an achievable probability and an upper bound. For negative derivative a second tangent at the positive bracket gives a lower bound at their intersection. Use float64 and require width below 1e−6 in probability. This is a numerical enclosure, not an interval-arithmetic proof. No rescaling of the actual experimental arm.
+
+For each fixed control let the oracle independently select the best nonnegative scalar on its ray for each question. Compare the observed full-vocabulary probability to this upper bound. Also take the best ray of all six per question. Require that both the actual raw control and the KL-matched control be bounded for every question. Use the same paired episode bootstrap. A fixed-ray stress test passes if each mean advantage is at least 0.10 with positive lower endpoint. Apply the same margin separately to the stronger all-ray choice. Predict more fragility in Qwen. A failed lower bound is not proof of equivalence. This does not address controls with different directions, nonlinear reruns, arbitrary mixtures of directions or preference between the two labels conditional on emitting one.

@@ -40,6 +40,8 @@ Earlier entries record what was known at the time. See the results above for com
 
 **OPEN — Qwen brief pilot and parity lock.** From source/ at c2f2b50, OMP_NUM_THREADS=1 python period.py q outputs brief. Early exposure gives 10/12 opposite rankings with raw opposite mass 0.69309 and 7/8 correct order. Late gives 12/12 opposite and no correct order. Sustained gives just 2/12 opposite. Compare g.brief.json and q.brief.json. The new goal has its own recombined assignment bank and gates. No promotion from pilots.
 
+**OPEN — unlimited output scaling.** Post hoc after the original two-recording result. See source/RAYS.md for a stress test giving each control the optimal nonnegative scale for each question, even with the desired label known, on raw full-vocabulary probabilities. This addresses the extreme scales on the fixed output directions only.
+
 **OPEN — Gemma other-color check.** At f669172 in source/ run python feedback.py g outputs other. After the exchange, the earlier supplied pet changes the probability of the partner pet by −0.27065 on the earlier color and −0.00003 on the other color. No change in the unrestricted top word on the other color in any of the 32 histories. See g.other.json. Independent replay in progress. For the new parity test, use 52c3632, see SEARCH.md and REPRODUCE.md.
 
 **OPEN — parity commands.** At the revision introducing parity.py, run python test_parity.py, then python parity.py g /workspace/parity_one outputs screen and repeat for q. Replace screen by full only if all screen gates pass. Replay on a clean archive with /workspace/parity_two and /workspace/outputs_tri. Locked at 66f1072, blind checks in REVIEW.md.
