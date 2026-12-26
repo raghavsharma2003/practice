@@ -19,3 +19,7 @@ Run python test_ordinary.py. A tiny CPU network exercises stream reuse, CE weigh
 ## Before the sign test
 
 The independent code referee for the new experiment read SIGN.md and implementation files without outputs. Added right-padding validation, strict row-order, length, sign, paired odds and dose checks to sign_run.py and sign_score.py. Reconstructed the referee's shift counterexample in test_counter.py. test_sign.py checks per-layer perturbation norms, independently drawn Gaussian streams by batch with common draws on paired rows, stable unit masks, direction pairing and a deliberately unreachable target.
+
+## After sign1
+
+A separate AI referee saw only a masked numeric table, without predictions or model names. anonymous_check.py reconstructs the whole-pair results, rediscovers the primary arms (A0 and B4), and rejects both. The KL values reveal the reference arm because it is the only arm for which all others meet tolerances. Blinding is therefore incomplete. Its two-sided absolute screen is diagnostic. Use sign_score.py to implement SIGN.md. The pattern by order prompted POSITION.md. Repeating that analysis on the original sample gives exploratory intervals only.
