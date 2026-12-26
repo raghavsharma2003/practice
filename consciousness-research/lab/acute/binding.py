@@ -79,7 +79,7 @@ def run(b,tail,grid,length):
         if mode=='same':
             out['tv']=(.5*(z.softmax(-1)-intact.softmax(-1)).abs().sum(1)).tolist()
         out[mode]=dict(story=b.story(z.argmax(1),length),puzzle=evaluate(b,grid))
-    assert b.n==[34,0] and not torch.stack(b.error[0]).any()
+    assert b.n==[4+2*len(grid),0] and not torch.stack(b.error[0]).any()
     out['audit']=dict(calls=b.n,errors=int(torch.stack(b.error[0]).any()),tensors=b.tensor_count)
     return out
 
