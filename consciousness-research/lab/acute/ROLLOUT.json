@@ -1,0 +1,8 @@
+{
+  "R": {
+    "rule": ["phase", "all", "branch", 0.1],
+    "seeds": [1543, 2969, 6067],
+    "dose": 0.08,
+    "length": 40
+  }
+}
