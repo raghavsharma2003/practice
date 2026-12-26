@@ -34,6 +34,9 @@ def run(m,path):
     net,head=network(m,True)
     orig=net(**b,use_cache=True).cache
     bank=json.loads((Path(path)/f'{m}.triangle.json').read_text())['blocks']
+    for packet,block in zip(packets,bank,strict=True):
+        assert np.array_equal(packet[2],block['ids'])
+        assert all(r[k]['gap']!=0 for r in block['rows'][:6] for k in ['clean','keys'])
     ar=torch.arange(32)
     ix=ar-ar%2
     rows=[]
@@ -61,6 +64,12 @@ def run(m,path):
             gap=(selected[:,0]-selected[:,1]).double()
             chosen=selected.argmax(1).tolist()
             match=(z.argmax(1)==torch.tensor([o[q] for o,q in zip(ids,chosen)])).tolist()
+            assert all(a!=0 for a in gap.tolist())
+            # Verify the generated token survives the next forced punctuation.
+            for j,(p,word) in enumerate(zip(after,chosen)):
+                v=t.encode(p)
+                w=t.encode(p+' '+choices[j//2][word]+'.')
+                assert w[:len(v)+1]==v+[ids[j][word]]
             return out.cache,after,chosen,match,gap.tolist()
         def query(j,i):return packets[j//2][1][i]
         cache,text,X,xtop,xgap=step(cache,text,[query(j,3*who) for j in range(32)],colors)
