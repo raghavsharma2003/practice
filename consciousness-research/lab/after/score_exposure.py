@@ -1,5 +1,6 @@
 """Paired audit of the same transfer test under changed exposure conditions."""
 from pathlib import Path
+from files import open_log
 from collections import defaultdict
 import numpy as np
 import sys,json
@@ -9,7 +10,7 @@ from twins import twin_lesson
 from score_learning import score,write
 
 def records(file,m,study):
-    with file.open() as f:
+    with open_log(file) as f:
         assert json.loads(next(f))['model']==m
         tests={}
         for seed in DEVS:

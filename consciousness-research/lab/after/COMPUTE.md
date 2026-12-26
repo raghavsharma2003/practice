@@ -80,3 +80,5 @@ No GPU launched as of this entry.
 - At the revision adding PROJECTION.md, run STUDY_MODEL=H bash remote.sh (verbgem1, Spot) and STUDY_MODEL=R bash remote.sh (verbqwen1, on-demand) replacing the cancelled 7f55f6c launches, with no increase to the $6 per worker allowance. Same monitored timeout and automatic termination. Predictions and thresholds in PROJECTION.md and EXPOSURE.md. Cumulative maximum $24.90 including both.
 
 - competegem1 and competeqwen1 confirmed terminated. Sum of prior request-to-observed-terminal times at $2.27/hour $8.55, book $12.90 through overhead. verbgem1 launched Spot g6e.2xlarge in 1d and verbqwen1 on-demand in 1a at c7be5c1. Both supervised locally and by boot guard. Cumulative ceiling $24.90.
+
+- The workspace temporarily returned 503 for AWS, GitHub and independent HTTPS checks. Worker boot safeguards stayed active. Re-established API access and confirmed verbgem1 job exit 0 and shutdown by 2,393 seconds (≤$1.51 through observation). Verified all output files. Hold $2.10 for this worker through termination, $15.00 cumulative plus up to $6 for the active Qwen job.

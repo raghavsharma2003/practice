@@ -1,5 +1,6 @@
 """Development only. Refuse omitted arms and compute effects from unrestricted probabilities."""
 from pathlib import Path
+from files import open_log
 from collections import defaultdict
 import sys,json
 import numpy as np
@@ -33,7 +34,7 @@ def outcomes(test,base,run):
                 open_joint=opened['joint'],open_acc=opened['acc'],name_gap=result['own2']-result['pnew'])
 
 def read(file,m):
-    with file.open() as f:
+    with open_log(file) as f:
         meta=json.loads(next(f))
         assert meta['model']==m
         for seed in DEVS:

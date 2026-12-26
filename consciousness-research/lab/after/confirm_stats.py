@@ -1,5 +1,6 @@
 """Paired inference on whole lessons. Never pool models, worlds, menu orders or seeds."""
 from pathlib import Path
+from files import open_log
 import numpy as np
 import json,hashlib,sys
 from itertools import product
@@ -8,7 +9,7 @@ from score_learning import write
 from score_projection import outcomes
 
 def parse(file,model,spec,sha):
-    with file.open() as f:
+    with open_log(file) as f:
         meta=json.loads(next(f))
         assert meta['model']==model and meta['lock']==sha
         cal,audit=meta['calibration_and_audit']

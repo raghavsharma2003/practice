@@ -6,7 +6,7 @@ def parse(file):
     with open(file) as f:
         for row in csv.DictReader(f):
             for k,v in row.items():
-                if k in ['model','site','band','rule','arm','material','style','schedule','study']:continue
+                if k in ['model','site','band','rule','arm','material','style','schedule','study','policy']:continue
                 if v in ('True','False'):row[k]=v=='True'
                 else:row[k]=float(v)
             yield row
