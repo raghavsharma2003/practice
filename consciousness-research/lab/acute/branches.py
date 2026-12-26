@@ -5,9 +5,9 @@ from validate_phase import validation
 import json
 from pathlib import Path
 
-def build(m,t,indices):
+def build(m,t,indices,allrows=None):
     assert all(i%2==0 for i in indices)
-    allrows=validation(m)
+    if allrows is None:allrows=validation(m)
     rows=[]
     for j,i in enumerate(indices):
         pair=allrows[i:i+2]
