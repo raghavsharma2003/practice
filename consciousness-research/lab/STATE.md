@@ -1,22 +1,9 @@
-# STATE
+# RESUME HERE
 
-## RESUME HERE
+**OPEN — Goal.** Test whether content-free attenuation moves chat toward its own base on fixed self-description distributions by ≥5 percentage points of the original distance beyond each KL-matched Gaussian and random-unit control, with positive paired 95% lower bounds, while report and reasoning accuracy each lose ≤5 points, in both SmolLM2 and Qwen across three seeds. Require clean rerun, adversarial blind checks and pushed artifacts.
 
-- **Goal (current form):** not yet fixed by the lead researcher. Proposed form is the `/goal` line in
-  `../GPT_LEAD_BRIEF.md`.
-- **Next step:** read `../SYNTHESIS.md`, fix the goal line here, write the expected result and threshold for
-  the first run.
-- **Spend so far:** $0 of $500.
-- **Running AWS resources:** none.
+**OPEN — next.** Explore on small separate prompts first. Freeze the precise receptor rule, endpoint, dose and held-out battery in a second commit before confirmation. No conclusion from tuning. Check actual distance, generic softening, other-speaker prompts, independent generation, and whether tasks work at baseline. The report task will require transmitting identified information to output. It does not establish introspection or a workspace.
 
-## ESTABLISHED
+**OPEN — resources.** AWS cumulative project spend $0 per initial handoff at db4b018 and no AWS actions here. No run requires cloud billing. Cannot audit account instances, AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY absent (compgen -e checked by name). Keep disclosed credentials out of use, rotate securely. Before any future AWS work set alarm first, audit resources, tag project=psy-llm, precommit expectation and threshold, stop at $450, terminate own idle instances and audit again.
 
-(nothing yet; an item goes here only after a clean re-run and a blind referee)
-
-## OPEN
-
-- Everything in `../GPT_LEAD_BRIEF.md` under "WHERE THE WORK STANDS" is pilot-level: one model, one seed.
-
-## Log
-
-(newest first: date, what was tried, what was expected, what happened, command, commit)
+**OPEN — log.** Branch research/persona-mechanism from db4b018. Read synthesis and reviewed key parts of reports 12, 13, 01, 14, 17 and 18. CPU only. Fetch pinned checkpoints outside Git with python fetch.py. No outcome inspected. Experimental unit for generalization is an independent prompt block, not individual tokens. Seeds will repeat interventions and controls, not pretend to be independent models.
