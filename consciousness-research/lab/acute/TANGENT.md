@@ -41,3 +41,7 @@ On the 64 old draws see R.comparison.csv. Pearson correlations at full exposure 
 In acute/ run STUDY_MODEL=H bash remote.sh at 3756075 and python tangent_stats.py H here. The top 100 coefficients account for .21345 of the predicted sign variance at full support. The .25 prediction fails. Effective count 1060.1, falling to 459.6 for body-only. Covariance allocation .392 cue, .237 early and .371 body. See outputs/tangent/H.variance.csv.
 
 On all 64 previous draws H.comparison.csv shows full sign .822 (.698 adjusted lower), exact sparse .769 (.638) and constant sparse .745 (.601). Spearman .801, .779 and .759. The sign average is +.796 despite a forecast of −.199. Exact sparse +.867 vs +.363 forecast. No calibration claim. Clean logit gap mismatch reaches .543 across batches. H.forecast.csv freezes all new draws before evaluation, including contrary predictions and both exposure windows. Only the full window at unscaled .38 goes forward to the free-answer trial.
+
+## GPU lock
+
+Use STUDY_MODEL=H bash remote.sh and STUDY_MODEL=R bash remote.sh in acute/ here. The forecasts are a23a2c9 for Qwen and f4c367e for Gemma. Retain all 32 masks per family and group, the predictions and both .025/4 lower limits above. Expect r ≥.40 on each raw self minus named frequency. Two new tagged jobs up to $6 each, same timeout and automatic shutdown. $379.60 cumulative provision.
