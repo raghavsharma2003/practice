@@ -28,6 +28,17 @@ def test_record():
         if d:assert max(abs(kl-d))<1e-6
     assert np.allclose(crossed(g,crossed(g,torch.tensor(z))).numpy(),z)
 
+def test_linear_head():
+    rng=np.random.default_rng(2011)
+    h,k=[torch.tensor(x) for x in rng.normal(size=(2,64,96))]
+    head=torch.tensor(rng.normal(size=(2560,96))*.05)
+    c,z=h@head.T,k@head.T
+    for d in [.03,.15]:
+        y,a=scale(c,z,d)
+        applied=(h+a[:,None]*(k-h))@head.T
+        assert (y-applied).abs().max()<1e-12
+        assert torch.equal(y.topk(32).indices,applied.topk(32).indices)
+
 def test_role_independent():
     # The two recipients have identical clean predictions and one logit shift.
     # The target is different. Native interaction alone can certify this trick.
@@ -46,5 +57,6 @@ def test_role_independent():
 if __name__=='__main__':
     unit()
     test_record()
+    test_linear_head()
     test_role_independent()
     print('OK independent rank, tape, dose, crossing and common-direction counterexample')

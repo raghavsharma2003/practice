@@ -1,0 +1,4 @@
+{
+  "H":{"rule":["mlp","middle","lag",0.12],"dose":0.15,"seeds":[751,2311,9841],"forms":["plain","chat","directory"]},
+  "R":{"rule":["mlp","early","lag",0.12],"dose":0.03,"seeds":[751,2311,9841],"forms":["plain","chat","directory"]}
+}
