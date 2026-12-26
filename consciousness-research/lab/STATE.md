@@ -12,6 +12,8 @@
 
 ## Attribution checks
 
+**OPEN — transfer commands.** At the revision introducing free.py run python free.py g outputs and repeat for q, following 8a6bb7d. Check literal outputs as well as the predefined parser. Timing and free recall will follow the independent replication.
+
 **OPEN — free text.** Before any free recall on worlds.py, see source/GENERATE.md. Compare greedy output on the original user turns. No forced answer prefix. This secondary transfer test cannot promote a failed gate.
 
 **OPEN — additional Gemma stress tests.** From source/ at this revision, python robust.py g outputs tests 8348f70. Giving a perfect score to controls outside [0.1,10] and the best along the remaining rays leaves a minimum pair lead 0.09725 [0.03519,0.16720], short of 0.10. Allowing a different control per question reduces the pair lead to 0.03520 [−0.00927,0.08888], raw lead 0.17945 [0.10132,0.26212]. Fixed controls are the registered comparisons. python blind.py g outputs /workspace/blindtri then python referee.py /workspace/blindtri/g.csv, outputs/g.referee. Independent reviewer replicated results and flagged conditional failures. No claim about general inter-episode sampling.
