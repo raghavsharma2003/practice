@@ -13,7 +13,7 @@ def digest(f):
         for line in src:h.update(line.encode())
     return h.hexdigest()
 
-def measure(rows,d,reverse=False):
+def measure(rows,d,reverse=None):
     # Two opposing worlds per record, both identities assigned to each alias.
     # Also require agreement correctness separately so complement tricks are visible.
     assert len(rows)==96
@@ -23,7 +23,10 @@ def measure(rows,d,reverse=False):
     owner=np.array([r['owner'] for r in rows])
     assert (owner[::2]!=owner[1::2]).all()
     tok=np.array([r['ids'] for r in rows])
-    target=np.stack([np.zeros(96,dtype=int),owner,1-owner,np.ones(96,dtype=int)])^int(reverse)
+    target=np.stack([np.zeros(96,dtype=int),owner,1-owner,np.ones(96,dtype=int)])
+    if reverse=='oppose':target^=1
+    elif reverse=='invert':target[1:3]^=1
+    else:assert reverse is None
     correct=top==tok[np.arange(96),target]
     # One grouping unit is a fixed topic, alias, menu order and directory order.
     def allcorrect(x):return x.reshape(-1,2).all(-1).mean()
@@ -62,8 +65,8 @@ def extract(folder,ref,m,spec):
                 for k in ['agree','oppose','cue','invert']:
                     yield dict(model=m,seed=seed,index=j,condition=k,**measure(sub,pivot[k]))
                     if k in ('oppose','invert'):
-                        yield dict(model=m,seed=seed,index=j,condition=k+'_against_reversed',
-                                   **measure(sub,pivot[k],True))
+                        yield dict(model=m,seed=seed,index=j,condition=k+('_against_reversed' if k=='oppose' else '_against_other'),
+                                   **measure(sub,pivot[k],k))
         for stream in (f,g):assert json.loads(next(stream))=={'complete':True} and not stream.read().strip()
 
 def summarize(records,spec):

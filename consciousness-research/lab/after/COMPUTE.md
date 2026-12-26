@@ -107,3 +107,5 @@ No GPU launched as of this entry.
 - swapgem1 confirmed terminated, pivotgem1 launched at 0daa20a on Spot g6e.2xlarge in 1a. swapqwen1 exit 0, results retrieved and shutting-down observed within 1,473 seconds ($0.93 at on-demand ceiling through observation). Hold $1.60 through termination, $26.50 cumulative prior allowance. With pivotgem1 running and pivotqwen1 queued, maximum reserve $38.50.
 
 - swapqwen1 confirmed terminated. All original and replay results up to the crossover were matched byte for byte to the corresponding temporary transfer objects before cleanup. Both extended checks are running at 0daa20a (one Spot in 1a, one on-demand in 1a). Previous elapsed time through observed shutdown at the published envelope totals $18.87. Hold $26.50 plus $12 through completion.
+
+- pivotgem1 job exit 0. All three data files retrieved and both swapped-panel raw streams match the earlier run exactly. Confirmed shutting-down within 1,676 seconds, ≤$1.06 through observation. Hold $1.80 until full cleanup. Reserve $28.30 through Gemma plus $6 for Qwen. The remaining worker is completing the same fresh check.
