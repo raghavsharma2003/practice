@@ -1,0 +1,12 @@
+group,seed,swap,expected,got,case_only,both_later,n
+lag_8,52812,0,""" Ben""",""" ben""",True,True,22
+lag_8,52812,1,""" Ben""",""" ben""",True,True,22
+lag_8,52812,0,""" Sam""",""" sam""",True,True,12
+lag_8,52812,1,""" Sam""",""" sam""",True,True,12
+lag_8,52813,0,""" Sam""",""" sam""",True,True,8
+lag_8,52813,1,""" Sam""",""" sam""",True,True,8
+lag_8,52812,0,""" Peter""",""" peter""",True,True,18
+lag_8,52812,1,""" Peter""",""" peter""",True,True,18
+lag_8,52813,1,""" Ben""",""" ben""",True,True,2
+lag_8,52812,0,""" Alex""",""" alex""",True,True,1
+lag_8,52812,0,""" James""",""" james""",True,True,1
