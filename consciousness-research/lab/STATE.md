@@ -10,6 +10,8 @@
 
 ## Attribution checks
 
+**OPEN — exact counts.** Collect and score on the revision with this entry. Use integer counts at the strict two-thirds boundary per blind review and a separate off-pair diagnostic. All corrections predate the held run. python isolate.py g at 99b3963, outputs/g.isolate, showed a negative mean correct-minus-wrong gap for every group with K extrapolation at 1.5, a lead for a one-recording perturbation.
+
 **OPEN — pre-run correction.** In source/ use the revision introducing REVIEW.md for both collection and analysis. Blind review caught a donor ordinal label bug, corrected before the queued job started. Require ≥80% position accuracy for both intact presentations. No changes to intervention, data, margins, or relational scores. Earlier exploration used some of the same words.
 
 **OPEN — collection and scoring.** At e2e6ada the bank was frozen. Use python collect.py g /workspace/truth and python analyze.py g /workspace/truth outputs in source/ at the introducing revision of analyze.py, then q. Before collecting, a blind objection identified answer-dependent abstention. See SELECT.md for an additional stronger test. The locked rule stands unchanged. Replaying boundary/ separately.

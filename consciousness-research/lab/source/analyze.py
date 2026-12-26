@@ -93,7 +93,9 @@ def summarize(blocks):
     checks={}
     for k in ['clean','donor','joint']:checks[k]=result[k]['correct_rank'][0]>=.85
     checks['bound']=key['W'][0]>=2/3+.05 and key['W'][1]>2/3
-    checks['rank']=key['wrong_rank'][0]>2/3
+    wrong=get('keys','gap')<0
+    checks['rank']=3*int(wrong.sum())>2*wrong.size
+    key['wrong_count']=int(wrong.sum())
     checks['directions']=all(x[0]>.5 for x in key['group_switch'])
     checks['unrestricted']=key['wrong_top'][0]>.5
     clean=result['clean']['ordinal_rank'][0]
@@ -104,7 +106,23 @@ def summarize(blocks):
         for s in (k,k+'-raw'):
             lead=result[s]['lead']
             checks[s]=lead[0]>=.1 and lead[1]>0
-    return dict(checks={k:bool(v) for k,v in checks.items()},gate=all(checks.values()),arms=result)
+    # Stronger check defined in SELECT.md. Opposite sources share a flip
+    # probability under each latent reassignment.
+    evidence={}
+    for k in arms:
+        raw=get(k,'raw').reshape(16,2,3,2)
+        lo=raw[:,:,:,1].max(1)
+        hi=1.-raw[:,:,:,0].max(1)
+        feasible=(lo<=hi+1e-10).all(1)&(lo.sum(1)<=2+1e-10)
+        for i in range(3):
+            feasible &= lo[:,i]<=hi[:,(i+1)%3]+hi[:,(i+2)%3]+1e-10
+        p=get(k,'flip_prob').reshape(16,2,3).mean(1)
+        evidence[k]=dict(allow_omissions=feasible.tolist(),
+            infeasible_count=int((~feasible).sum()),raw_test=bool(result[k]['raw_wrong'][1]>2/3),
+            over_five_sixths=bool(result[k]['W'][1]>5/6),
+            min_unrestricted_weight=max(0.,p.mean(0).sum()-2.,(2*p.mean(0)-p.mean(0).sum()).max()))
+    return dict(checks={k:bool(v) for k,v in checks.items()},gate=all(checks.values()),arms=result,
+                diagnostic=evidence)
 
 def run(m,path,out):
     folder=Path(path)/m
