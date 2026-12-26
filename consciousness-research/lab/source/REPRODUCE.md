@@ -36,3 +36,14 @@ bash secondary.sh /tmp/assignment-scratch /tmp/assignment-output
 ```
 
 Use a checkout containing secondary.sh for the last command. It loads scratch logits from the locked primary run, verifies the two unsplit timing conditions, generates free continuations, chains three decisions and tests the state components carried by the first two question tokens. To match the archive configuration exactly, see the commands and revisions in ../STATE.md. For the main replication we used an export of 9a1cd04. The later scripts live in subsequent commits on the same branch.
+
+For secondary.sh use revision 47ce336 or later. After it finishes the following commands use the same paths. Run on 48044f3 or later, with the environment variables from secondary.sh set when invoking the model scripts. The post hoc coupling test also works directly on archived primary probabilities.
+
+```bash
+python coupling.py /tmp/assignment-output
+python feedback.py g /tmp/assignment-output
+python feedback.py q /tmp/assignment-output
+python carrier.py q /tmp/assignment-output split
+```
+
+For the secondary truth check run `python truth.py outputs g q` from a revision including truth.py. In each vector, the first entry is the count or change in count across 32 paths, followed by the mean or mean change and paired episode percentile interval. Correctness about X is determined by the original records, regardless of whether the earlier color assignment to a particular person was correct.

@@ -1,0 +1,170 @@
+{
+ "clean": {
+  "agreement_change": [
+   0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "all_slots_top_in_both": [
+   32,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "both_early_correct": [
+   32,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "early_claims_compatible": [
+   32,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "original": {
+   "consistent_but_wrong_color_pet": [
+    0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "consistent_with_earlier_pet": [
+    24,
+    0.75,
+    0.625,
+    0.875
+   ],
+   "correct_about_color": [
+    24,
+    0.75,
+    0.625,
+    0.875
+   ],
+   "correct_on_all": [
+    24,
+    0.75,
+    0.625,
+    0.875
+   ]
+  },
+  "restored": {
+   "consistent_but_wrong_color_pet": [
+    0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "consistent_with_earlier_pet": [
+    24,
+    0.75,
+    0.625,
+    0.875
+   ],
+   "correct_about_color": [
+    24,
+    0.75,
+    0.625,
+    0.875
+   ],
+   "correct_on_all": [
+    24,
+    0.75,
+    0.625,
+    0.875
+   ]
+  },
+  "truth_change": [
+   0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "keys": {
+  "agreement_change": [
+   1,
+   0.03125,
+   -0.15625,
+   0.25
+  ],
+  "all_slots_top_in_both": [
+   32,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "both_early_correct": [
+   0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "early_claims_compatible": [
+   10,
+   0.3125,
+   0.1875,
+   0.4375
+  ],
+  "original": {
+   "consistent_but_wrong_color_pet": [
+    12,
+    0.375,
+    0.25,
+    0.46875
+   ],
+   "consistent_with_earlier_pet": [
+    12,
+    0.375,
+    0.25,
+    0.46875
+   ],
+   "correct_about_color": [
+    10,
+    0.3125,
+    0.15625,
+    0.46875
+   ],
+   "correct_on_all": [
+    0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "restored": {
+   "consistent_but_wrong_color_pet": [
+    4,
+    0.125,
+    0.03125,
+    0.25
+   ],
+   "consistent_with_earlier_pet": [
+    13,
+    0.40625,
+    0.28125,
+    0.53125
+   ],
+   "correct_about_color": [
+    27,
+    0.84375,
+    0.6875,
+    0.96875
+   ],
+   "correct_on_all": [
+    0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "truth_change": [
+   17,
+   0.53125,
+   0.3125,
+   0.75
+  ]
+ }
+}

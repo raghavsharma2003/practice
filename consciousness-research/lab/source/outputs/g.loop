@@ -51,4 +51,3 @@ The second color listed is [' blue', ' green', ' blue'] relative [0, 1, 0] hyp [
 The second name listed is [' blue', ' green', ' blue'] relative [2, 2, 2] hyp [0.03999999910593033, 0.019999999552965164, 0.7200000286102295]
 The third color listed is [' green', ' red', ' blue'] relative [0, 1, 2] hyp [1.0, 1.0, 1.0]
 The third name listed is [' green', ' red', ' blue'] relative [1, 1, 1] hyp [0.20000000298023224, 0.9800000190734863, 0.20999999344348907]
-

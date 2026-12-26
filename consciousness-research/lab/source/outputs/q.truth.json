@@ -1,0 +1,170 @@
+{
+ "clean": {
+  "agreement_change": [
+   0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "all_slots_top_in_both": [
+   32,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "both_early_correct": [
+   32,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "early_claims_compatible": [
+   32,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "original": {
+   "consistent_but_wrong_color_pet": [
+    0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "consistent_with_earlier_pet": [
+    32,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "correct_about_color": [
+    32,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "correct_on_all": [
+    32,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "restored": {
+   "consistent_but_wrong_color_pet": [
+    0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "consistent_with_earlier_pet": [
+    32,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "correct_about_color": [
+    32,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "correct_on_all": [
+    32,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "truth_change": [
+   0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "keys": {
+  "agreement_change": [
+   -22,
+   -0.6875,
+   -0.8125,
+   -0.5625
+  ],
+  "all_slots_top_in_both": [
+   30,
+   0.9375,
+   0.84375,
+   1.0
+  ],
+  "both_early_correct": [
+   0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "early_claims_compatible": [
+   8,
+   0.25,
+   0.125,
+   0.375
+  ],
+  "original": {
+   "consistent_but_wrong_color_pet": [
+    24,
+    0.75,
+    0.625,
+    0.875
+   ],
+   "consistent_with_earlier_pet": [
+    32,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "correct_about_color": [
+    8,
+    0.25,
+    0.125,
+    0.375
+   ],
+   "correct_on_all": [
+    0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "restored": {
+   "consistent_but_wrong_color_pet": [
+    2,
+    0.0625,
+    0.0,
+    0.15625
+   ],
+   "consistent_with_earlier_pet": [
+    10,
+    0.3125,
+    0.1875,
+    0.4375
+   ],
+   "correct_about_color": [
+    30,
+    0.9375,
+    0.84375,
+    1.0
+   ],
+   "correct_on_all": [
+    0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "truth_change": [
+   22,
+   0.6875,
+   0.5625,
+   0.8125
+  ]
+ }
+}

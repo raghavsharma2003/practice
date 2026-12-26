@@ -56,4 +56,3 @@ The first color listed is [' blue', ' red'] logits correct minus wrong [-1.729, 
 The first pet listed is a [' dog', ' cat'] logits correct minus wrong [-2.361, -3.022]
 The second color listed is [' red', ' blue'] logits correct minus wrong [-3.441, -2.788]
 The second pet listed is a [' cat', ' dog'] logits correct minus wrong [-2.892, -4.143]
-

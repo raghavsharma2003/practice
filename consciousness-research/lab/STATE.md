@@ -22,6 +22,8 @@
 
 ## Attribution checks
 
+**OPEN — truth vs consistency.** At the revision introducing truth.py, run python truth.py outputs g q. See outputs/*.truth.json. The final answer about the stated color was correct on 10/32 spliced Gemma paths and 27/32 with restoration. For Qwen it went from 8/32 to 30/32. Use the original color-to-pet assignment even if the model had chosen the wrong color for the person. Gemma secondary rerun at 47ce336 matched the four output files bytewise. Qwen replay pending.
+
 **OPEN — hybrid check.** At the revision introducing split mode in source/, python carrier.py q outputs split. C transfers only conv_states, M only recurrent_states. Require joint agreement with saved R. Do not infer how many tokens a signal lasts from this route check.
 
 **OPEN — opposite routes.** At 47ce336 run python carrier.py q outputs. W after grafting only the new ordinary-attention K and V was 0.00685. Grafting only the joint convolution and recurrent history gave 0.87952. Difference +0.87267 [0.81362,0.92590]. Gemma V dominance does not transfer. Compare outputs/q.carrier.json and g.carrier.json. HYBRID.md specifies a split between the two nonstandard fields before that intervention. Clean secondary replay in progress.
@@ -32,7 +34,7 @@
 
 **OPEN — Qwen consistency vs accuracy.** At d84a5a2 python chain.py q outputs. In 32 constrained three-answer trajectories the contradiction rate fell from 0.78125 for fresh probes to zero. Restoring prefix keys just before feeding the second answer raised contradictions to 0.6875. The sign is opposite the restoration prediction. Inspect outputs/q.chain.json. source/FEEDBACK.md specifies a counterfactual on that earlier answer before running it. No inference about beliefs.
 
-**OPEN — stronger composition test.** At the revision introducing coupling.py, python coupling.py outputs in source/. See COUPLING.md. Under any joint sampler retaining the six full-vocabulary marginal distributions, the episode-averaged minimum probability of either specified contradiction is 0.98950 Gemma, 0.70312 Qwen. Zero lower bound in each clean arm is not evidence of absence. Blind proof review and independent LP checks done. Repeat on clean outputs. This does not describe a single continuation.
+**ESTABLISHED — stronger composition test, post hoc.** At 22eec3e, python coupling.py outputs in source/. See COUPLING.md. Under any joint sampler retaining the six full-vocabulary marginal distributions, the episode-averaged minimum probability of either specified contradiction is 0.98950 Gemma, 0.70312 Qwen. Zero lower bound in each clean arm is not evidence of absence. Blind proof review and independent LP checks done. python coupling.py /workspace/outputs_tri on an archive of the same revision reproduced both files bytewise. This does not describe a single continuation.
 
 **OPEN — Gemma chained decisions.** At d84a5a2 python chain.py g outputs. outputs/g.chain.json. Contradiction fractions 0.9375 with fresh probes vs 0.625 in the chain (intact 0 vs 0.25). Restoring original keys before the final leg still gave 0.59375. Different contexts change the distributions.
 
