@@ -1,5 +1,7 @@
 # RESUME HERE
 
+**OPEN — two confirmations in progress.** sign1 at 1cf2aec and owner1 at b7d59e6, separate tagged workers running bash remote.sh. At this revision run python inspect_sign.py outputs/sign/G.held.sign.json 0 for a single pair, python audit_scope.py outputs/scope outputs/sign after the scope study and python blind_owner.py outputs/owner /tmp/owner.csv for masked verification. See after/COMPUTE.md. Reserve $16.40 through the two attempts.
+
 **OPEN — ownership transfer preflight.** In after/ on the revision introducing ownership.py run python test_owner.py g q and python both.py. Both pass locally, including explicit comparison with direct binary cross-entropy gradients, missing/duplicate model rejection and the algebraic check in OWNERSHIP.md. Run bash remote.sh on one separate Spot GPU with a $6 attempt cap, in parallel with the independent on-demand sign test. Fixed b11cad9 rule and stimuli. Include both the predeclared constant and an additional pair-average diagnostic. Conservative project reserve $16.40.
 
 **OPEN — scope implementation.** From after/ at the revision introducing scope.py use bash remote.sh to run the secondary study of 5508267 on G1 Q1 g1 q1 G0 Q0. A format test using only tokenizers verified the temporal split on the 144 venue rows of both local tokenizers. Directly compare token IDs with own-base at runtime. Qwen3.5-4B-Base pinned in weights.py. Do not merge this with the primary sign test. No concurrent worker.

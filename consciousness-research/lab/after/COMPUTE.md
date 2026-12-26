@@ -50,3 +50,5 @@ No GPU launched as of this entry.
 - sign1 launched on a new tagged on-demand g6e.2xlarge, 1a, about 08:24 UTC. Commit 1cf2aec and bash remote.sh. The other instance was already shutting down.
 
 - binding1 verified terminated by 1,012 seconds, upper estimate $0.64. Plan owner1 on the revision introducing ownership.py. The Spot quota is free. Run independently of sign1 on one fresh tagged Spot GPU, separate inputs, outputs and monitors. No other launch while both are live. Same $6 ceiling for the ownership effort and same deadlines. $4.40 through binding plus two $6 reservations makes $16.40 cumulative reserve. CloudWatch still in INSUFFICIENT_DATA.
+
+- owner1 launched about 08:33 UTC in 1a on a tagged one-time Spot g6e.2xlarge. Commit b7d59e6. Status polls by both independent monitors limit duration. Exit guards on the workers do not require this workspace to stay connected. Reserve unchanged.
