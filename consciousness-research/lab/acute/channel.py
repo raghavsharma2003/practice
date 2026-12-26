@@ -61,7 +61,7 @@ def entropy_drop(logodds):
     logp=-np.logaddexp(0.,-q)
     return 1+(np.exp(logp)*logp).sum(-1)/np.log(2.)
 
-def audit(data,first,count,t,spec):
+def audit(data,first,count,t,spec,include_tv=False):
     # The terminating symbol itself conveys information. The clock then stops.
     n=count//2
     length=spec['horizon']
@@ -88,4 +88,5 @@ def audit(data,first,count,t,spec):
         stop=np.isin(ids,t.all_special_ids)
         active=np.cumsum(stop,axis=1)-stop==0
         result[seed]=entropy_drop(np.cumsum(delta*active,axis=1))
+        if include_tv:result["tv"+str(seed)]=np.abs(np.tanh((delta*active).sum(1)/2))
     return result

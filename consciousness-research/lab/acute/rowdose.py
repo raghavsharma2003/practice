@@ -111,7 +111,7 @@ def collect(m,spec,dest,dev='cuda'):
                 print('trajectory',sl.start,j,round(time.monotonic()-start,1),flush=True)
         emit(dict(complete=True))
 
-def digest(path,m,expected=None,dev=False,observations=None):
+def digest(path,m,expected=None,dev=False,observations=None,include_tv=False):
     with (path.open() if dev else gzip.open(path,'rt')) as f:
         def take():return json.loads(next(f))
         header=take()
@@ -134,7 +134,7 @@ def digest(path,m,expected=None,dev=False,observations=None):
                 if 'samplers' in spec:
                     from channel import audit
                     ch=take()['channel']
-                    channel=audit(ch,sl.start,n,t,spec)
+                    channel=audit(ch,sl.start,n,t,spec,include_tv)
                 r=take()
                 assert r['offset']==sl.start and r['arm']==arm and min(r['shift'])>0
                 a=r['audit']
