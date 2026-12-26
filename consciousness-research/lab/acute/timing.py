@@ -18,6 +18,10 @@ def proposed(g,u,operation):
         fraction=float(op[8:])
         assert 0<=fraction<=1
         z=(branch-x)-fraction*(gate-x)
+    elif op.startswith('gatelag_'):
+        fraction=float(op[8:])
+        assert 0<=fraction<=1
+        z=(gate-x)-fraction*(branch-x)
     elif op=='apart':z=gate-branch
     elif op=='together':z=(gate-x)+(branch-x)
     elif op=='gate':z=gate-x

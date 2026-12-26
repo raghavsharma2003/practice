@@ -84,5 +84,91 @@
         -0.1
       ]
     ]
+  },
+  "H": {
+    "doses": [
+      0.03,
+      0.08,
+      0.15
+    ],
+    "seeds": [
+      1543,
+      2969,
+      6067
+    ],
+    "rules": [
+      [
+        "phase",
+        "middle",
+        "gate",
+        0.1
+      ],
+      [
+        "phase",
+        "middle",
+        "gatelag_0.25",
+        0.1
+      ],
+      [
+        "phase",
+        "middle",
+        "gatelag_0.5",
+        0.1
+      ],
+      [
+        "phase",
+        "middle",
+        "gatelag_0.75",
+        0.1
+      ],
+      [
+        "phase",
+        "middle",
+        "apart",
+        0.1
+      ],
+      [
+        "phase",
+        "middle",
+        "apart_tangent",
+        0.1
+      ],
+      [
+        "phase",
+        "body",
+        "gate",
+        0.1
+      ],
+      [
+        "phase",
+        "body",
+        "gatelag_0.25",
+        0.1
+      ],
+      [
+        "phase",
+        "body",
+        "gatelag_0.5",
+        0.1
+      ],
+      [
+        "phase",
+        "body",
+        "gatelag_0.75",
+        0.1
+      ],
+      [
+        "phase",
+        "body",
+        "apart",
+        0.1
+      ],
+      [
+        "phase",
+        "body",
+        "apart_tangent",
+        0.1
+      ]
+    ]
   }
 }
