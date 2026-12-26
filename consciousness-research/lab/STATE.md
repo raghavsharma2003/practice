@@ -1,5 +1,7 @@
 # RESUME HERE
 
+**OPEN — alias preflight.** At the revision introducing alias.py from after/ python test_alias.py g q verified identical rosters, choices and questions across cue variants in both worlds. Trial command bash remote.sh. Prospective DEV pilot thresholds in 09235e6. Consider this separately from the fixed three-seed role study. No result yet.
+
 **OPEN — self-cue diagnostic, conditional on the ownership investigation.** Show that moving an alias between equally taught named players reverses the learned preference for both players and a stranger, average C ≥0.10 in each direction at 0.01 neutral KL, direct winner switches and a reversal after exchanging the error source while keeping targets fixed on Gemma 3 and Qwen3.5 4B. See after/ALIAS.md. Development lesson only before any independent confirmation decision. Distinct from the locked b11cad9 and 8232670 tests. The scope worker has started and the ownership trial is in progress. No additional spend until a separate ledger entry.
 
 **OPEN — prior to seeing the full ownership study.** From after/ at the revision introducing tilt.py use python tilt.py outputs/owner/*.lessons.json. WORD.md specifies a check of how well the untaught player's induced lexical preference predicts both taught players' two-choice answers. It does not use taught-role updates to fit the transfer. Original gates in b11cad9 remain intact.
