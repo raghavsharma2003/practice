@@ -1,0 +1,5 @@
+# Does the effect use the recurrent matrix or the short convolution history?
+
+Post hoc after Qwen carrier.py. In that test R was shorthand for both nonstandard cache fields of the Gated DeltaNet layers. Do not call this long-term memory. At the same two-token boundary separate recurrent_states (M) from conv_states (C). Graft only one field from the exposed branch with all ordinary attention history clean. Also graft both in the same run and verify against the earlier R arm.
+
+Use the original 16 episodes and six relations and the same definition of W and intervals. A dominant field must beat the other by 0.30 with a positive lower endpoint and reproduce the joint W within 0.10. Expect the short convolution history to be sufficient for the shortest suffixes, uncertain for longer ones. Give the pooled contrast priority. A causal component describes how a state is read in this fixed architecture. It cannot show either storage lifetime in general or a causal effect of architecture across differently trained models.

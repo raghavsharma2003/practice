@@ -22,6 +22,8 @@
 
 ## Attribution checks
 
+**OPEN — opposite routes.** At 47ce336 run python carrier.py q outputs. W after grafting only the new ordinary-attention K and V was 0.00685. Grafting only the joint convolution and recurrent history gave 0.87952. Difference +0.87267 [0.81362,0.92590]. Gemma V dominance does not transfer. Compare outputs/q.carrier.json and g.carrier.json. HYBRID.md specifies a split between the two nonstandard fields before that intervention. Clean secondary replay in progress.
+
 **OPEN — feedback checks.** Use the pre-execution safeguard revision with this entry for both runs of feedback.py. Require earlier gaps, top choices and tokenization to agree, distinguish direct top flips from signed change in pet 1 victories.
 
 **OPEN — Gemma route.** At 47ce336 run python carrier.py g outputs, outputs/g.carrier.json. Transplanting only V of the two query tokens carried W 0.98968 vs K only 0.00219. Difference 0.98749 [0.97976,0.99467]. Whole carry 0.94868. No words were changed in that comparison. Qwen outcome pending. The revision introducing feedback.py runs python feedback.py g outputs and repeat for q on the saved chains.
