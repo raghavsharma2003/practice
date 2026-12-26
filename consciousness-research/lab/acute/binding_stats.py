@@ -107,7 +107,8 @@ def enrich(text,scores,codes):
             x[q+'_other_effect']=(a+b)/2
 
 def tables(scores):
-    w=bootstrap()
+    from topic_counts import counts
+    w=counts(bootstrap())
     results=[]
     for k,v in scores.items():
         for j,x in v.items():
@@ -118,7 +119,7 @@ def tables(scores):
     for j in range(0,len(results),24):
         part=results[j:j+24]
         x=np.stack([v.reshape(24,8).mean(1) for r,v in part],1)
-        lo,hi,adj,top=np.quantile(w@x,[.025,.975,.025/8,1-.025/8],axis=0)
+        lo,hi,adj,top=np.quantile((w@x)/w.shape[1],[.025,.975,.025/8,1-.025/8],axis=0)
         for i,(r,v) in enumerate(part):
             yield dict(**r,mean=v.mean(),low=lo[i],high=hi[i],lower8=adj[i],upper8=top[i])
 

@@ -23,3 +23,5 @@ For a strict example require the same AD self and H named outcomes both before a
 ## Commands
 
 From acute/ run python test_binding.py and python binding.py H and R with the pinned tokenizers. For small models use mkdir -p /tmp/bindtrial then python binding.py g /tmp/bindtrial and python binding_stats.py g /tmp/bindtrial, likewise q. For large jobs use STUDY_MODEL=H bash remote.sh or R. Compress with gzip -n under outputs/binding. Use python binding_stats.py H export /tmp/bindingH then python binding_stats.py H score with two fresh masked readings under review/binding/H, likewise R. Add two tagged workers at up to $6 each, 85 minute timeout, 100 minute shutdown and cumulative provision $229.60.
+
+Use python binding_outcomes.py R H after scoring, one family at a time as needed. In criteria.csv the bound column is clean performance for intact abilities and the signed lower (positive predictions) or upper (negative predictions) topic endpoint for conflicts. The change in reliance uses the original paired 95% lower limit. As in ROWDOSE.md use integer counts before division. Original resamples, comparisons and criteria retained.
