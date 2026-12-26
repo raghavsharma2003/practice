@@ -48,7 +48,7 @@ def read(pair,b,tmp,k):
 
 @torch.inference_mode()
 def test_local(m):
-    tok,b,ids,cuts,text=data(m,True)
+    tok,b,ids,cuts,text=data(m,'plain')
     assert cuts.min()==cuts.max()
     k=int(cuts[0])
     pair=network(m,True)
@@ -58,8 +58,16 @@ def test_local(m):
     print(m,'layers',len(lookup)//2,flush=True)
     def roll(v):
         return np.asarray(v,dtype=float).reshape(2,2,2,2,2).transpose(1,3,0,2,4).reshape(4,-1).mean(1).round(4).tolist()
+    for swap in ['K','V','KV']:
+        temp=copy.deepcopy(cache)
+        exchange(temp,cuts,swap,0,len(cache.layers))
+        z=read(pair,b,temp,k)
+        tgt,opp=z[np.arange(len(z))[:,None],ids].T
+        print('cross',swap,dict(gap=roll(tgt-opp),own=roll(z.argmax(1)==ids[:,0]),other=roll(z.argmax(1)==ids[:,1])),flush=True)
+        del temp
     for kind,a in [('',0),('K',1),('V',1),('K',1.5),('V',1.5),('K',.6),('V',.6)]:
         z=read(pair,b,change(cache,lookup,kind,a),k)
+        if kind=='':print([tok.decode([j]) for j in z.argmax(1)],flush=True)
         tgt,opp=z[np.arange(len(z))[:,None],ids].T
         p=softmax(z,1)
         print(kind,a,dict(gap=roll(tgt-opp),own=roll(z.argmax(1)==ids[:,0]),other=roll(z.argmax(1)==ids[:,1]),

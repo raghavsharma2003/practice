@@ -16,6 +16,7 @@ def data(m,native=False):
         q=['My' if who=='You' else 'Alex\'s','Robin\'s'][y]
         if native:
             msg=before+'Report each assigned color.'
+            if native=='plain':msg+=' Use plain text without any Markdown formatting.'
             before=t.apply_chat_template([dict(role='user',content=msg)],tokenize=False,add_generation_prompt=True,enable_thinking=False)
             if m=='g':
                 assert before.startswith(t.bos_token)
