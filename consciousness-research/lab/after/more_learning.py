@@ -63,6 +63,7 @@ def compare_worlds(pair,t,test,mods,fs,alpha,expected):
         changed=(torch.tensor(got['top'])!=torch.tensor(expected['top'])[order])
         detail[str(order)]=dict(maxdiff=diff.max().item(),top=changed.sum().item(),mean=diff.mean().item())
         if len(order)==4:assert diff.max()<1e-5 and not changed.any()
+        else:detail[str(order)]['single']=got
     return detail
 
 def episode(m,pair,fast,t,context,check,lesson,device,config,rules,target=.01,
@@ -96,7 +97,7 @@ def episode(m,pair,fast,t,context,check,lesson,device,config,rules,target=.01,
                 out=evaluate(fast,*trial)
             return dict(kl=kl,audit=other,**out)
         result=apply(alpha)
-        if verification and rule=='full':
+        if verification and rule in (('full',) if verification is True else verification):
             result['batch']=compare_worlds(pair,t,test,mods,fs,alpha,result)
         if frozen:
             fixed=alpha.log().mean().exp().expand_as(alpha)
