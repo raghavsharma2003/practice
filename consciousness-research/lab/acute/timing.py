@@ -112,7 +112,7 @@ def schedule(mode,mask,source=False):
     if mode=='last':k=0
     elif mode.startswith('past'):k=int(mode[4:])
     else:raise ValueError(mode)
-    assert k in [0,1,4,8]
+    assert k in [0,1,4,6,8,10,12,13]
     remaining=mask.sum(1,keepdim=True)-1-torch.arange(mask.size(1),device=mask.device)
     if source:
         return mask.bool() if k else torch.zeros_like(mask,dtype=torch.bool)

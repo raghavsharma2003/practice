@@ -11,12 +11,12 @@ from rowdose import collect
 from prepare_transfer import SEEDS
 
 def settings(m,rule,half):
-    assert rule[0]=='past4' and half in (0,1)
+    assert rule[0] in ('past4','past6','past8','past10','past12','past13') and half in (0,1)
     dev=json.loads(Path('BROAD.json').read_text())[m]
     arms=[]
     for group in ['lag_1','reverse_1','sign_1','local_1','circle_1','lag_8']:
         for seed in ([0] if group in ['lag_1','reverse_1'] else SEEDS):
-            arms.append(dict(rule=['phase',*rule[1:]],withdraw=4,window='both',control=group,seed=seed))
+            arms.append(dict(rule=['phase',*rule[1:]],withdraw=int(rule[0][4:]),window='both',control=group,seed=seed))
     # Split at topic 24. Same row indices, digit codes and 48-row blocks as one uninterrupted run.
     return dict(bank='transfer',indices=list(range(768*half,768*(half+1),2)),
         calibration=[],arms=arms,style=dev['style'],length=40,width=128,

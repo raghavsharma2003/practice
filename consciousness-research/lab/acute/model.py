@@ -43,7 +43,7 @@ def run(model,m,b,rule=None,control=None,seed=0,micro=16,offset=0,source=False,t
     states=[]
     for j in range(0,len(b['input_ids']),micro):
         packed={k:v[j:j+micro] for k,v in b.items()}
-        if rule and rule[0] in ('phase','past1','past4','past8','last'):
+        if rule and rule[0] in ('phase','past1','past4','past6','past8','past10','past12','past13','last'):
             from timing import hook,schedule
             active=schedule(rule[0],packed['attention_mask'],source)
             ctx=hook(net,rule,control,seed,j+offset,active=active,telemetry=telemetry,

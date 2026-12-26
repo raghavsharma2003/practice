@@ -45,7 +45,7 @@ def probe(model,rule,pack,mode):
     remaining=mask.sum(1)[:,None]-1
     clock=torch.arange(mask.shape[1],device=pos.device)[None,:]
     leading=clock<=pos[:,None]
-    entire=clock<=remaining-4
+    entire=clock<=remaining-int(rule[0][4:])
     assert (entire|~leading).all()
     enabled={'all':entire,'before':leading,'after':entire&~leading,'clean':None}[mode]
     with hook(net,rule=None if mode=='clean' else rule,active=enabled):
@@ -60,12 +60,12 @@ def measures(c,z,doses):
     for dose in doses:yield str(dose),scale(c,z,dose)[0]
 
 @torch.inference_mode()
-def collect(m,spec,dest,dev='cuda'):
+def collect(m,spec,dest,dev='cuda',loaded=None):
     t=tokenizer(m,1)
     torch.manual_seed(772)
     torch.backends.cuda.matmul.allow_tf32=False
     start=time.monotonic()
-    model=load(m,1,dev)
+    model=load(m,1,dev) if loaded is None else loaded
     choices=[None]+[spec['rule']+[strength] for strength in spec['levels']]
     with (dest/(m+'.capacity.txt')).open('x') as f:
         def emit(row):print(json.dumps(row,separators=(',',':'),allow_nan=False),file=f,flush=True)

@@ -16,7 +16,7 @@ def thresholds(items,winners):
 def valid(x,ref):
     return bool(ref.min()>=.8 and (x-ref).min()>=-.05-1.e-12)
 
-def summary(path,m,dev=False):
+def summary(path,m,dev=False,expected=None):
     def scales(level):
         return ['raw']+([str(x) for x in spec['doses']] if level else [])
     t=tokenizer(m,1)
@@ -24,7 +24,7 @@ def summary(path,m,dev=False):
         def take():return json.loads(next(f))
         h=take()
         spec=h['spec']
-        if not dev:assert spec==plan(m)
+        if not dev:assert spec==(plan(m) if expected is None else expected)
         assert h['model']==m
         rows=[]
         checks=[]
