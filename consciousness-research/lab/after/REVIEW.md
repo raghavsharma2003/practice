@@ -23,3 +23,7 @@ The independent code referee for the new experiment read SIGN.md and implementat
 ## After sign1
 
 A separate AI referee saw only a masked numeric table, without predictions or model names. anonymous_check.py reconstructs the whole-pair results, rediscovers the primary arms (A0 and B4), and rejects both. The KL values reveal the reference arm because it is the only arm for which all others meet tolerances. Blinding is therefore incomplete. Its two-sided absolute screen is diagnostic. Use sign_score.py to implement SIGN.md. The pattern by order prompted POSITION.md. Repeating that analysis on the original sample gives exploratory intervals only.
+
+## After owner1
+
+A different AI referee wrote owner_check.py from a CSV with the models and method names masked. It did not receive the protocol direction for either panel. Both positive and negative thresholds were checked for every method, followed by all paired differences. The export from blind_owner.py maps panel A to Q, B to G and supplies the column keys to the unblinded analyst. The referee highlighted the gap between probability-scale signs and actual switch counts in B3. The bootstrap is conditional on the fixed bank of names, topics and seeds. Pointwise intervals do not correct for post hoc contrasts. This is an independent computational check, not external peer review.
