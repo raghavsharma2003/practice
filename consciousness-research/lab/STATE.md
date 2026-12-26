@@ -34,6 +34,8 @@
 
 Earlier entries record what was known at the time. See the results above for completed reruns.
 
+**OPEN — other-color review.** Use the revision with this entry for python feedback.py g outputs other and repeat for q, after adding the average of the per-word maximum violations and checking coverage at the suggestion of a results-blind reviewer.
+
 **OPEN — Gemma timing pilot passes.** In source/ at c2f2b50, OMP_NUM_THREADS=1 python period.py g outputs brief. Opposite rankings for early, late and both exposures were 10, 12 and 1 of 12. Early raw opposite probability 0.75270 and correct ordinal count 8/8. Late exposure also damaged ordinal recall. This is exploratory on two orders of one story only.
 
 **OPEN — other-color command.** At the revision introducing other.py, python feedback.py g outputs other and repeat for q. Require exact identity on the original branches and one token difference in each factor. See OTHER.md.

@@ -24,6 +24,9 @@ def cross(rows):
         assert np.all((p0+p1>0)&(p0+p1<=1+1e-10))
         np.testing.assert_allclose(p1/(p0+p1),matrix('pair1'),rtol=0,atol=1e-10)
         excess=np.maximum(np.stack([p0,p1],axis=3).sum(1)-1,0)
+        res['candidate_mass']={f'color_offset_{j}_word_{y}':interval((p0+p1)[:,j,y])
+                               for j in range(2) for y in range(2)}
+        res['average_word_violation']=interval(excess.max(2).mean(1))
         res['violation']={f'given_{y}_pet_{j}':interval(excess[:,y,j]) for y in range(2) for j in range(2)}
         res['max_violation']=interval(excess.max((1,2)))
         res['greedy']={}
