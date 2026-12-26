@@ -12,6 +12,13 @@ def tensors(x):
         for item in (x.values() if isinstance(x,dict) else x):
             yield from tensors(item)
 
+def paired_ids(ids,pos):
+    assert len(ids)==len(pos) and len(ids)%2==0
+    assert torch.equal(pos[::2],pos[1::2])
+    # Require one and only one mismatch in EACH pair at its own cue location.
+    assert torch.equal(torch.nonzero(ids[::2]!=ids[1::2]),
+                       torch.stack([torch.arange(len(ids)//2,device=ids.device),pos[::2]],dim=1))
+
 class State:
     def initialize(self,swap):
         net,w=self.model
@@ -21,7 +28,7 @@ class State:
         ids=self.buffer.gather(1,clock.clamp_min(0)).masked_fill(~mask,self.t.pad_token_id)
         pos=torch.tensor([r['role_pos'] for r in self.rows],device=self.dev)+size-self.lengths
         assert torch.equal(mask[::2],mask[1::2])
-        assert torch.equal(torch.nonzero(ids[::2]!=ids[1::2])[:,1],pos[::2])
+        paired_ids(ids,pos)
         kwargs=dict(rule=None)
         if self.arm is not None:
             arm=self.arm
