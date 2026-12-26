@@ -10,6 +10,14 @@ from compare_confirm import compare,diff
 def archive_digest(path):
     with gzip.open(path,'rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 
+def verify_table(path,data):
+    with path.open() as f:
+        for original,computed in zip(csv.DictReader(f),data,strict=True):
+            assert original.keys()==computed.keys()
+            for k,v in computed.items():
+                if isinstance(v,str):assert original[k]==v
+                else:assert abs(float(original[k])-v)<1e-7,(k,v,original[k])
+
 def main(path,lock):
     raw=lock.read_bytes()
     spec=json.loads(raw)
@@ -18,12 +26,7 @@ def main(path,lock):
     rows=[r for m in spec['models'] for r in parse(path/(m+'.confirm.txt'),m,spec,sha)]
     stats=list(estimates(rows,spec))
     for data,filename in [(stats,'intervals.csv'),(rows,'confirm-lessons.csv')]:
-        with (path/filename).open() as f:
-            for original,computed in zip(csv.DictReader(f),data,strict=True):
-                assert original.keys()==computed.keys()
-                for k,v in computed.items():
-                    if isinstance(v,str):assert original[k]==v
-                    else:assert abs(float(original[k])-v)<1e-7,(k,v,original[k])
+        verify_table(path/filename,data)
     decisions=list(verify(rows,stats,spec))
     print('All numerical gates met:',all(decisions))
     for m in spec['models']:
@@ -45,6 +48,21 @@ if __name__=='__main__':
     reconcile(primary,base/'review')
     if '--swapped' in sys.argv:
         print('Post-confirmation neutral panel exchange')
-        main(base/'outputs'/'swapped',base/'SWAP.json')
+        from alias_scores import collect,summarize
+        import pivot_scores
+        panel=base/'outputs'/'swapped'
+        extra=base/'outputs'/'directory-clean'
+        assert main(panel,base/'SWAP.json')
+        raw=(base/'SWAP.json').read_bytes()
+        sha=hashlib.sha256(raw).hexdigest()
+        spec=json.loads(raw)
+        aliases=[r for m in spec['models'] for r in collect(m,panel,primary,spec,sha,base/'LOCK.json')]
+        verify_table(panel/'aliases.csv',aliases)
+        with (panel/'confirm-lessons.csv').open() as f:
+            direct=[r for r in csv.DictReader(f) if r['policy']=='single']
+        verify_table(panel/'alias-intervals.csv',summarize(aliases,spec,direct))
+        records=[r for m in spec['models'] for r in pivot_scores.extract(extra,panel,m,spec)]
+        verify_table(extra/'pivot-lessons.csv',records)
+        verify_table(extra/'pivot-means.csv',pivot_scores.summarize(records,spec))
     assert 'torch' not in sys.modules
     print('Archived primary, replay and independent metric tables verified')

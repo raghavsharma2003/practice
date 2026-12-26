@@ -39,13 +39,13 @@ def statistics(data,test):
         result.update({fmt+'_'+k:v for k,v in out.items()})
     return result
 
-def collect(m,folder,original,spec,sha):
+def collect(m,folder,original,spec,sha,original_lock=Path('LOCK.json')):
     with open_log(folder/(m+'.aliases.txt')) as f, open_log(folder/(m+'.confirm.txt')) as g, \
          open_log(original/(m+'.confirm.txt')) as ref:
         mf,mg,mo=[json.loads(next(stream)) for stream in (f,g,ref)]
         assert mf==mg and mf['model']==m and mf['lock']==sha
         assert mf['calibration_and_audit']==mo['calibration_and_audit'][::-1]
-        oldrules=json.loads(Path('LOCK.json').read_text())['arms']
+        oldrules=json.loads(original_lock.read_text())['arms']
         for seed in spec['seeds']:
             for j in range(spec['count']):
                 lesson=sample(seed,j,True)
