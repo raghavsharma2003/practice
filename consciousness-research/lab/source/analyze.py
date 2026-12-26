@@ -13,23 +13,24 @@ def measure(c,l,z,ids,scale=1.):
     q=z-logsumexp(z)
     a,b=ids
     return dict(gap=z[a]-z[b],flip_prob=expit(z[b]-z[a]),
-        raw=np.exp(q[ids]).tolist(),winner=int(z.argmax()),dose=p@(l-q),scale=scale)
+        raw=np.exp(q[ids]).tolist(),logp=q[ids].tolist(),winner=int(z.argmax()),dose=p@(l-q),scale=scale)
 
 def match(c,l,z,target):
     from scipy.optimize import brentq
     p=np.exp(l)
     u=z-c
-    u-=p@u
+    # Same logit ray modulo translation. Center on max to avoid cancellation
+    # when the clean winner also maximizes the displacement.
+    u-=u.max()
+    slope=-(p@u)
+    if not slope>0.:raise ArithmeticError('constant displacement')
     def difference(alpha):
-        shift=alpha*u.max()
-        return shift+np.log(p@np.exp(alpha*u-shift))-target
-    hi=1.
-    while difference(hi)<0.:
-        hi*=2.
-        if hi>1e6:raise ArithmeticError('root outside search range')
+        return np.log(p@np.exp(alpha*u))+alpha*slope-target
+    # The max-displacement set contributes at least one original p.
+    hi=1.+(target-l[u==0].max())/slope
     a=brentq(difference,0.,hi,xtol=1e-12)
     assert a>0 and target>0
-    return c+a*(z-c),a
+    return c+a*u,a
 
 def score(files,i,j,ids):
     def read(k):return files[k][i,j].astype(float)

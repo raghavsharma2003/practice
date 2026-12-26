@@ -10,6 +10,8 @@
 
 ## Attribution checks
 
+**OPEN — matching safeguard.** Initial scoring on Gemma encountered a random-unit direction that needed over a million-fold amplification to match forward KL. The original root search stopped. See source/REVIEW.md. Use the revision with this entry for python analyze.py g /workspace/truth outputs then q and audit.py. Keep every row, scale and raw control. Clean rerun must use the corrected solver.
+
 **OPEN — timing command.** Before timing results, run python timing.py g /workspace/truth outputs and repeat for q at its introducing commit. Require agreement of split-execution full and clean conditions with the corresponding unsplit rankings and logits before interpreting the middle periods.
 
 **OPEN — time split.** Before inspecting world-bank outcomes, source/TIMING.md specifies a secondary two-period intervention. Expect late dominance. Use the same 16 whole episodes. Restore the source keys halfway through the question to see whether the effect survives withdrawal.

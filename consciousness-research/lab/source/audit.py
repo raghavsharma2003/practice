@@ -34,8 +34,8 @@ def audit(data):
         out=[sample.mean(),np.percentile(parts,2.5),np.percentile(parts,97.5)]
         np.testing.assert_allclose(out,ref,atol=1e-12,rtol=1e-12)
     def probs(k):
-        raw=read(k,'raw')[:,:6]
-        return raw[:,:,1]/raw.sum(2)
+        l=read(k,'logp')[:,:6]
+        return np.exp(l[:,:,1]-np.logaddexp(l[:,:,1],l[:,:,0]))
     total=probs('keys')
     extra={}
     for k,arm in summary['arms'].items():
@@ -44,7 +44,7 @@ def audit(data):
         check(x,arm['W'])
         check(total-x,arm['lead'])
         check(raw[:,:6,1],arm['raw_wrong'])
-        check((raw[:,:6,1]>raw[:,:6,0]).astype(float),arm['wrong_rank'])
+        check(read(k,'logp')[:,:6,1]>read(k,'logp')[:,:6,0],arm['wrong_rank'])
         if raw.shape[1]>6:
             check(raw[:,6:,int(k=='donor')]>raw[:,6:,int(k!='donor')],arm['ordinal_rank'])
             residual=[min_contamination(item[:6].reshape(2,3,2)) for item in raw]
