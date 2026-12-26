@@ -10,6 +10,8 @@
 
 **OPEN — stronger source transfer.** In acute/ at this revision use python transmit.py R and H for token checks. [Transfer procedure](acute/TRANSFER.md) adds suffix-free state reuse and a harder two-step stress test under both role instructions. Use python withdrawal.py outputs/phase R and H for the preregistered schedule diagnostic of the 4b07c91 panels. The two validation archives have been compared to the retrieved files, byte for byte. Cap $68.10 unchanged.
 
+**OPEN — capability floor on the small model.** In acute/ at 1c3ba13 use the CPU command in [TRANSFER.md](acute/TRANSFER.md) and check the saved g.transmit.txt. Gemma 1B gets 16/16 joint shared-state reports and calculations, but 0/16 joint sources on the harder two-operation task with either role, including clean. Require adequate baseline performance before attributing preservation. No paid run added, cap $69.60.
+
 ## Further analysis and past checkpoints
 
 **OPEN — role versus initial advantage.** At this revision in acute/ run python attribution.py outputs/primary SPEC.json using the failed whole-write experiment from a0b0b16, plus python test_pipeline.py R transfer with pinned tokenizers. [Three contributions](acute/ATTRIBUTION.md). The response to treatment accounts for roughly .01064 in H and .00945 in R. In R even the sign of that contribution depends on which clean logits receive the change. Post hoc. The main decision is unchanged. No new compute. The Qwen follow-up is locked at d474f81 under the prior cap of $66.60.

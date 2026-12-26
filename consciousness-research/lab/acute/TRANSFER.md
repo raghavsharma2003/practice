@@ -22,3 +22,15 @@ PY
 Reuse exactly the same source state of the digit in three recipients. The state comes from a computation stopped at the digit with no suffix. The recipients ask for a report, addition or subtraction. Test no replacement, identity replacement and three fixed cross-source assignments. Score the fraction of the 16 sources that give all three answers under all five replacements. Require at least .80 clean and loss ≤.05 each unscaled and matched. This is additional to the earlier causal report and reasoning tasks. For an exploratory stress test put the two role instructions before the digit and follow it with report, add four then subtract three, or subtract three then add one. Keep scores on **both** roles, including weak clean performance. These challenges involve only single-digit outputs and no reasoning trace. They cannot establish generally intact cognition.
 
 At the future lock run python transmit.py MODEL FOLDER LOCK alongside held.py. Run python transfer_check.py FOLDER REPLAY LOCK MODEL after computing the usual score files and python attribution.py FOLDER LOCK MODEL. A dash instead of REPLAY permits a preliminary check without claiming replication. The diagnostic checks include required post-cast telemetry and source records. The previously verified whole-write failure does not have these new fields.
+
+### Small-model stress test
+
+At 1c3ba13 run the CPU smoke test above. Copy /tmp/backcheck/g.transmit.txt to outputs/g.transmit.txt, then run the check below. All 16 carriers pass jointly for clean and for the unscaled and matched pulse on the original three uses. On the two-operation challenge zero of 16 pass jointly for either role, including in clean. Reports are still correct. Failure to lose points from that floor would not demonstrate preserved arithmetic. The two-step stress test differs from the original in both wording and arithmetic. Only the within-task role comparison changes a single token.
+
+```bash
+python - <<'PY'
+import json
+from transfer_check import evidence
+print(evidence(json.load(open('outputs/g.transmit.txt'))))
+PY
+```
