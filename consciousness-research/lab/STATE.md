@@ -22,6 +22,8 @@
 
 ## Attribution checks
 
+**OPEN — single-recording pilot.** See source/PERIOD.md. Try a position-preserving exchange of key content between consecutive repetitions detected from the initial embedding equality matrix. The rule exploits repeated structure. Test the development items only.
+
 **OPEN — word balance.** From the revision introducing balance.py, run python balance.py outputs g q after feedback.py. Recover both pet probabilities from their logit difference and the raw partner probability. Check the exact identity in BALANCE.md.
 
 **OPEN — speaker review.** Use the next revision after cb39a32 for both runs of roles.py. Pre-inference blind checks added verification of the transplanted tensors, direct vs cached clean logits across the first episode and diagnostic subgroup means. See REVIEW.md for limits on interpreting role changes.
