@@ -65,8 +65,34 @@ def schedule(mode,mask,source=False):
         return mask.bool() if k else torch.zeros_like(mask,dtype=torch.bool)
     return (remaining>=k) if k else (remaining==0)
 
+def stable(d,size):
+    norm=d.norm(dim=-1,keepdim=True)
+    tiny=norm<=1.e-5*size
+    return torch.where(tiny,0.,normalize(d,dim=-1)*size),tiny & (norm>0)
+
+def observe(store,valid,small,x,y,v,strength):
+    # Called after deciding the return value. No data re-enters the network.
+    active=valid & (v.norm(dim=-1)>0)
+    delta=y.float()-x.float()
+    intended=strength*v
+    ratio=delta.norm(dim=-1)/intended.norm(dim=-1).clamp_min(1.e-12)
+    similarity=(normalize(delta,dim=-1)*normalize(intended,dim=-1)).sum(-1)
+    store.append(torch.stack([valid.sum(),(valid&small.squeeze(-1)).sum(),active.sum(),
+                (active&(ratio==0)).sum(),(active*ratio).sum(),(active*similarity).sum(),
+                ratio.masked_fill(~active,torch.inf).min(),ratio.masked_fill(~active,0.).max(),
+                similarity.masked_fill(~active,torch.inf).min()]))
+
+def summarize_trace(log):
+    if not log:return None
+    x=torch.stack(log).double()
+    n,t,a,l,r,c=x.sum(0)[:6].tolist()
+    assert a>0
+    return dict(total=int(n),suppressed=int(t),active=int(a),lost=int(l),
+                mean_ratio=r/a,mean_cosine=c/a,min_ratio=x[:,6].min().item(),
+                max_ratio=x[:,7].max().item(),min_cosine=x[:,8].min().item())
+
 @contextmanager
-def hook(net,rule,control=None,seed=0,offset=0,verify=False,active=None):
+def hook(net,rule,control=None,seed=0,offset=0,verify=False,active=None,telemetry=None,valid=None):
     handles=[]
     try:
         if rule:
@@ -87,7 +113,7 @@ def hook(net,rule,control=None,seed=0,offset=0,verify=False,active=None):
                     x=args[0]
                     if verify:assert torch.equal(g*u,x)
                     d=proposed(g.float(),u.float(),op)
-                    d=normalize(d,dim=-1)*x.float().norm(dim=-1,keepdim=True)
+                    d,small=stable(d,x.float().norm(dim=-1,keepdim=True))
                     v=mask_change(d,seed,layer,offset,control)
                     if active is not None:
                         assert active.shape==x.shape[:2]
@@ -97,7 +123,9 @@ def hook(net,rule,control=None,seed=0,offset=0,verify=False,active=None):
                         assert torch.isfinite(v).all()
                         if control=='dilute':assert (v.norm(dim=-1)<=d.norm(dim=-1)+1e-5).all()
                         else:assert torch.allclose(d.norm(dim=-1),v.norm(dim=-1),rtol=1e-4,atol=1e-5)
-                    return ((x.float()+float(amount)*v).to(x.dtype),)
+                    y=(x.float()+float(amount)*v).to(x.dtype)
+                    if telemetry is not None:observe(telemetry,valid,small,x,y,v,float(amount))
+                    return (y,)
                 handles.append(mlp.gate_proj.register_forward_hook(capture_gate))
                 handles.append(mlp.up_proj.register_forward_hook(capture_up))
                 handles.append(mlp.down_proj.register_forward_pre_hook(change))

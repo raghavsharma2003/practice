@@ -79,9 +79,13 @@ def collect(m,folder,lock,device='cuda'):
                     baselex=fragments(base_z,lex),chatlex=fragments(c,lex),**baseline(base_z,g)))
                 for arm,control,seed in arms(spec['seeds']):
                     if form!='plain' and control is not None:continue
-                    z=run(model,m,pack,spec['rule'],control,seed,offset=j)
+                    trace=[] if spec.get('bank')=='transfer' else None
+                    z=run(model,m,pack,spec['rule'],control,seed,offset=j,telemetry=trace)
                     data=dict(stage='contrast',arm=arm,matched=record(g,z,spec['dose']),
                               raw=compact(g,z,None))
+                    if trace:
+                        from timing import summarize_trace
+                        data['trace']=summarize_trace(trace)
                     if control is None:
                         data['cross']=record(g,crossed(g,z),spec['dose'])
                         if spec.get('bank')=='transfer':

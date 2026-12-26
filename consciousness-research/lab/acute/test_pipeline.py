@@ -50,7 +50,7 @@ def test(m,bank=None):
         if bank=='transfer':
             from attribution import analyze as attribution
             values=list(attribution(folder,lock,m))
-            assert len(values)==24 and all(abs(x['floor']-x['ceiling'])<1.e-12 for x in values)
+            assert len(values)==30 and all(abs(x['floor']-x['ceiling'])<1.e-12 for x in values)
         print('PASS synthetic pipeline. No model predictions.')
 
 if __name__=='__main__':test(*sys.argv[1:])

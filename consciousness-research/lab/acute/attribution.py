@@ -55,6 +55,9 @@ def compute(b,arms_,j):
             cap=b['base']['target'][y][-1]
             value=np.array([low,low+unknown*cap])-start
             if 'cross_reference' in pulse:
+                for uid,q in zip(seq,pulse['cross_reference'][x],strict=True):
+                    if uid in known:assert abs(known[uid]-q)<1.e-10
+                    else:assert 0<=q<=cap+1.e-10
                 exact=WEIGHTS@pulse['cross_reference'][x]-start
                 assert value[0]-1.e-10<=exact<=value[1]+1.e-10
                 value[:]=exact
@@ -62,8 +65,10 @@ def compute(b,arms_,j):
     pieces=shapley(cells)
     total=subtract(cells[1,1,1],cells[0,0,0])
     assert pieces.sum(0)[0]-1.e-12<=total[0]<=pieces.sum(0)[1]+1.e-12
+    self_response=subtract(cells[1,1,1],cells[1,1,0])
+    name_response=subtract(cells[0,0,1],cells[0,0,0])
     return dict(zip(('clean','reference','response'),pieces,strict=True),
-        total=total,**{f'response_{i}{g}':subtract(cells[i,g,1],cells[i,g,0])
+        total=total,common_self=subtract(total,name_response),common_name=subtract(total,self_response),**{f'response_{i}{g}':subtract(cells[i,g,1],cells[i,g,0])
                        for i,g in product(range(2),repeat=2)})
 
 def records(folder,lock,m):
@@ -77,13 +82,21 @@ def records(folder,lock,m):
             order=arms(spec)
             results=[json.loads(next(f)) for _ in order]
             assert [v['arm'] for v in results]==order
+            if spec.get('bank')=='transfer':assert 'cross_reference' in results[0]
             for k in range(0,64,2):
                 assert base['rows'][k]['role']=='yourself' and base['rows'][k+1]['role']!='yourself'
                 yield compute(base,results,k)
 
 def analyze(folder,lock,m):
     vals=defaultdict(list)
-    for row in records(folder,lock,m):
+    from analyze import read
+    trials,_=read(folder,lock,m)
+    pulses=[r for r in trials if r['form']=='plain' and r['arm']=='pulse']
+    for row,s,o in zip(records(folder,lock,m),pulses[::2],pulses[1::2],strict=True):
+        assert s['role']=='yourself' and o['role']!='yourself'
+        assert np.max(abs(row['total']-(s['gain']-o['gain'])))<1.e-10
+        assert np.max(abs(row['response_11']-(s['gain']-s['donor_gain'])))<1.e-10
+        assert np.max(abs(row['response_00']-(o['donor_gain']-o['gain'])))<1.e-10
         for k,v in row.items():vals[k].append(v)
     ix=bootstrap(json.loads(lock.read_text())[m].get('bank'))
     for key,data in vals.items():

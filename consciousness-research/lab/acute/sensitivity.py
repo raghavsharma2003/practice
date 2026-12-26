@@ -31,6 +31,8 @@ def inspect(folder,m,spec):
                            base_before=count(start==exact),base_after=count(after==exact),
                            switches=count(after!=start),ties=count(val('tie')),n=ix.shape[1]*16,
                            a_min=a[...,role].min(),a_max=a[...,role].max(),median=np.median(a[...,role]),
+                           extrapolated=mean(a>1),p95=np.quantile(a[...,role],.95),
+                           unscaled=mean(val('raw_gain')),unscaled_h2=mean(val('raw_h2')),
                            median_raw_kl=np.median(val('raw_kl')[...,role]),calibrated=mean(val('kl')))
 
 if __name__=='__main__':

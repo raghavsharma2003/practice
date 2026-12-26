@@ -6,6 +6,7 @@ from interviews import pairs,strata
 from items import NAMES
 
 def arms(spec):
+    assert len(spec['seeds'])==len(set(spec['seeds']))==3
     return ['pulse']+[k+str(s) for s in spec['seeds'] for k in ('units','noise')]
 
 def array(x):
