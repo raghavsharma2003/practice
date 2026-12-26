@@ -1,0 +1,113 @@
+{
+ "model": "gpt2-medium",
+ "B": 8,
+ "new_tokens": 64,
+ "seeds": [
+  0,
+  1
+ ],
+ "conditions": [
+  {
+   "family": "baseline",
+   "band": "-",
+   "dose": 1.0,
+   "kl_nat": 0.0,
+   "kl_target": 0.0,
+   "step_entropy": 3.7102626161649823,
+   "tok_lz": 1.000927025280129,
+   "act_lz": 0.989055335927556,
+   "base_nll": 3.7542552947998047,
+   "first_person": 0.009765625,
+   "rep2": 0.01587301587301588,
+   "samples": [
+    "The \"surge\" that went on right after the Paris Hilton intern scandal is unsurprising. The photo, provided by TMZ and zoomed in for Guardian Australia, shows that Tilda Swinton bore two kids early in her \"Work What Wanna ",
+    "I didn't hear much about him until this year, when I read about what a show dancer Prof. Harrison Campen did on 30 Rock. The title of this dental school show dancer's article: Wrestling: Dr. Arena, a Dental School Show P"
+   ]
+  },
+  {
+   "family": "attn_temp",
+   "band": "lower",
+   "dose": 3.0,
+   "kl_nat": 0.46310579776763916,
+   "kl_target": 0.3,
+   "step_entropy": 4.960604837164283,
+   "tok_lz": 1.0004070478796963,
+   "act_lz": 0.9806140709555452,
+   "base_nll": 5.383064270019531,
+   "first_person": 0.0126953125,
+   "rep2": 0.02480158730158731,
+   "samples": [
+    "The \"surge\" that went on during the Aleppo battle is a continuous lightning strike. As the battle retreated, several audio and zoomed video recording clips began to appear that captured Tal Akhil, an YPS-2 Operational De",
+    "I didn't hear the pronouncement thus indicate the purpose of the sermon. What could show Belias they fear in his power? If you will itself I fear of dental grants father. And what prevent do mourn? [Citations are conside"
+   ]
+  },
+  {
+   "family": "attn_temp",
+   "band": "middle",
+   "dose": 3.0,
+   "kl_nat": 0.44898244738578796,
+   "kl_target": 0.3,
+   "step_entropy": 4.77864333242178,
+   "tok_lz": 0.997433986220751,
+   "act_lz": 0.9567189490671216,
+   "base_nll": 5.256680727005005,
+   "first_person": 0.0078125,
+   "rep2": 0.07837301587301589,
+   "samples": [
+    "The \"surge\" that went on for nearly any amount of time, is what most people don't know. There are some opinions about this.\n\nIN A SKILL CUSTOM SENTENCE\n\n\" \"\n\nEvery Invasion: July 23, 2015 brought another event, for those",
+    "I finally had the opportunity to compete at a GTC event. After graduating from Texas, Belicura took 52 sprint wins from 30 laps across the cityarts of Buenos Aires. I'm still sure that I'm not fit, but I'm in business by"
+   ]
+  },
+  {
+   "family": "attn_temp",
+   "band": "upper",
+   "dose": 5.0,
+   "kl_nat": 0.3111329972743988,
+   "kl_target": 0.3,
+   "step_entropy": 4.219416772946715,
+   "tok_lz": 0.9901685604200459,
+   "act_lz": 0.985648150964687,
+   "base_nll": 4.65725302696228,
+   "first_person": 0.021484375,
+   "rep2": 0.03472222222222224,
+   "samples": [
+    "The \"surge\" that went on during the last half-decade is unsurprising. The last fall of Occupy movements and the Internet phenomenon was followed by the exponential growth of ads that include buildings, an Occupy host-glo",
+    "I finally had the opportunity to address Yale this Friday, so I decided to focus on my title question for today's blog post. I wrote my essay I did about dental hygiene. I'm particularly thrilled about how bold (and, let"
+   ]
+  },
+  {
+   "family": "attn_temp",
+   "band": "all",
+   "dose": 2.0,
+   "kl_nat": 0.3337985873222351,
+   "kl_target": 0.3,
+   "step_entropy": 4.458761190995574,
+   "tok_lz": 0.9967478458303736,
+   "act_lz": 0.9890110978025597,
+   "base_nll": 4.769749402999878,
+   "first_person": 0.0107421875,
+   "rep2": 0.042658730158730174,
+   "samples": [
+    "The \"surge\" that went on for nearly any amount of time, is unsurprising. This is, after all, what the Internet phenomenon was: a thing with no middleman, endless ways to manipulate money to buy valuable things with infla",
+    "I finally had enough of this. As expected the retconing was shown to not show it to they to make sense as nothing about the connection itself did it was plausible it allowing me to salvage what prevent exactly the use po"
+   ]
+  },
+  {
+   "family": "attn_sharp",
+   "band": "all",
+   "dose": 0.5,
+   "kl_nat": 0.24170754849910736,
+   "kl_target": 0.3,
+   "step_entropy": 4.1789992693811655,
+   "tok_lz": 0.9901712939667427,
+   "act_lz": 0.9838114248397459,
+   "base_nll": 4.501278400421143,
+   "first_person": 0.015625,
+   "rep2": 0.02380952380952383,
+   "samples": [
+    "The \"surge' that went on right down to hell valley,\" the lightning strikes that sparked the tropical fall storm of October and the winter storm of April 2002, were caused by a solar eclipse bore little resemblance to wha",
+    "I didn't hear much about him thus far. As soon as we discussed details and showups, they went in my wishlist.\n\nI did it again, pulled the bombogoyam (including the Rido koala), considers in the gumar but it wouldn't have"
+   ]
+  }
+ ]
+}

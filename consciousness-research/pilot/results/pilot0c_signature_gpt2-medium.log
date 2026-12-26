@@ -1,0 +1,23 @@
+baseline {'ctx_org_mid': 0.064, 'ctx_org_final': 0.112, 'coupling_lo_hi': 0.342, 'dim_mid': 163.859, 'dim_final': 5.977, 'entropy': 3.836}
+attn_temp      lower  dose=3.0   kl=0.49 ctx_mid=0.060 ctx_fin=0.167 coupling=0.322 dim_mid=130.5 dim_fin=9.8 H=4.48
+attn_temp      middle dose=3.0   kl=0.45 ctx_mid=0.099 ctx_fin=0.158 coupling=0.430 dim_mid=139.5 dim_fin=6.9 H=4.60
+attn_temp      upper  dose=5.0   kl=0.31 ctx_mid=0.064 ctx_fin=0.352 coupling=0.357 dim_mid=163.9 dim_fin=31.8 H=4.02
+attn_temp      all    dose=2.0   kl=0.34 ctx_mid=0.074 ctx_fin=0.162 coupling=0.380 dim_mid=134.1 dim_fin=10.1 H=4.46
+attn_sharp     all    dose=0.5   kl=0.23 ctx_mid=0.060 ctx_fin=0.109 coupling=0.364 dim_mid=176.4 dim_fin=5.9 H=4.15
+attn_scale     middle dose=0.25  kl=0.23 ctx_mid=0.041 ctx_fin=0.127 coupling=0.372 dim_mid=144.8 dim_fin=7.0 H=4.46
+attn_scale     upper  dose=0.25  kl=0.20 ctx_mid=0.064 ctx_fin=0.064 coupling=0.378 dim_mid=163.9 dim_fin=9.0 H=4.04
+attn_scale     all    dose=0.5   kl=0.35 ctx_mid=0.047 ctx_fin=0.087 coupling=0.409 dim_mid=140.3 dim_fin=8.3 H=4.45
+mlp_scale      lower  dose=0.5   kl=0.43 ctx_mid=0.057 ctx_fin=0.144 coupling=0.313 dim_mid=194.6 dim_fin=9.5 H=3.82
+mlp_scale      middle dose=0.25  kl=0.33 ctx_mid=0.090 ctx_fin=0.143 coupling=0.357 dim_mid=164.5 dim_fin=7.3 H=4.51
+mlp_scale      upper  dose=0.25  kl=0.49 ctx_mid=0.064 ctx_fin=0.199 coupling=0.354 dim_mid=163.9 dim_fin=8.7 H=4.82
+mlp_gain       lower  dose=1.5   kl=0.55 ctx_mid=0.056 ctx_fin=0.161 coupling=0.371 dim_mid=120.0 dim_fin=8.4 H=5.60
+mlp_gain       middle dose=1.25  kl=0.20 ctx_mid=0.050 ctx_fin=0.117 coupling=0.368 dim_mid=155.2 dim_fin=6.5 H=4.46
+mlp_gain       upper  dose=1.5   kl=0.28 ctx_mid=0.064 ctx_fin=0.064 coupling=0.375 dim_mid=163.9 dim_fin=4.9 H=4.20
+mlp_gain_down  lower  dose=0.75  kl=0.33 ctx_mid=0.064 ctx_fin=0.132 coupling=0.327 dim_mid=153.2 dim_fin=8.4 H=3.24
+mlp_gain_down  middle dose=0.75  kl=0.28 ctx_mid=0.108 ctx_fin=0.131 coupling=0.336 dim_mid=160.2 dim_fin=6.3 H=3.79
+resid_noise    lower  dose=0.05  kl=0.17 ctx_mid=0.081 ctx_fin=0.148 coupling=0.343 dim_mid=171.2 dim_fin=6.7 H=4.04
+resid_noise    middle dose=0.05  kl=0.17 ctx_mid=0.071 ctx_fin=0.165 coupling=0.340 dim_mid=172.2 dim_fin=7.0 H=4.02
+resid_noise    upper  dose=0.1   kl=0.33 ctx_mid=0.064 ctx_fin=0.170 coupling=0.336 dim_mid=163.9 dim_fin=10.1 H=4.08
+resid_noise    all    dose=0.05  kl=0.39 ctx_mid=0.086 ctx_fin=0.208 coupling=0.338 dim_mid=179.5 dim_fin=8.9 H=4.22
+
+[exited with code 0]
