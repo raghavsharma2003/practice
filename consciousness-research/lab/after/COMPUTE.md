@@ -23,3 +23,5 @@ No GPU launched as of this entry.
 - Reversal development scheduled on one fresh g6e.2xlarge. Budget up to $6 more including overhead, cumulative reserve $7.30. REVERSAL.md at 00f1b5a sets both numeric expectations and decisions before the run. Checkpoint downloads pinned in weights.py and ../boundary/download.py. Same termination safeguards. No other active GPU worker.
 
 - Run reverse1 started at approximately 07:44 UTC via bash after/remote.sh at 3d695b1 using the same on-demand instance class and termination limits. See REVIEW.md for a fault discovered during dispatch. Retain results as exploratory only.
+
+- Pilot two verified terminated by DescribeInstances within 607 seconds. Run reverse1 finished with exit 0, termination requested within 455 seconds. Through those requests the instance ceiling estimates are $0.39 and $0.29 respectively. Retain $0.60 per worker for delays and overhead, alarm $0.10, total reserve $1.90. See outputs/initial/ for the flawed control run.
