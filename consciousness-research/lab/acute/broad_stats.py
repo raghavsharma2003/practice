@@ -13,11 +13,11 @@ from shared import ratings
 from validate_phase import validation
 from evaluate_phase import joint,rate
 
-def read(path,m,dev=False):
+def read(path,m,dev=False,expected=None):
     with (path.open() if dev else gzip.open(path,'rt')) as f:
         h=json.loads(next(f))
         spec=h['spec']
-        if not dev:assert spec==json.loads(Path('BROAD.json').read_text())[m]
+        if not dev:assert spec==(json.loads(Path('BROAD.json').read_text())[m] if expected is None else expected)
         t,rows,_=prepare(m,spec)
         assert rows==h['rows'] and h['model']==m
         n=len(rows)
