@@ -34,3 +34,5 @@ No GPU launched as of this entry.
 
 - reverse2 exit 0. Outputs downloaded after the workspace restart. Instance verified shutting down within 540 seconds ($0.35 at on-demand ceiling through this observation). Reserve $0.70 for it including the tail, $2.60 cumulative. No pending, running or stopping instances in 17 regions by DescribeInstances. All three SDK environment variables present.
 - Next attempt ordinary1 at b87eaff per 4fb0ba9 uses a fresh on-demand g6e.2xlarge and the same three termination safeguards. Reserve $6 more, cumulative $8.60.
+
+- reverse2 observed terminated by 873 seconds. Ceiling through that observation $0.56. ordinary1 launched at approximately 08:02 UTC, tagged on-demand g6e.2xlarge in us-east-1a. Commit b87eaff. Same $8.60 maximum cumulative reserve.

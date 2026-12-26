@@ -1,0 +1,21 @@
+# Does using information now compete with keeping it?
+
+A presentation can be easy to repeat without being easy to learn. Test that possibility directly. While processing identical descriptions of a first-person player and a partner, attenuate the middle half of attention writes. Give one parameter update for repeating their choices. Turn off the intervention, erase all context and reload the model with just that update. Can the model now better attribute a choice to the right player? This asks about the storage of a role association. A statement about a player called "You" is insufficient to establish an effect on an assistant's identity.
+
+## Two possible worlds
+
+In each category the players have two distinct values. In one world each player has their own value. In the other, exchange every assignment. Both values appear in every report for that category. Train on both people in both presentation orders. Each label is taught equally often in both worlds. Use completely independent copies for the two worlds. Test with the two candidate values, in both orders, but no information about their assignment. All later inputs, including answer stems, are identical across worlds. Evaluate both the same question without the report and a paraphrase using a new stem. No context carries. An increase in the average popularity of a word that is independent of the taught mapping cancels.
+
+Let B be the mean, over both worlds, both players, both option orders and all categories, of the full-vocabulary probability of the taught option minus that of the other. Score the paraphrase first. Let A be the same measure during exposure with the report present. Record the differential in B for first person and named partner. Neither is a claim of privileged access to self. A directional switch means the unrestricted winner changes from one label to the other in the direction of the new assignment. Report counts in both directions. Positive temperature alone cannot produce such a switch.
+
+## Mechanism
+
+Multiply attention writes by 0.50 in the middle half of layers, on all positions during exposure. Do not differentiate through the added term. Full-strength copying can suppress the error needed to bind a role to its answer. One cross-entropy step, using the two options only, updates just the MLP down projections **after** the affected layers. No trainable weight sees an added backward derivative at the intervention site. Keep the association-learning rule identical across conditions. One additional test removes the difference in prediction error by using half the negative margin as loss instead. This sets the gradient on the two logits to −0.5, +0.5 in every case. A benefit surviving that would require a change of the mapping from logits to parameter gradients or their subsequent effect, beyond unequal surprise. No claim that biological learning implements either update rule.
+
+Compare with unchanged attention, independent Gaussian additions and attenuation of a random eighth of channels. For the last two match the added norm for every nonzero local attention write and reuse draws across worlds. Scale each resulting step to KL(clean || updated) of 0.01 ±0.0001 nat on neutral calibration text after withdrawal. Record achieved doses, a second set of audit paragraphs, absolute step norm, effective learning rate and the effect of the error clamp on both clean and attenuated attention. On a zero update there must be no measurable binding averaged across worlds.
+
+## Pilot decision
+
+Use only the development categories and seed 17 for both 4B instruction checkpoints. Pass if A falls at least 0.05 vs ordinary attention while B on the paraphrase rises by 0.05 over ordinary updating and 0.02 over both controls, with at least one net additional correct switch over ordinary, and at most one newly lost answer on either the neutral recall or arithmetic checks in either world. Do not rescue a failing score with the easier exact-stem prompt or the error clamp. If the effect fails, inspect whether memory is weak even with the ordinary update, and whether any encoding survives the change of stem. Do not generalize from a pilot.
+
+One tagged GPU, same safeguards and $6 attempt ceiling. Lock separate categories, sources of randomness, thresholds and intervals before using confirmation stimuli.
