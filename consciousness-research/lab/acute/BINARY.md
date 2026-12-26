@@ -44,3 +44,5 @@ The mathematical ceiling and the experimental result have separate status. A sin
 ## Commands
 
 In acute/ run python binary.py test. Check 441 asymmetric binary kernels against 256 narrative channels each with two report choices (225,792 combinations). Test equality for both bijections and the perfect report, a one-bit violation when the assumption fails, the expected product for unequal independent Bernoulli variables by full enumeration, and subtraction of control means and offsets. Use python binary.py H and R with the pinned tokenizers after validating the 31180ac streams as in CHANNEL.md. The columns above01 and above05 count the corresponding first-decision quantity, so they count violations only when contrast is V. Read passed as a statistical check only. Verify the separate dose requirements and the original tests from the other files.
+
+For the version of record of the convexity bound see [Simić, Kragujevac Journal of Mathematics 40(2), Proposition 2.1, equation (2.1), page 167](https://imi.pmf.kg.ac.rs/kjm/pub/kjom402/kjm_40_2-3.pdf#page=2).
