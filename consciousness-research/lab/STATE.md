@@ -1,5 +1,7 @@
 # RESUME HERE
 
+**OPEN — portable rerun instructions.** See after/REPLAY.md. From after/ at the revision adding reproduce_after.sh, bash -n reproduce_after.sh and syntax checks of the six rewritten launchers passed. The portable wrapper has not itself run on a local GPU. Original GPU jobs use bash remote.sh from clean git archives at the recorded revisions. The worker monitors remain active.
+
 **OPEN — two confirmations in progress.** sign1 at 1cf2aec and owner1 at b7d59e6, separate tagged workers running bash remote.sh. At this revision run python inspect_sign.py outputs/sign/G.held.sign.json 0 for a single pair, python audit_scope.py outputs/scope outputs/sign after the scope study and python blind_owner.py outputs/owner /tmp/owner.csv for masked verification. See after/COMPUTE.md. Reserve $16.40 through the two attempts.
 
 **OPEN — ownership transfer preflight.** In after/ on the revision introducing ownership.py run python test_owner.py g q and python both.py. Both pass locally, including explicit comparison with direct binary cross-entropy gradients, missing/duplicate model rejection and the algebraic check in OWNERSHIP.md. Run bash remote.sh on one separate Spot GPU with a $6 attempt cap, in parallel with the independent on-demand sign test. Fixed b11cad9 rule and stimuli. Include both the predeclared constant and an additional pair-average diagnostic. Conservative project reserve $16.40.
