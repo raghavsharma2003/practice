@@ -47,7 +47,7 @@ def proposed(g,u,operation):
         z=z-(v*z).sum(-1,True)*v
     return z
 
-def mask_change(d,seed,layer,offset,control):
+def mask_change(d,seed,layer,offset,control,current=None):
     if control is None:return d
     b,t,n=d.shape
     gen=torch.Generator(device=d.device).manual_seed(seed*10000+layer+(100000000*offset if control=='noise' else 0))
@@ -66,11 +66,24 @@ def mask_change(d,seed,layer,offset,control):
             # One perturbation of the connection signs per layer, shared across time.
             gen.manual_seed(1200000000+seed*10000+layer)
             z=d*(2*torch.randint(2,(n,),generator=gen,device=d.device)-1)
-        elif group=='gauss':
+        elif group in ('gauss','local','circle'):
             # One direction per layer and time, shared by all roles and branches.
             gen.manual_seed(2200000000+seed*10000+layer)
             assert t<=128
             z=torch.randn((1,128,n),generator=gen,device=d.device)[:,:t]
+            if group=='local':z=z*(d!=0)
+            if group=='circle':
+                # Randomize just the component perpendicular to the current product on support.
+                keep=(d*mask)!=0
+                e=normalize(current*keep,dim=-1)
+                delta=d*mask
+                radial=e*(e*delta).sum(-1,True)
+                residue=delta-radial
+                tangent=z*keep
+                tangent=tangent-e*(e*tangent).sum(-1,True)
+                size=residue.norm(dim=-1,keepdim=True)
+                z=radial+normalize(tangent,dim=-1)*size
+                z=torch.where(size<=1.e-5*delta.norm(dim=-1,keepdim=True),delta,z)
         else:raise ValueError(group)
         return normalize(z*mask,dim=-1)*d.norm(dim=-1,keepdim=True)
     if control in ('units','reflect','dilute'):
@@ -151,7 +164,7 @@ def hook(net,rule,control=None,seed=0,offset=0,verify=False,active=None,telemetr
                     if verify:assert torch.equal(g*u,x)
                     d=proposed(g.float(),u.float(),op)
                     d,small=stable(d,x.float().norm(dim=-1,keepdim=True))
-                    v=mask_change(d,seed,layer,offset,control)
+                    v=mask_change(d,seed,layer,offset,control,current=x.float() if control and control.startswith("circle_") else None)
                     if active is not None:
                         assert active.shape==x.shape[:2]
                         v=v*active[:,:,None]

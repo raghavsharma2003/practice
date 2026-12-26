@@ -36,7 +36,12 @@ def apply(model,m,data,rows,arm,swap=False,collect=True):
         part=slice(j,j+32)
         batch={k:x[part] for k,x in data.items()}
         active=None if arm is None else clock[None,:]<(length[part,None]-arm['withdraw'])
-        if active is not None:assert ((~active)|(batch['attention_mask']>0)).all()
+        if active is not None:
+            window=arm.get('window','both')
+            assert window in ('first','rest','both')
+            if window=='first':active=active & (clock[None,:]<6)
+            if window=='rest':active=active & (clock[None,:]>=6)
+            assert ((~active)|(batch['attention_mask']>0)).all()
         def read(module,args,result):
             h=result.last_hidden_state
             trace.append(h[torch.arange(len(h),device=h.device),length[part]-1].clone())
