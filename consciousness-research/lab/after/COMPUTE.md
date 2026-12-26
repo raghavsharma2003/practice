@@ -29,3 +29,5 @@ No GPU launched as of this entry.
 - Planned reverse2, one dedicated Spot worker with on-demand price ceiling. Same class, termination limits and original decision as reverse1. Rerun with the revision introducing audit.py from git archive, maximum $6 more. Reserve $7.90 cumulative. No overlapping running workers.
 
 - reverse2 launched on g6e.2xlarge Spot, us-east-1d, at approximately 07:52 UTC. Capacity unavailable in 1a and 1b. Commit 20dce1a. Same $6 cap.
+
+- reverse1 verified terminated by DescribeInstances within 820 seconds of request, upper estimate $0.52 even charging for the whole shutdown. With prior pilots, conservative total $1.90 including alarm and overhead before reverse2. The CloudWatch alarm still showed INSUFFICIENT_DATA at approximately 07:58 UTC.

@@ -14,7 +14,7 @@ def run(m,out,device='cuda',seed=17,bank='dev'):
     def note(*x):print(m,round(time.monotonic()-start,1),*x,flush=True)
     t=tokenizer(m)
     rows=bank_rows(t,bank)
-    indices,*text=passages(t,seed,extra=True)
+    indices,*text=passages(t,seed,bank=bank,extra=True)
     assert len(set(indices))==16
     data,cal,audit=[torch.tensor(x,device=device) for x in text]
     arms,methods={},{}

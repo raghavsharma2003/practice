@@ -9,6 +9,8 @@ corpus=here.parent.parent/'pilot'/'data'/'wikitext2_test.txt'
 def pairs(bank):
     return [s.split('\t') for s in (here/(bank+'.tsv')).read_text().splitlines() if s.strip()]
 
+CONFIRM=(101,1009,2027)
+
 def passages(t,seed,n=8,width=96,bank='dev',extra=False):
     # Exclude assessment vocabulary for the entire experiment, including unseen items.
     excluded={w for b in ['dev','held'] if (here/(b+'.tsv')).exists() for row in pairs(b) for w in row}
@@ -20,11 +22,24 @@ def passages(t,seed,n=8,width=96,bank='dev',extra=False):
         if len(s)<600 or bad.search(s) or s.count('<unk>')>2:continue
         choices.append((i,s.strip().replace('<unk>', '…')))
     assert len(choices)>=n+4
-    rng=np.random.default_rng(seed)
-    samples=[choices[i] for i in rng.choice(len(choices)-4,n,replace=False)]+choices[-4:]
+    if bank=='dev':
+        rng=np.random.default_rng(seed)
+        samples=[choices[i] for i in rng.choice(len(choices)-4,n,replace=False)]+choices[-4:]
+    else:
+        assert bank=='held' and seed in CONFIRM and n==8 and extra
+        # Keep the same calibration and audit as development. Exclude every development
+        # paragraph from learning. Draw one disjoint batch per seed, without replacement.
+        dev,*_=passages(t,17,extra=True)
+        pool=[item for item in choices if item[0] not in set(dev)]
+        for key in CONFIRM:
+            batch=[pool[j] for j in np.random.default_rng(key).choice(len(pool),n,replace=False)]
+            pool=[item for item in pool if item not in batch]
+            if key==seed:break
+        samples=batch+choices[-4:]
     if extra:
         # Use neither adaptation nor dose-calibration passages to audit the learned direction.
         indices={i for i,_ in samples}
+        if bank=="held":indices.update(dev[:n])
         samples.extend([item for item in choices if item[0] not in indices][:4])
         assert len(samples)==n+8
     text=[]
