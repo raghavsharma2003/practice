@@ -8,6 +8,8 @@
 
 ## Attribution checks
 
+**OPEN — wording sensitivity.** At 5ee3f11 python tri.py g named and repeat for q. See outputs/*.named. Gemma still fails the clean first person. Qwen becomes more resistant to crossing, including for named queries. Try changing only the user instruction around the two records (python frames.py g on the introducing revision). No claim across paraphrases.
+
 **OPEN — pilot with three properties.** At 69b5b5f run python tri.py q and g. Qwen gave the other answer for all 12 relational completions and the original answer for all 8 ordinal completions after K exchange. A joint move restored the relationships and inverted order. Gemma succeeded on named relations but had a bad clean first-person baseline. See outputs/*.tri. Test a proper name bound to the assistant in the user turn and independently query the first person. Run python tri.py g named and repeat for q on this revision.
 
 **OPEN — triangle prediction.** At 76f07e0 run python loop.py g then q, outputs/*.loop. Gemma often continued the rotation instead of reversing it. Qwen inverse reports were mixed. Ordinal probes unreliable. Since causal attention writes earlier names before later colors, switch to three properties in one record and ask only left-to-right questions. If each relation reverses independently then the direct and composed assignments disagree. No consistent binary matching can reverse an odd number of the three relations. Pilot python tri.py g and q at its introducing revision.
