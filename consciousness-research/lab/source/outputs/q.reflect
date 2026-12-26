@@ -1,0 +1,7 @@
+clean W 0.0046244096010923386 flips 0 per group [[0.004, 0.016, 0.004], [0.001, 0.0, 0.003]] order correct 8 coverage 0.8718053102493286
+('keys', 'null') W 0.4752064049243927 flips 4 per group [[0.619, 0.42, 0.436], [0.365, 0.491, 0.519]] order correct 4 coverage 0.7384239435195923
+('keys', 'extrapolate') W 0.5224910378456116 flips 6 per group [[0.714, 0.418, 0.539], [0.3, 0.513, 0.652]] order correct 1 coverage 0.7154309153556824
+('keys', 'reflect') W 0.5075815320014954 flips 6 per group [[0.589, 0.481, 0.483], [0.426, 0.534, 0.532]] order correct 4 coverage 0.6036475896835327
+('values', 'null') W 0.47200945019721985 flips 6 per group [[0.406, 0.349, 0.414], [0.558, 0.55, 0.557]] order correct 8 coverage 0.6935546398162842
+('values', 'extrapolate') W 0.4993443787097931 flips 6 per group [[0.47, 0.425, 0.383], [0.55, 0.535, 0.633]] order correct 5 coverage 0.6619423627853394
+('values', 'reflect') W 0.46796441078186035 flips 6 per group [[0.479, 0.509, 0.392], [0.445, 0.453, 0.53]] order correct 5 coverage 0.6795609593391418
