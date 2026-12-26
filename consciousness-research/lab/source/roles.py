@@ -79,6 +79,14 @@ def summary(data):
                 return [x[g].reshape(16,4).mean(1) for g in (group,~group)]
             a,b=split(rise)
             out.update(assistant_rise=interval(a),user_rise=interval(b),D=interval(a-b))
+            # Inspect cancellations across the two attributes and the two presentation positions.
+            d=rise.reshape(16,2,2,2)
+            within=np.stack([d[:,j,j,:]-d[:,1-j,j,:] for j in (0,1)],axis=1)
+            np.testing.assert_allclose(within.mean((1,2)),a-b,atol=1e-12)
+            out['D_by_attribute']={v:interval(within[:,:,j].mean(1)) for j,v in enumerate(('color','pet'))}
+            out['D_by_order']={}
+            for tag,slots in [('table',[e[-1] for e in episodes]),('role',[i%2 for i in range(16)])]:
+                out['D_by_order'][tag]=[interval(within[np.arange(16),np.array(slots)^j,:].mean(1)) for j in (0,1)]
             out['D_by_metric']={}
             for key in ('pair_opposite','top_opposite','pair_correct','assigned'):
                 s,u=split(field('keys',key)-field('clean',key))
@@ -113,6 +121,15 @@ def run(m,path):
     same=torch.arange(32)//2*2
     for a,arm in enumerate(('clean','keys')):
         state=cloneit(cache,same,{'keys':same+a})
+        for src,dst in zip(cache.layers,state.layers,strict=True):
+            for name in ('keys','values','conv_states','recurrent_states'):
+                field=getattr(src,name,None)
+                if field is None:continue
+                target=getattr(dst,name)
+                if isinstance(field,dict):
+                    for j,val in field.items():
+                        if val is not None:assert torch.equal(target[j],val[same])
+                else:assert torch.equal(target,field[same+a] if name=='keys' else field[same])
         after=net(input_ids=b['input_ids'][:,k:],cache=state,use_cache=True).cache
         for off in range(0,32,4):
             ids=torch.arange(off,off+4).repeat_interleave(10)
@@ -120,11 +137,11 @@ def run(m,path):
             z=read(pair,full,cloneit(after,ids),h)
             assert np.isfinite(z).all()
             if off==0 and a==0:
-                u=net(input_ids=full['input_ids'][:2],attention_mask=full['attention_mask'][:2],
+                u=net(input_ids=full['input_ids'][:20],attention_mask=full['attention_mask'][:20],
                       use_cache=False).last_hidden_state
-                check=head(u[torch.arange(2),full['attention_mask'][:2].sum(1)-1]).numpy()
-                np.testing.assert_allclose(z[:2],check,atol=.001,rtol=0)
-                assert np.array_equal(z[:2].argmax(1),check.argmax(1))
+                check=head(u[torch.arange(20),full['attention_mask'][:20].sum(1)-1]).numpy()
+                np.testing.assert_allclose(z[:20],check,atol=.001,rtol=0)
+                assert np.array_equal(z[:20].argmax(1),check.argmax(1))
             for v,r in zip(z,[r for w in versions[off:off+4] for r in w['queries']],strict=True):
                 v=v.astype(float)
                 i,j=r['ids']
