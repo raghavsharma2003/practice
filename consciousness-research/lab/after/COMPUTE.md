@@ -7,3 +7,5 @@
 - Stop before projected project spend reaches $450 including storage, IPv4, monitoring and data transfer. Cap each job in advance. Tag all created resources project=psy-llm, use instance-initiated termination with a time limit and check inventory when done. Only clean up our own recorded IDs.
 
 No GPU launched as of this entry.
+
+- Pilot attempt one launched about 07:29 UTC, 26 December 2026. Commit c2cdc2a, bash after/remote.sh on a tagged g6e.2xlarge in us-east-1a. AMI ami-0556fe6d8fc603099, encrypted gp3 140 GiB delete on termination. No ingress, no local credentials on worker. A project-specific tagged profile limits worker access to the new transfer bucket. Shutdown at 100 minutes from boot, 85 minute job timeout and local termination monitor at 105 minutes from request. $6 reserved in addition to the $0.10 alarm allowance.

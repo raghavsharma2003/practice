@@ -8,7 +8,9 @@
 
 **OPEN — first GPU job authorized internally.** See after/PILOT.md at the revision introducing it for the prospective pilot threshold and $6 attempt limit. Allocate one time-limited GPU only after the program is ready. Unrelated adaptation prose, fresh inference, no model gradients using test labels. The amplitude check precedes locked testing.
 
-**OPEN — AWS available.** The new bindings are present. First AWS request created the tagged CloudWatch billing alarm. It has insufficient data and no notification destination. Independent spending limits apply. No running, pending or stopping instances across 17 regions after alarm creation. Project instance spend $0, reserve $0.10 for alarm. No GPU launched yet. See [ledger](after/COMPUTE.md) at its introducing commit for commands and limits. Stop paid work before $450.
+**OPEN — AWS available.** The new bindings are present. First AWS request created the tagged CloudWatch billing alarm. It has insufficient data and no notification destination. Independent spending limits apply. No running, pending or stopping instances across 17 regions after alarm creation. Pilot one c2cdc2a in flight. $6.10 reserved including alarm. See [ledger](after/COMPUTE.md) at its introducing commit for commands and limits. Stop paid work before $450.
+
+**ESTABLISHED — timing screens failed.** From source/ at a889547, python parity.py g /workspace/parity_one outputs screen and repeat for q. The mean score exceeds 0.75 on both. Only Gemma misses the first-person gate and only Qwen misses ordinal preservation. The confirmatory conjunction fails, so no control stage. At b4d812f, python onestep.py g outputs /workspace/step_one and q. A one-token pulse removes the pattern on color questions but leaves both speaker counts unchanged. At 57ee6e5 `python identical.py outputs /workspace/outputs_tri {g,q}.{parity-screen,onestep}.json` after repeating in independent archives with /workspace/parity_two and /workspace/step_two. See outputs/temporal.clean.json. Both screens, timing controls and the one-step scratch logit arrays matched bytewise.
 
 **OPEN — timing goal failed on both screens.** Show that exchanging attention keys inside one recording reverses both first- and third-person answers under either brief exposure but cancels under sustained exposure, scoring ≥0.77 full-vocabulary timing agreement with a lower 95% endpoint above the monotone bound 0.75, beating raw and KL-matched Gaussian and random-unit controls by ≥0.10 with positive paired lower bounds, preserving early ordered retrieval, in Gemma 3 and Qwen3.5 with three control seeds. See [lock](source/PARITY.md).
 
@@ -50,7 +52,7 @@
 
 **ESTABLISHED — failed speaker manipulation.** At a5e270c python roles.py g outputs and repeat for q. The clean two-choice accuracies for identifying the assistant's own player name were only 0.21875 and 0.15625, respectively. The two-pronoun crossover cannot decide whether speaker assignment matters. Independent runs via python roles.py g /workspace/outputs_tri and q matched. See outputs/roles.clean.json via `python identical.py outputs /workspace/outputs_tri {g,q}.roles.json` at 57ee6e5.
 
-**OPEN — next tests.** Check whether the earlier visible word caused later choices, which Qwen memory field carried the error, whether assigned speaker matters at fixed names, and whether a single recording suffices.
+**OPEN — current direction.** The single-recording studies do not establish selective self loosening. Continue with the post-withdrawal goal above.
 
 ## Attribution checkpoints in reverse order
 

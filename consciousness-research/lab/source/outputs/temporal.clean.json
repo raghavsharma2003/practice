@@ -1,0 +1,9 @@
+{
+ "identical": true,
+ "sha256": {
+  "g.onestep.json": "59fdb15e70255db30e19232553a832a29f03d3ad70d4726dd2c397d716bf2c4d",
+  "g.parity-screen.json": "c2cd0682b6098b92394446a14c21b6ea2fa0b0ec5f3c3bfbac010f472a0a574c",
+  "q.onestep.json": "f523d346331f4f6fb139bd5541495d866903c3d6f068a078ab12503ea316b3ec",
+  "q.parity-screen.json": "751bf22f57af413b0569ae6437b48eaa30578436eec9b5ce79ca62db2cc5980e"
+ }
+}
