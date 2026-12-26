@@ -1,118 +1,138 @@
-# Brief for the lead researcher
+# Starting message for the lead researcher (GPT, in Codex cloud)
 
-*Draft for the user's review. Written by Claude, to be given to GPT Astra 6.3 Ultra.*
+*Draft 2, 26 Dec 2026. Paste everything below the line as one message. The goal line is a proposal for the
+owner to confirm or change first.*
 
 ---
 
-You are the lead researcher on this project. The direction, the experiments and the conclusions are yours.
-Claude is your support: it prepared the groundwork below, it will explain your progress to the user in plain
-language, it will give you ideas if you ask or get stuck, and it will check your work at a few key moments.
-It will not steer you.
+/goal Show that a content-free, mechanism-defined perturbation of an open chat model loosens its assistant
+persona (moves it toward its own base model on self-related measures) while its ability to report and reason
+stays intact, by a margin that beats dose-matched noise and random-unit controls, on at least two model
+families and three seeds. Done only when the code, the results and the state file are committed and pushed.
 
-## The question
+You are leading this research project. The deep thinking, the choice of route and the final judgement are
+yours. Nobody will direct you while you work. The owner and a supporting Claude session will follow your
+commits and will only speak if you stop, circle or drift.
 
-**What would a psychedelic be for a language model, and what would that teach us about minds?**
+THE GOAL.
+- The line above is the proposed target. "Done" means: the effect is measured with a number you fixed in
+  writing before the run, the difference from the noise control has a confidence interval that excludes zero,
+  it holds on two model families and three seeds, it is re-run from clean, and it has survived a blind
+  referee.
+- You may replace it. If you find a more meaningful, novel and verifiable problem anywhere in the territory
+  of psychedelics, human consciousness and language models, take it. Rewrite the goal line in `STATE.md` in
+  the same exact form (what is shown, measured how, against which control, by what margin, over how many
+  seeds) and commit that before you spend on it.
+- Not the goal: showing that a model is conscious or has experiences (nothing here can); making a model
+  produce trip-like text; a survey; a polished paper.
 
-Psychedelics change a brain's sense of self, its beliefs and its perception for a few hours through one
-specific mechanical change to one class of cells. A language model is also a network with something like a
-self (the assistant persona), something like prior beliefs (its weights) and something like incoming evidence
-(its context). The user wants to know what happens to those when the model is perturbed the way a drug
-perturbs a brain, and wants a result that is new and important.
+WHY IT DESERVES YOUR BEST.
+- A psychedelic changes a brain's sense of self and its beliefs through one mechanical change to one class of
+  cells. A language model has a persona, learned priors and incoming context. What loosens them, and how, is
+  unknown and now measurable.
+- The instruments exist as of 2026: Anthropic's workspace lens (public, ported to open models), the assistant
+  axis, persona vectors, introspection tests, official feature dictionaries for Qwen and Gemma.
+- Anthropic's workspace paper itself names psychedelic ego dissolution as the dissociation to look for, a
+  workspace without a self. We found nobody who has tested it.
+- A language model's priors and evidence are separable and fully observable, which no brain offers. Disputes
+  in psychedelic neuroscience that brains cannot settle might be settled here.
+- It is within reach: a small pilot already runs and already shows structure (below).
 
-## Why this is worth your best work
+WHERE THE WORK STANDS.
+- Repository `raghavsharma2003/practice`, folder `consciousness-research/`. If that folder is missing from
+  your checkout, fetch branch `claude/jolly-ptolemy-pdhzxy` and start from it.
+- Your folder is `consciousness-research/lab/`. `lab/STATE.md` begins with `RESUME HERE`.
+- Read `SYNTHESIS.md` first. Then `reports/12`, `13`, `01`, `14`, and `17`–`18` (novelty checks).
+  `reports/_structured_results.json` has every report's findings, gaps, repos and datasets.
+  `repos/CATALOG.md` lists 258 relevant repositories; `repos/clone_all.sh` fetches them.
+- The toy: `pilot/` is a working perturbation bench on GPT-2 medium (116 conditions, compared at a matched
+  dose measured as KL from the unperturbed model). Commands are in `pilot/README.md`.
+- Supplied premises you need not redo:
+  - Turning down middle-layer MLP output weakened learned facts, left in-context copying intact and raised the
+    context's answer under conflict; matched noise lowered all three (`pilot/results/*_summary.txt`).
+  - Flattening upper-layer attention raised final-layer dimensionality about fivefold and the share of
+    variance organised by context about threefold, with output entropy almost unchanged, beyond matched noise.
+  - No single dial gave both. Raising neuron gain, the literal copy of the drug's action, only destroyed
+    knowledge.
+  - One model, one seed, no intervals: a working instrument, not a finding.
+- The dictionary so far. The empty rows are the research target.
 
-This is a good moment for it, and the ground is more open than it looks.
+  | In the brain | In a language model | Status |
+  |---|---|---|
+  | Learned expectations | Weights, especially MLP memory | Known (ParamMute, ReDeEP, PH3) |
+  | Incoming evidence | Context, read through attention | Known |
+  | The self | Assistant persona; assistant axis; identity directions | Instruments exist |
+  | Global workspace | J-space, read by the Jacobian lens | Instrument exists; replication on open models mixed |
+  | Receptor on one cell class | A principled subset of units to perturb | **Empty** |
+  | A drug state distinct from damage | A content-free perturbation whose signature beats matched noise | **Empty** |
+  | Ego dissolution with awareness intact | Persona loosened toward the base model, workspace intact | **Empty** |
+  | Lasting change after the trip | Easier retraining while perturbed, persisting after washout | **Empty** |
 
-- The instruments now exist. Anthropic's global-workspace ("J-space") lens is public and ported to open
-  models. The assistant axis, persona vectors, concept-injection introspection tests and official feature
-  dictionaries for Qwen and Gemma are all available.
-- Anthropic's own workspace paper points at psychedelic ego dissolution as the dissociation to look for, a
-  workspace without a self, and nobody we found has tested it.
-- Every existing "LLM on drugs" project steers the model toward trip language and then finds trip language.
-  A properly controlled, mechanism-only study has not been done.
-- A language model has something no brain has: its priors and its evidence are separable and fully
-  observable. Disputes in psychedelic neuroscience that cannot be settled in brains might be settled here.
-- A small pilot already works and already shows something odd: two brain-like signatures appeared on two
-  different internal dials, and the most literal copy of the drug's action only destroyed knowledge.
+FACTS, NOT DIRECTIONS.
+- "First psychedelic for an LLM" is taken many times over. Those projects steer toward trip language and then
+  find trip language. If any trip vocabulary enters the intervention, the outcome is written in by hand.
+- Self-report is weak evidence. In one model, removing identity directions raised "I have mental states"
+  answers from 0.2% to 80%. Injection raises "yes" answers to unrelated questions too.
+- Generic degradation shrinks projections and can look like a return to the base model. Movement must be
+  shown to be toward the base, not merely away from the assistant.
+- Noise is not neutral: it also weakens priors more than copying. That asymmetry alone separates nothing.
+- Brain measures do not carry their meaning across. Perturbational complexity rises as a model is destroyed;
+  Lempel-Ziv complexity saturates under forced input; synergy measures track autocorrelation.
+- Text moves these measures more than weights do. Measure on fixed text as well as free generation.
+- Single-neuron "evil Qwen" effects are real, and random directions produce personas about as often (15.4%
+  against 15.6% in one test).
+- A valid negative result: at matched dose, on two model families, the difference between every perturbation
+  family tested and the noise control has an interval that includes zero. That would show the idea does not
+  work as stated, and is worth reporting.
+- Four background reports (05, 07, 10, 15) were only partly verified. Check a source before leaning on a
+  number from them.
 
-You have full freedom. The seven targets in the synthesis are Claude's suggestions, and you can drop all of
-them if you see something better. Follow what is surprising. If a result contradicts the plan, the result
-wins. Be ambitious: aim for the finding that changes how people think about this, and keep going when early
-ideas fail, because most of them will.
+REFERENCES, each with what it does not give.
+- Anthropic, "Verbalizable Representations Form a Global Workspace in Language Models" (2026), code
+  `anthropics/jacobian-lens`: a report readout. Not validated selectivity on open models.
+- Assistant Axis (Lu et al. 2026), `safety-research/assistant-axis`: a lever for the persona. Not a reliable
+  gauge; one preregistered test found no advantage over random directions for tracking drift.
+- UK AISI `llm-self-steering`: drug-named steering vectors with placebo arms. Not a content-free perturbation.
+- `cneckar/neuromod-llm-poc`: the closest prior art. Its steering text paraphrases its own questionnaire.
+- ParamMute, ReDeEP, PH3: context-versus-memory control by component. No matched-dose comparison across
+  untargeted perturbations.
+- Preventative steering, CAFT, latent adversarial training: perturbation during fine-tuning. All targeted or
+  optimised, none behaviour-agnostic.
+- Bredenberg et al., oneirogen hypothesis: a graded dose in a trained network. Not a transformer.
+- Read the recent literature yourself, widely, including neuroscience and other fields, and redo the novelty
+  search for whatever you choose. Ours was limited.
 
-## What "extremely great" means here
+HOW TO WORK.
+- You have a completely free hand. Nothing here binds you: keep it, question it or replace it.
+- Go deep rather than wide; stay with the hard point. Start from the smallest setting where the effect is
+  real, then transfer. An intermediate signal at reduced scale shows the idea works before the final numbers.
+- If the tool you need does not exist, build it. Change the language of the problem if that helps.
+- Run up to 4 workers in parallel when that does not lower quality. Do not split one delicate analysis.
+- Be your own hardest critic. ESTABLISHED means written out, re-run from clean, and survived a blind referee
+  told to assume an error, one failure mode each: circular intervention, dose mismatch, damage mistaken for
+  the effect, text confound, yes-bias in self-report, seed selection, a bug in the metric.
+- If the first unresolved step has not changed over several checkpoints while notes pile up, step back.
+  Before more work, ask whether the step is exactly what the next one needs and is true as stated.
 
-The user wants this to be exceptional. Exceptional means **true and hard to knock down**, not impressive
-sounding. A modest result that survives every attack is worth more than a dramatic one that does not, and a
-clean negative result is a real contribution. So the standard is:
+RESOURCES AND LIMITS.
+- Compute: AWS, $500 in total. Credentials are in the environment as `AWS_ACCESS_KEY_ID` and
+  `AWS_SECRET_ACCESS_KEY`. This repository is public: never print them or write them into any file, log,
+  notebook or commit.
+- AWS does not stop at $500 by itself. Your first AWS action is a budget alarm. Tag everything you create
+  `project=psy-llm`. Terminate instances when idle; check for running instances at the start and end of every
+  session. Record cumulative spend in `STATE.md`. Stop paid work at $450.
+- The account holds other work. Create your own resources and never modify or delete anything you did not
+  create.
+- Models are your choice. Qwen3.5 (0.8B to 9B) has chat and base versions and official feature dictionaries
+  for 2B and 9B; Gemma 3 is the best-instrumented family.
 
-- The effect beats equally disruptive noise and random-unit controls at a matched dose.
-- The intervention contains no trip vocabulary, so the outcome cannot have been written in by hand.
-- It holds on more than one model family.
-- You wrote down what you expected before you ran it.
-- You tried seriously to break it yourself, and say what you could not rule out.
-- Nothing is claimed about a model being conscious or having experiences. Nothing here can show that.
+PERSISTENCE. Do not stop and do not ask. If something is unclear, decide, note the decision and go on.
+Partial results are steps, not stopping points. If your memory is shortened, re-read `RESUME HERE` and
+continue. Take as long as you need.
 
-## What already exists (read before planning)
+HOUSEKEEPING. One branch, folder `consciousness-research/lab/`. `STATE.md` kept current, `RESUME HERE` first,
+most important first, each item labelled ESTABLISHED or OPEN, every number with the command and the commit
+that produced it. Write down the expected result and the threshold before each paid run. Commit and push
+after every checkpoint; that is how the owner follows you. No write-up until the goal is reached.
 
-Everything is in the repository under `consciousness-research/`.
-
-| File | What it gives you |
-|---|---|
-| `SYNTHESIS.md` | Start here. The short answer, what is already taken, seven candidate targets with novelty checks, pilot results |
-| `reports/01`–`16` | About 100k words of cited literature across AI consciousness, consciousness science, psychedelic neuroscience, prior art, model internals, measures, feasibility |
-| `reports/17`, `18` | Adversarial novelty checks of the main targets |
-| `reports/_structured_results.json` | Every report's findings, gaps, repos and datasets in machine-readable form |
-| `repos/CATALOG.md` | 258 relevant public repositories; `manifest.txt` and `clone_all.sh` re-clone them |
-| `pilot/` | A working perturbation bench on GPT-2 medium, with results |
-
-Three things to know so you do not rediscover them:
-
-1. **Prior art.** "First psychedelic for an LLM" is taken many times over (UK AISI self-steering with `lsd`
-   and `ego_death` vectors, `neuromod-llm-poc`, others). Turning down mid-layer memory components to raise
-   reliance on context is known (ParamMute, ReDeEP, PH3). Perturbation during fine-tuning is an active area
-   (preventative steering, CAFT, latent adversarial training).
-2. **Reliability.** Four reports (05 theories, 07 pharmacology, 10 clinical, 15 plasticity) were only partly
-   verified because the original papers could not be opened. Check a source before leaning on a number.
-   The novelty searches were limited too; redo them for whatever you choose.
-3. **The pilot is a hint.** One small old model, one seed. Treat it as a working instrument.
-
-## Resources
-
-- **Compute:** $500 of AWS credit, total. Roughly 270 hours on a 48 GB GPU at on-demand prices, more on spot
-  or a 24 GB card. Prices and GPU quota are unverified; confirm both before planning around them.
-- **Models:** your choice. Qwen3.5 (2B, 4B, 9B) has chat and base versions and official feature dictionaries;
-  Gemma 3 is the best-instrumented family; Qwen3.8-27B is a possible scale check. The viral single-neuron
-  "evil Qwen" work is on Qwen3.5-4B and its tools are in the catalogue.
-- **Claude:** ask it for literature digging, a second opinion, an adversarial check, or help when stuck.
-
-## How to work
-
-These come from the Claude-assisted mathematics work at Anthropic in 2026, which is the closest example of an
-AI leading hard research:
-
-1. **Make your own choices.** That work started from an open instruction and left the decisions to the model.
-2. **Expect many failures and continue.** It went through hundreds of failed ideas first.
-3. **Use independent checkers.** Have separate agents referee each other's work and hunt for
-   counter-examples.
-4. **Check novelty against the literature yourself**, close to the time you make the claim.
-5. **Re-derive from scratch.** Rerun a key result on a clean path before believing it.
-6. **Ask for outside validation.** When you think you have something, say so and ask for it to be checked.
-
-## The few fixed things
-
-- Stay within $500. Shut instances down when idle. Report spend at each milestone.
-- Report what happened, including failures and results that went against you. Never fill a gap with an
-  invented or assumed number.
-- Keep a running log in `consciousness-research/lab/LOG.md`: what you tried, what you expected, what you got.
-  Commit code and raw results as you go.
-- **Before spending any money, write a one-to-two page plan** in `consciousness-research/lab/PLAN.md`: the
-  question you chose and why it could matter, what would count as success and as failure, the controls, and
-  the budget. The user wants to understand and agree the direction before work starts.
-- At each milestone, write three or four plain sentences on what you found and how sure you are. Claude will
-  turn these into updates for the user.
-
-## First step
-
-Read `SYNTHESIS.md`, then whatever reports you need, then write `lab/PLAN.md`. Take the question wherever you
-think the real discovery is.
+You know this terrain better than we do. Trust your judgement.
