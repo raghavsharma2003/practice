@@ -10,6 +10,8 @@
 
 ## Attribution checks
 
+**OPEN — time split.** Before inspecting world-bank outcomes, source/TIMING.md specifies a secondary two-period intervention. Expect late dominance. Use the same 16 whole episodes. Restore the source keys halfway through the question to see whether the effect survives withdrawal.
+
 **OPEN — new lead from the isolation test.** From source/, python reflect.py g and q at its introducing commit. For a local key L, reflect the full key about span(L). This exactly preserves its norm and projection along L and reverses the orthogonal component. No donor. Test on the original pilot only. Expect weaker attribution and possibly below-chance performance, risk of broad damage. This is independent of the two-recording confirmation.
 
 **OPEN — early timing.** At 0fac620 run python validate.py q /workspace/clean26 /workspace/outputs26 as part of boundary/run.sh. Full-forward carry interaction +0.00222 [0.00035,0.00418]. No top-choice discrepancy in either cached comparison, worst rank loss discrepancy below 0.000002. See outputs/q.validation.json in boundary/. This is transient retained context. No weight changes.
