@@ -57,7 +57,7 @@ if __name__=='__main__':
     if sys.argv[1]=='export':export(folder,m)
     else:
         rows=list(summary(m,folder))
-        write(folder/'ratings.csv',rows)
+        write(rows,folder/'ratings.csv')
         for r in rows:
             if r['code']=='AD' and r['coder']=='mean':
                 print(r['start'],r['stop'],*(round(r[k],4) for k in ['before','after','diff','lo','hi']))
