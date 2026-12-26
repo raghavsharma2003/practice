@@ -34,3 +34,9 @@ from transfer_check import evidence
 print(evidence(json.load(open('outputs/g.transmit.txt'))))
 PY
 ```
+
+## Freeze random choices before looking at event results
+
+Use 31415, 92653 and 58979, the first fifteen digits of π including the integer part, read as consecutive five-digit groups. Use every one for both Gaussian and uniform unit subsets on both architectures. They are disjoint from all screening seeds. The pulse itself is deterministic. These seeds will not be used to choose a candidate. The 384 new interviews have never been processed by a real model in this study. The utterance bank, score, thresholds, arms, auxiliary checks, code and obligations to replicate remain fixed even after a poor performance. Any selection of operator, band or dose based on earlier data is development only. Announce it in a separate locked revision before the first transfer worker.
+
+In acute/ use prepare_transfer.py to write a new lock, one rule and dose per family. After collection use python make_tables.py FOLDER LOCK MODEL and python transfer_check.py FOLDER REPLAY LOCK MODEL. The latter recomputes all reported rank and sensitivity tables, compares the rerun, checks the reported task labels against the digit transformations and reports the original and additional gates separately. Do not count a successful data check as evidence of the effect.

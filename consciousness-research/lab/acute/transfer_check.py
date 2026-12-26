@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 from attribution import analyze
 from analyze import read,estimates,arms
-from verify import verify
+from verify import verify,table
 from interviews import count
 
 def evidence(packet):
@@ -60,7 +60,9 @@ def check(folder,replica,lock,m):
     spec=json.loads(lock.read_text())[m]
     data=read(folder,lock,m)[0]
     measures={x['metric']:x for x in estimates(data,spec,m) if x['form']=='plain'}
-    response={v['key']:v for v in analyze(folder,lock,m) if v['opening']=='both'}
+    components=list(analyze(folder,lock,m))
+    table(components,folder/(m+'.attribution.csv'))
+    response={v['key']:v for v in components if v['opening']=='both'}
     extra={k:measures[k]['mean']>=.005 and measures[k]['low']>0 for k in
                   ['raw_self','raw_interaction','donor_self']}
     extra['shapley']=response['response']['floor']>.005 and response['response']['low']>0
