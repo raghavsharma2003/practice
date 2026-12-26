@@ -1,0 +1,8 @@
+# Checks on the rank experiment
+
+Separate AI reviewers received code and failure modes without outcome tables, asked to find errors. These were adversarial checks, not external peer review.
+
+- **Execution and report** (10d07b5). Cache copied before branching. No evidence of future-token leakage. Full vs cached path could affect the carry contrast, so validate.py at 0fac620 adds full recomputation on each prompt and consistency checks. A swapped color can reach readout through the intervention's prefix buffer. Interpret this narrowly as successful communication in the combined system.
+- **Dose** (10d07b5). KL along the bias-free output displacement is monotone for a nonconstant displacement. Test all scales for positivity. Matching output impact by rescaling a displacement cannot guarantee matching the internal trajectory or the information destroyed. Random subsets can contain part of the signal. See unscaled rows too.
+- **Statistics and rank** (10d07b5). The fixed 12 blocks are correctly paired across arms. verify_lock.py at 0fac620 also explicitly checks the sign of the point estimate. Inference is conditional on these names and fixed seeds. Different starting distances leave different room for improvement. A difference alone cannot establish a return.
+- **Human parameter audit**. An independent AI check worked from the upstream artifacts and MATLAB scripts without our results. It reproduced the signed and absolute contrasts, including by transforming lambda via tanh and enumerating sign assignments. Session order, fitting uncertainty and a small sample limit inference. This does not verify the original data collection or establish a drug effect.
