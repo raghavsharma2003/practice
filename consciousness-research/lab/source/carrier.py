@@ -12,15 +12,20 @@ from worlds import episode,episodes,instructions
 def combine(clean,exposed,prefix,components):
     # 'clean' has the correct original memory. Never transfer a prefix K or V.
     result=copy.deepcopy(clean)
+    count=0
     for dst,src in zip(result.layers,exposed.layers,strict=True):
         if hasattr(dst,'keys'):
-            assert dst.keys.size(2)==prefix+2
+            assert dst.keys.size(2)==prefix+2 and not hasattr(dst,'recurrent_states')
             assert torch.equal(dst.values[:,:,:prefix],src.values[:,:,:prefix])
             if 'K' in components:dst.keys[:,:,prefix:].copy_(src.keys[:,:,prefix:])
             if 'V' in components:dst.values[:,:,prefix:].copy_(src.values[:,:,prefix:])
         elif 'R' in components:
             for attr in ['conv_states','recurrent_states']:
-                setattr(dst,attr,copy.deepcopy(getattr(src,attr)))
+                state=getattr(src,attr)
+                assert isinstance(state,dict) and any(isinstance(v,torch.Tensor) and v.numel()>0 for v in state.values())
+                setattr(dst,attr,copy.deepcopy(state))
+                count+=1
+    if 'R' in components:assert count>0
     return result
 
 def summary(gaps):
@@ -45,11 +50,11 @@ def run(m,path):
     _,p=batch(m,[s for orders,_,_ in packets for s in orders])
     _,f=batch(m,[orders[0]+q for orders,queries,_ in packets for q in queries[:6]])
     k=p['input_ids'].size(1)
-    assert p['attention_mask'].all()
+    assert p['attention_mask'].all() and (f['attention_mask'].sum(1)>k+2).all()
     assert torch.equal(p['input_ids'][::2].repeat_interleave(6,0),f['input_ids'][:,:k])
     pair=network(m,True)
     net=pair[0]
-    arms=['clean','K','V','KV']+(['R','VR','KVR'] if m=='q' else [])
+    arms=['clean','K','V','KV']+(['R','VR','KR','KVR'] if m=='q' else [])
     scores={a:[] for a in arms}
     for off in range(0,16,4):
         inputs={key:v[2*off:2*(off+4)] for key,v in p.items()}

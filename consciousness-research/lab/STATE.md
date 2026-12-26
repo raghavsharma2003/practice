@@ -22,6 +22,8 @@
 
 ## Attribution checks
 
+**OPEN — Qwen timing transfers.** At bb86332 run python timing.py q /workspace/truth outputs. Early only 0.88012, late only 0.12067, late minus early −0.75945 [−0.83143,−0.67948]. The split is temporal and does not equate semantic content. Blind review led to pre-execution carrier guards and an exploratory KR arm. Use the revision introducing this entry for carrier.py and the clean secondary replay.
+
 **OPEN — carrier commands.** source/ at the revision introducing carrier.py, python carrier.py g outputs and repeat for q. Use the original outputs/*.timing.json to check the unchanged and whole-retained states. For clean replay run bash secondary.sh /workspace/clean_tri /workspace/outputs_tri. These checks do not change the primary gate.
 
 **OPEN — free recall falls apart on Gemma.** At 8d8cdba run python free.py g outputs in source/. All 16 intact responses contained all four attributes once. Just 1 of 16 spliced responses did and that pairing was crossed. See outputs/g.free.json for literal transcripts, many with duplicate assignments. Strictly limit preservation to prompted ordinal retrieval. Blind checks described in REVIEW.md. Use the revision including this entry for chain.py with token checks.
