@@ -47,6 +47,10 @@ def test(m,bank=None):
         write(list(yield_stats(folder,lock,m)),folder/(m+'.deletion.csv'))
         write(list(inspect(folder,m,spec)),folder/(m+'.sensitivity.csv'))
         assert not all(verify(folder,None,lock,m).values())
+        if bank=='transfer':
+            from attribution import analyze as attribution
+            values=list(attribution(folder,lock,m))
+            assert len(values)==24 and all(abs(x['floor']-x['ceiling'])<1.e-12 for x in values)
         print('PASS synthetic pipeline. No model predictions.')
 
 if __name__=='__main__':test(*sys.argv[1:])

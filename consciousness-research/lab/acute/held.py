@@ -84,6 +84,10 @@ def collect(m,folder,lock,device='cuda'):
                               raw=compact(g,z,None))
                     if control is None:
                         data['cross']=record(g,crossed(g,z),spec['dose'])
+                        if spec.get('bank')=='transfer':
+                            ref=g.b[torch.arange(len(c),device=c.device)^1]
+                            order=torch.tensor(data['cross']['ids'],device=c.device)
+                            data['cross_reference']=ref.gather(1,order).tolist()
                         y,a=scale(c,z,spec['dose'])
                         data['foil']=other_reference(y,g)
                         data['words']=fragments(y,lex)
