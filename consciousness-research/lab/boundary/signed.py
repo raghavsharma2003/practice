@@ -27,6 +27,19 @@ def audit():
         dropped=(z.sum()-z)/(len(z)-1)
         return dict(mean=z.mean(),paired_interval=np.quantile(z[idx].mean(1),[.025,.975]).tolist(),
                     psi_and_2cb=d.mean(0).tolist(),leave_one_out=[dropped.min(),dropped.max()])
-    return dict(absolute=summarize(abs(x)),signed=summarize(x),
+    # Post hoc, all available paired drug sessions regardless of placebo.
+    y=(a*l)[:,:2]
+    assert np.isfinite(y).all()
+    rng=np.random.default_rng(20261226)
+    reps=rng.integers(0,len(y),(100000,len(y)))
+    def paired(t):
+        v=t[:,0]-t[:,1]
+        dropped=(v.sum()-v)/(len(v)-1)
+        # Reference distribution under within-pair sign exchangeability.
+        signs=1-2*((np.arange(2**len(v))[:,None]>>np.arange(len(v)))&1).astype(np.int8)
+        pval=np.mean(np.abs(signs@v)>=abs(v.sum())-1e-12)
+        return dict(n=len(y),mean=v.mean(),paired_interval=np.quantile(v[reps].mean(1),[.025,.975]).tolist(),
+                    paired_signflip_p=pval,leave_one_out=[dropped.min(),dropped.max()])
+    return dict(drug_difference=dict(signed=paired(y),absolute=paired(abs(y))),absolute=summarize(abs(x)),signed=summarize(x),
                 positive_part=summarize(np.maximum(x,0)),negative_part=summarize(np.maximum(-x,0)))
 if __name__=='__main__':print(json.dumps(audit(),indent=2,allow_nan=False))
