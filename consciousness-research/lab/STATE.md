@@ -20,6 +20,8 @@
 
 ## Attribution checks
 
+**OPEN — surprising timing.** python timing.py g /workspace/truth outputs at bb86332, outputs/g.timing.json. W 0.94868 with only the first two query tokens exposed and original keys restored, 0.04467 with only later exposure. Late minus early −0.90402 [−0.93970,−0.86772], opposite prediction. See source/CARRIER.md, fixed after Gemma timing but before Qwen timing. Next test whether the new values carry this association.
+
 **ESTABLISHED — conditional information bound.** In source/ at eb79b14, python info.py outputs. The minimum query dependence in bits for the hypothetical table explanation is 0.50086 for Gemma, 0.24770 for Qwen (clean 0.00013 and 0.00510). From raw masses with arbitrary omissions. See INFO.md and outputs/*.info.json for assumptions, numerical enclosures and secondary diagnostics. No claim about bits encoded by a network. The post hoc joint bound was checked blind and python info.py /workspace/outputs_tri from clean archive eb79b14 matched both files bytewise. Component breakdown remains exploratory. Gemma clean scores and audit match exactly. python replay.py g /workspace/clean_tri /workspace/outputs_tri at 9a1cd04 produced g.replay.json with maximum absolute logit difference below 0.0001 on the selected prompts compared to unpadded execution.
 
 **OPEN — question dependence.** source/INFO.md specifies an exploratory bound motivated by a blind objection. Quantify how far a faithful table explanation would need to depend on each question even allowing off-pair omissions. This is a model of responses, not an estimate of information inside a transformer.
