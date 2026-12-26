@@ -76,3 +76,7 @@ For H and R separately use STUDY_MODEL=H bash remote.sh or STUDY_MODEL=R bash re
 ## Boundary checks before stories
 
 An independent outcome-blind challenge recovered the joint statistics, worst-case margins and quantiles on a synthetic full-size trial. It found that representational error at an inclusive cutoff can reject an exact decimal boundary. For instance .08/.10 in binary floating point falls just below .80. Run python test_story_tables.py in acute/ here. Leave the original comparisons in place and record the closest absolute distance to each pooled and individual ratio limit in dose.csv. Flag distances below 1e-12 for review before claiming a result. No worker or treatment modification.
+
+The blind challenge also identified two limits. Matching uses a teacher-forced block of seven continuation tokens, whose BF16 path can differ numerically from seven single-token calls. Report it as the specific locked dose. Also, order in the serial digit tests is predictable from prompt attributes. Passing those tests does not identify a strategy. Keep the fresh puzzles distinct even if their baseline is inadequate.
+
+Running STUDY_MODEL=H bash remote.sh and STUDY_MODEL=R bash remote.sh at 5c45f68 gave 1,536 identical base and chat encodings on each of plain, chat and directory per worker at initialization. Recheck from the raw data on completion.
