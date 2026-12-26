@@ -99,6 +99,8 @@ def write(rows,path):
 
 if __name__=='__main__':
     folder=Path(sys.argv[1])
+    from validate_learning import validate
+    validate(sorted(folder.glob("*.development.txt")),sys.argv[2] if len(sys.argv)>2 else "HR")
     rows=[r for file in sorted(folder.glob('*.development.txt')) for r in read(file)]
     write(rows,folder/'lessons.csv')
     stats=compare(rows)
