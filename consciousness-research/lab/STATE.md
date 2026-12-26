@@ -36,6 +36,8 @@
 
 **ESTABLISHED — stress test of arbitrary output scales on the two-recording result.** Post hoc, at 5e33d58 run python rays.py g /workspace/truth outputs and q. At 2786e69 python check_rays.py g /workspace/truth outputs and q. Repeat both on clean archives with /workspace/clean_tri and /workspace/outputs_tri. All four files match, see outputs/rays.clean.json via `python identical.py outputs /workspace/outputs_tri {g,q}.{rays,ray-check}.json` at 57ee6e5. The raw opposite mass advantage over every fixed control allowing its best nonnegative scale per probe was ≥0.49778 for Gemma and ≥0.12259 for Qwen. If the oracle also chooses the direction from all six controls on each probe, Gemma retains +0.12126 [0.03631,0.20949], Qwen loses −0.14018 [−0.19692,−0.08349]. No subtraction errors detected. Numerical envelope widths below 2e−12. See RAYS.md and REVIEW.md. No extension to arbitrary nonlinear changes, or the primary two-choice metric.
 
+**ESTABLISHED — local effect on Qwen.** At f669172 in source/, python feedback.py q outputs other, then repeat for g. Exact clean replays under /workspace/outputs_tri, see outputs/contrast.clean.json via `python identical.py outputs /workspace/outputs_tri {g,q}.other.json q.split.json` at 57ee6e5. Changing the supplied pet increased the probability of the partner's pet by +0.93763 for the selected color but −0.05488 for the other. The paired difference was +0.99251 [0.94383,1.04316]. Direct top switch with the word on 32/32 and 0/32 respectively. A small negative sensitivity remains on the other color, including two reverse switches. This meets OTHER.md's local criterion. Gemma moved in the opposite direction on the selected color. A word effect in forced continuations does not imply a durable change of beliefs. At a889547 python inspect_feedback.py q 0 self shows the first case.
+
 **OPEN — next tests.** Check whether the earlier visible word caused later choices, which Qwen memory field carried the error, whether assigned speaker matters at fixed names, and whether a single recording suffices.
 
 ## Attribution checkpoints in reverse order
@@ -43,6 +45,8 @@
 Earlier entries record what was known at the time. See the results above for completed reruns.
 
 **OPEN — Qwen brief pilot and parity lock.** From source/ at c2f2b50, OMP_NUM_THREADS=1 python period.py q outputs brief. Early exposure gives 10/12 opposite rankings with raw opposite mass 0.69309 and 7/8 correct order. Late gives 12/12 opposite and no correct order. Sustained gives just 2/12 opposite. Compare g.brief.json and q.brief.json. The new goal has its own recombined assignment bank and gates. No promotion from pilots.
+
+**OPEN — role assignment fails also on Qwen.** At a5e270c run python roles.py q outputs. D = +0.00632 [−0.02425,0.03411]. The unperturbed assistant-name and user-name pair checks scored 0.15625 and zero. The model often echoes the wording of the user turn. Named accuracy 1.0 but pronoun accuracy 0.32813. No verdict on whether a valid role reassignment would change the effect. Duplicate in progress.
 
 **OPEN — explicit module path.** fc72509 also stopped before inference. lab/score.py loaded lab/collect.py transitively and it was already cached in Python. Use the source.collect namespace explicitly. The revision with this entry supersedes fc72509 for both parity runs. From source/ on this revision, python inspect_feedback.py q 0 self displays the first case and all pet and color branches.
 
