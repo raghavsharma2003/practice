@@ -66,10 +66,10 @@ def compare_worlds(pair,t,test,mods,fs,alpha,expected):
     return detail
 
 def episode(m,pair,fast,t,context,check,lesson,device,config,rules,target=.01,
-            formats=('transfer','near'),tol=.05,limit=13,verification=False,frozen=True):
+            formats=('transfer','near'),tol=.05,limit=13,verification=False,frozen=True,render=rows):
     cal,ref,audit,ref2=context
-    train=rows(t,lesson,['learn'])
-    test=rows(t,lesson,formats)+check
+    train=render(t,lesson,['learn'])
+    test=render(t,lesson,formats)+check
     study=pack(t,train,device)
     trial=pack(t,test,device),ids(test,device)
     base=evaluate(fast,*trial)
