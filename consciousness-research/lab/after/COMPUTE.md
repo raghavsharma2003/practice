@@ -82,3 +82,5 @@ No GPU launched as of this entry.
 - competegem1 and competeqwen1 confirmed terminated. Sum of prior request-to-observed-terminal times at $2.27/hour $8.55, book $12.90 through overhead. verbgem1 launched Spot g6e.2xlarge in 1d and verbqwen1 on-demand in 1a at c7be5c1. Both supervised locally and by boot guard. Cumulative ceiling $24.90.
 
 - The workspace temporarily returned 503 for AWS, GitHub and independent HTTPS checks. Worker boot safeguards stayed active. Re-established API access and confirmed verbgem1 job exit 0 and shutdown by 2,393 seconds (≤$1.51 through observation). Verified all output files. Hold $2.10 for this worker through termination, $15.00 cumulative plus up to $6 for the active Qwen job.
+
+- verbgem1 termination confirmed. verbqwen1 exit 0, archive fetched and shutdown confirmed underway at 2,802 seconds (≤$1.77 at full ceiling through observation). Reserve $2.40 through its terminal state, $17.40 cumulative. Neither earlier worker is running. Both jobs preserved their files despite transient workspace connection errors.
