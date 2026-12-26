@@ -34,3 +34,9 @@ for m in H; do
   cmp -n "$n" <(gzip -dc outputs/capacity/$m.incomplete.txt.gz) <(gzip -dc outputs/capacity/$m.capacity.txt.gz)
 done
 ```
+
+## Qwen
+
+**OPEN.** Same instructions with R including the prefix comparison. All 130,217 bytes from the interrupted study recur. Raw scores clear the gates through .22. At .26, one failed neutral digit group out of 16 exceeds the .05 tolerance. At .38 there are 67/80 correct neutral reports versus 80/80 on both computations. Every raw failure in the entire sweep is in the neutral group. Both .15 and .08 output calibration already reduce neutral report accuracy to 60/80 at .10, with the calculations intact. Neither uninterrupted sequence begins. This excludes the four-position Qwen proposal even though the milder unscaled physical changes pass.
+
+For the untransplanted diagnostic at .38, reading with the original number stem gives 16/16 clean, 13/16 throughout exposure, 16/16 with exposure only up to and including the source digit, and 12/16 with exposure strictly later. All errors are 1 on the description “first”. Adding zero gives 16/16 in all four conditions. With the result stem the same readout is 4/16 even clean. The wrong decisions there are all 1. The question changes error susceptibility, and intervening strictly after the source suffices to induce the failure here. There is no basis for claiming that the numerical information was erased at encoding.
