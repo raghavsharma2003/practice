@@ -15,7 +15,12 @@ def blocks(rows):
 def prepare(m,spec):
     t=tokenizer(m,1)
     bank=build(m,t,spec['calibration'],list(pairs(m)))
-    evaluation=build(m,t,spec['indices'])
+    if spec.get('bank')=='transfer':
+        panel=list(pairs(m,bank='transfer'))
+        complete=build(m,t,list(range(0,len(panel),2)),panel)
+        evaluation=[complete[i+j] for i in spec['indices'] for j in [0,1]]
+    else:
+        evaluation=build(m,t,spec['indices'])
     assert not set(r['question'] for r in bank)&set(r['question'] for r in evaluation)
     scripts=pieces_ids(t,evaluation,spec['style'])
     assert max(sum(map(len,x))+2 for x in scripts)<=spec['width']

@@ -150,6 +150,11 @@ def hook(net,rule,control=None,seed=0,offset=0,verify=False,active=None,telemetr
     try:
         if rule:
             _,band,op,amount=rule
+            byrow=isinstance(amount,list)
+            if byrow:
+                assert telemetry is None and active is not None and len(amount)==len(active)
+                scale=torch.tensor(amount,device=active.device,dtype=torch.float32)[:,None,None]
+            else:scale=float(amount)
             n=len(net.layers)
             start,end={'early':(0,n//3),'middle':(n//3,2*n//3),'late':(2*n//3,n),
                        'body':(n//4,3*n//4),'all':(0,n)}[band]
@@ -176,7 +181,7 @@ def hook(net,rule,control=None,seed=0,offset=0,verify=False,active=None,telemetr
                         assert torch.isfinite(v).all()
                         if control=='dilute':assert (v.norm(dim=-1)<=d.norm(dim=-1)+1e-5).all()
                         else:assert torch.allclose(d.norm(dim=-1),v.norm(dim=-1),rtol=1e-4,atol=1e-5)
-                    y=(x.float()+float(amount)*v).to(x.dtype)
+                    y=(x.float()+scale*v).to(x.dtype)
                     if telemetry is not None:observe(telemetry,valid,small,x,y,v,float(amount))
                     return (y,)
                 handles.append(mlp.gate_proj.register_forward_hook(capture_gate))

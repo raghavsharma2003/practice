@@ -1,0 +1,115 @@
+"""Label-blind scalar matching on the first eight clean positions of each prompt."""
+from pathlib import Path
+import time,json,gzip
+from collections import defaultdict
+import numpy as np
+import torch
+from physical import prepare,blocks,teacher,distance,Ledger,load,assign
+from serial import ok
+from rollout import strings
+
+def select(target,observe,ceiling,steps):
+    # The trial array contains only distances. Never compare generated words or ranks.
+    assert np.isfinite(target).all() and np.all(target>0)
+    best=np.full_like(target,np.inf)
+    chosen=np.zeros_like(target)
+    lo=chosen.copy()
+    hi=np.full_like(target,ceiling)
+    for i in range(steps+1):
+        amount=hi.copy() if i==0 else .5*(hi+lo)
+        d=observe(amount)
+        assert d.shape==target.shape and d.min()>=0 and np.isfinite(d).all()
+        error=np.abs(d-target)
+        update=(error<best)|((error==best)&(amount<chosen))
+        chosen[update]=amount[update]
+        best[update]=error[update]
+        if i:
+            hi=np.where(d>=target,amount,hi)
+            lo=np.where(d<target,amount,lo)
+    return chosen,best
+
+@torch.inference_mode()
+def collect(m,spec,dest,dev='cuda'):
+    torch.manual_seed(772)
+    torch.backends.cuda.matmul.allow_tf32=False
+    t,_,rows,scripts=prepare(m,spec)
+    model=load(m,1,dev)
+    start=time.monotonic()
+    with (dest/(m+'.rowdose.txt')).open('x') as f:
+        def emit(d):print(json.dumps(d,separators=(',',':'),allow_nan=False),file=f,flush=True)
+        emit(dict(spec=spec,model=m,rows=rows))
+        for sl in blocks(rows):
+            def init(arm):
+                b=Ledger(model,m,rows[sl],t,dev,arm,spec['width'])
+                z,h=b.evaluate(b.batch(b.buffer,0))
+                return b,z,h
+            def divergence(b,h):
+                return distance(model[1],ref,teacher(b,h,text)).cpu().numpy()
+            for j,arm in enumerate([None]+spec['arms']):
+                if j>1:
+                    def observe(amount):
+                        b,_,h=init(assign(arm,amount.tolist()))
+                        d=divergence(b,h).mean(1)
+                        assert b.n==[1,0] and not torch.stack(b.error[0]).any()
+                        emit(dict(amount=amount.tolist(),d=d.tolist()))
+                        return d
+                    value,error=select(target,observe,spec['ceiling'],spec['refine'])
+                    arm=assign(arm,value.tolist())
+                b,z,h=init(arm)
+                _,other=b.evaluate(b.batch(b.buffer,0),True)
+                story=b.story(z.argmax(1),spec['length'])
+                if j==0:
+                    text=torch.tensor(story['ids'],device=dev)[:,:spec['steps']-1].contiguous()
+                    ref=teacher(b,h,text)
+                    d=np.zeros(ref.shape[:2])
+                else:d=divergence(b,h)
+                if j==1:target=d.mean(1)
+                chain=[b.chain(scripts[sl],swap) for swap in (False,True)]
+                audit=b.report()
+                assert audit['maximum']==[0,0] and audit['calls']==[5,3]
+                emit(dict(offset=sl.start,arm=arm,story=story,kl=d.tolist(),chain=chain,
+                     shift=(h-other).abs().float().amax(1).tolist(),audit=audit))
+                del b
+                print('trajectory',sl.start,j,round(time.monotonic()-start,1),flush=True)
+        emit(dict(complete=True))
+
+def digest(path,m,expected=None,dev=False):
+    with (path.open() if dev else gzip.open(path,'rt')) as f:
+        def take():return json.loads(next(f))
+        header=take()
+        spec=header['spec']
+        if not dev:assert spec==expected
+        t,_,rows,_=prepare(m,spec)
+        assert header==dict(model=m,spec=spec,rows=rows)
+        answers,hits,amounts,kls=[defaultdict(list) for _ in range(4)]
+        for sl in blocks(rows):
+            n=len(rows[sl])
+            for j,arm in enumerate([None]+spec['arms']):
+                if j>1:
+                    def read(x):
+                        d=take()
+                        assert d['amount']==x.tolist()
+                        return np.array(d['d'])
+                    chosen,error=select(target,read,spec['ceiling'],spec['refine'])
+                    arm=assign(arm,chosen.tolist())
+                r=take()
+                assert r['offset']==sl.start and r['arm']==arm and min(r['shift'])>0
+                a=r['audit']
+                assert a['maximum']==[0,0] and a['calls']==[5,3] and a['mode']=='cache'
+                assert a['tensors']>=2*a['layers']
+                ids=r['story']['ids']
+                assert len(ids)==n and all(len(z)==spec['length'] for z in ids)
+                lines=strings(t,ids)
+                assert lines==r['story']['text']
+                d=np.asarray(r['kl'])
+                assert d.shape==(n,spec['steps']) and np.isfinite(d).all() and d.min()>-1e-8
+                if j==0:assert not d.any()
+                if j==1:target=d.mean(1)
+                if j>1:assert np.max(np.abs(np.abs(d.mean(1)-target)-error))<1.e-8
+                k=(arm['control'],arm['seed']) if arm else ('clean',0)
+                amounts[k].extend(chosen if j>1 else [arm['rule'][-1] if j else 0]*n)
+                kls[k].append(d)
+                answers[k].extend(v['opening']+s for v,s in zip(rows[sl],lines,strict=True))
+                hits[k].append(ok(rows[sl],r['chain']).reshape(6,n))
+        assert take()==dict(complete=True) and not f.read()
+        return rows,answers,{k:np.concatenate(v,1) for k,v in hits.items()},amounts,{k:np.concatenate(v) for k,v in kls.items()}
