@@ -36,9 +36,9 @@ def endpoints(rows,y,kl):
     topics=list(dict.fromkeys(x['block'] for x in questions()))
     group=np.array([[int(x['block']==z) for z in topics] for x in rows[::2]])
     assert (group.sum(1)==1).all()
-    w=bootstrap()
+    w=np.rint(bootstrap()*len(topics)).astype(int)
     den=w@group.sum(0)
-    w=w[den>0]/den[den>0,None]
+    w=w[den>0]
     cells=[]
     for k,out in y.items():
         if k in (REF,LAG):continue
@@ -52,7 +52,7 @@ def endpoints(rows,y,kl):
     for j in range(0,len(cells),20):
         part=cells[j:j+20]
         a=np.stack([v@group for _,v in part],1)
-        low,high,adjusted=np.quantile(w@a,[.025,.975,.025/24],axis=0)
+        low,high,adjusted=np.quantile((w@a)/den[den>0,None],[.025,.975,.025/24],axis=0)
         for i,(rec,v) in enumerate(part):
             yield dict(**rec,low=low[i],high=high[i],lower24=adjusted[i])
 
