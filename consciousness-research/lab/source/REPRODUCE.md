@@ -74,3 +74,5 @@ The full run is conditional on all screen gates in that family. Recompute saved 
 Post hoc, on the saved scratch logits of the original two-recording study, run `python rays.py g /tmp/assignment-scratch /tmp/assignment-output` and repeat for q. See RAYS.md. The three elements of each row are the lower and upper numerical estimates of the optimal target probability, then the scale or endpoint.
 
 After rays.py run `python check_rays.py g /tmp/assignment-scratch /tmp/assignment-output` and repeat for q to verify the actual subtraction residuals and both sides of the probability envelope.
+
+Run `python inspect_feedback.py q 0 self` for the first controlled word example. Replace the model by g and the subject by other as desired. The unrestricted top word and probability on each pet are shown for the same eight branches. Inspect the table against the original assignments at the top.
