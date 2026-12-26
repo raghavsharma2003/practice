@@ -31,3 +31,6 @@ No GPU launched as of this entry.
 - reverse2 launched on g6e.2xlarge Spot, us-east-1d, at approximately 07:52 UTC. Capacity unavailable in 1a and 1b. Commit 20dce1a. Same $6 cap.
 
 - reverse1 verified terminated by DescribeInstances within 820 seconds of request, upper estimate $0.52 even charging for the whole shutdown. With prior pilots, conservative total $1.90 including alarm and overhead before reverse2. The CloudWatch alarm still showed INSUFFICIENT_DATA at approximately 07:58 UTC.
+
+- reverse2 exit 0. Outputs downloaded after the workspace restart. Instance verified shutting down within 540 seconds ($0.35 at on-demand ceiling through this observation). Reserve $0.70 for it including the tail, $2.60 cumulative. No pending, running or stopping instances in 17 regions by DescribeInstances. All three SDK environment variables present.
+- Next attempt ordinary1 at b87eaff per 4fb0ba9 uses a fresh on-demand g6e.2xlarge and the same three termination safeguards. Reserve $6 more, cumulative $8.60.
