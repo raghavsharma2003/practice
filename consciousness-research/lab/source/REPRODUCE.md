@@ -15,3 +15,24 @@ bash rerun.sh /tmp/assignment-scratch /tmp/assignment-output
 rerun.sh verifies pinned weights and regenerates both families, the scalar audit, and independent sequential decoding on three suffixes of the first episode. It requires fresh scratch model subdirectories. To inspect differences against an archived output use `python ../boundary/compare.py outputs/g.triangle.json /tmp/assignment-output/g.triangle.json`, then repeat with q. Floating-point differences are possible across hardware or libraries. Discrepant winners or gates are material. The per-query numbers in the JSON always use recipient label order, including the donor's position probes. Only the donor summary changes the ordinal reference. Raw and conditional probabilities are distinct. See LOCK.md, SELECT.md and REVIEW.md before interpreting any score.
 
 For the original rank protocol, from ../boundary in the same environment use `bash run.sh /tmp/rank-scratch /tmp/rank-output`. Use clean scratch directories for each invocation. The Gemma and Qwen controls are paired within speaker. The separate triangle experiment pairs at the episode level. Timing numbers in exploratory console traces are not reproduction targets.
+
+## Inspect saved answers
+
+Run `python inspect_episode.py g 0` or `python inspect_episode.py q 0` from source/ for the first episode without downloading checkpoints. Only NumPy is required besides the standard library. Replace 0 with any episode through 15. Each stem is a separate read from the same memory. These tables do not represent a conversation. The original and reversed-order prompts agree on associations but have different true answers for position.
+
+After the main run, use the same paths from above to replicate the exploratory analyses.
+
+```bash
+python info.py /tmp/assignment-output
+python robust.py g /tmp/assignment-output
+python robust.py q /tmp/assignment-output
+python speakers.py /tmp/assignment-output
+mkdir -p /tmp/assignment-columns
+python blind.py g /tmp/assignment-output /tmp/assignment-columns
+python referee.py /tmp/assignment-columns/g.csv
+python blind.py q /tmp/assignment-output /tmp/assignment-columns
+python referee.py /tmp/assignment-columns/q.csv
+bash secondary.sh /tmp/assignment-scratch /tmp/assignment-output
+```
+
+Use a checkout containing secondary.sh for the last command. It loads scratch logits from the locked primary run, verifies the two unsplit timing conditions, generates free continuations, chains three decisions and tests the state components carried by the first two question tokens. To match the archive configuration exactly, see the commands and revisions in ../STATE.md. For the main replication we used an export of 9a1cd04. The later scripts live in subsequent commits on the same branch.
