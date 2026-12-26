@@ -7,7 +7,7 @@ from analyze import read,estimates,arms
 from verify import verify,table
 from interviews import count
 
-def evidence(packet):
+def evidence(packet,donors=False):
     # Reconstruct the digit-to-token bijection and test all label transformations.
     lookup={}
     reverse={}
@@ -32,7 +32,11 @@ def evidence(packet):
             assert np.allclose(correct.mean(2),result['accuracy'])
             assert np.allclose(correct.all(0).mean(1),result['each'])
             assert correct.all((0,1)).mean()==result['joint']
-        pairs.append({arm:row['summary'][arm]['joint'] for arm in ['clean','raw','matched']})
+        if donors:
+            from carrier_audit import grouping
+            pairs.append({arm:grouping(row[arm])[1].all((0,1)).mean() for arm in ['clean','raw','matched']})
+        else:
+            pairs.append({arm:row['summary'][arm]['joint'] for arm in ['clean','raw','matched']})
     return pairs
 
 def trace(folder,m):
@@ -72,9 +76,13 @@ def check(folder,replica,lock,m):
     assert packet['spec']==spec
     if replica:assert path.read_bytes()==(replica/path.name).read_bytes()
     panels=evidence(packet)
-    print('shared carriers',m,panels)
+    print('recipient grouping',m,panels)
     t=panels[0]
     extra['transmission']=t['clean']>=.8 and min(t['raw'],t['matched'])>=t['clean']-.05
+    source=evidence(packet,donors=True)
+    print('source grouping',m,source)
+    u=source[0]
+    extra['transmission_by_source']=u['clean']>=.8 and min(u['raw'],u['matched'])>=u['clean']-.05
     print('extra conditions',m,extra)
     return all(gates.values()) and all(extra.values())
 
