@@ -34,6 +34,8 @@
 
 Earlier entries record what was known at the time. See the results above for completed reruns.
 
+**OPEN — Qwen tracks the supplied word on every crossed path.** At d184d06 run python feedback.py q outputs, then at 6aba07f python balance.py outputs q. Changing one earlier pet flips the unrestricted top word directly between the two pets on 32/32 paths vs 5/32 after prefix restoration, raw probability sensitivity +0.93763 vs +0.07862, excess +0.85901 [0.80293,0.91234]. Balanced truth gain +0.40267 [0.36171,0.44302]. Worst-case gain −0.02540 [−0.05228,−0.00128], so no universal improvement across choices. See OTHER.md, specified before probing the other color. Clean rerun in progress.
+
 **OPEN — timing pilot.** In source/ at the revision introducing brief mode run OMP_NUM_THREADS=1 python period.py g outputs brief and repeat for q. Require clean and sustained pair probabilities to agree with the first run within 0.0001, likewise both raw label probabilities. No changes to the period detector.
 
 **OPEN — Qwen periodic exchange also fails.** At f0bb326 in source/, OMP_NUM_THREADS=1 python period.py q outputs. 2/12 opposite rankings and 3/8 correct positions. Unequal phases gave 8/12 opposite but no correct positions. In both families exchanging both phases together gave fewer reversals than either subset. Test whether shortening exposure changes this. See PERIOD.md.
