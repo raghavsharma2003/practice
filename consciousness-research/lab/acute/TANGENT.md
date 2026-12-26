@@ -45,3 +45,11 @@ On all 64 previous draws H.comparison.csv shows full sign .822 (.698 adjusted lo
 ## GPU lock
 
 Use STUDY_MODEL=H bash remote.sh and STUDY_MODEL=R bash remote.sh in acute/ here. The forecasts are a23a2c9 for Qwen and f4c367e for Gemma. Retain all 32 masks per family and group, the predictions and both .025/4 lower limits above. Expect r ≥.40 on each raw self minus named frequency. Two new tagged jobs up to $6 each, same timeout and automatic shutdown. $379.60 cumulative provision.
+
+## Shared preference challenge before answers
+
+An independent blind reader checked seed correspondence, direction, masking and normalization at 2c7b15b. Their synthetic CPU check did not test actual CUDA draws. They identified omitted per-role rank reporting, now included without altering the pooled contrast. The worker also checks projections directly against the forward mask implementation for the first and last draw on each layer in the first batch.
+
+On 3756075 data run python common_forecast.py test check and python forecast_stats.py test here in acute/. The same two self-derived token IDs are used on both speakers at each decision. If a perturbation just favors one of these two completions for both speakers, the new forecast could still work because of unequal susceptibility or ceiling effects on one speaker. Let A,B be the respective signed forecasts, X=A−B and C=(A+B)/2. The correlation of X and C on the new masks is .761 and .762 for Qwen signs and eighths and .870 and .857 for Gemma. Thus the validation target alone cannot resolve specificity.
+
+Keep the primary evaluation and add a secondary diagnostic on the same 32 masks. Regress X and the raw history difference separately on a constant and C. Compute the correlation of the two residuals, assigning zero when either has negligible variance, and refit within each original mask resample. Expect a positive residual correlation. Require the .025/4 mask-only quantile positive in all four cases for evidence of predictive value beyond this linear common score on the fixed bank. This cannot exclude a nonlinear relationship or other shared perturbation effects. Include each marginal, capacity, rank, first-decision KL and joint diagnostics. No adjustment for realized KL as if it were a preexisting confound. Run python common_forecast.py R H after both rating tables. No new GPU draws.

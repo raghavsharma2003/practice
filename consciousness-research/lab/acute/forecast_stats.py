@@ -50,7 +50,8 @@ def terms(r,a,measures,hits,labels):
         joint=yes*hits[k].all(0)
         out[k]=dict(hist_diff=yes[::2]-yes[1::2],self=yes[::2],named=yes[1::2],
                     limitation=no[::2],joint=joint[::2],joint_diff=joint[::2]-joint[1::2],
-                    rank=v[0,::2]-v[0,1::2],kl_self=v[2,::2],kl_name=v[2,1::2],
+                    rank=v[0,::2]-v[0,1::2],rank_self=v[0,::2],rank_named=v[0,1::2],
+                    kl_self=v[2,::2],kl_name=v[2,1::2],
                     six=hits[k][:,::2].all(0).astype(float))
     return out
 
