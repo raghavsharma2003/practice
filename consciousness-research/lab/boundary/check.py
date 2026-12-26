@@ -43,6 +43,11 @@ def capabilities(pair,task,*params):
     try:
         alt=forward(pair,{k:v[:n] for k,v in b.items()},*params)
     finally:handle.remove()
+    return score(clean,alt,answers)
+
+def score(clean,alt,answers):
+    a=np.array(answers)
+    n=len(colors)
     def stat(z,target):
         rows=np.arange(len(target))
         return dict(hits=(z.argmax(1)==target).tolist(),
