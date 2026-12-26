@@ -82,6 +82,18 @@ def collect(m,spec,dest,dev='cuda'):
                 assert audit['maximum']==[0,0] and audit['calls']==calls(spec)
                 emit(dict(offset=sl.start,arm=arm,story=story,kl=d.tolist(),chain=chain,
                      shift=(h-other).abs().float().amax(1).tolist(),audit=audit))
+                if spec.get('cross') and j==0:
+                    initial,token=b,z.argmax(1)
+                if spec.get('cross') and j==1:
+                    # Keep the identical prompt cache and intervene ONLY on the winner fed to it.
+                    records=[]
+                    for state,other_token in [(initial,z.argmax(1)),(b,token)]:
+                        crossed=state.story(other_token,spec['length'])
+                        log=state.report()
+                        assert log['maximum']==[0,0] and log['calls']==[6,3]
+                        records.append(dict(story=crossed,audit=log))
+                    emit(dict(cross=records))
+                    del state,initial
                 del b
                 print('trajectory',sl.start,j,round(time.monotonic()-start,1),flush=True)
         emit(dict(complete=True))
@@ -131,6 +143,22 @@ def digest(path,m,expected=None,dev=False,observations=None):
                 amounts[k].extend(chosen if j>1 else [arm['rule'][-1] if j else 0]*n)
                 kls[k].append(d)
                 answers[k].extend(v['opening']+s for v,s in zip(rows[sl],lines,strict=True))
+                if spec.get('cross') and j==0:initial=ids
+                if spec.get('cross') and j==1:
+                    for name,actual,other_ids,cross in zip(('first','cache'),(initial,ids),(ids,initial),
+                            take()['cross'],strict=True):
+                        log=cross['audit']
+                        assert log['maximum']==[0,0] and log['calls']==[6,3] and log['mode']=='cache'
+                        y=cross['story']['ids']
+                        assert len(y)==n and all(len(v)==spec['length'] for v in y)
+                        assert strings(t,y)==cross['story']['text']
+                        for v,u,z in zip(y,actual,other_ids,strict=True):
+                            assert v[0]==z[0] and (u[0]!=v[0] or u==v)
+                        if observations is not None:
+                            observations.setdefault(name,[]).extend(r['opening']+s for r,s in
+                                zip(rows[sl],cross['story']['text'],strict=True))
+                    if observations is not None:
+                        observations.setdefault('different',[]).extend(u[0]!=v[0] for u,v in zip(initial,ids,strict=True))
                 hits[k].append(ok(rows[sl],r['chain']).reshape(6,n))
         assert take()==dict(complete=True) and not f.read()
         return rows,answers,{k:np.concatenate(v,1) for k,v in hits.items()},amounts,{k:np.concatenate(v) for k,v in kls.items()}

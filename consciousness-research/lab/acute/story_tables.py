@@ -32,12 +32,12 @@ def ancestor(path,m,dev=False):
         assert take()==dict(complete=True) and not f.read()
     return rows,answers
 
-def load(m,folder):
+def load(m,folder,extra=None):
     bank,b=ancestor(folder/(m+'.ancestor.txt.gz'),m)
     r,a,c,amount,per=[],{}, {},{},[]
     for j in (0,1):
         spec=settings(m,lock(m),j)
-        rows,answers,hits,values,ks=digest(folder/(m+'.'+str(j)+'.rowdose.txt.gz'),m,expected=spec)
+        rows,answers,hits,values,ks=digest(folder/(m+'.'+str(j)+'.rowdose.txt.gz'),m,expected=spec,observations=extra)
         per.append(ks)
         r.extend(rows)
         if j:assert list(a)==list(answers)
