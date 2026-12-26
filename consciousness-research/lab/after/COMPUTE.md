@@ -9,3 +9,6 @@
 No GPU launched as of this entry.
 
 - Pilot attempt one launched about 07:29 UTC, 26 December 2026. Commit c2cdc2a, bash after/remote.sh on a tagged g6e.2xlarge in us-east-1a. AMI ami-0556fe6d8fc603099, encrypted gp3 140 GiB delete on termination. No ingress, no local credentials on worker. A project-specific tagged profile limits worker access to the new transfer bucket. Shutdown at 100 minutes from boot, 85 minute job timeout and local termination monitor at 105 minutes from request. $6 reserved in addition to the $0.10 alarm allowance.
+
+- Pilot one saved the clean Gemma result, then failed to serialize a NumPy integer during the first acute check. No post-withdrawal result. Termination requested at about 163 seconds after launch. Charge estimate including root volume and IPv4 under $0.20 for five minutes at $2.27/h. Reserve $0.30 through observed termination, plus the $0.10 alarm allowance.
+- Pilot two will use the revision with this entry, same command, sign, seed, thresholds and ceilings as PILOT.md. Fix JSON integer and boolean serialization only. Run after the previous worker is shutting down. $6 for the attempt, current conservative cumulative reserve $6.40. The startup wrapper now cancels the scheduled shutdown right before immediate power-off.

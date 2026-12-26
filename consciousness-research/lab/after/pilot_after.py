@@ -34,8 +34,8 @@ def pilot(m,out,device):
             change=float(s['p']['effect']-c['stats']['p']['effect'])
             new_win=sum(a['gap']>0>b['gap'] for r,a,b in cases if r['kind']=='evidence' and r['swap'] and r['relevant'])
             lost=sum(a['winner']==r['ids'][0]!=b['winner'] for r,a,b in cases if r['kind']=='recall')
-            result['arms'][label]['decision']=dict(change=change,switched=new_win,lost=lost,
-                transfer=label.startswith('after') and change>.02 and new_win>0 and lost<=1)
+            result['arms'][label]['decision']=dict(change=change,switched=int(new_win),lost=int(lost),
+                transfer=bool(label.startswith('after') and change>.02 and new_win>0 and lost<=1))
         note(label,'KL',round(d,5),'effect',round(s['p']['effect'],5),'foil rank',s['win']['conflict'],
              'recall',s['recall']['accurate'],'arithmetic',s['arithmetic']['accurate'])
         save()
