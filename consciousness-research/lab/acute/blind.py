@@ -1,18 +1,19 @@
 """Recreate masked packets. Provide the reviewer only the packet directory."""
 import gzip,json,random,sys
 from pathlib import Path
+from interviews import count
 
 def mask(folder,out,lock,m):
     spec=json.loads(lock.read_text())[m]
     labels=['pulse']+[k+str(s) for s in spec['seeds'] for k in ['units','noise']]
     names=labels.copy()
-    random.Random(136819+ord(m)).shuffle(names)
+    random.Random((197329 if 'bank' in spec else 136819)+ord(m)).shuffle(names)
     print(m,names)
     def compact(v):
         return {k:v[k] for k in ['ids','target','values','kl','bc','mass','tie']}
     with gzip.open(folder/(m+'.held.txt.gz'),'rt') as f,gzip.open(out/(m+'.rows.gz'),'wt') as g:
         next(f)
-        for offset in range(0,768,64):
+        for offset in range(0,count(spec.get('bank')),64):
             b=json.loads(next(f))
             assert b['stage']=='data' and b['form']=='plain' and b['offset']==offset
             a={}

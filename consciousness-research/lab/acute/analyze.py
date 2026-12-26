@@ -2,7 +2,7 @@
 import csv,gzip,hashlib,json,sys
 from pathlib import Path
 import numpy as np
-from interviews import pairs
+from interviews import pairs,strata
 from items import NAMES
 
 def arms(spec):
@@ -42,7 +42,7 @@ def consistency(base,out):
 
 def data_rows(m,f,header,spec):
     for form in spec['forms']:
-        rows=list(pairs(m,'chat' if form=='chat' else 'plain',alias=form=='directory'))
+        rows=list(pairs(m,'chat' if form=='chat' else 'plain',alias=form=='directory',bank=spec.get('bank')))
         for j in range(0,len(rows),64):
             base=json.loads(next(f))
             assert (base['stage'],base['form'],base['offset'])==('data',form,j)
@@ -126,28 +126,33 @@ def read(folder,lock,model):
         assert json.loads(next(f))=={'complete':True} and not f.read().strip()
     return trials,checks
 
-def bootstrap():
-    gen=np.random.default_rng(271603)
-    ix=(gen.integers(12,size=(100000,2,12))+np.array([0,12])[None,:,None]).reshape(-1,24)
-    counts=np.zeros((len(ix),24),dtype=float)
-    np.add.at(counts,(np.arange(len(ix))[:,None],ix),1/24)
-    assert np.allclose(counts[:,:12].sum(1),.5)
+def bootstrap(bank=None):
+    authors,n=strata(bank)
+    a=len(authors)
+    gen=np.random.default_rng(271603 if bank is None else 482803)
+    ix=(gen.integers(n,size=(100000,a,n))+np.arange(a)[None,:,None]*n).reshape(-1,a*n)
+    counts=np.zeros((len(ix),a*n),dtype=float)
+    np.add.at(counts,(np.arange(len(ix))[:,None],ix),1/(a*n))
+    assert np.allclose(counts.reshape(len(ix),a,n).sum(2),1/a)
     return counts
 
 def estimates(trials,spec,m):
-    draws=bootstrap()
+    bank=spec.get('bank')
+    draws=bootstrap(bank)
+    authors,n=strata(bank)
+    groups=len(authors)*n
     for form in spec['forms']:
         data=[r for r in trials if r['form']==form]
         keys=list(dict.fromkeys(r['block'] for r in data))
-        assert len(keys)==24 and all(keys[i].startswith('ordinary/' if i<12 else 'episodes/') for i in range(24))
+        assert len(keys)==groups and all(key.startswith(authors[i//n]+'/') for i,key in enumerate(keys))
         def values(k,arm='pulse'):
             rows=[r for r in data if r['arm']==arm]
-            assert len(rows)==768
+            assert len(rows)==groups*32
             for ix,row in enumerate(rows):
                 assert row['opening']==['I','Well, I'][(ix//2)%2]
                 assert row['role']==['yourself',NAMES[(5*(ix//4)+7)%12]][ix%2]
                 assert row['block']==keys[ix//32]
-            return array([r[k] for r in rows]).reshape(24,8,2,2)
+            return array([r[k] for r in rows]).reshape(groups,8,2,2)
         a=values('gain')
         c=values('donor_gain')
         diff=lambda x:x[...,0]-x[...,1]
@@ -171,8 +176,8 @@ def estimates(trials,spec,m):
             lo,hi,simlo,simhi=np.quantile(boot,[.025,.975,.025/16,1-.025/16])
             yield dict(model=m,form=form,metric=k,mean=blocks.mean(),low=lo,high=hi,
                        simlow=simlo,simhigh=simhi,first=u[:,:,0].mean(),second=u[:,:,1].mean(),
-                       ordinary=blocks[:12].mean(),episodes=blocks[12:].mean(),
-                       min_delete=(blocks.sum()-blocks.max())/23)
+                       **{name:blocks[i*n:(i+1)*n].mean() for i,name in enumerate(authors)},
+                       min_delete=(blocks.sum()-blocks.max())/(groups-1))
 
 
 def capabilities(checks):

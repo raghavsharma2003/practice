@@ -1,5 +1,6 @@
 """Counterfactual deletion of a frequent fragment. Never run inside the model."""
 from pathlib import Path
+from interviews import count
 import sys,gzip,json
 import numpy as np
 from analyze import bootstrap,arms,write
@@ -28,7 +29,7 @@ def yield_stats(folder,lock,m):
     with gzip.open(folder/(m+'.held.txt.gz'),'rt') as f:
         header=json.loads(next(f))
         assert header['spec']==spec
-        for offset in range(0,768,64):
+        for offset in range(0,count(spec.get('bank')),64):
             base=json.loads(next(f))
             assert base['offset']==offset and base['form']=='plain'
             for arm in arms(spec):
@@ -36,9 +37,9 @@ def yield_stats(folder,lock,m):
                 assert r['arm']==arm
                 if arm=='pulse':
                     for key in collect:collect[key]+=by_row(base,r,key.split('|'))
-    ix=bootstrap()
+    ix=bootstrap(spec.get('bank'))
     for key,rows in collect.items():
-        matrix=np.asarray(rows).reshape(24,8,2,2,2)
+        matrix=np.asarray(rows).reshape(ix.shape[1],8,2,2,2)
         assert (matrix[...,0]<=matrix[...,1]).all()
         self=matrix[...,0,:]
         other=matrix[...,1,:]

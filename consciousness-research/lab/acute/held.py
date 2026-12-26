@@ -3,7 +3,7 @@ from pathlib import Path
 import hashlib,json,sys,time
 import torch
 from ability import tasks,check,scores,report
-from interviews import pairs,validate
+from interviews import pairs,validate,count
 from model import run,inputs,load,release
 from measure import Gauge,scale
 from archive import baseline,record,crossed,compact,other_reference
@@ -48,10 +48,10 @@ def collect(m,folder,lock,device='cuda'):
     shards=[]
     for form in spec['forms']:
         style='chat' if form=='chat' else 'plain'
-        rows=list(pairs(m,style,alias=form=='directory'))
+        rows=list(pairs(m,style,alias=form=='directory',bank=spec.get('bank')))
         t,b,eq=inputs(m,rows,device)
         assert all(eq)
-        if form!='directory':validate(t,rows)
+        if form!='directory':validate(t,rows,count(spec.get("bank")))
         for i in range(0,len(rows),2):
             a,d=rows[i:i+2]
             assert (a['role'],d['role'])==('yourself',a['person'])

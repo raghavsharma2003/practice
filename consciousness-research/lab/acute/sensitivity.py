@@ -5,12 +5,12 @@ from analyze import bootstrap,write,arms
 
 def inspect(folder,m,spec):
     with (folder/(m+'.trials.csv')).open() as f:trials=list(csv.DictReader(f))
-    ix=bootstrap()
+    ix=bootstrap(spec.get('bank'))
     for form in spec['forms']:
         data=[r for r in trials if r['form']==form]
         for arm in arms(spec) if form=='plain' else ['pulse']:
             rows=[r for r in data if r['arm']==arm]
-            def val(k):return np.array([float(r[k]) for r in rows]).reshape(24,8,2,2)
+            def val(k):return np.array([float(r[k]) for r in rows]).reshape(ix.shape[1],8,2,2)
             gain=val('gain')
             room=val('room')
             frac=gain.mean((0,1,2))/room.mean((0,1,2))
@@ -29,7 +29,7 @@ def inspect(folder,m,spec):
                            new_base_hits=count((start!=exact)&(after==exact)),
                            lost_base_hits=count((start==exact)&(after!=exact)),
                            base_before=count(start==exact),base_after=count(after==exact),
-                           switches=count(after!=start),ties=count(val('tie')),n=384,
+                           switches=count(after!=start),ties=count(val('tie')),n=ix.shape[1]*16,
                            a_min=a[...,role].min(),a_max=a[...,role].max(),median=np.median(a[...,role]),
                            median_raw_kl=np.median(val('raw_kl')[...,role]),calibrated=mean(val('kl')))
 

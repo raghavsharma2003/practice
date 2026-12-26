@@ -17,8 +17,9 @@ def fake_report(model,m,b,items,*args,swap=False,**kwargs):
 
 def fake_lex(t):return {' don':100,' do':101,' didn':102,' haven':103,' never':104,' cannot':105}
 
-def test(m):
+def test(m,bank=None):
     spec=dict(seeds=[17,41,89],forms=['plain','chat','directory'],dose=.03,rule=['mlp','body','lag',.12])
+    if bank:spec['bank']=bank
     with tempfile.TemporaryDirectory() as temp:
         folder=Path(temp)
         lock=folder/'lock.json'
@@ -48,4 +49,4 @@ def test(m):
         assert not all(verify(folder,None,lock,m).values())
         print('PASS synthetic pipeline. No model predictions.')
 
-if __name__=='__main__':test(sys.argv[1])
+if __name__=='__main__':test(*sys.argv[1:])
