@@ -1,0 +1,11 @@
+OK time direction, temperature and dose
+Equal base encodings 72 72
+plain False [(0, 24), (24, 24), (48, 15)]
+[[' red', ' blue', ' green', ' yellow', ' brown', ' black'], ['2', '5', '3', '7', '3', '6'], [' yes', ' yes', ' yes', ' no', ' yes', ' yes']]
+plain True [(0, 24), (24, 24)]
+[[' blue', ' red', ' yellow', ' green', ' black', ' brown'], ['5', '2', '7', '3', '6', '3']]
+Equal base encodings 72 72
+chat False [(0, 24), (24, 24), (48, 18)]
+[[' red', ' blue', ' green', ' yellow', ' brown', ' black'], ['2', '5', '3', '7', '3', '6'], [' no', ' yes', ' no', ' no', ' no', ' yes']]
+chat True [(0, 24), (24, 24)]
+[[' blue', ' red', ' yellow', ' green', ' black', ' brown'], ['5', '2', '7', '3', '6', '3']]
