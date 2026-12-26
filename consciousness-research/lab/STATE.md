@@ -10,6 +10,8 @@
 
 **OPEN — offline verification.** At this revision in acute/ python test_pipeline.py R verified the full analysis and rejection path against synthetic records, without reading the outcome of a single question. See [acute/README.md](acute/README.md). Both challenge workers terminated, ≤$2.26 total new instance time for the first four by EC2 DescribeInstances, using the $2.27/h accounting rate. Cumulative reservation including confirmation unchanged.
 
+**OPEN — test the synchronous component.** Before opening the Gemma result, [TIMING.md](acute/TIMING.md) uses the random-unit failure on Qwen to motivate a different internal mechanism for the same question. Subtract the two first-order changes caused by delaying either branch of a gated MLP. This cancels the shared instantaneous term. No new launch under this plan. The original held and clean runs remain at a0b0b16.
+
 ## Earlier acute checkpoints
 
 **OPEN — setup.** See [acute/PLAN.md](acute/PLAN.md) for the metric, prior results and safeguards. Carry $30.10 from the first study. Existing budget alarm verified and no pending, running or stopping instances at session start. At this revision in acute/ use STUDY_MODEL=H bash remote.sh and R on separate workers. See PLAN.md for the development threshold before launch. Both workers started at ac23f9a with cumulative ceiling $42.10. At this revision see acute/ATTACK.md. A masked reviewer proposed crossing each pair of internal changes to separate self-specific uptake from a common direction acting on different baseline margins.
