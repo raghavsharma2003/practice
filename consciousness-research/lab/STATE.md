@@ -12,6 +12,8 @@
 
 ## Attribution checks
 
+**OPEN — chained queries.** At its introducing revision, python chain.py g outputs and repeat for q after timing and free recall. Both labels selected by the model remain in the subsequent prompt. This tests consistency under a fixed sequence of stems and is separate from unforced generation.
+
 **OPEN — feedback.** See source/CHAIN.md, specified after Gemma before Qwen summary. Does the same contradiction persist if the model sees its earlier statements? Compare restricted greedy trajectory and fresh forks, then restore the original prefix keys before the final read. No claim from independent probes about spontaneous utterances.
 
 **OPEN — transfer commands.** At the revision introducing free.py run python free.py g outputs and repeat for q, following 8a6bb7d. Check literal outputs as well as the predefined parser. Timing and free recall will follow the independent replication.
