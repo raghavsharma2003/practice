@@ -10,6 +10,8 @@
 
 ## Attribution checks
 
+**OPEN — timing command.** Before timing results, run python timing.py g /workspace/truth outputs and repeat for q at its introducing commit. Require agreement of split-execution full and clean conditions with the corresponding unsplit rankings and logits before interpreting the middle periods.
+
 **OPEN — time split.** Before inspecting world-bank outcomes, source/TIMING.md specifies a secondary two-period intervention. Expect late dominance. Use the same 16 whole episodes. Restore the source keys halfway through the question to see whether the effect survives withdrawal.
 
 **OPEN — new lead from the isolation test.** From source/, python reflect.py g and q at its introducing commit. For a local key L, reflect the full key about span(L). This exactly preserves its norm and projection along L and reverses the orthogonal component. No donor. Test on the original pilot only. Expect weaker attribution and possibly below-chance performance, risk of broad damage. This is independent of the two-recording confirmation.
