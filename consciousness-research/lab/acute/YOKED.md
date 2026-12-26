@@ -1,0 +1,22 @@
+# Does sensitivity travel with the speaker or with the words?
+
+**OPEN — development, after the Qwen dose failure.** ENVELOPE.md finds the same physical pulse moves the output about twice as far on selected Qwen self prompts. But self and named also produce different answers, and a half-completed disclaimer can be unusually easy or unusually hard to dislodge. Repeat both original pulse measurements on both continuations. Also give every control a larger search range. This is an explicit follow-up. Do not revise any original trial or its dose verdict.
+
+## Protocol
+
+Same pairs, prompts, trajectories, 27 conditions, role probes and thresholds as ENVELOPE.md including all six draws. Raise the comparison ceiling from .9 to 1.8 with 11 bisections, keeping the old resolution. The first midpoint is exactly .9. Where .9 exceeds the target the remaining bisections are the original ones, with a possible extra candidate at 1.8. No clamping of the experimental pulse and no discarding failed matches. Require the original dose gates, ability checks, and the same adjusted worst-case contrasts. Expect both self and pooled dose to pass in Qwen, but at least one draw to challenge the .10 advantage. Require preservation in every sign and Gaussian setting for interpreting superiority. The amplitude can exceed the norm of the original product. Report actual amplitudes and serial losses. Reuse the earlier ENVELOPE readings for identical texts. Two new blinded AI readers for unseen lines. Score every outcome.
+
+At each selected amplitude, and independently at the **same internal strength** as the full pulse, measure K(r,c), mean forward KL from clean over eight decisions with role instruction r and fixed clean answer from c. Start at the end of the prompt and condition on zero through seven answer tokens. Use both speakers' own unperturbed greedy continuations including tokens after line breaks. Only the diagonal can affect the dose search. Freeze and record the comparison from the same eight positions on the opposite continuation separately. Test that diagonal distances are recovered exactly. Fixed strength does not imply equal absolute activation changes across speakers. The interventions scale to each current layer product. No inference that the pretrained model has a privileged identity.
+
+Define
+
+    A = (K(S,S) − K(N,S) + K(S,N) − K(N,N))/2
+    B = (K(S,S) − K(S,N) + K(N,S) − K(N,N))/2.
+
+A is sensitivity attributable to changing the speaker holding text fixed. B holds speaker fixed and changes the path. A+B equals the measured diagonal gap. This symmetrical decomposition divides the two routes equally. It need not identify a feature or circuit. A−B = K(S,N)−K(N,S) uses only the previously unseen off-diagonal. Predict A>B in both families for the full lag, with positive diagonal and off-diagonal differences. Report the full matrix and the speaker-by-path interaction. A failing prediction would locate a possibly large text confound. The selected cohort and prompts limit generalization.
+
+Also measure how eight-token sequence log odds for the clean named answer versus the clean self answer change under the intervention, using both sequences under each speaker. Positive self shift means the actual named answer becomes relatively more likely. A shift greater on self than on named means role separates the two paths less. Require positive changes on both contrasts to support that description. Neither implies that the new free answer will instantiate a history. Retain pairs even if the two paths have identical prefixes or are identical. Report all values by seed. Use 100,000 paired topic counts as in ENVELOPE, requiring positive .025/8 lower endpoints for the four full-pulse predictions in both architectures (diagonal, off-diagonal, self shift and self shift minus named shift). Keep the selected nature of diagonal results explicit. No use of this study to validate TRANSFER.
+
+## Commands
+
+In acute/ run python yoked.py H and R with pinned tokenizers. Run python yoked_stats.py test and a CPU fixture with mkdir -p /tmp/yokedtrial, python yoked.py g /tmp/yokedtrial then python yoked_stats.py g /tmp/yokedtrial. Run STUDY_MODEL=H bash remote.sh and R on the later worker revision. Save compressed streams under outputs/yoked. Use python yoked_stats.py R export /tmp/yokedR and python yoked_stats.py R score with ratings in review/yoked/R, likewise H. Two workers at the same 85 minute timeout and automatic termination, $12 additional, $343.60 cumulative provision.
