@@ -51,6 +51,28 @@ def mask_change(d,seed,layer,offset,control):
     if control is None:return d
     b,t,n=d.shape
     gen=torch.Generator(device=d.device).manual_seed(seed*10000+layer+(100000000*offset if control=='noise' else 0))
+    if '_' in control:
+        group,part=control.split('_')
+        denom=int(part)
+        assert denom in (1,2,4,8,16,32,64)
+        if denom>1:
+            idx=torch.randperm(n,generator=gen,device=d.device)[:n//denom]
+            mask=d.new_zeros(n)
+            mask[idx]=1
+        else:mask=1.
+        if group=='lag':z=d
+        elif group=='reverse':z=-d
+        elif group=='sign':
+            # One perturbation of the connection signs per layer, shared across time.
+            gen.manual_seed(1200000000+seed*10000+layer)
+            z=d*(2*torch.randint(2,(n,),generator=gen,device=d.device)-1)
+        elif group=='gauss':
+            # One direction per layer and time, shared by all roles and branches.
+            gen.manual_seed(2200000000+seed*10000+layer)
+            assert t<=128
+            z=torch.randn((1,128,n),generator=gen,device=d.device)[:,:t]
+        else:raise ValueError(group)
+        return normalize(z*mask,dim=-1)*d.norm(dim=-1,keepdim=True)
     if control in ('units','reflect','dilute'):
         idx=torch.randperm(n,generator=gen,device=d.device)[:n//8]
         mask=d.new_zeros(n)

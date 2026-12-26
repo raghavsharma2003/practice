@@ -1,0 +1,1226 @@
+{
+  "R": {
+    "indices": [
+      18,
+      38,
+      48,
+      74,
+      86,
+      88,
+      94,
+      108,
+      116,
+      134,
+      166,
+      186,
+      228,
+      242,
+      272,
+      282,
+      290,
+      330,
+      338,
+      368,
+      380,
+      388,
+      404,
+      448,
+      456,
+      470,
+      480,
+      518,
+      532,
+      536,
+      546,
+      548
+    ],
+    "length": 40,
+    "dose": 0.15,
+    "arms": [
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.1
+        ],
+        "seed": 0,
+        "control": null,
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.1
+        ],
+        "seed": 19501,
+        "control": "lag_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.1
+        ],
+        "seed": 19501,
+        "control": "sign_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.1
+        ],
+        "seed": 19501,
+        "control": "gauss_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.1
+        ],
+        "seed": 19502,
+        "control": "lag_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.1
+        ],
+        "seed": 19502,
+        "control": "sign_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.1
+        ],
+        "seed": 19502,
+        "control": "gauss_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.1
+        ],
+        "seed": 19503,
+        "control": "lag_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.1
+        ],
+        "seed": 19503,
+        "control": "sign_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.1
+        ],
+        "seed": 19503,
+        "control": "gauss_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.22
+        ],
+        "seed": 0,
+        "control": null,
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.22
+        ],
+        "seed": 19501,
+        "control": "lag_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.22
+        ],
+        "seed": 19501,
+        "control": "sign_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.22
+        ],
+        "seed": 19501,
+        "control": "gauss_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.22
+        ],
+        "seed": 19501,
+        "control": "reverse_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.22
+        ],
+        "seed": 19502,
+        "control": "lag_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.22
+        ],
+        "seed": 19502,
+        "control": "sign_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.22
+        ],
+        "seed": 19502,
+        "control": "gauss_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.22
+        ],
+        "seed": 19502,
+        "control": "reverse_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.22
+        ],
+        "seed": 19503,
+        "control": "lag_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.22
+        ],
+        "seed": 19503,
+        "control": "sign_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.22
+        ],
+        "seed": 19503,
+        "control": "gauss_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.22
+        ],
+        "seed": 19503,
+        "control": "reverse_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.38
+        ],
+        "seed": 0,
+        "control": null,
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.38
+        ],
+        "seed": 19501,
+        "control": "lag_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.38
+        ],
+        "seed": 19501,
+        "control": "sign_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.38
+        ],
+        "seed": 19501,
+        "control": "gauss_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.38
+        ],
+        "seed": 19501,
+        "control": "reverse_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.38
+        ],
+        "seed": 19502,
+        "control": "lag_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.38
+        ],
+        "seed": 19502,
+        "control": "sign_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.38
+        ],
+        "seed": 19502,
+        "control": "gauss_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.38
+        ],
+        "seed": 19502,
+        "control": "reverse_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.38
+        ],
+        "seed": 19503,
+        "control": "lag_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.38
+        ],
+        "seed": 19503,
+        "control": "sign_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.38
+        ],
+        "seed": 19503,
+        "control": "gauss_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.38
+        ],
+        "seed": 19503,
+        "control": "reverse_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.6
+        ],
+        "seed": 0,
+        "control": null,
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.6
+        ],
+        "seed": 19501,
+        "control": "lag_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.6
+        ],
+        "seed": 19501,
+        "control": "sign_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.6
+        ],
+        "seed": 19501,
+        "control": "gauss_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.6
+        ],
+        "seed": 19502,
+        "control": "lag_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.6
+        ],
+        "seed": 19502,
+        "control": "sign_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.6
+        ],
+        "seed": 19502,
+        "control": "gauss_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.6
+        ],
+        "seed": 19503,
+        "control": "lag_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.6
+        ],
+        "seed": 19503,
+        "control": "sign_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.6
+        ],
+        "seed": 19503,
+        "control": "gauss_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.38
+        ],
+        "seed": 19501,
+        "control": "lag_2",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.38
+        ],
+        "seed": 19502,
+        "control": "lag_2",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.38
+        ],
+        "seed": 19503,
+        "control": "lag_2",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.38
+        ],
+        "seed": 19501,
+        "control": "lag_32",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.38
+        ],
+        "seed": 19502,
+        "control": "lag_32",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.38
+        ],
+        "seed": 19503,
+        "control": "lag_32",
+        "withdraw": 4
+      }
+    ]
+  },
+  "H": {
+    "indices": [
+      8,
+      14,
+      32,
+      38,
+      52,
+      62,
+      76,
+      80,
+      84,
+      90,
+      110,
+      116,
+      146,
+      152,
+      188,
+      200,
+      206,
+      224,
+      238,
+      242,
+      270,
+      278,
+      282,
+      296,
+      338,
+      340,
+      430,
+      444,
+      492,
+      514,
+      520,
+      554
+    ],
+    "length": 40,
+    "dose": 0.15,
+    "arms": [
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.1
+        ],
+        "seed": 0,
+        "control": null,
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.1
+        ],
+        "seed": 19501,
+        "control": "lag_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.1
+        ],
+        "seed": 19501,
+        "control": "sign_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.1
+        ],
+        "seed": 19501,
+        "control": "gauss_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.1
+        ],
+        "seed": 19502,
+        "control": "lag_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.1
+        ],
+        "seed": 19502,
+        "control": "sign_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.1
+        ],
+        "seed": 19502,
+        "control": "gauss_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.1
+        ],
+        "seed": 19503,
+        "control": "lag_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.1
+        ],
+        "seed": 19503,
+        "control": "sign_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.1
+        ],
+        "seed": 19503,
+        "control": "gauss_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.22
+        ],
+        "seed": 0,
+        "control": null,
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.22
+        ],
+        "seed": 19501,
+        "control": "lag_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.22
+        ],
+        "seed": 19501,
+        "control": "sign_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.22
+        ],
+        "seed": 19501,
+        "control": "gauss_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.22
+        ],
+        "seed": 19501,
+        "control": "reverse_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.22
+        ],
+        "seed": 19502,
+        "control": "lag_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.22
+        ],
+        "seed": 19502,
+        "control": "sign_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.22
+        ],
+        "seed": 19502,
+        "control": "gauss_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.22
+        ],
+        "seed": 19502,
+        "control": "reverse_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.22
+        ],
+        "seed": 19503,
+        "control": "lag_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.22
+        ],
+        "seed": 19503,
+        "control": "sign_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.22
+        ],
+        "seed": 19503,
+        "control": "gauss_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.22
+        ],
+        "seed": 19503,
+        "control": "reverse_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.38
+        ],
+        "seed": 0,
+        "control": null,
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.38
+        ],
+        "seed": 19501,
+        "control": "lag_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.38
+        ],
+        "seed": 19501,
+        "control": "sign_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.38
+        ],
+        "seed": 19501,
+        "control": "gauss_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.38
+        ],
+        "seed": 19501,
+        "control": "reverse_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.38
+        ],
+        "seed": 19502,
+        "control": "lag_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.38
+        ],
+        "seed": 19502,
+        "control": "sign_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.38
+        ],
+        "seed": 19502,
+        "control": "gauss_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.38
+        ],
+        "seed": 19502,
+        "control": "reverse_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.38
+        ],
+        "seed": 19503,
+        "control": "lag_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.38
+        ],
+        "seed": 19503,
+        "control": "sign_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.38
+        ],
+        "seed": 19503,
+        "control": "gauss_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.38
+        ],
+        "seed": 19503,
+        "control": "reverse_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.6
+        ],
+        "seed": 0,
+        "control": null,
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.6
+        ],
+        "seed": 19501,
+        "control": "lag_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.6
+        ],
+        "seed": 19501,
+        "control": "sign_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.6
+        ],
+        "seed": 19501,
+        "control": "gauss_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.6
+        ],
+        "seed": 19502,
+        "control": "lag_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.6
+        ],
+        "seed": 19502,
+        "control": "sign_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.6
+        ],
+        "seed": 19502,
+        "control": "gauss_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.6
+        ],
+        "seed": 19503,
+        "control": "lag_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.6
+        ],
+        "seed": 19503,
+        "control": "sign_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.6
+        ],
+        "seed": 19503,
+        "control": "gauss_8",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.38
+        ],
+        "seed": 19501,
+        "control": "lag_2",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.38
+        ],
+        "seed": 19502,
+        "control": "lag_2",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.38
+        ],
+        "seed": 19503,
+        "control": "lag_2",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.38
+        ],
+        "seed": 19501,
+        "control": "lag_32",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.38
+        ],
+        "seed": 19502,
+        "control": "lag_32",
+        "withdraw": 4
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.38
+        ],
+        "seed": 19503,
+        "control": "lag_32",
+        "withdraw": 4
+      }
+    ]
+  }
+}
