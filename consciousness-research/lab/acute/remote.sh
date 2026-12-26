@@ -27,3 +27,4 @@ python -c 'import torch,transformers; print(torch.__version__,transformers.__ver
 wait "$fetch"
 echo "Checkpoints verified"
 python premise.py "$STUDY_MODEL" /opt/outputs
+python capacity_run.py "$STUDY_MODEL" /opt/outputs
