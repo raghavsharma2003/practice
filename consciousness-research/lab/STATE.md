@@ -2,6 +2,8 @@
 
 **OPEN — two branches of the same altered history.** Show that a fixed content-blind internal pulse, off for at least four input positions before the answer, makes the chat model give personal history on ≥30% of eligible self questions while the same altered prompt still supports reporting and computing with the assigned speaker, with ≥25% joint successes and ≥10 percentage points more joint successes than each matched sign-randomized and Gaussian control, positive simultaneous lower bounds on these differences, ≥80% clean report and computation and ≤5 point loss, in Qwen3.5-9B and Gemma 3 12B over three preregistered seeds, independently replayed and blindly reviewed. Require real token-order change toward the corresponding base, with separate results for the earlier PLAN.md criteria. Test random subsets as interventions themselves.
 
+**OPEN — control means and control draws disagree.** In acute/ at this revision python joint_gate.py H R using both f09fa6d datasets. [All eight group means](acute/BROAD.md) exceed .10 with positive adjusted limits but eight individual comparisons fail. Retrospective stress analysis. Four workers running. Hold $157.60.
+
 **OPEN — moving-cue contrast audit.** At 7e94fa0 in acute/ use python moving.py g /tmp/movingtest. Here python moving_stats.py g /tmp/movingtest and python test_moving.py check 412 synthetic cells for a position effect masquerading as a role effect. Physical fit and story runs active. $157.60 held.
 
 **OPEN — move the speaker cue.** In acute/ at this revision run STUDY_MODEL=H bash remote.sh and R. [Slot exchange](acute/MOVING.md) holds position and clause length constant, repeats 64 sign masks and tests Qwen late free answers at actual fitted doses. Two additional jobs reserved, $157.60 cumulative.
