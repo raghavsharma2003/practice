@@ -17,3 +17,5 @@ No GPU launched as of this entry.
 
 - Pilot one verified terminated by DescribeInstances within 561 seconds of reservation. Even counting all time in shutting-down at $2.27/hour gives <$0.36 for this instance, plus transfer/storage. The actual bill can differ from these conservative estimates.
 - Pilot two launched on tagged one-time Spot g6e.2xlarge, us-east-1a at approximately 07:38 UTC, bd4bea1. Request tagging confirmed. Outputs tagged in the project bucket. Up to $6 reserved as planned. Independent monitor also sends termination on a completed status object.
+
+- Pilot two completed. Job exit 0 and both output files fetched at about 07:41 UTC. DescribeInstances confirmed shutting-down within 200 seconds. At the on-demand ceiling plus storage and network items the first 200 seconds cost less than $0.13. Reserve $0.60 until observed terminal state. Approximate GPU use for both pilots through shutdown requests is $0.23 at on-demand ceiling. Reserve $1.30 for both workers, overhead, and the alarm, before another launch. These are conservative estimates, not a bill.
