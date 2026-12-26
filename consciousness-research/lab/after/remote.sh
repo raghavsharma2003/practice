@@ -15,7 +15,7 @@ fi
 source /opt/experiment/bin/activate
 export PIP_DISABLE_PIP_VERSION_CHECK=1
 python -m pip install -q --no-cache-dir requests==2.34.2
-python weights.py G1 Q1 g1 q1 G0 Q0 &
+python weights.py G1 Q1 &
 fetch=$!
 echo "Installing GPU PyTorch"
 python -m pip install -q --no-cache-dir torch==2.8.0 --index-url https://download.pytorch.org/whl/cu128
@@ -25,4 +25,4 @@ python -m pip freeze >/opt/outputs/environment.txt
 python -c 'import torch,transformers; print(torch.__version__,transformers.__version__,torch.cuda.is_available());assert torch.cuda.is_available()'
 wait "$fetch"
 echo "Checkpoints verified"
-bash run_scope.sh
+bash run_owner.sh

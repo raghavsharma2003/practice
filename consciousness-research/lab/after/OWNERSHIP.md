@@ -25,3 +25,9 @@ A change in the error attached to an example reweights that example. Opposite ta
 ## Selection
 
 An independent AI assistant without access to outcomes constructed topics.tsv using the prompt templates and the two local tokenizers only. The 32 everyday categories and 64 single-token answers exclude all development categories and labels. Use the complete list as written. For each seed instantiate Python 3.12 random.Random(seed). Draw each sample via sample(bank, 8), then sample two names without replacement from the ordered list [Sam, Mary, Ben, Anna, Tom, Kate, James, Laura], then use getrandbits(1) once per category to decide whether to reverse the two answers. Repeat six times without resetting the generator. No re-draws, no sorting by model error.
+
+## Before the first run, separate reweighting from identity
+
+A results-blind reviewer pointed out that fixing both error magnitudes to 0.5 does not in general give the mean of the two unscaled updates. Add a diagnostic using each report's mean of the two magnitudes. The primary decision stays unchanged.
+
+For a report, let u and v be gradients of the *same* first-person-word minus partner-word logit contrast on the first-person and partner questions. The descent steps before scaling are a u − b v and b u − a v where a and b are the respective positive errors. Their half-difference is (a − b)(u + v)/2 and their half-sum is (a + b)(u − v)/2. With equal gradients, the swap gives the exact opposite update. The empirical questions are whether the different questions naturally produce a strong enough asymmetry and how broadly that step transfers at fixed output divergence. The pair-mean step removes the first component before matched scaling. The model need not store who supplied an answer for a common lexical effect to arise. test_owner.py includes both the exact cancellation case and the unequal-gradient identity.
