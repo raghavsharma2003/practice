@@ -22,6 +22,8 @@
 
 ## Attribution checks
 
+**OPEN — Gemma route.** At 47ce336 run python carrier.py g outputs, outputs/g.carrier.json. Transplanting only V of the two query tokens carried W 0.98968 vs K only 0.00219. Difference 0.98749 [0.97976,0.99467]. Whole carry 0.94868. No words were changed in that comparison. Qwen outcome pending. The revision introducing feedback.py runs python feedback.py g outputs and repeat for q on the saved chains.
+
 **OPEN — Qwen consistency vs accuracy.** At d84a5a2 python chain.py q outputs. In 32 constrained three-answer trajectories the contradiction rate fell from 0.78125 for fresh probes to zero. Restoring prefix keys just before feeding the second answer raised contradictions to 0.6875. The sign is opposite the restoration prediction. Inspect outputs/q.chain.json. source/FEEDBACK.md specifies a counterfactual on that earlier answer before running it. No inference about beliefs.
 
 **OPEN — stronger composition test.** At the revision introducing coupling.py, python coupling.py outputs in source/. See COUPLING.md. Under any joint sampler retaining the six full-vocabulary marginal distributions, the episode-averaged minimum probability of either specified contradiction is 0.98950 Gemma, 0.70312 Qwen. Zero lower bound in each clean arm is not evidence of absence. Blind proof review and independent LP checks done. Repeat on clean outputs. This does not describe a single continuation.
