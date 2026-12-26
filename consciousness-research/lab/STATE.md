@@ -8,6 +8,8 @@
 
 **OPEN — stronger availability probe.** At this revision from acute/ run python reuse.py H R for token alignment and python reuse.py g on CPU. Single source-only state reused for three different questions about the same number. Gemma 1B clean pilot 16/16 jointly correct for each of four offsets. See CHECKS.md. No revision to the original tests. Phase workers at 40901a1, cap $50.10.
 
+**OPEN — next diagnostic.** At this revision in acute/ see [GENERALIZE.md](acute/GENERALIZE.md). The two timing workers at 40901a1 are running. Keep the other six rows per topic separate until choosing candidates. The four replay workers through a0b0b16 have all terminated. Reserve remains $38.10 through the replay, ceiling $50.10 with the timing screen.
+
 ## Historical status of the lag test
 
 **OPEN — Qwen clean comparison matches.** Original and repeat from a0b0b16, using STUDY_MODEL=R bash remote.sh from acute/. At this revision run python verify.py R. SHA-256 matches the 52,423,645 uncompressed bytes. All three comparisons with the random units fail in both. Gemma fresh replay is in progress. Timing panel 40901a1 queued under the existing ceiling of $70.10.

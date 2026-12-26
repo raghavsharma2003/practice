@@ -1,0 +1,7 @@
+# Recheck timing on disjoint rows within the retired bank
+
+**OPEN, development only.** Decide the short list only on phase_stats.py outputs from 40901a1. The confirmation bank from a0b0b16 was used in full for the old lag and is permanently development material now. Within each topic the 70-setting sweep used rows zero and four only. Keep the other six for the next check. Recompute both baselines for exact pairing in these new batches.
+
+At both doses for each rule use the same rank weights, two openings, capability criteria and .005 margin on each seed. Inspect the weakest random control advantage directly, as well as both source-specific terms. Check the role exchange again. A result that looks like damage to the other role, vanishes under the second opening or disappears on the six other rows is a development failure. Report raw and matched performance. Also test the additional suffix-free source transfer in reuse.py on the raw pulse. This protects against the possibility that report and calculation only succeeded because they were tested on different source states. No task is allowed to replace another.
+
+Use evaluate_phase.py for the complete descriptive table. Its lower endpoints reuse the domain-block procedure from the earlier confirmation. Ranking is exploratory, no interval from this process will be reported as confirmatory. A positive claim needs an independent bank, seeds and a frozen procedure. No worker launched by this document.
