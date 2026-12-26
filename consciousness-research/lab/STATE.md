@@ -12,6 +12,8 @@
 
 ## Attribution checks
 
+**OPEN — feedback.** See source/CHAIN.md, specified after Gemma before Qwen summary. Does the same contradiction persist if the model sees its earlier statements? Compare restricted greedy trajectory and fresh forks, then restore the original prefix keys before the final read. No claim from independent probes about spontaneous utterances.
+
 **OPEN — transfer commands.** At the revision introducing free.py run python free.py g outputs and repeat for q, following 8a6bb7d. Check literal outputs as well as the predefined parser. Timing and free recall will follow the independent replication.
 
 **OPEN — free text.** Before any free recall on worlds.py, see source/GENERATE.md. Compare greedy output on the original user turns. No forced answer prefix. This secondary transfer test cannot promote a failed gate.
