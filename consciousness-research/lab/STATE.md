@@ -1,5 +1,7 @@
 # RESUME HERE
 
+**OPEN — new goal.** Show that exchanging attention keys inside one recording reverses both first- and third-person answers under either brief exposure but cancels under sustained exposure, scoring ≥0.77 full-vocabulary timing agreement with a lower 95% endpoint above the monotone bound 0.75, beating raw and KL-matched Gaussian and random-unit controls by ≥0.10 with positive paired lower bounds, preserving early ordered retrieval, in Gemma 3 and Qwen3.5 with three control seeds. See [lock](source/PARITY.md).
+
 **ESTABLISHED — additional goal met on the locked probes.** Exchanging cached attention keys between two true orderings reverses both self and other token rankings and raises mean two-choice wrong-answer probability across three relations ≥0.05 above the coherent matching limit of 2/3, beating KL-matched and raw Gaussian and random-unit controls by ≥0.10 with positive paired 95% lower bounds, while ordinal recall loses at most five points in Qwen3.5 and Gemma 3 across three control seeds. Goal and test locked at e2e6ada. See [protocol](source/LOCK.md), [reproduction](source/REPRODUCE.md), [blind AI checks](source/REVIEW.md) and [closest precedents](source/SEARCH.md).
 
 **ESTABLISHED — inspect the first episode.** Run `python inspect_episode.py g 0` in source/ at 428bc3b. The first case assigns Alex green and a mouse and assigns the replying player yellow and a rabbit. After crossing keys, the model completed the first-person probes with green and mouse but chose rabbit for the green player's pet. It still reported the second position as yellow and rabbit. The visible questions are separate, not sequential.
@@ -28,11 +30,15 @@
 
 **ESTABLISHED — conditional truth versus agreement.** In the same secondary.sh and truth.py reruns, all 32 Qwen chained final choices agreed with the earlier pet, only 8 were true of the chosen color. Restoring the table keys before feeding the earlier pet word raised truth to 30/32 while lowering agreement to 10/32. Gemma truth rose from 10/32 to 27/32. Constrained greedy branching only. The two scores are complements when the earlier claims conflict. Read CHAIN.md and outputs/*.truth.json.
 
+**ESTABLISHED — susceptibility within this bank.** In source/ at d184d06 invoke python feedback.py g outputs and repeat for q, then at 6aba07f python balance.py outputs g q. Repeat both under the clean environment using /workspace/outputs_tri. At 57ee6e5 run `python identical.py outputs /workspace/outputs_tri {g,q}.{feedback,balance}.json`. All four files matched. Qwen crossed answer tracks both supplied pet words as top token on every one of the 32 paths versus 5/32 after restoring key access. Excess raw sensitivity +0.85901 [0.80293,0.91234]. Gemma excess −0.3978 [−0.5968,−0.1946], opposite direction. Worst-word gains in recall of truth about X were −0.02540 Qwen and +0.31268 Gemma. No cross-model sign claim. See FEEDBACK.md and BALANCE.md.
+
 **OPEN — next tests.** Check whether the earlier visible word caused later choices, which Qwen memory field carried the error, whether assigned speaker matters at fixed names, and whether a single recording suffices.
 
 ## Attribution checkpoints in reverse order
 
 Earlier entries record what was known at the time. See the results above for completed reruns.
+
+**OPEN — Qwen brief pilot and parity lock.** From source/ at c2f2b50, OMP_NUM_THREADS=1 python period.py q outputs brief. Early exposure gives 10/12 opposite rankings with raw opposite mass 0.69309 and 7/8 correct order. Late gives 12/12 opposite and no correct order. Sustained gives just 2/12 opposite. Compare g.brief.json and q.brief.json. The new goal has its own recombined assignment bank and gates. No promotion from pilots.
 
 **OPEN — other-color review.** Use the revision with this entry for python feedback.py g outputs other and repeat for q, after adding the average of the per-word maximum violations and checking coverage at the suggestion of a results-blind reviewer.
 

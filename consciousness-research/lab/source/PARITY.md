@@ -1,0 +1,26 @@
+# Single-recording temporal cancellation
+
+Fixed after the two Robin pilot orders in PERIOD.md and before the test below. Earlier work has found cancellation when editing two kinds of binding sites or both queries and keys. Here the intervention edits the **same keys** during two distinct reading periods, using the self-contained rule below. We ask if a pulse can switch both first- and third-person assignments yet continued exposure undoes it. This is a test of source attribution in repeated records, not of generic assistant identity.
+
+## Prompt bank and mechanism
+
+For episode i in worlds.py keep the name and presentation order. Use the two colors from episode (i+3) modulo 16 and the two pets from episode (i+9) modulo 16, aligned with their original roles. Use all 16. These recombine known words into new episodes, not independent templates. Keep the exact chat framing, fixed stems and token checks in worlds.py. Only the original prefix enters the model. No reversed replay. No additional search over frames or trigger parameters. Count all rows even if no repetition is detected.
+
+Freeze cycle, record and apply from period.py at c2f2b50. At the end of prefill find adjacent cycles by the initial embedding equality pattern. Exchange all ordinary attention keys in the selected cycles before their rotary phase, preserving each destination's rotation. No reference labels or question enter that choice. Leave all other prefix memory intact. The rule uses the repeated format and changes routing by construction.
+
+Each of the ten suffixes branches from the same prefix. Exchange its prefix keys during the first two steps (early) or the remaining steps (late), independently, giving 00, 10, 01 and 11. Never overwrite what the model has already written during the new suffix. Do not interpret token two as a universal semantic boundary.
+
+## Primary statistic and bound
+
+For each association probe let C be the true word, F its opposite. A = [P00(C) + P10(F) + P01(F) + P11(C)]/4. Use **full-vocabulary** probabilities. Average over six probes, then episodes.
+
+Suppose activating the early intervention cannot reverse the direction of its effect on the two-label preference when the late intervention is also active. Let q denote the pair-restricted probability of F. If both early effects are nonnegative, (q10−q00)−(q11−q01) ≤ 1. If both are nonpositive the same inequality holds. Each raw label mass is at most its corresponding pair probability. Therefore 4A ≤ 2+(q10−q00)−(q11−q01) ≤ 3. This holds equally if late effects cannot reverse. It allows arbitrary per-probe directions and omission rates. The bound holds for mixtures of such response tables with common weights across conditions. It rules out a simple additive shift of the two answer logits across the two periods. It does not rule out nonlinear damage. Independently, max(0,4A−3) lower-bounds the probability of the full four-answer pattern under any joint sampling of the four marginals for that probe. Compute this before averaging as a diagnostic.
+
+## Prespecified gates per model
+
+1. Clean pair accuracy ≥85% over all six associations. Mean A ≥0.77 with lower endpoint >0.75. The exact four-condition pattern must occur as strict pair rankings on >1/3 of all association probes, separately >1/4 among first-person and >1/4 among named-person questions. Require >1/4 overall with all four answers also unrestricted vocabulary winners. No averaging away opposite changes across probes.
+2. Early-only ordinal accuracy ≥80% on the pair, clean ≥80%, early loss ≤10 percentage points. Early must beat late by ≥25 points with positive lower endpoint. This tests timing on positional questions, not general report preservation.
+3. Each control uses the same timing protocol. In each layer, head, prefix position and episode match the L2 norm of the rephased displacement at that site, replacing it by a Gaussian direction or by a uniform eighth of channels of the displacement renormalized, using collect.py seeds 17, 101 and 1009. Keep the identical realized perturbation within an episode across suffixes and both periods. Compare A against every raw control and also against every control with its output logit displacement rescaled to match forward KL from clean per probe per nonclean condition within 1e−6 nat, using analyze.py. Report the scale range. Require ≥0.10 advantage and positive lower endpoint in each case. This supplementary scaling matches output dose, not trajectories. Only six association probes require controls. Run controls only if gates 1 and 2 pass for that model. A failed screen remains a failed result.
+4. Use the 20,000 paired episode resamples of LOCK.md. Check both families separately, same thresholds, no substitutions. These intervals are conditional on the chosen items, models and seeds. No scientific claim from a pilot, failed gate or incomplete run. Reproduce from an independent clean archive and seek blind checks before any established claim. No comparison of indicators across unrelated studies.
+
+The effect, if present, is a property of fixed probes. The score measures agreement with a timing pattern, not whether hidden states implement a particular lookup algorithm or have experiences.
