@@ -93,3 +93,5 @@ No GPU launched as of this entry.
 - confirmgem1 verified terminated. confirmqwen1 returned exit 0 and all results fetched. Shutting-down confirmed within 1,380 seconds, ≤$0.88 through that interval. Hold $1.50 for it, $20.40 total through both original held runs. cleangem1 launched at 0280ffe as planned on a fresh Spot g6e.2xlarge in 1a. cleanqwen1 queued. Cumulative ceiling $32.40 including both replays.
 
 - Both original confirmation instances terminated. Request-to-terminal upper estimate so far $14.49 at $2.27/h. Reserve $20.40. cleanqwen1 on fresh on-demand 1a and cleangem1 on Spot 1a are active from 0280ffe, same shutdown safeguards, cumulative ceiling $32.40.
+
+- Following the clean workers, swapgem1 Spot and swapqwen1 on-demand, one fresh tagged g6e.2xlarge in each quota, at the revision adding PANEL.md. Up to $6 each. Ceiling $44.40 including still-active replay allowances. No increase to the 85-minute job timeout, 100-minute automatic shutdown or independent monitor limit. Expectations and commands in PANEL.md, same original lessons and reversal of the calibration and audit panels plus a directory interpretation challenge. This is a sensitivity test.
