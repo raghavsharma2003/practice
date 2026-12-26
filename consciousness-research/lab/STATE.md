@@ -8,6 +8,8 @@
 
 ## Attribution checks
 
+**OPEN — triangle prediction.** At 76f07e0 run python loop.py g then q, outputs/*.loop. Gemma often continued the rotation instead of reversing it. Qwen inverse reports were mixed. Ordinal probes unreliable. Since causal attention writes earlier names before later colors, switch to three properties in one record and ask only left-to-right questions. If each relation reverses independently then the direct and composed assignments disagree. No consistent binary matching can reverse an odd number of the three relations. Pilot python tri.py g and q at its introducing revision.
+
 **OPEN — directional test.** From source/ at b20f523 run python pilot.py q native, outputs/q.nativebind. Qwen forced color gap reversed in every group on average despite an intact recurrent state. Unrestricted baseline winners were all Markdown. Next run python loop.py g and repeat for q on the introducing code. With three players, a rotation in the forward query has to undo itself in the inverse query for any coherent assignment. If memory reads V at the row addressed by K separately on each query, both can rotate in the SAME direction. Two players cannot distinguish these mechanisms. Check order recall within the same cache. No discovery claim.
 
 **OPEN — output format.** In the initial pilot Qwen gives Markdown before any of the color names. Keep the native run, including that failure. Use a prospective formatting constraint on all rows for both families in the next discovery bank. Run python isolate.py g and repeat for q in source/ at the commit introducing this entry. Compare both rank among possible answers and unrestricted choice.
