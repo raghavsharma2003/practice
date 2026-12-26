@@ -40,3 +40,5 @@ No GPU launched as of this entry.
 - ordinary1 exit 0, outputs downloaded. DescribeInstances showed shutting-down within 468 seconds, $0.30 through observation, allow $0.70 including shutdown. Cumulative reserve $3.30 with prior jobs, alarm and other overhead.
 
 - binding1 planned with the revision introducing after/bind.py. See db00309, plus stronger pre-inference checks above in BINDING.md. One g6e.2xlarge Spot, same $6 cap including overhead, cumulative reserve $9.30.
+
+- ordinary1 observed terminated by 841 seconds, $0.54 upper estimate. binding1 started at approximately 08:13 UTC with commit 107b413 on a tagged g6e.2xlarge Spot in 1d after capacity errors in 1a and 1b. Previous worker was shutting down. No change to the $9.30 reserve.
