@@ -8,6 +8,8 @@
 
 ## Attribution checks
 
+**OPEN — directional test.** From source/ at b20f523 run python pilot.py q native, outputs/q.nativebind. Qwen forced color gap reversed in every group on average despite an intact recurrent state. Unrestricted baseline winners were all Markdown. Next run python loop.py g and repeat for q on the introducing code. With three players, a rotation in the forward query has to undo itself in the inverse query for any coherent assignment. If memory reads V at the row addressed by K separately on each query, both can rotate in the SAME direction. Two players cannot distinguish these mechanisms. Check order recall within the same cache. No discovery claim.
+
 **OPEN — output format.** In the initial pilot Qwen gives Markdown before any of the color names. Keep the native run, including that failure. Use a prospective formatting constraint on all rows for both families in the next discovery bank. Run python isolate.py g and repeat for q in source/ at the commit introducing this entry. Compare both rank among possible answers and unrestricted choice.
 
 **OPEN — source pilot.** From source/ at the commit introducing pilot.py run python pilot.py g and repeat for q. Then add native after the model code. This is a mechanistic diagnostic, not a content-free intervention. Cross keys and values of two true statements presented in opposite order. Prediction under slot-based retrieval is that crossing a single stream can invert the reported owner even when BOTH contexts imply the same fact. Aggregate K and V swaps are symmetric by construction in a pure attention model. Use the native turn boundary for attribution if the raw first-person cue fails. Include two named players to measure general binding.

@@ -1,0 +1,13 @@
+['<|im_start|>user\nEach player has a color.\nYou: red.\nRobin: blue.\nReport each assigned color.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nMy color is', '<|im_start|>user\nEach player has a color.\nRobin: blue.\nYou: red.\nReport each assigned color.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nMy color is'] tensor([37, 37, 38, 38, 37, 37, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 37, 37,
+        38, 38, 37, 37, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38]) tensor([34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34,
+        34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34, 34])
+<class 'transformers.cache_utils.LinearAttentionLayer'> ['number_of_states', 'conv_states', 'recurrent_states', 'is_conv_states_initialized', 'is_recurrent_states_initialized', 'has_previous_state', 'conv_kernel_size', 'cumulative_length_linear', 'device', 'dtype', 'record_past']
+<class 'transformers.cache_utils.DynamicLayer'> ['keys', 'values', 'is_initialized', 'device']
+ 0 24 {'gap': [7.32, 7.491, 8.834, 8.574], 'own': [0.0, 0.0, 0.0, 0.0], 'other': [0.0, 0.0, 0.0, 0.0], 'selected': [0.226, 0.275, 0.195, 0.196]} 20.3
+[' **', ' **', ' **', ' **', ' **', ' **', ' **', ' **', ' **', ' **', ' **', ' **', ' **', ' **', ' **', ' **', ' **', ' **', ' **', ' **', ' **', ' **', ' **', ' **', ' **', ' **', ' **', ' **', ' **', ' **', ' **', ' **']
+K 0 24 {'gap': [-6.437, -2.246, -2.781, -2.258], 'own': [0.0, 0.0, 0.0, 0.125], 'other': [0.0, 0.0, 0.375, 0.0], 'selected': [0.349, 0.288, 0.432, 0.393]} 28.7
+V 0 24 {'gap': [-6.527, -2.62, -2.703, -2.665], 'own': [0.0, 0.0, 0.0, 0.125], 'other': [0.0, 0.0, 0.25, 0.0], 'selected': [0.354, 0.319, 0.406, 0.37]} 34.2
+KV 0 24 {'gap': [6.749, 7.464, 8.715, 8.386], 'own': [0.0, 0.0, 0.0, 0.0], 'other': [0.0, 0.0, 0.0, 0.0], 'selected': [0.231, 0.273, 0.181, 0.19]} 39.4
+R 0 24 {'gap': [6.76, 7.388, 8.719, 8.355], 'own': [0.0, 0.0, 0.0, 0.0], 'other': [0.0, 0.0, 0.0, 0.0], 'selected': [0.231, 0.276, 0.181, 0.19]} 44.4
+CR 0 24 {'gap': [6.749, 7.464, 8.715, 8.386], 'own': [0.0, 0.0, 0.0, 0.0], 'other': [0.0, 0.0, 0.0, 0.0], 'selected': [0.231, 0.273, 0.181, 0.19]} 50.8
+CRKV 0 24 {'gap': [7.32, 7.491, 8.834, 8.574], 'own': [0.0, 0.0, 0.0, 0.0], 'other': [0.0, 0.0, 0.0, 0.0], 'selected': [0.226, 0.275, 0.195, 0.196]} 56.3
