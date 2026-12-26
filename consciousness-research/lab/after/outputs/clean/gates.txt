@@ -1,0 +1,3 @@
+H gates {'calibration': True, 'own': True, 'retained': True, 'ability': True, 'switches': True, 'full': True, 'project:0.95:equal/noise': True, 'project:0.95:equal/units': True}
+R gates {'calibration': True, 'own': True, 'retained': True, 'ability': True, 'switches': True, 'full': True, 'project:0.95:equal/noise': True, 'project:0.95:equal/units': True}
+Meets joint primary gates True

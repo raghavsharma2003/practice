@@ -1,0 +1,3 @@
+The two confirmation output files were obtained from fresh instances at 0280ffe, using independent model downloads and no access to previous output files in the code archive. See ../../COMPUTE.md. Exact replay, not new sampling evidence.
+
+Run python confirm_stats.py outputs/clean LOCK.json and python compare_confirm.py outputs/confirm outputs/clean from after/ at 067e2b2. The comparison hashes the uncompressed JSON streams including every float, primary and secondary output, stimulus, gradient gap, dose search and control condition. Identical compressed files are preserved at both paths. Git stores identical blobs once.

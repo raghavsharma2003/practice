@@ -95,3 +95,5 @@ No GPU launched as of this entry.
 - Both original confirmation instances terminated. Request-to-terminal upper estimate so far $14.49 at $2.27/h. Reserve $20.40. cleanqwen1 on fresh on-demand 1a and cleangem1 on Spot 1a are active from 0280ffe, same shutdown safeguards, cumulative ceiling $32.40.
 
 - Following the clean workers, swapgem1 Spot and swapqwen1 on-demand, one fresh tagged g6e.2xlarge in each quota, at the revision adding PANEL.md. Up to $6 each. Ceiling $44.40 including still-active replay allowances. No increase to the 85-minute job timeout, 100-minute automatic shutdown or independent monitor limit. Expectations and commands in PANEL.md, same original lessons and reversal of the calibration and audit panels plus a directory interpretation challenge. This is a sensitivity test.
+
+- Both fresh replay jobs at 0280ffe returned exit 0. Observed shutting-down at 1,267 s (Gemma) and 1,382 s (Qwen) or earlier. All files retrieved. Hold $1.50 each, $23.40 cumulative. EC2 confirmed cleangem1 terminated. swapgem1 launched after that Spot request closed, at 3607f13. swapqwen1 queued pending on-demand quota. Current ceiling $35.40 including both stress runs.
