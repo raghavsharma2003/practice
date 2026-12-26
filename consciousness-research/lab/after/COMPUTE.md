@@ -54,3 +54,5 @@ No GPU launched as of this entry.
 - owner1 launched about 08:33 UTC in 1a on a tagged one-time Spot g6e.2xlarge. Commit b7d59e6. Status polls by both independent monitors limit duration. Exit guards on the workers do not require this workspace to stay connected. Reserve unchanged.
 
 - sign1 exit 0, both raw and decision files retrieved. Verified shutting-down at 849 seconds, upper estimate $0.54 through that point, reserve $1.20 through delayed termination. No new reservations on that quota until released. Current reserve $11.60 with owner1. Next on-demand attempt scope1 at 801a038, same $6 ceiling and termination safeguards, $17.60 cumulative. The scope plan and expectations predate primary data in 5508267.
+
+- sign1 observed terminated within 1,207 seconds ($0.77 or less even counting its full shutdown). scope1 launched about 08:44 UTC after that quota released. Commit 801a038, on-demand g6e.2xlarge in 1a. The ownership worker remains on the separate Spot quota. Cumulative reserve $17.60.
