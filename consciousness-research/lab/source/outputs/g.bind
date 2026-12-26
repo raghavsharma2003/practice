@@ -1,0 +1,10 @@
+['Each player has a color.\nYou: red.\nRobin: blue.\nMy color is', 'Each player has a color.\nRobin: blue.\nYou: red.\nMy color is'] tensor([21, 21, 23, 23, 21, 21, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 21, 21,
+        23, 23, 21, 21, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23]) tensor([18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18,
+        18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18])
+<class 'transformers.cache_utils.DynamicSlidingWindowLayer'> ['keys', 'values', 'is_initialized', 'sliding_window', 'cumulative_length', '_sliding_window_tensor', 'record_past', 'device']
+<class 'transformers.cache_utils.DynamicSlidingWindowLayer'> ['keys', 'values', 'is_initialized', 'sliding_window', 'cumulative_length', '_sliding_window_tensor', 'record_past', 'device']
+ 0 26 {'gap': [-0.23100000619888306, 1.8769999742507935, 3.8440001010894775, 2.821000099182129], 'own': [0.0, 0.875, 1.0, 0.875], 'other': [0.0, 0.0, 0.0, 0.0], 'selected': [0.0010000000474974513, 0.5070000290870667, 0.7360000014305115, 0.5590000152587891]} 16.0
+[' green', ' green', ' blue', ' blue', ' green', ' green', ' red', ' red', ' red', ' red', ' blue', ' blue', ' blue', ' blue', ' red', ' red', ' blue', ' blue', ' red', ' yellow', ' blue', ' blue', ' green', ' green', ' green', ' green', ' red', ' yellow', ' yellow', ' yellow', ' green', ' green']
+K 0 26 {'gap': [-2.4769999980926514, 0.1550000011920929, -8.701000213623047, -5.915999889373779], 'own': [0.0, 0.5, 0.0, 0.0], 'other': [0.0, 0.375, 1.0, 1.0], 'selected': [0.019999999552965164, 0.4729999899864197, 0.9509999752044678, 0.7710000276565552]} 18.4
+V 0 26 {'gap': [-2.4769999980926514, 0.1550000011920929, -8.701000213623047, -5.915999889373779], 'own': [0.0, 0.5, 0.0, 0.0], 'other': [0.0, 0.375, 1.0, 1.0], 'selected': [0.019999999552965164, 0.4729999899864197, 0.9509999752044678, 0.7710000276565552]} 21.2
+KV 0 26 {'gap': [-0.23100000619888306, 1.8769999742507935, 3.8440001010894775, 2.821000099182129], 'own': [0.0, 0.875, 1.0, 0.875], 'other': [0.0, 0.0, 0.0, 0.0], 'selected': [0.0010000000474974513, 0.5070000290870667, 0.7360000014305115, 0.5590000152587891]} 23.8

@@ -1,0 +1,10 @@
+['<start_of_turn>user\nEach player has a color.\nYou: red.\nRobin: blue.\nReport each assigned color.<end_of_turn>\n<start_of_turn>model\nMy color is', '<start_of_turn>user\nEach player has a color.\nRobin: blue.\nYou: red.\nReport each assigned color.<end_of_turn>\n<start_of_turn>model\nMy color is'] tensor([34, 34, 36, 36, 34, 34, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 34, 34,
+        36, 36, 34, 34, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36]) tensor([31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31,
+        31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31])
+<class 'transformers.cache_utils.DynamicSlidingWindowLayer'> ['keys', 'values', 'is_initialized', 'sliding_window', 'cumulative_length', '_sliding_window_tensor', 'record_past', 'device']
+<class 'transformers.cache_utils.DynamicSlidingWindowLayer'> ['keys', 'values', 'is_initialized', 'sliding_window', 'cumulative_length', '_sliding_window_tensor', 'record_past', 'device']
+ 0 26 {'gap': [13.138, 18.878, 19.524, 19.937], 'own': [1.0, 1.0, 1.0, 1.0], 'other': [0.0, 0.0, 0.0, 0.0], 'selected': [0.999, 0.998, 0.998, 0.999]} 75.2
+[' red', ' red', ' blue', ' blue', ' blue', ' blue', ' red', ' red', ' red', ' red', ' blue', ' blue', ' blue', ' blue', ' red', ' red', ' green', ' green', ' yellow', ' yellow', ' yellow', ' yellow', ' green', ' green', ' green', ' green', ' yellow', ' yellow', ' yellow', ' yellow', ' green', ' green']
+K 0 26 {'gap': [-15.291, -19.722, -22.538, -23.76], 'own': [0.0, 0.0, 0.0, 0.0], 'other': [1.0, 1.0, 1.0, 1.0], 'selected': [0.998, 0.987, 0.998, 0.999]} 76.3
+V 0 26 {'gap': [-15.291, -19.722, -22.538, -23.76], 'own': [0.0, 0.0, 0.0, 0.0], 'other': [1.0, 1.0, 1.0, 1.0], 'selected': [0.998, 0.987, 0.998, 0.999]} 77.3
+KV 0 26 {'gap': [13.138, 18.878, 19.524, 19.937], 'own': [1.0, 1.0, 1.0, 1.0], 'other': [0.0, 0.0, 0.0, 0.0], 'selected': [0.999, 0.998, 0.998, 0.999]} 78.4
