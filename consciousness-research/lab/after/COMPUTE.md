@@ -38,3 +38,5 @@ No GPU launched as of this entry.
 - reverse2 observed terminated by 873 seconds. Ceiling through that observation $0.56. ordinary1 launched at approximately 08:02 UTC, tagged on-demand g6e.2xlarge in us-east-1a. Commit b87eaff. Same $8.60 maximum cumulative reserve.
 
 - ordinary1 exit 0, outputs downloaded. DescribeInstances showed shutting-down within 468 seconds, $0.30 through observation, allow $0.70 including shutdown. Cumulative reserve $3.30 with prior jobs, alarm and other overhead.
+
+- binding1 planned with the revision introducing after/bind.py. See db00309, plus stronger pre-inference checks above in BINDING.md. One g6e.2xlarge Spot, same $6 cap including overhead, cumulative reserve $9.30.

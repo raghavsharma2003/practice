@@ -33,7 +33,7 @@ def params(net):
     return result
 
 @contextmanager
-def pulse(net,m,gain,kind='gain',seed=17):
+def pulse(net,m,gain,kind='gain',seed=17,unit_stats=None):
     """Post-normalization for Gemma. Last projection for Qwen. No hook touches future calls."""
     handles=[]
     try:
@@ -56,6 +56,9 @@ def pulse(net,m,gain,kind='gain',seed=17):
                     else:raise ValueError(kind)
                     # Controls match the norm at each local write (own trajectory).
                     ratio=y.detach().norm(dim=-1,keepdim=True)/z.detach().norm(dim=-1,keepdim=True).clamp_min(1e-12)
+                    if unit_stats is not None and kind=='units':
+                        unit_stats[0]+=int(((1.+(gain-1.)*ratio)<0).sum())
+                        unit_stats[1]+=ratio.numel()
                     return y+(gain-1.)*z*ratio
                 handles.append(site.register_forward_hook(perturb))
         yield
