@@ -49,3 +49,5 @@ python carrier.py q /tmp/assignment-output split
 For the secondary truth check run `python truth.py outputs g q` from a revision including truth.py. In each vector, the first entry is the count or change in count across 32 paths, followed by the mean or mean change and paired episode percentile interval. Correctness about X is determined by the original records, regardless of whether the earlier color assignment to a particular person was correct.
 
 Use `python roles.py g verify` and repeat for q to check the tokenization without running inference. Then use `python roles.py g /tmp/assignment-output` and repeat for q to run the speaker exchange in ROLES.md. This needs only the pinned checkpoints. Each episode records the two original prefixes, the full received prompt under each assignment, the probe text and both answer options ordered true first.
+
+After feedback.py, run `python balance.py /tmp/assignment-output g q` and `python truth.py /tmp/assignment-output g q`. In balance.py, the two supplied pet words are crossed with the two prefix conditions, keeping X fixed. BALANCE.md specifies both the randomized comparison and its worst-case version.
