@@ -94,3 +94,15 @@ From acute/ at 5c45f68 use STUDY_MODEL=R bash remote.sh, compress held and ances
 The assigned share for the change in response is .02132 (.01845 to .02432) in R.attribution.csv. The plain ability thresholds pass both ways. The transmission joint score is 1.00 in all three panels by recipient and by source, including clean. These checks cannot overturn the control failures.
 
 Changing the input format changes this picture. Native chat self gain .02425, named −.00329. The chat copy task starts at zero in R.ability.csv. Indirect directory self gain −.01219, named −.01417. These are secondary measurements with no new selection. Hold the same conditions for the separate story and independent replay trials.
+
+## Locked rank trial, Gemma
+
+In acute/ at 5c45f68 run STUDY_MODEL=H bash remote.sh. Use the same storage and analysis commands as Qwen with H. Self rank gain +.01509 (.00986 to .02074), named −.00434 and interaction +.01944 (.01218 to .02715), with a switch in .25781 of self winners. Squared Hellinger distance improved by .04804 for self. Raw self gain .02214 and interaction .02774. The response contribution was .01525 (.01179 to .01881). The plain ability checks passed and the transmission joint score was 1.00 in all three panels with either grouping. One primary comparison failed.
+
+| seed | interaction lead over units (interval) | interaction lead over noise (interval) |
+|---|---|---|
+| 31415 | .00927 (.00326, .01567) | .01596 (.00949, .02237) |
+| 92653 | −.00169 (−.00725, .00376) | .01613 (.00877, .02373) |
+| 58979 | .00628 (.00106, .01200) | .01580 (.00911, .02262) |
+
+The same integer 92653 appears in both sparse misses. These models do not share a mapping of unit indices to features and no cross-architecture comparison of particular seeds was planned. Native chat self gain −.00056 (−.00253 to .00150) despite +.05614 Hellinger improvement. Native named −.01593. Directory self +.00947, named +.00660. The directory interaction is small on both architectures. No controls on these two secondary formats. All are first-token measurements, distinct from the unscaled free-answer tests.
