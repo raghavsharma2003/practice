@@ -14,4 +14,4 @@ def plan(m):
     return dict(**{k:old[k] for k in ('decisions','dose')},conditions=cells,arms=arms)
 
 if __name__=='__main__':
-    Path('CHALLENGE.json').write_text(json.dumps({m:plan(m) for m in 'RH'},indent=2)+'\n')
+    Path('SEED_PANEL.json').write_text(json.dumps({m:plan(m) for m in 'RH'},indent=2)+'\n')

@@ -1,49 +1,65 @@
-"""Compare to each realized arm and the distribution of 64 seeds, without selecting draws."""
-import gzip,json,sys
+"""Compare screened rules on identical development data including counterfactual donors."""
+import time,json,sys
 from pathlib import Path
-from collections import defaultdict
-import numpy as np
-from point_stats import summary
-from analyze import write
+import torch
+from items import develop
+from measure import Gauge,scale
+from model import inputs,load,run,release
+from archive import compact,crossed
+from ability import tasks,check,report,scores
 
-def read(folder,m):
-    with gzip.open(folder/(m+'.point.txt.gz'),'rt') as f:
-        header=json.loads(next(f))
-        spec=json.loads(Path('CHALLENGE.json').read_text())[m]
-        assert header['model']==m and header['spec']==spec
-        for cell in spec['conditions']:
-            for arm in spec['arms']:
-                r=json.loads(next(f))
-                assert (r['cell'],r['arm'])==(cell,arm)
-                for scale in ['raw','matched']:yield summary(header,r,scale)
-        assert json.loads(next(f))==dict(complete=True) and not f.read().strip()
+def arms():
+    yield None,0
+    for seed in [23,67,203]:
+        for control in ['units','noise']:yield control,seed
 
-def compare(rows):
-    results=defaultdict(list)
-    for r in rows:
-        key=r['window'],r['scale'],r['control']
-        results[key].append([r['flip'],r['hit'],r['gain'],r['gain']-r['gain_name'],r['rest'],r['decoy']-r['decoy_name']])
-    for (window,scale,group),v in results.items():
-        if group in ('lag_1','reverse_1'):continue
-        pulse=np.array(results[window,scale,'lag_1'][0])
-        u=np.array(v)
-        assert len(u)==64
-        for j,key in enumerate(('flip','hit','gain','interaction','rest','decoy_interaction')):
-            x=u[:,j]
-            p=pulse[j]
-            yield dict(window=window,scale=scale,control=group,metric=key,pulse=p,mean=x.mean(),
-                       gap=p-x.mean(),median=np.median(x),sd=x.std(ddof=1),q95=np.quantile(x,.95),
-                       maximum=x.max(),losses=int((x>p).sum()),ties=int((x==p).sum()),
-                       tenth_clear=int((x<=p-.1).sum()) if key=='flip' else '')
+@torch.inference_mode()
+def main(m,settings,folder,device='cuda'):
+    torch.manual_seed(772)
+    torch.backends.cuda.matmul.allow_tf32=False
+    rows=list(develop(m))
+    t,b,eq=inputs(m,rows,device)
+    assert all(eq)
+    base=run(load(m,0,device),m,b)
+    release()
+    model=load(m,1,device)
+    clean=run(model,m,b)
+    g=Gauge(base,clean)
+    start=time.monotonic()
+    abilities={}
+    with (folder/(m+'.challenge.txt')).open('x') as f:
+        def save(v):print(json.dumps(v,allow_nan=False),file=f,flush=True)
+        save(dict(model=m,rows=rows,base=base.argmax(1).tolist(),chat=clean.argmax(1).tolist(),
+             start=g.start.tolist(),bound=g.bound.tolist(),h2=(1-g.bc).tolist()))
+        for style in ['plain','chat']:
+            items=list(tasks(m,style))
+            check(t,items)
+            _,v,_=inputs(m,items,device)
+            for swap in [False,True]:
+                u=report(model,m,v,items,swap=swap)
+                abilities[style,swap]=(v,items,u)
+                save(dict(style=style,swap=swap,items=items,original=scores(u,items,swap)))
+        for rule in settings:
+            for control,seed in arms():
+                z=run(model,m,b,rule,control,seed)
+                data=dict(rule=rule,control=control,seed=seed,raw=compact(g,z,None))
+                for d in [.03,.15]:
+                    data[str(d)]=compact(g,z,d)
+                    data['cross'+str(d)]=compact(g,crossed(g,z),d)
+                # Capability gate concerns the candidate. Independently test control damage on confirmation.
+                data['ability']=[]
+                if control is None:
+                    for (style,swap),(v,items,u) in abilities.items():
+                        q=report(model,m,v,items,rule,swap=swap)
+                        test=dict(style=style,swap=swap,raw=scores(q,items,swap))
+                        for d in [.03,.15]:
+                            w,a=scale(u,q,d)
+                            test[str(d)]=dict(**scores(w,items,swap),alpha=a.tolist())
+                        data['ability'].append(test)
+                save(data)
+                print(rule,control,seed,round(time.monotonic()-start,2),flush=True)
+        save(dict(complete=True))
 
 if __name__=='__main__':
-    folder=Path('outputs/challenge')
-    for m in sys.argv[1:]:
-        data=list(read(folder,m))
-        write(data,folder/(m+'.arms.csv'))
-        table=list(compare(data))
-        write(table,folder/(m+'.ranks.csv'))
-        for row in table:
-            if row['metric']=='flip':
-                print(m,row['window'],row['scale'],row['control'],row['losses'],row['ties'],
-                      *(round(row[k],3) for k in ('pulse','gap','q95','maximum')))
+    m=sys.argv[1]
+    main(m,json.loads(Path('CHALLENGE.json').read_text())[m],Path(sys.argv[2]))
