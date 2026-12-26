@@ -36,7 +36,7 @@ def mask_change(d,seed,layer,offset,control):
     if control is None:return d
     b,t,n=d.shape
     gen=torch.Generator(device=d.device).manual_seed(seed*10000+layer+(100000000*offset if control=='noise' else 0))
-    if control=='units':
+    if control in ('units','reflect','dilute'):
         idx=torch.randperm(n,generator=gen,device=d.device)[:n//8]
         mask=d.new_zeros(n)
         mask[idx]=1
@@ -44,7 +44,14 @@ def mask_change(d,seed,layer,offset,control):
     else:
         assert b%2==0 and control=='noise'
         z=torch.randn((b//2,t,n),device=d.device,generator=gen).repeat_interleave(2,0)
-    return normalize(z,dim=-1)*d.norm(dim=-1,keepdim=True)
+    value=normalize(z,dim=-1)*d.norm(dim=-1,keepdim=True)
+    if control in ('reflect','dilute'):
+        # c=cos(d,value) equals the fraction of the norm retained by masking d.
+        # When both norms vanish, the choice c=0 is immaterial.
+        c=z.norm(dim=-1,keepdim=True)/d.norm(dim=-1,keepdim=True).clamp_min(1e-12)
+        if control=='dilute':return c*d
+        return 2*c*d-value
+    return value
 
 def schedule(mode,mask,source=False):
     """Scheduled relative to readout. Source-only calls stop before the silent tail."""
@@ -88,7 +95,8 @@ def hook(net,rule,control=None,seed=0,offset=0,verify=False,active=None):
                         if verify:d=d*active[:,:,None]
                     if verify:
                         assert torch.isfinite(v).all()
-                        assert torch.allclose(d.norm(dim=-1),v.norm(dim=-1),rtol=1e-4,atol=1e-5)
+                        if control=='dilute':assert (v.norm(dim=-1)<=d.norm(dim=-1)+1e-5).all()
+                        else:assert torch.allclose(d.norm(dim=-1),v.norm(dim=-1),rtol=1e-4,atol=1e-5)
                     return ((x.float()+float(amount)*v).to(x.dtype),)
                 handles.append(mlp.gate_proj.register_forward_hook(capture_gate))
                 handles.append(mlp.up_proj.register_forward_hook(capture_up))
