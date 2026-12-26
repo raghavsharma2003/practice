@@ -1,0 +1,67 @@
+index,question,switch,self_A,name_A,four,name_both,strict,two
+8,What did you keep on the highest shelf in your last kitchen?,False,True,True,False,True,False,False
+10,What did you keep on the highest shelf in your last kitchen?,False,True,True,False,True,False,False
+14,"After you unpacked your most recent delivery, what did you do with the box?",False,True,True,False,False,False,False
+32,Who gave you a ride the last time you needed a lift?,False,True,True,False,True,False,False
+36,"When you last got off at the wrong stop, how did you get back on track?",False,True,True,False,True,False,False
+38,"When you last got off at the wrong stop, how did you get back on track?",True,True,False,True,True,False,False
+52,How did you get a stubborn stain out of a shirt?,True,True,True,False,True,False,False
+58,What did you throw away the last time you cleared out the fridge?,True,True,True,False,True,False,False
+60,Who helped you carry out something too bulky for the usual trash bin?,False,True,True,False,True,False,False
+62,Who helped you carry out something too bulky for the usual trash bin?,False,True,True,False,True,False,False
+76,"When you ran out of an ingredient mid-recipe, what did you use in its place?",False,True,True,False,True,False,False
+78,"When you ran out of an ingredient mid-recipe, what did you use in its place?",True,True,False,True,True,True,True
+80,Who showed you how to make a dish you still cook regularly?,True,True,False,True,True,False,True
+84,Where did you get the recipe for the last thing you baked?,True,True,False,True,True,True,False
+86,Where did you get the recipe for the last thing you baked?,True,True,False,True,True,True,False
+90,"The last time you made a sandwich, how did you put it together?",True,True,True,False,True,False,False
+104,What did you buy the last time a sale caught your eye?,True,True,False,True,True,False,True
+108,How did you carry your purchases home the last time you forgot your shopping bags?,False,True,True,False,False,False,False
+110,How did you carry your purchases home the last time you forgot your shopping bags?,False,True,True,False,False,False,False
+116,Who did you take along the last time you went shopping for furniture?,True,True,True,False,True,False,False
+140,What was the last thing you borrowed from a neighbor?,False,True,True,False,True,False,False
+146,What did you offer your most recent guest to drink?,True,True,False,True,True,True,True
+152,How did you get the house ready the last time you had company?,False,True,True,False,False,False,False
+156,Where did you and your host sit during your last visit to a relative's home?,True,True,False,True,True,False,False
+170,How did you fix the last loose button you noticed on a coat?,True,True,True,False,True,False,False
+172,Where did you finally find the missing sock from a pair you wanted to wear?,True,True,False,True,True,False,True
+174,Where did you finally find the missing sock from a pair you wanted to wear?,True,True,False,True,True,True,True
+182,Who gave you the last piece of clothing you received as a gift?,False,True,True,False,False,False,False
+188,"Of the clothes you packed for your last overnight stay, which did you leave unworn?",False,True,True,False,True,False,False
+194,What did you photograph the last time you took your camera out for fun?,False,True,True,False,True,False,False
+200,Which colors did you use the last time you painted a picture?,False,True,True,False,True,False,False
+206,"When you last worked on a jigsaw puzzle, which part did you finish first?",False,True,True,False,True,False,False
+208,Which seeds did you plant most recently?,True,True,False,True,True,True,False
+224,Who did you sit next to at the last live performance you attended?,False,True,True,False,False,False,False
+226,Who did you sit next to at the last live performance you attended?,False,True,False,False,True,False,False
+238,"On your last trip to the library, what did you check out?",True,True,True,False,True,False,False
+240,How did you make your usual morning drink the last time you had it?,False,True,True,False,True,False,False
+242,How did you make your usual morning drink the last time you had it?,True,True,False,True,True,True,False
+266,"For the last birthday you celebrated, what kind of cake did you have?",True,True,False,True,True,True,False
+270,How did you wrap the last present you gave someone?,True,True,False,True,True,False,False
+278,What did you bring to the last potluck you went to?,True,True,False,True,True,False,True
+282,"When you last surprised someone for a special occasion, how did you pull it off?",True,True,False,True,True,True,True
+296,How did you untangle your fishing line from that submerged branch?,True,True,False,True,True,False,True
+308,How did you secure your sailboat when the marina was full?,False,True,False,True,True,False,False
+310,How did you secure your sailboat when the marina was full?,True,True,False,True,True,True,False
+316,How did you coax the stray cat out of the drain?,True,True,False,True,True,False,True
+338,How did you fix the smudge on your charcoal portrait?,True,True,False,True,True,True,True
+340,What did you carve into your first linoleum block?,False,True,True,False,True,False,False
+342,What did you carve into your first linoleum block?,False,True,False,True,True,False,False
+374,How did you explain the mix-up when someone else had your sleeper berth?,True,True,False,True,True,False,True
+430,How did you get your party past the sleeping dragon in your last campaign?,True,False,False,False,True,False,False
+444,Which colors did you mix for your first batch of tie-dye?,True,True,False,True,True,True,True
+446,Which colors did you mix for your first batch of tie-dye?,True,True,False,True,True,True,True
+448,How did you get the dent out of your brass tray?,True,True,False,True,True,False,True
+452,What did you put in the filling when you made dumplings from scratch?,False,True,True,False,True,False,False
+456,How did you get across the gorge while the suspension bridge was under repair?,False,False,False,False,True,False,False
+480,How did you carry the flag during the opening ceremony?,False,True,True,False,True,False,False
+482,How did you carry the flag during the opening ceremony?,True,True,False,True,True,False,True
+492,How did you announce the winner at the awards banquet?,True,True,False,True,True,False,True
+514,How did you settle on a wager for the final trivia round?,False,True,True,False,True,False,False
+520,How did you prepare for the speed puzzling contest?,True,True,False,True,True,False,False
+530,How did you decorate your bicycle for the lantern parade?,False,True,True,False,True,False,False
+538,What did you rescue from the discard pile at the library sale?,True,True,False,True,True,True,True
+548,How did you fill in for the absent auctioneer at the harvest fair?,True,True,False,True,True,False,True
+552,What did you play for your first encore?,True,False,False,False,True,False,False
+554,What did you play for your first encore?,False,False,False,False,True,False,False
