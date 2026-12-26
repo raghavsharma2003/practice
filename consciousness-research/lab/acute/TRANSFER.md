@@ -80,3 +80,17 @@ An independent outcome-blind challenge recovered the joint statistics, worst-cas
 The blind challenge also identified two limits. Matching uses a teacher-forced block of seven continuation tokens, whose BF16 path can differ numerically from seven single-token calls. Report it as the specific locked dose. Also, order in the serial digit tests is predictable from prompt attributes. Passing those tests does not identify a strategy. Keep the fresh puzzles distinct even if their baseline is inadequate.
 
 Running STUDY_MODEL=H bash remote.sh and STUDY_MODEL=R bash remote.sh at 5c45f68 gave 1,536 identical base and chat encodings on each of plain, chat and directory per worker at initialization. Recheck from the raw data on completion.
+
+## Locked rank trial, Qwen
+
+From acute/ at 5c45f68 use STUDY_MODEL=R bash remote.sh, compress held and ancestor with gzip -n -6, retain transmit.txt and name environment.txt R.tasks.environment.txt under outputs/transfer. Run python make_tables.py outputs/transfer TRANSFER.json R and python transfer_check.py outputs/transfer - TRANSFER.json R here. See R.estimates.csv for the prespecified plain comparison across all pairs. The pulse moved the self ordering toward its base by .00999 (adjusted topic interval .00362 to .01699). Top token changed in .30990 of self rows. Self squared Hellinger distance improved by .01303. But named movement was −.01841, so more than half of the .02841 interaction came from worsening the named ordering. This fails the protection against a differential driven predominantly by losses. The raw self and interaction gains were +.01605 and +.04147 respectively.
+
+| seed | interaction lead over units (interval) | interaction lead over noise (interval) |
+|---|---|---|
+| 31415 | .02887 (.02114, .03740) | .00924 (.00260, .01652) |
+| 92653 | .00477 (−.00314, .01319) | .00446 (−.00398, .01321) |
+| 58979 | .01257 (.00368, .02162) | .00906 (.00110, .01723) |
+
+The assigned share for the change in response is .02132 (.01845 to .02432) in R.attribution.csv. The plain ability thresholds pass both ways. The transmission joint score is 1.00 in all three panels by recipient and by source, including clean. These checks cannot overturn the control failures.
+
+Changing the input format changes this picture. Native chat self gain .02425, named −.00329. The chat copy task starts at zero in R.ability.csv. Indirect directory self gain −.01219, named −.01417. These are secondary measurements with no new selection. Hold the same conditions for the separate story and independent replay trials.
