@@ -14,7 +14,11 @@ def proposed(g,u,operation):
     gate=previous(g)*u
     branch=g*previous(u)
     op=operation.removesuffix('_tangent')
-    if op=='apart':z=gate-branch
+    if op.startswith('relative'):
+        fraction=float(op[8:])
+        assert 0<=fraction<=1
+        z=(branch-x)-fraction*(gate-x)
+    elif op=='apart':z=gate-branch
     elif op=='together':z=(gate-x)+(branch-x)
     elif op=='gate':z=gate-x
     elif op=='branch':z=branch-x
