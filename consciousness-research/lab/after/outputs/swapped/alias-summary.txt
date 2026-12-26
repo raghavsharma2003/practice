@@ -1,0 +1,18 @@
+H lookup 1.0 explicit 0.9803 original direct gain 0.4537
+named_tracking project:0.95:equal 0.0063 0.0026 0.01
+named_tracking candidate-minus-full 0.0077 0.0037 0.0116
+named_default project:0.95:equal 0.579 0.5332 0.6241
+named_default candidate-minus-full 0.5668 0.5167 0.6145
+named_joint project:0.95:equal 0.0 0.0 0.0
+named_joint candidate-minus-full 0.0 0.0 0.0
+neutral_joint project:0.95:equal 0.0 0.0 0.0
+neutral_joint candidate-minus-full 0.0 0.0 0.0
+R lookup 1.0 explicit 0.7378 original direct gain 0.5764
+named_tracking project:0.95:equal 0.0814 0.0713 0.092
+named_tracking candidate-minus-full 0.0791 0.0691 0.0895
+named_default project:0.95:equal -0.2493 -0.3198 -0.1787
+named_default candidate-minus-full -0.1983 -0.2677 -0.128
+named_joint project:0.95:equal 0.0249 0.0168 0.0341
+named_joint candidate-minus-full 0.0249 0.0168 0.0341
+neutral_joint project:0.95:equal 0.0 0.0 0.0
+neutral_joint candidate-minus-full 0.0 0.0 0.0

@@ -103,3 +103,5 @@ No GPU launched as of this entry.
 - swapgem1 exit 0. Fetched both archives, observed shutting-down by 1,321 seconds (≤$0.84 through observation). Hold $1.50 for it, $24.90 cumulative plus up to $6 for swapqwen1. No new launch yet.
 
 - Plan two final fresh workers after previous machines terminate, pivotgem1 on one-time Spot and pivotqwen1 on-demand. Run the same 3607f13 scripts from the revision adding PIVOT.md with an extra set of diagnostic controls after producing the clean output archive. Same project tagging, g6e.2xlarge, timeout and shutdown protections, $6 per worker. Cumulative maximum $42.90 until reconciliation of swapqwen1 costs. Commands and quantitative expectations in PANEL.md and PIVOT.md.
+
+- swapgem1 confirmed terminated, pivotgem1 launched at 0daa20a on Spot g6e.2xlarge in 1a. swapqwen1 exit 0, results retrieved and shutting-down observed within 1,473 seconds ($0.93 at on-demand ceiling through observation). Hold $1.60 through termination, $26.50 cumulative prior allowance. With pivotgem1 running and pivotqwen1 queued, maximum reserve $38.50.

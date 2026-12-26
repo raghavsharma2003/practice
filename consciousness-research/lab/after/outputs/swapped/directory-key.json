@@ -1,0 +1,7 @@
+{
+  "explicit": "test4",
+  "full": "test2",
+  "project:0.95:equal": "test0",
+  "project:0.95:equal/noise": "test3",
+  "project:0.95:equal/units": "test1"
+}
