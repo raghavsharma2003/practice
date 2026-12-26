@@ -10,6 +10,8 @@
 
 ## Attribution checks
 
+**OPEN — clean comparisons and isolation.** At the revision introducing boundary/compare.py, run python compare.py outputs/q.json /workspace/outputs26/q.json and repeat for g. Both match bytewise from the clean 0fac620 archive. See outputs/*.clean.json. At 99b3963 in source/, python isolate.py q, outputs/q.isolate. Local-only K reduced owner margins but extrapolation did not invert all subgroup means and hurt pair coverage. For source/ the added audit.py reconstructs controls and checks ties, replay.py checks sequential readout without batch padding. bash rerun.sh NEW_SCRATCH NEW_OUTPUT reproduces from clean.
+
 **OPEN — exact counts.** Collect and score on the revision with this entry. Use integer counts at the strict two-thirds boundary per blind review and a separate off-pair diagnostic. All corrections predate the held run. python isolate.py g at 99b3963, outputs/g.isolate, showed a negative mean correct-minus-wrong gap for every group with K extrapolation at 1.5, a lead for a one-recording perturbation.
 
 **OPEN — pre-run correction.** In source/ use the revision introducing REVIEW.md for both collection and analysis. Blind review caught a donor ordinal label bug, corrected before the queued job started. Require ≥80% position accuracy for both intact presentations. No changes to intervention, data, margins, or relational scores. Earlier exploration used some of the same words.
