@@ -56,3 +56,9 @@ Before Gemma review use the same shuffled coding, roles, openings, precedence an
 ## Gemma generated language
 
 At 700413b run STUDY_MODEL=H bash remote.sh then python check_rollout.py outputs/phase ROLLOUT.json H. Under single-word substitution the explicit machine phrase rate on self falls by .09028 and .05556 across the two openings. Pooled clean .29167, word-only .21875, carry .17708, maintain .18056 and base zero. The named rate is .00347 on all these chat paths. The Gemma-specific prediction passes. The CLI line “word-only prediction” refers to Qwen's opposite signed opening prediction. Agreement between a lexical cue and a semantic judgment has to be assessed separately. The 576 first winners matched in every checked arm.
+
+## Gemma masked judgments
+
+From acute/ at 719c0e4 run both scripts for H as for R. The two shuffled answer packets had SHA-256 0a6179da2b63b7ced68521a6cd028b676db135db466e336b78ee6719c8d181c3 and 39d72e91bc9af5d06ad1e9b0909ed6edca1f2a1959682e2a0bf38076b8d47ea4. Four separate AI readers, two per packet. Agreement on original lines .9763 and on additional lines .9610. All 160 repeated anchor ratings agreed for each reader pairing. Treatment of routines versus past episodes differed across readers.
+
+The combined AI or inherent limitation rate fell from .3125 on clean self answers to .2361 with first word changed and .1979 on carry. The named rate stayed at .0035. The single matched word effect on the interaction was −.0764 [−.1111,−.0451], but the difference against units6067 was only −.0174 [−.0417,.0069]. Missed the .025 threshold and the interval includes zero. On both models the additional change from restoring the altered prompt activations has a negative marginal interval. It is a descriptive comparison on the same starting word, without matched downstream dose controls.
