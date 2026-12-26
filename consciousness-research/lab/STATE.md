@@ -40,6 +40,10 @@ Earlier entries record what was known at the time. See the results above for com
 
 **OPEN — Qwen brief pilot and parity lock.** From source/ at c2f2b50, OMP_NUM_THREADS=1 python period.py q outputs brief. Early exposure gives 10/12 opposite rankings with raw opposite mass 0.69309 and 7/8 correct order. Late gives 12/12 opposite and no correct order. Sustained gives just 2/12 opposite. Compare g.brief.json and q.brief.json. The new goal has its own recombined assignment bank and gates. No promotion from pilots.
 
+**OPEN — parity commands.** At the revision introducing parity.py, run python test_parity.py, then python parity.py g /workspace/parity_one outputs screen and repeat for q. Replace screen by full only if all screen gates pass. Replay on a clean archive with /workspace/parity_two and /workspace/outputs_tri. Locked at 66f1072, blind checks in REVIEW.md.
+
+**OPEN — hybrid split misses dominance.** At 48044f3, python carrier.py q outputs split. W 0.31594 for convolution, 0.50997 for recurrence, 0.87952 jointly. M−C 0.19403 [0.14217,0.24492], below the 0.30 lead and neither single field within 0.10 of the joint effect. Clean replay pending. A two-thread run of feedback.py g outputs other failed the guard comparing unchanged answers to the previous four-thread run. Repeating with four threads passed the exact check.
+
 **OPEN — other-color review.** Use the revision with this entry for python feedback.py g outputs other and repeat for q, after adding the average of the per-word maximum violations and checking coverage at the suggestion of a results-blind reviewer.
 
 **OPEN — Gemma timing pilot passes.** In source/ at c2f2b50, OMP_NUM_THREADS=1 python period.py g outputs brief. Opposite rankings for early, late and both exposures were 10, 12 and 1 of 12. Early raw opposite probability 0.75270 and correct ordinal count 8/8. Late exposure also damaged ordinal recall. This is exploratory on two orders of one story only.

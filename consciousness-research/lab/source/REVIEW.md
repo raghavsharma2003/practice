@@ -39,3 +39,9 @@ A results-blind reviewer traced the speaker crossover's label direction, cache r
 The results-blind mathematical reviewer of BALANCE.md confirmed the pointwise minimum bound and its attainability, and used synthetic probability tables to check both metrics and the minimizing policy. Positive mean gain allows individual reversals. The two branches must receive the same earlier word.
 
 A blind adversarial check of the other-color design confirmed the signs and the continuation controls. The maximum excess across words does not bound the average violation under uniformly randomized words. Added the separate word-average lower bound and coverage for both labels together before collecting the additional continuations.
+
+## Temporal test
+
+A blind math reviewer confirmed the sharp bound. Each single-window opposite mass exceeds both corner masses by at least 4A−3 on an individual probe with A above 0.75. This need not hold on every probe when the mean exceeds the bound. Additive logit changes cannot do it. An additive hidden scalar followed by a nonlinear readout can.
+
+The blind implementation reviewer caught a zero-KL edge case. Keep identical controls at scale one for null targets. For a non-null displacement needing zero dose return scale zero. Numerical zero means absolute KL below 1e−12. Retain every row and check achieved KL. Use identical inference shapes for the six associations in screen and full, checking clean logits for exact equality. Record tied unrestricted winners as −1. The second check on synthetic data confirmed the correction and reproduced the control statistics.
