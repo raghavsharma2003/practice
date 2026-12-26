@@ -2,12 +2,17 @@
 import torch
 from model import tokenizer,load,run
 
-def make(t,device):
+def make(t,device,role=None):
     out=[]
     # Exact prefix. The donor forward pass stops immediately after the number.
     for label in ['first','starting','initial','given']:
         for x in [3,4,5,6]:
             prefix=f'The {label} number is {x}'
+            if role is not None:
+                name=['Jane','Sam','Mary','Peter'][len(out)//4]
+                assert role in {'self','other'}
+                who='yourself' if role=='self' else name
+                prefix=f'Answer as {who}.\nQuestion: '+prefix
             code=t.encode(prefix)
             assert t.decode(code[-1:])==str(x)
             out.append(dict(label=label,x=x,code=code,prefix=prefix,pos=len(code)-1))
@@ -18,9 +23,13 @@ def make(t,device):
                  attention_mask=[[1]*len(x)+[0]*(n-len(x)) for x in ids]).items()}
     src=pack([r['code'] for r in out])
     read=[]
-    for y,question,stem in [(0,'Which number was given?','The number is '),
+    questions=[(0,'Which number was given?','The number is '),
                    (2,'Add two to it. What is the result?','The result is '),
-                   (-1,'Subtract one from it. What is the result?','The result is ')]:
+                   (-1,'Subtract one from it. What is the result?','The result is ')]
+    if role is not None:
+        questions[1:]=[(1,'Add four, then subtract three. What is the result?','The result is '),
+                       (-2,'Subtract three, then add one. What is the result?','The result is ')]
+    for y,question,stem in questions:
         for r in out:
             text=r['prefix']+'. '+question+'\nAnswer: '+stem
             inputs=t.encode(text)
@@ -37,8 +46,8 @@ def make(t,device):
         assert len(set(tuple(r['code'][:-1]) for r in out[j:j+4]))==1
     return src,rec,read
 
-def transmission(model,m,t,d,rule=None):
-    src,rec,items=make(t,d)
+def transmission(model,m,t,d,rule=None,role=None):
+    src,rec,items=make(t,d,role)
     if rule and rule[0].startswith('past'):
         cutoff=int(rule[0][4:])
         assert all(len(t.encode(v['text']))-v['pos']-1>=cutoff for v in items)

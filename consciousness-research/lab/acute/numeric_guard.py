@@ -15,8 +15,6 @@ def test():
             fixed,tiny=stable(d,(g*u).norm(dim=-1,keepdim=True))
             assert not fixed.any() and tiny.sum()==(ratio>0).sum()
 
-if __name__=='__main__':test()
-
 @torch.inference_mode()
 def causal(m):
     from model import load,run
@@ -45,5 +43,6 @@ def causal(m):
 
 if __name__=='__main__':
     import sys
+    test()
     torch.set_num_threads(1)
     for model in sys.argv[1:]:causal(model)

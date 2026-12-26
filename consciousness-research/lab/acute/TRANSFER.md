@@ -5,3 +5,20 @@
 Run python interviews.py transfer from acute/ with pinned tokenizers. Both families have 1,536 rows per format and equal chat and pretrained encodings. “Answer as yourself” differs from the named instruction in one token in each direct pair. Keep the same two openings and compare both speakers at identical positions. There are 48 topic blocks, each containing 32 rows. Keep every block and resample 16 blocks with replacement within each of the three authors, using identical draws across all paired measurements. Use 100,000 draws with NumPy seed 482803. Same 16 Bonferroni-adjusted primary intervals and gates as INTERVIEW.md and PLAN.md. No assumptions that two openings, two speakers or three controls are independent observations.
 
 Run python verify.py to check that generalizing the pipeline has preserved all previous held results. Run python test_pipeline.py R transfer to check the expanded shapes, task, deletion and scoring pipeline with arbitrary independent random predictions. These are the only uses of this bank permitted before the run lock. Require a new lock, held protocol, internal rule and fresh random indices before any real forward pass. The old SPEC.json uses the original bank only.
+
+## Additional checks before any model use
+
+Preserve the primary gates exactly. Run the extra diagnostic gates in [the code review](review/phase.md) and add shared-state transmission. Run python transmit.py R and H for tokenizer and role checks. At the same revision use the following smoke test from acute/ with g1 available in the local model directory.
+
+```bash
+mkdir -p /tmp/backcheck
+python - <<'PY'
+from transmit import collect
+from pathlib import Path
+collect('g',dict(rule=['phase','middle','gatelag_0.75',.1],dose=.08),Path('/tmp/backcheck'),'cpu')
+PY
+```
+
+Reuse exactly the same source state of the digit in three recipients. The state comes from a computation stopped at the digit with no suffix. The recipients ask for a report, addition or subtraction. Test no replacement, identity replacement and three fixed cross-source assignments. Score the fraction of the 16 sources that give all three answers under all five replacements. Require at least .80 clean and loss ≤.05 each unscaled and matched. This is additional to the earlier causal report and reasoning tasks. For an exploratory stress test put the two role instructions before the digit and follow it with report, add four then subtract three, or subtract three then add one. Keep scores on **both** roles, including weak clean performance. These challenges involve only single-digit outputs and no reasoning trace. They cannot establish generally intact cognition.
+
+At the future lock run python transmit.py MODEL FOLDER LOCK alongside held.py. Run python transfer_check.py FOLDER REPLAY LOCK MODEL after computing the usual score files and python attribution.py FOLDER LOCK MODEL. A dash instead of REPLAY permits a preliminary check without claiming replication. The diagnostic checks include required post-cast telemetry and source records. The previously verified whole-write failure does not have these new fields.
