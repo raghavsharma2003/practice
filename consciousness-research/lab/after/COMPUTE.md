@@ -101,3 +101,5 @@ No GPU launched as of this entry.
 - Both original and replay workers confirmed terminated. Running sum of reservation-to-observed-termination time at $2.27/hour $16.65, cumulative reserve $23.40 through replays. swapgem1 (one-time Spot) and swapqwen1 (on-demand) running 3607f13 in 1a. A workspace 503 interrupted the Qwen launch queue. Inventory showed no duplicate, the identical launch request succeeded on retry. Cumulative ceiling $35.40.
 
 - swapgem1 exit 0. Fetched both archives, observed shutting-down by 1,321 seconds (≤$0.84 through observation). Hold $1.50 for it, $24.90 cumulative plus up to $6 for swapqwen1. No new launch yet.
+
+- Plan two final fresh workers after previous machines terminate, pivotgem1 on one-time Spot and pivotqwen1 on-demand. Run the same 3607f13 scripts from the revision adding PIVOT.md with an extra set of diagnostic controls after producing the clean output archive. Same project tagging, g6e.2xlarge, timeout and shutdown protections, $6 per worker. Cumulative maximum $42.90 until reconciliation of swapqwen1 costs. Commands and quantitative expectations in PANEL.md and PIVOT.md.
