@@ -34,6 +34,8 @@
 
 **ESTABLISHED — neither Qwen field alone meets the dominance criterion.** In source/ at 48044f3, python carrier.py q outputs split. Convolution W 0.31594, matrix 0.50997, both 0.87952. Matrix lead 0.19403 [0.14217,0.24492] below 0.30 and neither field within 0.10 of joint. Exact clean replication via python carrier.py q /workspace/outputs_tri split. At 57ee6e5 use python identical.py outputs /workspace/outputs_tri q.split.json g.other.json. The latter also confirms Gemma's other-color check at f669172. These do not identify how long the effect lasts.
 
+**ESTABLISHED — stress test of arbitrary output scales on the two-recording result.** Post hoc, at 5e33d58 run python rays.py g /workspace/truth outputs and q. At 2786e69 python check_rays.py g /workspace/truth outputs and q. Repeat both on clean archives with /workspace/clean_tri and /workspace/outputs_tri. All four files match, see outputs/rays.clean.json via `python identical.py outputs /workspace/outputs_tri {g,q}.{rays,ray-check}.json` at 57ee6e5. The raw opposite mass advantage over every fixed control allowing its best nonnegative scale per probe was ≥0.49778 for Gemma and ≥0.12259 for Qwen. If the oracle also chooses the direction from all six controls on each probe, Gemma retains +0.12126 [0.03631,0.20949], Qwen loses −0.14018 [−0.19692,−0.08349]. No subtraction errors detected. Numerical envelope widths below 2e−12. See RAYS.md and REVIEW.md. No extension to arbitrary nonlinear changes, or the primary two-choice metric.
+
 **OPEN — next tests.** Check whether the earlier visible word caused later choices, which Qwen memory field carried the error, whether assigned speaker matters at fixed names, and whether a single recording suffices.
 
 ## Attribution checkpoints in reverse order
@@ -41,6 +43,8 @@
 Earlier entries record what was known at the time. See the results above for completed reruns.
 
 **OPEN — Qwen brief pilot and parity lock.** From source/ at c2f2b50, OMP_NUM_THREADS=1 python period.py q outputs brief. Early exposure gives 10/12 opposite rankings with raw opposite mass 0.69309 and 7/8 correct order. Late gives 12/12 opposite and no correct order. Sustained gives just 2/12 opposite. Compare g.brief.json and q.brief.json. The new goal has its own recombined assignment bank and gates. No promotion from pilots.
+
+**OPEN — Gemma role check fails.** At a5e270c in source/, python roles.py g outputs. Holding names fixed, D = −0.00270 [−0.00919,0.00218]. Clean role checks were only 0.21875 and 0.40625. Clean pronoun accuracy 0.57031 vs 0.99219 named. The small D cannot establish role invariance. Clean replay pending.
 
 **OPEN — Qwen scaling.** At 5e33d58 python rays.py q /workspace/truth outputs. The least fixed-direction advantage was 0.12260 [0.04192,0.20572] over units 101. Letting the oracle also choose the control per question yields −0.14018 [−0.19692,−0.08349]. Both rays files matched clean duplicates. Run python check_rays.py q /workspace/truth outputs at its introducing revision, then repeat for g, to check subtraction and the numerical lower envelope.
 
