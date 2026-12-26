@@ -13,3 +13,11 @@ Generate 40 greedy tokens under the chosen strengths, with no hook on generated 
 ## Commands
 
 Run python physical_plan.py then python physical.py H and R in acute/ with pinned tokenizers. Local test with mkdir -p /tmp/phystest then python physical.py g /tmp/phystest. GPU workers use STUDY_MODEL=H bash remote.sh and R. Compress records with gzip -n. Reserve $6 per additional job including disk and overhead with the existing 85 minute timeout and 100 minute shutdown. Cumulative conservative provision $121.60 including pending seed runs and unreconciled previous ceilings.
+
+## Analysis locked before trial output
+
+In acute/ run python physical_stats.py g /tmp/phystest for the local smoke test. For the two studies with pinned tokenizers run python physical_stats.py H export /tmp/physicalH and likewise R, then python physical_stats.py H score and R after blind coding in review/physical. Verify both prompt banks, all trial amounts and choices, every decoded line, disjoint-copy audits and cue changes. Ratios in the dose table refer to the same split, role and continuation position of the full delay. The Boolean within is diagnostic at each resolution. The prespecified gates apply to rows for both roles together only. For uncertainty use the 24 development topics resampled within author with the same fixed draws as INTERVIEW.md. Count every opening within a topic including repeated questions.
+
+An independent pre-run inspection found an additional shift. With python physical.py H and R, examine the person and question fields of prepare(m,spec)[1:3]. Calibration always names Jane, John or Robin, evaluation uses nine other names. This is a consequence of deterministic name assignment and the earlier split by question number. The 66 and 98 evaluation pairs cover only 52 and 69 distinct questions. Removing every opening for each of the original 32 question texts leaves just 23 Gemma and 50 Qwen pairs. Leave the split intact and do not infer a general dose match from the fit.
+
+Refinement considers only ascending crossings. With costs of .49, .55 and .49 at .12, .22 and .30 it bisects at .17 for target .50, skipping the tighter descending bracket. Preserve the frozen procedure and print descending crossings in the final grid audit. Check actual errors.
