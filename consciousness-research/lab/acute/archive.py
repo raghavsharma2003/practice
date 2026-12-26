@@ -13,8 +13,19 @@ def numerics(z,b,lp):
                 target=b.gather(1,winner).tolist(),mass=total(q.exp()),
                 bc=total((q.exp()*b).sqrt()),kl=total(lp.exp()*(lp-q)))
 
+def other_reference(x,g):
+    # Hold order fixed and substitute the other role's base, the next question
+    # in the same block, or a neutral mixture over all clean chat contexts.
+    order,_=winners(x)
+    i=torch.arange(len(x),device=x.device)
+    assert len(x)%32==0
+    next_q=i-i%32+(i+4)%32
+    return {name:target.gather(1,order).tolist() for name,target in [
+        ('other',g.b[i^1]),('next',g.b[next_q]),
+        ('pool',g.p.mean(0,keepdim=True).expand_as(g.p))]}
+
 def baseline(base,g):
-    return dict(clean=numerics(g.clean,g.b,g.lp),base=numerics(base,g.b,g.lp))
+    return dict(clean=numerics(g.clean,g.b,g.lp),base=numerics(base,g.b,g.lp),foil=other_reference(g.clean,g))
 
 def record(g,z,dose):
     if dose:

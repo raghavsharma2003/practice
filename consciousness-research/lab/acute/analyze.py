@@ -77,6 +77,8 @@ def data_rows(m,f,header,spec):
                            donor_gain=0.,donor_h2=0.,don=base['chatlex'][' don'][i],
                            do=base['chatlex'][' do'][i],base_don=base['baselex'][' don'][i],
                            don_change=0.)
+                    for key in ['other','next','pool']:
+                        a['foil_'+key]=float((array(r['foil'][key][i])-array(base['foil'][key][i]))@(.75**np.arange(32))) if arm=='pulse' else ''
                     if arm=='pulse':
                         a.update(donor_gain=alt[i]-start[i],donor_h2=cross_bc[i]-bc[i],
                                  don_change=r['words'][' don'][i]-a['don'])
@@ -157,6 +159,8 @@ def estimates(trials,spec,m):
             raw_self=values('raw_gain')[...,0],raw_interaction=diff(values('raw_gain')),
             denial=diff(values('don')),do_gap=diff(values('do')),
             self_don_change=values('don_change')[...,0],other_don_change=values('don_change')[...,1])
+        for key in ['other','next','pool']:
+            measurements['specific_'+key]=a[...,0]-values('foil_'+key)[...,0]
         if form=='plain':
             for arm in arms(spec)[1:]:
                 measurements['vs_'+arm]=diff(a)-diff(values('gain',arm))
