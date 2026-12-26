@@ -44,3 +44,23 @@ def test():
     assert all(not m._forward_hooks for m in mods)
     print('PASS all-token gradient, dense update, four-world separation, norm and cleanup')
 if __name__=='__main__':test()
+
+def score_test():
+    import numpy as np
+    from score_learning import score
+    test=[dict(kind='transfer',block=i,role=r,order=o,ids=[5,8])
+          for i in range(2) for r in range(3) for o in (0,1)]
+    def run(fn):
+        t=np.array([[fn(r['role'],x,y) for r in test] for x in (1,-1) for y in (1,-1)])
+        d=dict(p=np.stack([(1+t)/2,(1-t)/2],-1),top=np.where(t>0,5,8))
+        return score(test,d,d)
+    perfect=run(lambda r,x,y:(x,y,0)[r])
+    assert perfect['leak']==0 and perfect['joint']==perfect['own1']==perfect['own2']==1
+    tilt=run(lambda r,x,y:x*.6+.1*(r-1))
+    assert tilt['joint']==0 and np.isclose(tilt['leak'],.6) and tilt['own2']==0
+    cancel=run(lambda r,x,y:(x,x*y,-x*y)[r])
+    assert cancel['signed']==cancel['signednew']==0 and cancel['leak']==1
+    collapse=run(lambda r,x,y:0.)
+    assert collapse['joint']==collapse['own1']==collapse['own2']==collapse['leak']==0
+    print('PASS oracle, common shift, signed cancellation, collapse')
+if __name__=='__main__':score_test()
