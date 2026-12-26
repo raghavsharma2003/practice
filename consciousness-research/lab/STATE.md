@@ -32,6 +32,8 @@
 
 **ESTABLISHED — susceptibility within this bank.** In source/ at d184d06 invoke python feedback.py g outputs and repeat for q, then at 6aba07f python balance.py outputs g q. Repeat both under the clean environment using /workspace/outputs_tri. At 57ee6e5 run `python identical.py outputs /workspace/outputs_tri {g,q}.{feedback,balance}.json`. All four files matched. Qwen crossed answer tracks both supplied pet words as top token on every one of the 32 paths versus 5/32 after restoring key access. Excess raw sensitivity +0.85901 [0.80293,0.91234]. Gemma excess −0.3978 [−0.5968,−0.1946], opposite direction. Worst-word gains in recall of truth about X were −0.02540 Qwen and +0.31268 Gemma. No cross-model sign claim. See FEEDBACK.md and BALANCE.md.
 
+**ESTABLISHED — neither Qwen field alone meets the dominance criterion.** In source/ at 48044f3, python carrier.py q outputs split. Convolution W 0.31594, matrix 0.50997, both 0.87952. Matrix lead 0.19403 [0.14217,0.24492] below 0.30 and neither field within 0.10 of joint. Exact clean replication via python carrier.py q /workspace/outputs_tri split. At 57ee6e5 use python identical.py outputs /workspace/outputs_tri q.split.json g.other.json. The latter also confirms Gemma's other-color check at f669172. These do not identify how long the effect lasts.
+
 **OPEN — next tests.** Check whether the earlier visible word caused later choices, which Qwen memory field carried the error, whether assigned speaker matters at fixed names, and whether a single recording suffices.
 
 ## Attribution checkpoints in reverse order
@@ -39,6 +41,8 @@
 Earlier entries record what was known at the time. See the results above for completed reruns.
 
 **OPEN — Qwen brief pilot and parity lock.** From source/ at c2f2b50, OMP_NUM_THREADS=1 python period.py q outputs brief. Early exposure gives 10/12 opposite rankings with raw opposite mass 0.69309 and 7/8 correct order. Late gives 12/12 opposite and no correct order. Sustained gives just 2/12 opposite. Compare g.brief.json and q.brief.json. The new goal has its own recombined assignment bank and gates. No promotion from pilots.
+
+**OPEN — Gemma scaling.** At 5e33d58 in source/ python rays.py g /workspace/truth outputs. Even allowing every control the full range of nonnegative scales and picking the best seed and mechanism separately on each prompt, the raw opposite-word advantage is 0.12126 [0.03631,0.20949]. The smallest fixed-mechanism fixed-seed lead is 0.49778 [0.37283,0.62266] over units 101. This is separate from the original two-choice metric.
 
 **OPEN — oracle command.** At the revision introducing rays.py, run python rays.py g /workspace/truth outputs then repeat for q. Repeat with the fresh primary scratch and output paths on a separate archive.
 
