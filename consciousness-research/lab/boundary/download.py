@@ -24,8 +24,9 @@ def fetch(code):
     source=sources[m]
     repo,rev=source[0]+source[1+i],source[3+i]
     fs=meta(repo,rev)
-    if m in 'gG':
-        refs={'g':['fcf18a2a879aab110ca39f8bffbccd5d49d8eb29','dcc83ea841ab6100d6b47a070329e1ba4cf78752'],
+    if m in 'gGH':
+        refs={'H':[None,'96b6f1eccf38110c56df3a15bffe176da04bfd80'],
+              'g':['fcf18a2a879aab110ca39f8bffbccd5d49d8eb29','dcc83ea841ab6100d6b47a070329e1ba4cf78752'],
               'G':['cc012e0a6d0787b4adcc0fa2c4da74402494554d','093f9f388b31de276ce2de164bdc2081324b9767']}
         ref=meta(repo.replace('unsloth','google'),refs[m][i])
         for name in fs:
