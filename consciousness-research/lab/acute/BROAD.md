@@ -13,3 +13,7 @@ Additionally label eligibility from the new unperturbed answers of each model an
 ## Commands and spend
 
 In acute/ run python broad_plan.py, python broad.py H and R for preparation with pinned tokenizers. The local short test uses mkdir -p /tmp/smoke_broad and python broad.py g /tmp/smoke_broad. On new tagged workers run STUDY_MODEL=H bash remote.sh and R. Compress the resulting files with gzip -n. Hold $62.60 through event tests, $2.50 each fork job, $1.50 Qwen serial, $1.50 Gemma cache, and $6 each for Qwen cache, two decision screens and these two workers. Cumulative reserve $100.60. Same 85 minute timeout and shutdown at 100 minutes as in FORK.md. Use one GPU per job.
+
+## Audit tables
+
+Use python broad_stats.py g /tmp/smoke_broad for the local CPU integration check. After retrieval run python broad_stats.py H export /tmp/broadH and similarly for R. This decodes every stored string from IDs, checks cache copies and swap responses, prints separate ability scores and emits per-seed ranking and serial accuracy tables. For the blind ratings use the same two-reader protocol as the exact cache pilot under review/broad/H. Run python broad_stats.py H score. The summary table reports paired topic resampling percentiles with the same author stratification as INTERVIEW.md. Every adaptive choice is on development data, so interpret these as descriptive. Only the means of seed-specific outcomes enter pooled contrasts. Every individual draw remains visible.
