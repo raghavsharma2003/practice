@@ -19,7 +19,7 @@ def bounds(x,y,ok):
     assert x.shape==y.shape==ok.shape and x.dtype==y.dtype==ok.dtype==np.bool_
     return x.astype(int)-(y|~ok),x.astype(int)-(y&ok)
 
-def doses(levels,kl):
+def doses(levels,kl,ceiling=.9):
     for k,v in kl.items():
         if k==REF:continue
         for name,sl in [('both',slice(None)),('self',slice(0,None,2)),('name',slice(1,None,2))]:
@@ -30,7 +30,7 @@ def doses(levels,kl):
             yield dict(group=k[0],seed=k[1],split='test',role=name,ratio=r,kl=x.mean(),
                  within=bool(.95<=r<=1.05 and inside(ratio,.2).mean()>=.90),
                  n=len(ratio),miss20=int((~inside(ratio,.2)).sum()),miss10=int((~inside(ratio,.1)).sum()),
-                 amount=w.mean(),at_ceiling=int((w==.9).sum()),**{'pos'+str(i):z for i,z in enumerate(x.mean(0)/y.mean(0))})
+                 amount=w.mean(),at_ceiling=int((w==ceiling).sum()),**{'pos'+str(i):z for i,z in enumerate(x.mean(0)/y.mean(0))})
 
 def endpoints(rows,y,kl):
     topics=list(dict.fromkeys(x['block'] for x in questions()))

@@ -57,6 +57,7 @@ def collect(m,spec,dest,dev='cuda'):
                 return b,z,h
             def divergence(b,h):
                 return distance(model[1],ref,teacher(b,h,text)).cpu().numpy()
+            context=None
             for j,arm in enumerate([None]+spec['arms']):
                 if j>1:
                     def observe(amount):
@@ -84,6 +85,10 @@ def collect(m,spec,dest,dev='cuda'):
                 assert audit['maximum']==[0,0] and audit['calls']==calls(spec)
                 emit(dict(offset=sl.start,arm=arm,story=story,kl=d.tolist(),chain=chain,
                      shift=(h-other).abs().float().amax(1).tolist(),audit=audit))
+                if spec.get('yoked'):
+                    from yoked import measure as read_paths
+                    metrics,context=read_paths(j,b,h,story['ids'],context,init,spec,d)
+                    emit(dict(paths=metrics))
                 if spec.get('cross') and j==0:
                     initial,token=b,z.argmax(1)
                 if spec.get('cross') and j==1:
@@ -159,6 +164,11 @@ def digest(path,m,expected=None,dev=False,observations=None,include_tv=False):
                 amounts[k].extend(chosen if j>1 else [arm['rule'][-1] if j else 0]*n)
                 kls[k].append(d)
                 answers[k].extend(v['opening']+s for v,s in zip(rows[sl],lines,strict=True))
+                if spec.get('yoked'):
+                    paths=take()['paths']
+                    assert set(paths)==({'chosen','fixed'} if j>1 else {'chosen'})
+                    assert np.array_equal(d,np.array(paths['chosen'][0]['kl']))
+                    if observations is not None:observations.setdefault(k,[]).append((ids,paths))
                 if spec.get('cross') and j==0:initial=ids
                 if spec.get('cross') and j==1:
                     for name,actual,other_ids,cross in zip(('first','cache'),(initial,ids),(ids,initial),
