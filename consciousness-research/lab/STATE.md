@@ -52,6 +52,8 @@ Earlier entries record what was known at the time. See the results above for com
 
 **OPEN — Gemma screen fails the two-role requirement.** At a889547 run python parity.py g /workspace/parity_one outputs screen in source/. A = 0.79137 [0.76867,0.81385], with 64/96 strict patterns, 56 unrestricted, and 63/64 early ordinal reports correct. The four-cell ranking pattern holds on 32/32 color lookups, 28/32 named, but just 4/32 first-person. The predeclared threshold for each speaker was more than a quarter. Do not count this as a positive result under PARITY.md. No Gemma control stage, as specified. Independent replication pending.
 
+**OPEN — one-token comparison.** After parity.py screen completes for each model, use python onestep.py g outputs and repeat for q on the revision introducing onestep.py. Repeat from a clean archive with the clean output paths. All four conditions use the same token cut. Require unchanged clean and sustained top outcomes and both raw probabilities within 0.001. See BOUNDARY.md.
+
 **OPEN — timing confound.** See BOUNDARY.md. Before any one-token split and before Qwen screen results, test whether the Gemma first-person exception depends on reading the property inside the pulse. One fixed step across all probes, same episodes, no new efficacy claim.
 
 **OPEN — parity run correction.** The 52c3632 screen stopped at import before model loading. The shared loader prepended the parent directory, shadowing source/collect.py with lab/collect.py. Restore local module priority for collect and analyze. Use the revision with this entry for parity.py, unchanged commands and gates. Qwen and Gemma other-color checks matched in the independent runs.

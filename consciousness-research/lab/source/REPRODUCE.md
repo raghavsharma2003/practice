@@ -76,3 +76,5 @@ Post hoc, on the saved scratch logits of the original two-recording study, run `
 After rays.py run `python check_rays.py g /tmp/assignment-scratch /tmp/assignment-output` and repeat for q to verify the actual subtraction residuals and both sides of the probability envelope.
 
 Run `python inspect_feedback.py q 0 self` for the first controlled word example. Replace the model by g and the subject by other as desired. The unrestricted top word and probability on each pet are shown for the same eight branches. Inspect the table against the original assignments at the top.
+
+After the screen run, use `python onestep.py g /tmp/time-output` and repeat for q for the secondary check in BOUNDARY.md. This loads the two-token screen from the same output directory. The first and last corners are checked against the original output. All four conditions in each list follow the same order.
