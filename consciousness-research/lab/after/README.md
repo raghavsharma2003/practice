@@ -4,6 +4,10 @@
 
 **Established on this test.** After one supervised update and a full context reset, changing the first-person record had less effect on choices made for a named partner and a never-taught person. Learning about each taught role increased. The rule has no hand-coded identity direction. It compares examples using their downstream gradients, suppresses shared activity and gives equal magnitude to the teaching signals. Like any supervised update, the resulting change depends on the examples and labels.
 
+![Absolute effects in each direction for ordinary and projected learning](outputs/confirm/influence.svg)
+
+The chart uses absolute effects throughout. The two own-record gates instead use signed effects. Rebuild it with python matrix.py outputs/confirm LOCK.json. See [all cells](outputs/confirm/matrix.csv).
+
 For example, the two people can each prefer either of two items. Teach all four combinations to separate copies with identical input text. Change just the first person's assignment, keep the other person's fixed, and ask each person a paraphrased question. The score uses half the absolute change in the difference between two unrestricted token probabilities. Average across the two non-first-person roles. Require an improvement on the actual partner as well as the average. Separately count how often both taught roles' full-vocabulary winners follow the correct word in both opposing worlds. [Exact definitions](LEARNING.md).
 
 | Held quantities | Gemma 3 12B IT | Qwen3.5-9B |

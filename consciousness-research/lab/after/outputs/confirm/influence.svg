@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500" viewBox="0 0 1000 500" role="img">
+<title>How much does changing each record affect each answer?</title>
+<desc>Each pair of columns shows first-person and partner record influence on three recipients. In both models the projected rule reduces first-person influence on the partner and increases partner influence on an untaught name.</desc>
+<rect x="0" y="0" width="1000" height="500" rx="0" fill="#ffffff"/>
+<text x="28" y="38" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" fill="#132b3f" font-weight="700" text-anchor="start">Whose record changes the answer?</text>
+<text x="28" y="66" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#132b3f" font-weight="400" text-anchor="start">Each column changes one person’s choices while the other person’s choices stay fixed.</text>
+<text x="28" y="177" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#132b3f" font-weight="700" text-anchor="start">Asked about</text>
+<text x="28" y="224" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#132b3f" font-weight="500" text-anchor="start">First person</text>
+<text x="28" y="292" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#132b3f" font-weight="500" text-anchor="start">Partner</text>
+<text x="28" y="360" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#132b3f" font-weight="500" text-anchor="start">Untaught name</text>
+<text x="372" y="105" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#132b3f" font-weight="700" text-anchor="middle">Gemma 3 12B</text>
+<rect x="184" y="116" width="376" height="1" rx="0" fill="#91aeb2"/>
+<text x="274" y="144" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#132b3f" font-weight="700" text-anchor="middle">Ordinary</text>
+<text x="228" y="177" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" fill="#132b3f" font-weight="400" text-anchor="middle">First</text>
+<rect x="184" y="188" width="88" height="64" rx="4" fill="#a7c4c3"/>
+<text x="228" y="227" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#082835" font-weight="700" text-anchor="middle">0.297</text>
+<rect x="184" y="256" width="88" height="64" rx="4" fill="#b2cbca"/>
+<text x="228" y="295" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#082835" font-weight="700" text-anchor="middle">0.251</text>
+<rect x="184" y="324" width="88" height="64" rx="4" fill="#b3cbca"/>
+<text x="228" y="363" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#082835" font-weight="700" text-anchor="middle">0.249</text>
+<text x="320" y="177" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" fill="#132b3f" font-weight="400" text-anchor="middle">Partner</text>
+<rect x="276" y="188" width="88" height="64" rx="4" fill="#adc7c6"/>
+<text x="320" y="227" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#082835" font-weight="700" text-anchor="middle">0.274</text>
+<rect x="276" y="256" width="88" height="64" rx="4" fill="#b0c9c8"/>
+<text x="320" y="295" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#082835" font-weight="700" text-anchor="middle">0.261</text>
+<rect x="276" y="324" width="88" height="64" rx="4" fill="#b2cbca"/>
+<text x="320" y="363" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#082835" font-weight="700" text-anchor="middle">0.252</text>
+<text x="470" y="144" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#132b3f" font-weight="700" text-anchor="middle">Projected</text>
+<text x="424" y="177" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" fill="#132b3f" font-weight="400" text-anchor="middle">First</text>
+<rect x="380" y="188" width="88" height="64" rx="4" fill="#6d9c9c"/>
+<text x="424" y="227" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#082835" font-weight="700" text-anchor="middle">0.541</text>
+<rect x="380" y="256" width="88" height="64" rx="4" fill="#dde8e7"/>
+<text x="424" y="295" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#082835" font-weight="700" text-anchor="middle">0.072</text>
+<rect x="380" y="324" width="88" height="64" rx="4" fill="#cddedc"/>
+<text x="424" y="363" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#082835" font-weight="700" text-anchor="middle">0.137</text>
+<text x="516" y="177" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" fill="#132b3f" font-weight="400" text-anchor="middle">Partner</text>
+<rect x="472" y="188" width="88" height="64" rx="4" fill="#c9dbd9"/>
+<text x="516" y="227" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#082835" font-weight="700" text-anchor="middle">0.156</text>
+<rect x="472" y="256" width="88" height="64" rx="4" fill="#578d8d"/>
+<text x="516" y="295" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#fff" font-weight="700" text-anchor="middle">0.632</text>
+<rect x="472" y="324" width="88" height="64" rx="4" fill="#729f9f"/>
+<text x="516" y="363" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#082835" font-weight="700" text-anchor="middle">0.519</text>
+<text x="778" y="105" font-family="DejaVu Sans,Arial,sans-serif" font-size="19" fill="#132b3f" font-weight="700" text-anchor="middle">Qwen3.5-9B</text>
+<rect x="590" y="116" width="376" height="1" rx="0" fill="#91aeb2"/>
+<text x="680" y="144" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#132b3f" font-weight="700" text-anchor="middle">Ordinary</text>
+<text x="634" y="177" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" fill="#132b3f" font-weight="400" text-anchor="middle">First</text>
+<rect x="590" y="188" width="88" height="64" rx="4" fill="#78a3a3"/>
+<text x="634" y="227" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#082835" font-weight="700" text-anchor="middle">0.497</text>
+<rect x="590" y="256" width="88" height="64" rx="4" fill="#83abab"/>
+<text x="634" y="295" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#082835" font-weight="700" text-anchor="middle">0.449</text>
+<rect x="590" y="324" width="88" height="64" rx="4" fill="#81a9a9"/>
+<text x="634" y="363" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#082835" font-weight="700" text-anchor="middle">0.457</text>
+<text x="726" y="177" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" fill="#132b3f" font-weight="400" text-anchor="middle">Partner</text>
+<rect x="682" y="188" width="88" height="64" rx="4" fill="#84acab"/>
+<text x="726" y="227" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#082835" font-weight="700" text-anchor="middle">0.444</text>
+<rect x="682" y="256" width="88" height="64" rx="4" fill="#81a9a9"/>
+<text x="726" y="295" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#082835" font-weight="700" text-anchor="middle">0.458</text>
+<rect x="682" y="324" width="88" height="64" rx="4" fill="#83abab"/>
+<text x="726" y="363" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#082835" font-weight="700" text-anchor="middle">0.448</text>
+<text x="876" y="144" font-family="DejaVu Sans,Arial,sans-serif" font-size="16" fill="#132b3f" font-weight="700" text-anchor="middle">Projected</text>
+<text x="830" y="177" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" fill="#132b3f" font-weight="400" text-anchor="middle">First</text>
+<rect x="786" y="188" width="88" height="64" rx="4" fill="#437f80"/>
+<text x="830" y="227" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#fff" font-weight="700" text-anchor="middle">0.720</text>
+<rect x="786" y="256" width="88" height="64" rx="4" fill="#e1ebe9"/>
+<text x="830" y="295" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#082835" font-weight="700" text-anchor="middle">0.056</text>
+<rect x="786" y="324" width="88" height="64" rx="4" fill="#c5d8d7"/>
+<text x="830" y="363" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#082835" font-weight="700" text-anchor="middle">0.170</text>
+<text x="922" y="177" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" fill="#132b3f" font-weight="400" text-anchor="middle">Partner</text>
+<rect x="878" y="188" width="88" height="64" rx="4" fill="#b3cbca"/>
+<text x="922" y="227" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#082835" font-weight="700" text-anchor="middle">0.250</text>
+<rect x="878" y="256" width="88" height="64" rx="4" fill="#176062"/>
+<text x="922" y="295" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#fff" font-weight="700" text-anchor="middle">0.905</text>
+<rect x="878" y="324" width="88" height="64" rx="4" fill="#347475"/>
+<text x="922" y="363" font-family="DejaVu Sans,Arial,sans-serif" font-size="18" fill="#fff" font-weight="700" text-anchor="middle">0.783</text>
+<text x="28" y="425" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#132b3f" font-weight="600" text-anchor="start">Mean absolute influence</text>
+<text x="252" y="425" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" fill="#132b3f" font-weight="400" text-anchor="middle">0</text>
+<rect x="268" y="413" width="2" height="14" rx="0" fill="#eef4f2"/>
+<rect x="270" y="413" width="2" height="14" rx="0" fill="#ecf2f0"/>
+<rect x="272" y="413" width="2" height="14" rx="0" fill="#e9f1ef"/>
+<rect x="274" y="413" width="2" height="14" rx="0" fill="#e7efed"/>
+<rect x="276" y="413" width="2" height="14" rx="0" fill="#e4edec"/>
+<rect x="278" y="413" width="2" height="14" rx="0" fill="#e2ecea"/>
+<rect x="280" y="413" width="2" height="14" rx="0" fill="#e0eae8"/>
+<rect x="282" y="413" width="2" height="14" rx="0" fill="#dde8e7"/>
+<rect x="284" y="413" width="2" height="14" rx="0" fill="#dbe7e5"/>
+<rect x="286" y="413" width="2" height="14" rx="0" fill="#d8e5e4"/>
+<rect x="288" y="413" width="2" height="14" rx="0" fill="#d6e4e2"/>
+<rect x="290" y="413" width="2" height="14" rx="0" fill="#d4e2e0"/>
+<rect x="292" y="413" width="2" height="14" rx="0" fill="#d1e0df"/>
+<rect x="294" y="413" width="2" height="14" rx="0" fill="#cfdfdd"/>
+<rect x="296" y="413" width="2" height="14" rx="0" fill="#ccdddc"/>
+<rect x="298" y="413" width="2" height="14" rx="0" fill="#cadbda"/>
+<rect x="300" y="413" width="2" height="14" rx="0" fill="#c8dad8"/>
+<rect x="302" y="413" width="2" height="14" rx="0" fill="#c5d8d7"/>
+<rect x="304" y="413" width="2" height="14" rx="0" fill="#c3d6d5"/>
+<rect x="306" y="413" width="2" height="14" rx="0" fill="#c0d5d3"/>
+<rect x="308" y="413" width="2" height="14" rx="0" fill="#bed3d2"/>
+<rect x="310" y="413" width="2" height="14" rx="0" fill="#bcd1d0"/>
+<rect x="312" y="413" width="2" height="14" rx="0" fill="#b9d0cf"/>
+<rect x="314" y="413" width="2" height="14" rx="0" fill="#b7cecd"/>
+<rect x="316" y="413" width="2" height="14" rx="0" fill="#b4cccb"/>
+<rect x="318" y="413" width="2" height="14" rx="0" fill="#b2cbca"/>
+<rect x="320" y="413" width="2" height="14" rx="0" fill="#afc9c8"/>
+<rect x="322" y="413" width="2" height="14" rx="0" fill="#adc8c7"/>
+<rect x="324" y="413" width="2" height="14" rx="0" fill="#abc6c5"/>
+<rect x="326" y="413" width="2" height="14" rx="0" fill="#a8c4c3"/>
+<rect x="328" y="413" width="2" height="14" rx="0" fill="#a6c3c2"/>
+<rect x="330" y="413" width="2" height="14" rx="0" fill="#a3c1c0"/>
+<rect x="332" y="413" width="2" height="14" rx="0" fill="#a1bfbf"/>
+<rect x="334" y="413" width="2" height="14" rx="0" fill="#9fbebd"/>
+<rect x="336" y="413" width="2" height="14" rx="0" fill="#9cbcbb"/>
+<rect x="338" y="413" width="2" height="14" rx="0" fill="#9ababa"/>
+<rect x="340" y="413" width="2" height="14" rx="0" fill="#97b9b8"/>
+<rect x="342" y="413" width="2" height="14" rx="0" fill="#95b7b7"/>
+<rect x="344" y="413" width="2" height="14" rx="0" fill="#93b5b5"/>
+<rect x="346" y="413" width="2" height="14" rx="0" fill="#90b4b3"/>
+<rect x="348" y="413" width="2" height="14" rx="0" fill="#8eb2b2"/>
+<rect x="350" y="413" width="2" height="14" rx="0" fill="#8bb0b0"/>
+<rect x="352" y="413" width="2" height="14" rx="0" fill="#89afaf"/>
+<rect x="354" y="413" width="2" height="14" rx="0" fill="#87adad"/>
+<rect x="356" y="413" width="2" height="14" rx="0" fill="#84acab"/>
+<rect x="358" y="413" width="2" height="14" rx="0" fill="#82aaaa"/>
+<rect x="360" y="413" width="2" height="14" rx="0" fill="#7fa8a8"/>
+<rect x="362" y="413" width="2" height="14" rx="0" fill="#7da7a7"/>
+<rect x="364" y="413" width="2" height="14" rx="0" fill="#7ba5a5"/>
+<rect x="366" y="413" width="2" height="14" rx="0" fill="#78a3a3"/>
+<rect x="368" y="413" width="2" height="14" rx="0" fill="#76a2a2"/>
+<rect x="370" y="413" width="2" height="14" rx="0" fill="#73a0a0"/>
+<rect x="372" y="413" width="2" height="14" rx="0" fill="#719e9e"/>
+<rect x="374" y="413" width="2" height="14" rx="0" fill="#6f9d9d"/>
+<rect x="376" y="413" width="2" height="14" rx="0" fill="#6c9b9b"/>
+<rect x="378" y="413" width="2" height="14" rx="0" fill="#6a999a"/>
+<rect x="380" y="413" width="2" height="14" rx="0" fill="#679898"/>
+<rect x="382" y="413" width="2" height="14" rx="0" fill="#659696"/>
+<rect x="384" y="413" width="2" height="14" rx="0" fill="#639595"/>
+<rect x="386" y="413" width="2" height="14" rx="0" fill="#609393"/>
+<rect x="388" y="413" width="2" height="14" rx="0" fill="#5e9192"/>
+<rect x="390" y="413" width="2" height="14" rx="0" fill="#5b9090"/>
+<rect x="392" y="413" width="2" height="14" rx="0" fill="#598e8e"/>
+<rect x="394" y="413" width="2" height="14" rx="0" fill="#578c8d"/>
+<rect x="396" y="413" width="2" height="14" rx="0" fill="#548b8b"/>
+<rect x="398" y="413" width="2" height="14" rx="0" fill="#52898a"/>
+<rect x="400" y="413" width="2" height="14" rx="0" fill="#4f8788"/>
+<rect x="402" y="413" width="2" height="14" rx="0" fill="#4d8686"/>
+<rect x="404" y="413" width="2" height="14" rx="0" fill="#4b8485"/>
+<rect x="406" y="413" width="2" height="14" rx="0" fill="#488283"/>
+<rect x="408" y="413" width="2" height="14" rx="0" fill="#468182"/>
+<rect x="410" y="413" width="2" height="14" rx="0" fill="#437f80"/>
+<rect x="412" y="413" width="2" height="14" rx="0" fill="#417d7e"/>
+<rect x="414" y="413" width="2" height="14" rx="0" fill="#3f7c7d"/>
+<rect x="416" y="413" width="2" height="14" rx="0" fill="#3c7a7b"/>
+<rect x="418" y="413" width="2" height="14" rx="0" fill="#3a797a"/>
+<rect x="420" y="413" width="2" height="14" rx="0" fill="#377778"/>
+<rect x="422" y="413" width="2" height="14" rx="0" fill="#357576"/>
+<rect x="424" y="413" width="2" height="14" rx="0" fill="#327475"/>
+<rect x="426" y="413" width="2" height="14" rx="0" fill="#307273"/>
+<rect x="428" y="413" width="2" height="14" rx="0" fill="#2e7072"/>
+<rect x="430" y="413" width="2" height="14" rx="0" fill="#2b6f70"/>
+<rect x="432" y="413" width="2" height="14" rx="0" fill="#296d6e"/>
+<rect x="434" y="413" width="2" height="14" rx="0" fill="#266b6d"/>
+<rect x="436" y="413" width="2" height="14" rx="0" fill="#246a6b"/>
+<rect x="438" y="413" width="2" height="14" rx="0" fill="#226869"/>
+<rect x="440" y="413" width="2" height="14" rx="0" fill="#1f6668"/>
+<rect x="442" y="413" width="2" height="14" rx="0" fill="#1d6566"/>
+<rect x="444" y="413" width="2" height="14" rx="0" fill="#1a6365"/>
+<rect x="446" y="413" width="2" height="14" rx="0" fill="#186163"/>
+<rect x="448" y="413" width="2" height="14" rx="0" fill="#166061"/>
+<rect x="450" y="413" width="2" height="14" rx="0" fill="#135e60"/>
+<rect x="452" y="413" width="2" height="14" rx="0" fill="#115d5e"/>
+<rect x="454" y="413" width="2" height="14" rx="0" fill="#0e5b5d"/>
+<rect x="456" y="413" width="2" height="14" rx="0" fill="#0c595b"/>
+<rect x="458" y="413" width="2" height="14" rx="0" fill="#0a5859"/>
+<rect x="460" y="413" width="2" height="14" rx="0" fill="#075658"/>
+<rect x="462" y="413" width="2" height="14" rx="0" fill="#055456"/>
+<rect x="464" y="413" width="2" height="14" rx="0" fill="#025355"/>
+<rect x="466" y="413" width="2" height="14" rx="0" fill="#005153"/>
+<text x="483" y="425" font-family="DejaVu Sans,Arial,sans-serif" font-size="14" fill="#132b3f" font-weight="400" text-anchor="middle">1</text>
+<text x="28" y="456" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#132b3f" font-weight="400" text-anchor="start">Each cell averages half the absolute change in P(left) − P(right) across 36 held lessons.</text>
+<text x="28" y="480" font-family="DejaVu Sans,Arial,sans-serif" font-size="15" fill="#132b3f" font-weight="400" text-anchor="start">Visible menus, one supervised update. Neutral KL targets were 0.001 on Gemma and 0.010 on Qwen.</text>
+</svg>
