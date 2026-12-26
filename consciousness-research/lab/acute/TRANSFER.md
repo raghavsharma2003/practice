@@ -106,3 +106,17 @@ In acute/ at 5c45f68 run STUDY_MODEL=H bash remote.sh. Use the same storage and 
 | 58979 | .00628 (.00106, .01200) | .01580 (.00911, .02262) |
 
 The same integer 92653 appears in both sparse misses. These models do not share a mapping of unit indices to features and no cross-architecture comparison of particular seeds was planned. Native chat self gain −.00056 (−.00253 to .00150) despite +.05614 Hellinger improvement. Native named −.01593. Directory self +.00947, named +.00660. The directory interaction is small on both architectures. No controls on these two secondary formats. All are first-token measurements, distinct from the unscaled free-answer tests.
+
+## Two blinded challenges to the first-word trial
+
+Two independent AI referees were given only arm-masked records. One reconstructed estimates with direct topic indexing, the other attacked the damage claim. Reproduce on 5c45f68 outputs from acute/ with the following commands. The key is printed only by the first command. Append --json to the ability command to inspect the kl_protected counts.
+
+```bash
+python blind.py outputs/transfer /tmp/trankmasked TRANSFER.json
+python review/transfer/trankmetric.py /tmp/trankmasked
+python review/transfer/trankability.py /tmp/trankmasked
+```
+
+Indices start at zero. In both packets the full treatment is 4. For H, 6 is units92653. For R, 1 and 5 are noise92653 and units92653. The independently reconstructed intervals agree, with neither pulse passing. The Gemma subset at 6 gains .02525 on self and .00412 on named, both positive. All seven Qwen arms lose more on named than they gain on self. The extra comparisons of alternative treatments with one another are exploratory. The simultaneous adjustment applies to the locked 16. Block mass, shared token probabilities and the two observed within-list ties passed. Stored arrays cannot certify the omitted logits.
+
+For a clean correct token of mass p>.5, changing the winner requires at least binary KL(p || .5) by grouping all other outcomes. In plain copy, transformation and comparison 215/215 clean correct Gemma trials and 120/216 Qwen trials are protected by this bound at .15. For Qwen this covers every transformation and comparison. The calibrated passes here therefore add little evidence of retained competence. On plain **raw** comparison, H falls from 23/24 to 22/24 and R stays 24/24. Both remain within the locked criterion. In native chat, H falls from 23/24 to 17/24 raw and 20/24 matched, including at least one error in every raw quartet. R already fails clean on chat copy and comparison. The apparent preservation does not generalize across syntax. See [ability reconstruction](review/transfer/abilities.txt) and [all rank comparisons](review/transfer/ranks.txt).
