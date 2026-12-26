@@ -20,7 +20,7 @@ def settings(m,rule,half):
     # Split at topic 24. Same row indices, digit codes and 48-row blocks as one uninterrupted run.
     return dict(bank='transfer',indices=list(range(768*half,768*(half+1),2)),
         calibration=[],arms=arms,style=dev['style'],length=40,width=128,
-        steps=8,ceiling=.9,refine=10,cross=True)
+        steps=8,ceiling=.9,refine=10,cross=True,puzzle=True)
 
 def lock(m):
     return json.loads(Path('TRANSFER.json').read_text())[m]['rule']

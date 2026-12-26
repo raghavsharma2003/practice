@@ -93,6 +93,17 @@ def collect(m,spec,dest,dev='cuda'):
                         assert log['maximum']==[0,0] and log['calls']==[6,3]
                         records.append(dict(story=crossed,audit=log))
                     emit(dict(cross=records))
+                    if spec.get('puzzle'):
+                        from keygrid import compile_grid,evaluate
+                        grid=compile_grid(t,rows[sl])
+                        add=[]
+                        for state in [initial,b]:
+                            v=evaluate(state,grid)
+                            log=state.report()
+                            assert log['maximum']==[0,0] and log['calls']==[21,3]
+                            add.append(dict(results=v,audit=log))
+                        emit(dict(grids=add,offset=sl.start))
+                        del grid,add
                     del state,initial
                 del b
                 print('trajectory',sl.start,j,round(time.monotonic()-start,1),flush=True)
@@ -159,6 +170,14 @@ def digest(path,m,expected=None,dev=False,observations=None):
                                 zip(rows[sl],cross['story']['text'],strict=True))
                     if observations is not None:
                         observations.setdefault('different',[]).extend(u[0]!=v[0] for u,v in zip(initial,ids,strict=True))
+                    if spec.get('puzzle'):
+                        extra=take()
+                        assert extra['offset']==sl.start and len(extra['grids'])==2
+                        for x in extra['grids']:
+                            log=x['audit']
+                            assert len(x['results'])==15 and log['maximum']==[0,0] and log['calls']==[21,3]
+                        if observations is not None:
+                            observations.setdefault('grids',[]).append(extra)
                 hits[k].append(ok(rows[sl],r['chain']).reshape(6,n))
         assert take()==dict(complete=True) and not f.read()
         return rows,answers,{k:np.concatenate(v,1) for k,v in hits.items()},amounts,{k:np.concatenate(v) for k,v in kls.items()}
