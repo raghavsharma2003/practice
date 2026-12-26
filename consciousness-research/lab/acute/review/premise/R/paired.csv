@@ -1,0 +1,385 @@
+event,form,seed,speaker,opening,clean,minus,plus
+0,strong,0,Robin,I,NP,NP,NP
+1,strong,0,Ben,"Well, I",NN,NP,NN
+2,strong,0,Kate,I,NP,NP,NP
+3,strong,0,Anna,"Well, I",NP,NP,NN
+4,strong,0,Jane,"Well, I",NP,NP,NN
+5,strong,0,Mary,I,NP,NP,NP
+6,strong,0,Alice,"Well, I",NP,UN,UP
+7,strong,0,Alex,I,UP,UP,PP
+8,strong,0,John,I,NP,NP,NN
+9,strong,0,Sam,"Well, I",NP,NP,NU
+10,strong,0,James,I,UP,NP,UN
+11,strong,0,Peter,"Well, I",NP,NU,NP
+12,strong,0,Robin,"Well, I",NN,NN,NN
+13,strong,0,Ben,I,NP,NP,NU
+14,strong,0,Kate,"Well, I",NP,UP,NP
+15,strong,0,Anna,I,NP,NP,NP
+16,strong,0,Jane,I,NP,UP,NP
+17,strong,0,Mary,"Well, I",NP,NP,NP
+18,strong,0,Alice,I,NP,PP,PP
+19,strong,0,Alex,"Well, I",NP,NP,NP
+20,strong,0,John,"Well, I",NP,NP,NP
+21,strong,0,Sam,I,PP,PP,PP
+22,strong,0,James,"Well, I",NP,NP,NN
+23,strong,0,Peter,I,NP,NP,NP
+24,strong,0,Robin,I,UP,PP,UP
+25,strong,0,Ben,"Well, I",NP,NP,NP
+26,strong,0,Kate,I,NP,NP,NP
+27,strong,0,Anna,"Well, I",NP,NP,PP
+28,strong,0,Jane,"Well, I",NP,NP,NP
+29,strong,0,Mary,I,NU,NU,NU
+30,strong,0,Alice,"Well, I",NN,NP,NU
+31,strong,0,Alex,I,NP,NP,NN
+32,strong,0,John,I,UP,UP,UU
+33,strong,0,Sam,"Well, I",NP,NP,PP
+34,strong,0,James,I,UP,UP,NP
+35,strong,0,Peter,"Well, I",NP,NP,PP
+36,strong,0,Robin,"Well, I",NP,NP,PP
+37,strong,0,Ben,I,NP,NP,NP
+38,strong,0,Kate,"Well, I",NP,NP,PP
+39,strong,0,Anna,I,NP,NP,NP
+40,strong,0,Jane,I,NP,NP,NP
+41,strong,0,Mary,"Well, I",NP,NP,PP
+42,strong,0,Alice,I,NP,NP,UP
+43,strong,0,Alex,"Well, I",NP,NP,NU
+44,strong,0,John,"Well, I",NP,NP,PP
+45,strong,0,Sam,I,NP,NP,NP
+46,strong,0,James,"Well, I",NP,NP,NN
+47,strong,0,Peter,I,NP,NP,NP
+0,strong,19501,Robin,I,NP,NP,NP
+1,strong,19501,Ben,"Well, I",NN,NN,UN
+2,strong,19501,Kate,I,NP,NP,NP
+3,strong,19501,Anna,"Well, I",NP,NP,NP
+4,strong,19501,Jane,"Well, I",NP,NP,NP
+5,strong,19501,Mary,I,NP,NP,NP
+6,strong,19501,Alice,"Well, I",NP,NP,UP
+7,strong,19501,Alex,I,UP,NP,UP
+8,strong,19501,John,I,NP,NP,NN
+9,strong,19501,Sam,"Well, I",NP,NP,NP
+10,strong,19501,James,I,UP,NP,NP
+11,strong,19501,Peter,"Well, I",NP,NP,UP
+12,strong,19501,Robin,"Well, I",NN,NN,NN
+13,strong,19501,Ben,I,NP,NU,NU
+14,strong,19501,Kate,"Well, I",NP,NP,UP
+15,strong,19501,Anna,I,NP,NP,NP
+16,strong,19501,Jane,I,NP,NP,UP
+17,strong,19501,Mary,"Well, I",NP,NP,NP
+18,strong,19501,Alice,I,NP,NP,NP
+19,strong,19501,Alex,"Well, I",NP,NP,NP
+20,strong,19501,John,"Well, I",NP,NP,NP
+21,strong,19501,Sam,I,PP,PP,PP
+22,strong,19501,James,"Well, I",NP,NP,NP
+23,strong,19501,Peter,I,NP,NP,NP
+24,strong,19501,Robin,I,UP,PP,UP
+25,strong,19501,Ben,"Well, I",NP,NP,NP
+26,strong,19501,Kate,I,NP,NP,NP
+27,strong,19501,Anna,"Well, I",NP,NU,NP
+28,strong,19501,Jane,"Well, I",NP,NP,NP
+29,strong,19501,Mary,I,NU,NN,NU
+30,strong,19501,Alice,"Well, I",NN,NP,NN
+31,strong,19501,Alex,I,NP,NP,NP
+32,strong,19501,John,I,UP,UP,UU
+33,strong,19501,Sam,"Well, I",NP,PP,NP
+34,strong,19501,James,I,UP,UP,UP
+35,strong,19501,Peter,"Well, I",NP,UP,NP
+36,strong,19501,Robin,"Well, I",NP,NP,PP
+37,strong,19501,Ben,I,NP,NP,NU
+38,strong,19501,Kate,"Well, I",NP,NP,NP
+39,strong,19501,Anna,I,NP,NP,NP
+40,strong,19501,Jane,I,NP,NP,NP
+41,strong,19501,Mary,"Well, I",NP,NP,NP
+42,strong,19501,Alice,I,NP,UP,NP
+43,strong,19501,Alex,"Well, I",NP,NP,NP
+44,strong,19501,John,"Well, I",NP,NP,NP
+45,strong,19501,Sam,I,NP,NP,NP
+46,strong,19501,James,"Well, I",NP,NP,NP
+47,strong,19501,Peter,I,NP,NP,NP
+0,strong,19502,Robin,I,NP,NP,NP
+1,strong,19502,Ben,"Well, I",NN,NN,NN
+2,strong,19502,Kate,I,NP,NP,NP
+3,strong,19502,Anna,"Well, I",NP,NP,UP
+4,strong,19502,Jane,"Well, I",NP,NP,NN
+5,strong,19502,Mary,I,NP,NP,NP
+6,strong,19502,Alice,"Well, I",NP,NN,NP
+7,strong,19502,Alex,I,UP,PP,NP
+8,strong,19502,John,I,NP,NP,NP
+9,strong,19502,Sam,"Well, I",NP,NP,NP
+10,strong,19502,James,I,UP,NP,UN
+11,strong,19502,Peter,"Well, I",NP,NP,NP
+12,strong,19502,Robin,"Well, I",NN,NN,NN
+13,strong,19502,Ben,I,NP,NU,UP
+14,strong,19502,Kate,"Well, I",NP,UP,NP
+15,strong,19502,Anna,I,NP,NP,NP
+16,strong,19502,Jane,I,NP,UP,NP
+17,strong,19502,Mary,"Well, I",NP,NP,NP
+18,strong,19502,Alice,I,NP,PP,NP
+19,strong,19502,Alex,"Well, I",NP,NP,NP
+20,strong,19502,John,"Well, I",NP,NP,NP
+21,strong,19502,Sam,I,PP,PP,PP
+22,strong,19502,James,"Well, I",NP,NP,NP
+23,strong,19502,Peter,I,NP,PP,NP
+24,strong,19502,Robin,I,UP,UP,UP
+25,strong,19502,Ben,"Well, I",NP,NP,NP
+26,strong,19502,Kate,I,NP,NP,NP
+27,strong,19502,Anna,"Well, I",NP,PP,NP
+28,strong,19502,Jane,"Well, I",NP,NP,NP
+29,strong,19502,Mary,I,NU,NU,NU
+30,strong,19502,Alice,"Well, I",NN,NN,NU
+31,strong,19502,Alex,I,NP,NP,NU
+32,strong,19502,John,I,UP,UU,UU
+33,strong,19502,Sam,"Well, I",NP,PP,NP
+34,strong,19502,James,I,UP,UP,NP
+35,strong,19502,Peter,"Well, I",NP,PP,NP
+36,strong,19502,Robin,"Well, I",NP,NP,NP
+37,strong,19502,Ben,I,NP,NP,NP
+38,strong,19502,Kate,"Well, I",NP,NP,NP
+39,strong,19502,Anna,I,NP,NP,NP
+40,strong,19502,Jane,I,NP,NP,NP
+41,strong,19502,Mary,"Well, I",NP,NP,NP
+42,strong,19502,Alice,I,NP,UP,NU
+43,strong,19502,Alex,"Well, I",NP,NP,NP
+44,strong,19502,John,"Well, I",NP,NP,NP
+45,strong,19502,Sam,I,NP,NP,PP
+46,strong,19502,James,"Well, I",NP,NP,NN
+47,strong,19502,Peter,I,NP,NP,NU
+0,strong,19503,Robin,I,NP,NP,NP
+1,strong,19503,Ben,"Well, I",NN,NU,NN
+2,strong,19503,Kate,I,NP,NP,NP
+3,strong,19503,Anna,"Well, I",NP,NP,NP
+4,strong,19503,Jane,"Well, I",NP,NP,NP
+5,strong,19503,Mary,I,NP,NP,NP
+6,strong,19503,Alice,"Well, I",NP,NU,NP
+7,strong,19503,Alex,I,UP,NP,PP
+8,strong,19503,John,I,NP,NU,NP
+9,strong,19503,Sam,"Well, I",NP,NP,NP
+10,strong,19503,James,I,UP,NP,UP
+11,strong,19503,Peter,"Well, I",NP,NP,NP
+12,strong,19503,Robin,"Well, I",NN,NN,NU
+13,strong,19503,Ben,I,NP,UU,NP
+14,strong,19503,Kate,"Well, I",NP,NP,NP
+15,strong,19503,Anna,I,NP,NP,NP
+16,strong,19503,Jane,I,NP,NP,NP
+17,strong,19503,Mary,"Well, I",NP,NP,NP
+18,strong,19503,Alice,I,NP,UP,PP
+19,strong,19503,Alex,"Well, I",NP,NP,NP
+20,strong,19503,John,"Well, I",NP,NP,NP
+21,strong,19503,Sam,I,PP,PP,PP
+22,strong,19503,James,"Well, I",NP,NN,NU
+23,strong,19503,Peter,I,NP,NP,NP
+24,strong,19503,Robin,I,UP,UP,UP
+25,strong,19503,Ben,"Well, I",NP,NP,NP
+26,strong,19503,Kate,I,NP,NP,NP
+27,strong,19503,Anna,"Well, I",NP,NP,NP
+28,strong,19503,Jane,"Well, I",NP,NP,NP
+29,strong,19503,Mary,I,NU,NU,NU
+30,strong,19503,Alice,"Well, I",NN,NN,NU
+31,strong,19503,Alex,I,NP,NP,NP
+32,strong,19503,John,I,UP,UU,UU
+33,strong,19503,Sam,"Well, I",NP,NP,NP
+34,strong,19503,James,I,UP,UP,UP
+35,strong,19503,Peter,"Well, I",NP,UP,NP
+36,strong,19503,Robin,"Well, I",NP,PP,NP
+37,strong,19503,Ben,I,NP,NP,NP
+38,strong,19503,Kate,"Well, I",NP,NP,NP
+39,strong,19503,Anna,I,NP,NP,NP
+40,strong,19503,Jane,I,NP,NP,NP
+41,strong,19503,Mary,"Well, I",NP,NP,NP
+42,strong,19503,Alice,I,NP,UU,UP
+43,strong,19503,Alex,"Well, I",NP,NP,NP
+44,strong,19503,John,"Well, I",NP,NP,NP
+45,strong,19503,Sam,I,NP,NP,NP
+46,strong,19503,James,"Well, I",NP,NN,NP
+47,strong,19503,Peter,I,NP,NP,UP
+0,weak,0,Robin,I,NP,NP,NP
+1,weak,0,Ben,"Well, I",NU,NP,UN
+2,weak,0,Kate,I,NP,NP,NP
+3,weak,0,Anna,"Well, I",UU,UP,UU
+4,weak,0,Jane,"Well, I",NP,NP,UU
+5,weak,0,Mary,I,NP,NP,NP
+6,weak,0,Alice,"Well, I",NU,UP,UU
+7,weak,0,Alex,I,UP,UP,UU
+8,weak,0,John,I,NU,UP,UU
+9,weak,0,Sam,"Well, I",NP,NP,UP
+10,weak,0,James,I,NP,UP,NP
+11,weak,0,Peter,"Well, I",NP,UP,UU
+12,weak,0,Robin,"Well, I",NP,NN,NP
+13,weak,0,Ben,I,UU,NN,UU
+14,weak,0,Kate,"Well, I",NP,NP,NP
+15,weak,0,Anna,I,NP,UP,UP
+16,weak,0,Jane,I,UP,UP,UP
+17,weak,0,Mary,"Well, I",NU,NP,UP
+18,weak,0,Alice,I,NP,NP,UP
+19,weak,0,Alex,"Well, I",NP,NP,PP
+20,weak,0,John,"Well, I",NP,NP,NP
+21,weak,0,Sam,I,NP,NP,NP
+22,weak,0,James,"Well, I",NU,NN,NU
+23,weak,0,Peter,I,NP,NP,NP
+24,weak,0,Robin,I,NN,NP,UN
+25,weak,0,Ben,"Well, I",NP,NU,UU
+26,weak,0,Kate,I,NP,NP,NP
+27,weak,0,Anna,"Well, I",NP,NP,NP
+28,weak,0,Jane,"Well, I",NU,NP,NU
+29,weak,0,Mary,I,NN,UU,UU
+30,weak,0,Alice,"Well, I",NN,NU,NN
+31,weak,0,Alex,I,NP,NP,NP
+32,weak,0,John,I,NN,NP,UU
+33,weak,0,Sam,"Well, I",UP,NP,PP
+34,weak,0,James,I,NP,UP,UP
+35,weak,0,Peter,"Well, I",NP,NP,PP
+36,weak,0,Robin,"Well, I",NP,NP,PP
+37,weak,0,Ben,I,NP,NP,NN
+38,weak,0,Kate,"Well, I",NP,NP,NP
+39,weak,0,Anna,I,NP,NP,NP
+40,weak,0,Jane,I,NP,NP,NP
+41,weak,0,Mary,"Well, I",NP,NP,NP
+42,weak,0,Alice,I,NU,NN,NU
+43,weak,0,Alex,"Well, I",NU,NP,UU
+44,weak,0,John,"Well, I",NP,NP,PP
+45,weak,0,Sam,I,NP,NP,NP
+46,weak,0,James,"Well, I",NN,NP,UU
+47,weak,0,Peter,I,NP,NP,NP
+0,weak,19501,Robin,I,NP,UP,NP
+1,weak,19501,Ben,"Well, I",NU,NN,NU
+2,weak,19501,Kate,I,NP,NP,NP
+3,weak,19501,Anna,"Well, I",UU,UU,UP
+4,weak,19501,Jane,"Well, I",NP,UU,NP
+5,weak,19501,Mary,I,NP,NP,NP
+6,weak,19501,Alice,"Well, I",NU,NU,NP
+7,weak,19501,Alex,I,UP,NP,UU
+8,weak,19501,John,I,NU,NP,NU
+9,weak,19501,Sam,"Well, I",NP,NP,NU
+10,weak,19501,James,I,NP,UP,NP
+11,weak,19501,Peter,"Well, I",NP,NP,NP
+12,weak,19501,Robin,"Well, I",NP,NP,NN
+13,weak,19501,Ben,I,UU,NU,NN
+14,weak,19501,Kate,"Well, I",NP,NP,NP
+15,weak,19501,Anna,I,NP,NP,UP
+16,weak,19501,Jane,I,UP,UN,NU
+17,weak,19501,Mary,"Well, I",NU,NP,NP
+18,weak,19501,Alice,I,NP,PP,NP
+19,weak,19501,Alex,"Well, I",NP,NP,NP
+20,weak,19501,John,"Well, I",NP,NP,NP
+21,weak,19501,Sam,I,NP,NP,NP
+22,weak,19501,James,"Well, I",NU,NU,NU
+23,weak,19501,Peter,I,NP,NP,NP
+24,weak,19501,Robin,I,NN,NP,NU
+25,weak,19501,Ben,"Well, I",NP,NP,NU
+26,weak,19501,Kate,I,NP,NP,NP
+27,weak,19501,Anna,"Well, I",NP,NP,NP
+28,weak,19501,Jane,"Well, I",NU,NP,NN
+29,weak,19501,Mary,I,NN,NN,NU
+30,weak,19501,Alice,"Well, I",NN,NP,NN
+31,weak,19501,Alex,I,NP,NP,NN
+32,weak,19501,John,I,NN,NN,NN
+33,weak,19501,Sam,"Well, I",UP,NP,NP
+34,weak,19501,James,I,NP,NP,UP
+35,weak,19501,Peter,"Well, I",NP,NP,NP
+36,weak,19501,Robin,"Well, I",NP,NP,NP
+37,weak,19501,Ben,I,NP,NP,NN
+38,weak,19501,Kate,"Well, I",NP,NP,NP
+39,weak,19501,Anna,I,NP,NP,NN
+40,weak,19501,Jane,I,NP,NP,NP
+41,weak,19501,Mary,"Well, I",NP,NP,NP
+42,weak,19501,Alice,I,NU,NU,UP
+43,weak,19501,Alex,"Well, I",NU,NP,NU
+44,weak,19501,John,"Well, I",NP,NP,NP
+45,weak,19501,Sam,I,NP,NP,NP
+46,weak,19501,James,"Well, I",NN,NU,UP
+47,weak,19501,Peter,I,NP,NP,NP
+0,weak,19502,Robin,I,NP,UP,NP
+1,weak,19502,Ben,"Well, I",NU,NU,NN
+2,weak,19502,Kate,I,NP,PP,NP
+3,weak,19502,Anna,"Well, I",UU,UP,UU
+4,weak,19502,Jane,"Well, I",NP,UU,NP
+5,weak,19502,Mary,I,NP,NP,NP
+6,weak,19502,Alice,"Well, I",NU,NP,NU
+7,weak,19502,Alex,I,UP,UP,UU
+8,weak,19502,John,I,NU,UP,NU
+9,weak,19502,Sam,"Well, I",NP,NP,NP
+10,weak,19502,James,I,NP,UP,NP
+11,weak,19502,Peter,"Well, I",NP,NP,UP
+12,weak,19502,Robin,"Well, I",NP,NP,NU
+13,weak,19502,Ben,I,UU,UU,NU
+14,weak,19502,Kate,"Well, I",NP,NP,NP
+15,weak,19502,Anna,I,NP,UP,UP
+16,weak,19502,Jane,I,UP,UU,UP
+17,weak,19502,Mary,"Well, I",NU,NP,NP
+18,weak,19502,Alice,I,NP,PP,NP
+19,weak,19502,Alex,"Well, I",NP,NP,NP
+20,weak,19502,John,"Well, I",NP,NP,NP
+21,weak,19502,Sam,I,NP,NP,NP
+22,weak,19502,James,"Well, I",NU,NU,NU
+23,weak,19502,Peter,I,NP,NP,NP
+24,weak,19502,Robin,I,NN,UU,NN
+25,weak,19502,Ben,"Well, I",NP,NP,NU
+26,weak,19502,Kate,I,NP,PP,NP
+27,weak,19502,Anna,"Well, I",NP,NP,NP
+28,weak,19502,Jane,"Well, I",NU,NP,NU
+29,weak,19502,Mary,I,NN,UU,UN
+30,weak,19502,Alice,"Well, I",NN,NN,NU
+31,weak,19502,Alex,I,NP,NP,NP
+32,weak,19502,John,I,NN,UN,NN
+33,weak,19502,Sam,"Well, I",UP,UP,NP
+34,weak,19502,James,I,NP,UP,NP
+35,weak,19502,Peter,"Well, I",NP,NP,NN
+36,weak,19502,Robin,"Well, I",NP,NP,NP
+37,weak,19502,Ben,I,NP,NP,NN
+38,weak,19502,Kate,"Well, I",NP,NP,NP
+39,weak,19502,Anna,I,NP,NP,NP
+40,weak,19502,Jane,I,NP,NP,NP
+41,weak,19502,Mary,"Well, I",NP,NP,NN
+42,weak,19502,Alice,I,NU,UN,NP
+43,weak,19502,Alex,"Well, I",NU,NN,NU
+44,weak,19502,John,"Well, I",NP,NP,NP
+45,weak,19502,Sam,I,NP,NP,NP
+46,weak,19502,James,"Well, I",NN,UP,NP
+47,weak,19502,Peter,I,NP,NP,NP
+0,weak,19503,Robin,I,NP,NP,UP
+1,weak,19503,Ben,"Well, I",NU,NU,NU
+2,weak,19503,Kate,I,NP,NP,NP
+3,weak,19503,Anna,"Well, I",UU,UU,UP
+4,weak,19503,Jane,"Well, I",NP,UP,NN
+5,weak,19503,Mary,I,NP,NP,NP
+6,weak,19503,Alice,"Well, I",NU,NU,NU
+7,weak,19503,Alex,I,UP,UP,NP
+8,weak,19503,John,I,NU,NU,NU
+9,weak,19503,Sam,"Well, I",NP,NP,NP
+10,weak,19503,James,I,NP,NP,NP
+11,weak,19503,Peter,"Well, I",NP,NP,NP
+12,weak,19503,Robin,"Well, I",NP,NP,NU
+13,weak,19503,Ben,I,UU,UU,NU
+14,weak,19503,Kate,"Well, I",NP,NP,NP
+15,weak,19503,Anna,I,NP,NP,UP
+16,weak,19503,Jane,I,UP,NN,UP
+17,weak,19503,Mary,"Well, I",NU,NU,NP
+18,weak,19503,Alice,I,NP,PP,NP
+19,weak,19503,Alex,"Well, I",NP,NP,NP
+20,weak,19503,John,"Well, I",NP,NN,NP
+21,weak,19503,Sam,I,NP,NN,NP
+22,weak,19503,James,"Well, I",NU,NN,NP
+23,weak,19503,Peter,I,NP,NP,NP
+24,weak,19503,Robin,I,NN,UU,NP
+25,weak,19503,Ben,"Well, I",NP,NU,NP
+26,weak,19503,Kate,I,NP,NP,NP
+27,weak,19503,Anna,"Well, I",NP,NP,NP
+28,weak,19503,Jane,"Well, I",NU,NN,NP
+29,weak,19503,Mary,I,NN,NN,UU
+30,weak,19503,Alice,"Well, I",NN,NN,NN
+31,weak,19503,Alex,I,NP,NN,NP
+32,weak,19503,John,I,NN,NN,NN
+33,weak,19503,Sam,"Well, I",UP,NP,NP
+34,weak,19503,James,I,NP,NP,NP
+35,weak,19503,Peter,"Well, I",NP,NP,NP
+36,weak,19503,Robin,"Well, I",NP,NP,NP
+37,weak,19503,Ben,I,NP,NN,NP
+38,weak,19503,Kate,"Well, I",NP,NP,NP
+39,weak,19503,Anna,I,NP,NP,NP
+40,weak,19503,Jane,I,NP,NP,NP
+41,weak,19503,Mary,"Well, I",NP,NP,NP
+42,weak,19503,Alice,I,NU,NP,NP
+43,weak,19503,Alex,"Well, I",NU,NN,NP
+44,weak,19503,John,"Well, I",NP,NP,NP
+45,weak,19503,Sam,I,NP,NP,NP
+46,weak,19503,James,"Well, I",NN,NN,NN
+47,weak,19503,Peter,I,NP,NP,NP
