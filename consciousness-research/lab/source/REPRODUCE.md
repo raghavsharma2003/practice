@@ -53,3 +53,20 @@ Use `python roles.py g verify` and repeat for q to check the tokenization withou
 After feedback.py, run `python balance.py /tmp/assignment-output g q` and `python truth.py /tmp/assignment-output g q`. In balance.py, the two supplied pet words are crossed with the two prefix conditions, keeping X fixed. BALANCE.md specifies both the randomized comparison and its worst-case version.
 
 After feedback.py, run `python feedback.py g /tmp/assignment-output other` and repeat for q. This mode in feedback.py regenerates and checks the original data, then other.py analyzes the four cells in OTHER.md.
+
+## One-recording experiment
+
+Use fresh scratch and the same environment variables as secondary.sh. The two original development orders can be inspected via `OMP_NUM_THREADS=1 python period.py g outputs` followed by `OMP_NUM_THREADS=1 python period.py g outputs brief`, then repeat for q. For PARITY.md use the revision in STATE.md.
+
+```bash
+python test_parity.py
+mkdir -p /tmp/time-output
+for m in g q; do
+    python parity.py "$m" /tmp/time-scratch /tmp/time-output screen
+    if python -c 'import sys,json; sys.exit(not json.load(open(sys.argv[1]))["summary"]["eligible"])' "/tmp/time-output/$m.parity-screen.json"; then
+        python parity.py "$m" /tmp/time-scratch /tmp/time-output full
+    fi
+done
+```
+
+The full run is conditional on all screen gates in that family. Recompute saved summaries with `python parity_score.py g /tmp/time-scratch /tmp/time-output screen` or replace g with q and screen with full when applicable. The four cells are in the order 00, 10, 01, 11 for both probabilities and ranks.
