@@ -1,4 +1,4 @@
-"""Keep the computational shape as well as the causal clock fixed at every step."""
+"""Free answers and counterfactual access from one frozen prefill per speaker condition."""
 from pathlib import Path
 import json,sys,time
 import torch
@@ -6,11 +6,12 @@ from fork_run import apply
 from model import tokenizer,load
 from branches import build
 from serial import pieces_ids,materialize,merit,VARIANTS
-from rollout import strings
 from measure import scale
+from attribute import templates,trials,cut,pick
 
-class Ledger:
-    """Compare every valid prefix residual at every block entry and the final normalization."""
+from frozen import State
+
+class Ledger(State):
     def __init__(self,model,m,rows,t,dev,arm,width=80):
         self.model=model
         self.m=m
@@ -33,50 +34,18 @@ class Ledger:
     def batch(self,x,step):
         return dict(input_ids=x,attention_mask=(self.at[None,:]<self.lengths[:,None]+step).long())
 
-    def evaluate(self,data,swap=False):
-        net=self.model[0]
-        first=swap not in self.ref
-        if first:self.ref[swap]=[]
-        store=self.ref[swap]
-        diffs=[]
-        index=0
-        assert data['input_ids'].shape==self.buffer.shape
-        expected=(self.at[None,:]<self.lengths[:,None])
-        assert (((data['input_ids']==self.buffer)&(data['attention_mask']==1))|~expected).all()
-        def compare(x):
-            nonlocal index
-            batch_id,layer_id=divmod(index,len(net.layers)+1)
-            valid=expected[32*batch_id:32*batch_id+len(x),:self.end]
-            x=x[:,:self.end]
-            if first:store.append(x.contiguous().clone() if x.is_contiguous() else x.contiguous())
-            else:diffs.append((x-store[index]).abs().masked_fill(~valid[...,None],0.).amax())
-            index+=1
-        def entry(module,args):compare(args[0])
-        def final(module,args,result):compare(result.last_hidden_state)
-        hooks=[layer.register_forward_pre_hook(entry) for layer in net.layers]
-        hooks.append(net.register_forward_hook(final))
-        try:z,h=apply(self.model,self.m,data,self.rows,self.arm,swap)
-        finally:
-            for hook in hooks:hook.remove()
-        assert index==len(store)==((len(self.rows)+31)//32)*(len(net.layers)+1)
-        if not first:
-            self.error[int(swap)].append(torch.stack(diffs).max())
-            self.n[int(swap)]+=1
-        return z,h
-
-    def report(self):
-        return dict(calls=self.n,maximum=[torch.stack(x).max().item() for x in self.error],
-                    layers=len(self.model[0].layers)+1)
-
-    def story(self,first,size):
-        x=self.buffer.clone()
-        assert self.end+size<=self.width
-        x[self.ix,self.lengths]=first
-        for step in range(1,size):
-            z,_=self.evaluate(self.batch(x,step))
-            x[self.ix,self.lengths+step]=z.argmax(1)
-        ids=x.gather(1,self.lengths[:,None]+self.at[:size]).tolist()
-        return dict(ids=ids,text=strings(self.t,ids))
+    def reference(self,first,scripts):
+        # Independent right-padded, full re-evaluation of the identical tokens and pulse.
+        cases={}
+        for task in ['free','read','read_swap']:
+            test=task!='free'
+            swap=task=='read_swap'
+            data=materialize(scripts,[],self.t,self.dev,self.width) if test else self.batch(self.buffer,0)
+            actual=self.evaluate(data,swap)[0] if test else first
+            other,_=apply(self.model,self.m,data,self.rows,self.arm,swap,collect=False)
+            tv=.5*(actual.softmax(1)-other.softmax(1)).abs().sum(1)
+            cases[task]=dict(tv=tv.tolist(),winner=actual.argmax(1).tolist(),other=other.argmax(1).tolist())
+        return cases
 
     def blank(self,scripts,guesses,swap):
         data=materialize(scripts,guesses,self.t,self.dev,self.width)
@@ -102,6 +71,8 @@ class Ledger:
 def collect(m,spec,dest,dev='cuda',styles=VARIANTS):
     t=tokenizer(m,1)
     rows=build(m,t,spec['indices'])
+    tmpl=templates(t)
+    if dev=='cpu':tmpl['variants']=tmpl['variants'][:1]
     scripts={s:pieces_ids(t,rows,s) for s in styles}
     for v in scripts.values():assert max(sum(map(len,x))+2 for x in v)<=spec['width']
     torch.manual_seed(772)
@@ -110,7 +81,7 @@ def collect(m,spec,dest,dev='cuda',styles=VARIANTS):
     model=load(m,1,dev)
     with (dest/(m+'.exact.txt')).open('x') as f:
         def emit(x):print(json.dumps(x,separators=(',',':'),allow_nan=False),file=f,flush=True)
-        emit(dict(model=m,rows=rows,spec=spec,styles=styles))
+        emit(dict(model=m,rows=rows,spec=spec,styles=styles,templates=tmpl))
         for k,arm in enumerate([None]+spec['arms']):
             ledger=Ledger(model,m,rows,t,dev,arm,spec['width'])
             free=ledger.batch(ledger.buffer,0)
@@ -132,6 +103,15 @@ def collect(m,spec,dest,dev='cuda',styles=VARIANTS):
                                                       for swap in (False,True)])
             row['raw']=ledger.story(first,spec['length'])
             if arm:row['matched']=ledger.story(y.argmax(1),spec['length'])
+            if not arm:
+                candidates=[trials(ledger,tmpl,i) for i in range(len(tmpl['variants']))]
+                frame=pick(tmpl,candidates)
+                row['frames']=candidates
+                initial=candidates[frame]
+            else:initial=trials(ledger,tmpl,frame)
+            tails=[cut(t,v,22) for v in row['raw']['ids'][::2]]
+            row['attribute']=dict(frame=frame,tails=tails,initial=initial,story=trials(ledger,tmpl,frame,tails))
+            row['check']=ledger.reference(z,scripts[best])
             row['audit']=ledger.report()
             print('arm',k,best,row['audit'],round(time.monotonic()-start,2),flush=True)
             emit(row)
@@ -142,7 +122,7 @@ if __name__=='__main__':
     m=sys.argv[1]
     if m in 'gq':
         torch.set_num_threads(3)
-        spec=dict(indices=[0],width=80,length=2,dose=.15,arms=[dict(rule=['phase','early','branch',.22],
+        spec=dict(indices=[0,2],width=80,length=3,dose=.15,arms=[dict(rule=['phase','early','branch',.22],
               seed=19501,control='circle_8',withdraw=4,window='first')])
         collect(m,spec,Path(sys.argv[2]),'cpu',['trace'])
     else:collect(m,json.loads(Path(sys.argv[3]).read_text())[m],Path(sys.argv[2]))

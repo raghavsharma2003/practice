@@ -67,3 +67,14 @@ for part in ('1','8'):
     lag=mask_change(-current,19501,7,0,'lag_'+part)
     assert torch.equal(lag,mask_change(-current,19501,7,0,'circle_'+part,current))
 print('PASS randomizing the direction at fixed radial projection leaves pure damping unchanged')
+
+# Moving pad columns to the left does not move the perturbation clock.
+for group in ('lag','sign','reverse','local','circle'):
+    shift=7
+    fn=group+'_8'
+    left=lambda x:torch.nn.functional.pad(x,(0,0,shift,0))
+    clock=(torch.arange(shift+d.shape[1])-shift)[None,:].expand(d.shape[0],-1)
+    x=mask_change(d,19501,7,0,fn,current)
+    y=mask_change(left(d),19501,7,0,fn,left(current),clock)
+    assert torch.equal(x,y[:,shift:])
+print('PASS original channel and Gaussian draws under left padding')

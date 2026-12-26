@@ -47,7 +47,7 @@ def proposed(g,u,operation):
         z=z-(v*z).sum(-1,True)*v
     return z
 
-def mask_change(d,seed,layer,offset,control,current=None):
+def mask_change(d,seed,layer,offset,control,current=None,clock=None):
     if control is None:return d
     b,t,n=d.shape
     gen=torch.Generator(device=d.device).manual_seed(seed*10000+layer+(100000000*offset if control=='noise' else 0))
@@ -71,6 +71,9 @@ def mask_change(d,seed,layer,offset,control,current=None):
             gen.manual_seed(2200000000+seed*10000+layer)
             assert t<=128
             z=torch.randn((1,128,n),generator=gen,device=d.device)[:,:t]
+            if clock is not None:
+                # Left padding changes physical columns only. Keep the draw tied to token time.
+                z=z[0][clock.clamp_min(0)]
             if group=='local':z=z*(d!=0)
             if group=='circle':
                 # Randomize just the component perpendicular to the current product on support.
@@ -142,7 +145,7 @@ def summarize_trace(log):
                 max_ratio=x[:,7].max().item(),min_cosine=x[:,8].min().item())
 
 @contextmanager
-def hook(net,rule,control=None,seed=0,offset=0,verify=False,active=None,telemetry=None,valid=None):
+def hook(net,rule,control=None,seed=0,offset=0,verify=False,active=None,telemetry=None,valid=None,clock=None):
     handles=[]
     try:
         if rule:
@@ -164,7 +167,7 @@ def hook(net,rule,control=None,seed=0,offset=0,verify=False,active=None,telemetr
                     if verify:assert torch.equal(g*u,x)
                     d=proposed(g.float(),u.float(),op)
                     d,small=stable(d,x.float().norm(dim=-1,keepdim=True))
-                    v=mask_change(d,seed,layer,offset,control,current=x.float() if control and control.startswith("circle_") else None)
+                    v=mask_change(d,seed,layer,offset,control,current=x.float() if control and control.startswith("circle_") else None,clock=clock)
                     if active is not None:
                         assert active.shape==x.shape[:2]
                         v=v*active[:,:,None]
