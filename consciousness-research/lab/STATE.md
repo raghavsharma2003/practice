@@ -10,6 +10,8 @@
 
 ## Attribution checks
 
+**OPEN — collection and scoring.** At e2e6ada the bank was frozen. Use python collect.py g /workspace/truth and python analyze.py g /workspace/truth outputs in source/ at the introducing revision of analyze.py, then q. Before collecting, a blind objection identified answer-dependent abstention. See SELECT.md for an additional stronger test. The locked rule stands unchanged. Replaying boundary/ separately.
+
 **OPEN — freeze.** From source/ run python frames.py g at 7006a39, python frames.py q 0 5 at the commit introducing LOCK.md. See outputs/*.frames. Used the wording chosen in development for each family. python worlds.py verified tokenization, no held-out logits seen. Use python collect.py g /workspace/truth then q. Expect the triangle to transfer, though Gemma is sensitive to phrasing and lists. No AWS costs.
 
 **OPEN — wording sensitivity.** At 5ee3f11 python tri.py g named and repeat for q. See outputs/*.named. Gemma still fails the clean first person. Qwen becomes more resistant to crossing, including for named queries. Try changing only the user instruction around the two records (python frames.py g on the introducing revision). No claim across paraphrases.
