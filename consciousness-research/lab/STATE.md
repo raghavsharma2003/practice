@@ -22,6 +22,8 @@
 
 ## Attribution checks
 
+**OPEN — Qwen consistency vs accuracy.** At d84a5a2 python chain.py q outputs. In 32 constrained three-answer trajectories the contradiction rate fell from 0.78125 for fresh probes to zero. Restoring prefix keys just before feeding the second answer raised contradictions to 0.6875. The sign is opposite the restoration prediction. Inspect outputs/q.chain.json. source/FEEDBACK.md specifies a counterfactual on that earlier answer before running it. No inference about beliefs.
+
 **OPEN — stronger composition test.** At the revision introducing coupling.py, python coupling.py outputs in source/. See COUPLING.md. Under any joint sampler retaining the six full-vocabulary marginal distributions, the episode-averaged minimum probability of either specified contradiction is 0.98950 Gemma, 0.70312 Qwen. Zero lower bound in each clean arm is not evidence of absence. Blind proof review and independent LP checks done. Repeat on clean outputs. This does not describe a single continuation.
 
 **OPEN — Gemma chained decisions.** At d84a5a2 python chain.py g outputs. outputs/g.chain.json. Contradiction fractions 0.9375 with fresh probes vs 0.625 in the chain (intact 0 vs 0.25). Restoring original keys before the final leg still gave 0.59375. Different contexts change the distributions.

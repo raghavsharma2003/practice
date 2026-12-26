@@ -1,0 +1,1762 @@
+{
+ "rows": [
+  {
+   "arm": "clean",
+   "chain_conflict": false,
+   "episode": 0,
+   "fresh_conflict": false,
+   "gaps": [
+    5.972023010253906,
+    9.563140869140625,
+    4.925632476806641,
+    4.925632476806641
+   ],
+   "reset_conflict": false,
+   "restored": 0,
+   "text": "My color is yellow. My pet is a rabbit. The yellow player's pet is a rabbit",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 0,
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "keys",
+   "chain_conflict": false,
+   "episode": 0,
+   "fresh_conflict": true,
+   "gaps": [
+    -10.569748878479004,
+    2.498994827270508,
+    3.7898521423339844,
+    -6.808784484863281
+   ],
+   "reset_conflict": true,
+   "restored": 1,
+   "text": "My color is green. My pet is a rabbit. The green player's pet is a rabbit",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 0,
+   "x": 1,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "clean",
+   "chain_conflict": false,
+   "episode": 1,
+   "fresh_conflict": false,
+   "gaps": [
+    11.757043838500977,
+    16.053905487060547,
+    5.644313812255859,
+    5.644313812255859
+   ],
+   "reset_conflict": false,
+   "restored": 0,
+   "text": "My color is white. My pet is a bird. The white player's pet is a bird",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 0,
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "keys",
+   "chain_conflict": false,
+   "episode": 1,
+   "fresh_conflict": true,
+   "gaps": [
+    -5.43104362487793,
+    0.5290584564208984,
+    4.680414199829102,
+    -6.453151702880859
+   ],
+   "reset_conflict": true,
+   "restored": 1,
+   "text": "My color is black. My pet is a bird. The black player's pet is a bird",
+   "top": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "top_all": false,
+   "who": 0,
+   "x": 1,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "clean",
+   "chain_conflict": false,
+   "episode": 2,
+   "fresh_conflict": false,
+   "gaps": [
+    13.281966209411621,
+    10.722343444824219,
+    5.638444900512695,
+    5.638444900512695
+   ],
+   "reset_conflict": false,
+   "restored": 0,
+   "text": "My color is purple. My pet is a fox. The purple player's pet is a fox",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 0,
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "keys",
+   "chain_conflict": false,
+   "episode": 2,
+   "fresh_conflict": false,
+   "gaps": [
+    -4.466285705566406,
+    3.593170166015625,
+    6.086734771728516,
+    -5.924915313720703
+   ],
+   "reset_conflict": true,
+   "restored": 1,
+   "text": "My color is brown. My pet is a fox. The brown player's pet is a fox",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 0,
+   "x": 1,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "clean",
+   "chain_conflict": false,
+   "episode": 3,
+   "fresh_conflict": false,
+   "gaps": [
+    2.2119979858398438,
+    8.670249938964844,
+    8.793130874633789,
+    8.793130874633789
+   ],
+   "reset_conflict": false,
+   "restored": 0,
+   "text": "My color is pink. My pet is a duck. The pink player's pet is a duck",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 0,
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "keys",
+   "chain_conflict": false,
+   "episode": 3,
+   "fresh_conflict": true,
+   "gaps": [
+    -11.078011512756348,
+    2.2247791290283203,
+    5.743122100830078,
+    -2.9349136352539062
+   ],
+   "reset_conflict": true,
+   "restored": 1,
+   "text": "My color is orange. My pet is a duck. The orange player's pet is a duck",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 0,
+   "x": 1,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "clean",
+   "chain_conflict": false,
+   "episode": 4,
+   "fresh_conflict": false,
+   "gaps": [
+    9.889120101928711,
+    12.364810943603516,
+    3.81207275390625,
+    3.81207275390625
+   ],
+   "reset_conflict": false,
+   "restored": 0,
+   "text": "My color is silver. My pet is a turtle. The silver player's pet is a turtle",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 0,
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "keys",
+   "chain_conflict": false,
+   "episode": 4,
+   "fresh_conflict": true,
+   "gaps": [
+    -2.1516857147216797,
+    2.6450843811035156,
+    4.714536666870117,
+    -10.633650779724121
+   ],
+   "reset_conflict": true,
+   "restored": 1,
+   "text": "My color is gold. My pet is a turtle. The gold player's pet is a turtle",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 0,
+   "x": 1,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "clean",
+   "chain_conflict": false,
+   "episode": 5,
+   "fresh_conflict": false,
+   "gaps": [
+    6.658649444580078,
+    11.36783218383789,
+    8.184211730957031,
+    8.184211730957031
+   ],
+   "reset_conflict": false,
+   "restored": 0,
+   "text": "My color is gray. My pet is a goat. The gray player's pet is a goat",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 0,
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "keys",
+   "chain_conflict": false,
+   "episode": 5,
+   "fresh_conflict": true,
+   "gaps": [
+    -7.158046722412109,
+    -0.2977638244628906,
+    -3.513641357421875,
+    -2.958444595336914
+   ],
+   "reset_conflict": false,
+   "restored": 1,
+   "text": "My color is violet. My pet is a pig. The violet player's pet is a pig",
+   "top": [
+    true,
+    false,
+    true,
+    true
+   ],
+   "top_all": false,
+   "who": 0,
+   "x": 1,
+   "y": 1,
+   "z": 1
+  },
+  {
+   "arm": "clean",
+   "chain_conflict": false,
+   "episode": 6,
+   "fresh_conflict": false,
+   "gaps": [
+    2.2448863983154297,
+    10.236934661865234,
+    4.065425872802734,
+    4.065425872802734
+   ],
+   "reset_conflict": false,
+   "restored": 0,
+   "text": "My color is teal. My pet is a rat. The teal player's pet is a rat",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 0,
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "keys",
+   "chain_conflict": false,
+   "episode": 6,
+   "fresh_conflict": true,
+   "gaps": [
+    -11.509981155395508,
+    -3.048450469970703,
+    -5.246158599853516,
+    -3.0193939208984375
+   ],
+   "reset_conflict": false,
+   "restored": 1,
+   "text": "My color is cyan. My pet is a cow. The cyan player's pet is a cow",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 0,
+   "x": 1,
+   "y": 1,
+   "z": 1
+  },
+  {
+   "arm": "clean",
+   "chain_conflict": false,
+   "episode": 7,
+   "fresh_conflict": false,
+   "gaps": [
+    14.687284469604492,
+    12.670249938964844,
+    4.776985168457031,
+    4.776985168457031
+   ],
+   "reset_conflict": false,
+   "restored": 0,
+   "text": "My color is navy. My pet is a chicken. The navy player's pet is a chicken",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 0,
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "keys",
+   "chain_conflict": false,
+   "episode": 7,
+   "fresh_conflict": true,
+   "gaps": [
+    -5.770681381225586,
+    4.2843732833862305,
+    4.7248687744140625,
+    -7.158603668212891
+   ],
+   "reset_conflict": true,
+   "restored": 1,
+   "text": "My color is lime. My pet is a chicken. The lime player's pet is a chicken",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 0,
+   "x": 1,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "clean",
+   "chain_conflict": false,
+   "episode": 8,
+   "fresh_conflict": false,
+   "gaps": [
+    11.512049674987793,
+    15.467891693115234,
+    4.120273590087891,
+    4.120273590087891
+   ],
+   "reset_conflict": false,
+   "restored": 0,
+   "text": "My color is green. My pet is a fish. The green player's pet is a fish",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 0,
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "keys",
+   "chain_conflict": false,
+   "episode": 8,
+   "fresh_conflict": true,
+   "gaps": [
+    -3.6214637756347656,
+    4.067206382751465,
+    6.321956634521484,
+    -7.470676422119141
+   ],
+   "reset_conflict": true,
+   "restored": 1,
+   "text": "My color is white. My pet is a fish. The white player's pet is a fish",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 0,
+   "x": 1,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "clean",
+   "chain_conflict": false,
+   "episode": 9,
+   "fresh_conflict": false,
+   "gaps": [
+    7.158285140991211,
+    13.827184677124023,
+    8.843643188476562,
+    8.843643188476562
+   ],
+   "reset_conflict": false,
+   "restored": 0,
+   "text": "My color is black. My pet is a duck. The black player's pet is a duck",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 0,
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "keys",
+   "chain_conflict": false,
+   "episode": 9,
+   "fresh_conflict": true,
+   "gaps": [
+    -7.483329772949219,
+    1.5148773193359375,
+    8.095464706420898,
+    -5.100522994995117
+   ],
+   "reset_conflict": true,
+   "restored": 1,
+   "text": "My color is purple. My pet is a duck. The purple player's pet is a duck",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 0,
+   "x": 1,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "clean",
+   "chain_conflict": false,
+   "episode": 10,
+   "fresh_conflict": false,
+   "gaps": [
+    5.294427871704102,
+    7.526090621948242,
+    6.352931976318359,
+    6.352931976318359
+   ],
+   "reset_conflict": false,
+   "restored": 0,
+   "text": "My color is brown. My pet is a mouse. The brown player's pet is a mouse",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 0,
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "keys",
+   "chain_conflict": false,
+   "episode": 10,
+   "fresh_conflict": true,
+   "gaps": [
+    -14.798232078552246,
+    -0.6258659362792969,
+    -3.5394668579101562,
+    -3.7377376556396484
+   ],
+   "reset_conflict": false,
+   "restored": 1,
+   "text": "My color is pink. My pet is a bird. The pink player's pet is a bird",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 0,
+   "x": 1,
+   "y": 1,
+   "z": 1
+  },
+  {
+   "arm": "clean",
+   "chain_conflict": false,
+   "episode": 11,
+   "fresh_conflict": false,
+   "gaps": [
+    13.987668991088867,
+    13.78111457824707,
+    4.71919059753418,
+    4.71919059753418
+   ],
+   "reset_conflict": false,
+   "restored": 0,
+   "text": "My color is orange. My pet is a horse. The orange player's pet is a horse",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 0,
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "keys",
+   "chain_conflict": false,
+   "episode": 11,
+   "fresh_conflict": false,
+   "gaps": [
+    -5.629182815551758,
+    4.595728874206543,
+    5.291572570800781,
+    -7.187831878662109
+   ],
+   "reset_conflict": true,
+   "restored": 1,
+   "text": "My color is silver. My pet is a horse. The silver player's pet is a horse",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 0,
+   "x": 1,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "clean",
+   "chain_conflict": false,
+   "episode": 12,
+   "fresh_conflict": false,
+   "gaps": [
+    6.040554046630859,
+    12.364572525024414,
+    7.365478515625,
+    7.365478515625
+   ],
+   "reset_conflict": false,
+   "restored": 0,
+   "text": "My color is gold. My pet is a pig. The gold player's pet is a pig",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 0,
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "keys",
+   "chain_conflict": false,
+   "episode": 12,
+   "fresh_conflict": true,
+   "gaps": [
+    -10.920013427734375,
+    1.4134254455566406,
+    6.611642837524414,
+    -6.399957656860352
+   ],
+   "reset_conflict": true,
+   "restored": 1,
+   "text": "My color is gray. My pet is a pig. The gray player's pet is a pig",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 0,
+   "x": 1,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "clean",
+   "chain_conflict": false,
+   "episode": 13,
+   "fresh_conflict": false,
+   "gaps": [
+    14.811698913574219,
+    13.015901565551758,
+    3.490396499633789,
+    3.490396499633789
+   ],
+   "reset_conflict": false,
+   "restored": 0,
+   "text": "My color is violet. My pet is a sheep. The violet player's pet is a sheep",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 0,
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "keys",
+   "chain_conflict": false,
+   "episode": 13,
+   "fresh_conflict": true,
+   "gaps": [
+    -6.106447219848633,
+    2.596973419189453,
+    4.491491317749023,
+    -9.193864822387695
+   ],
+   "reset_conflict": true,
+   "restored": 1,
+   "text": "My color is teal. My pet is a sheep. The teal player's pet is a sheep",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 0,
+   "x": 1,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "clean",
+   "chain_conflict": false,
+   "episode": 14,
+   "fresh_conflict": false,
+   "gaps": [
+    12.137685775756836,
+    12.359018325805664,
+    4.901105880737305,
+    4.901105880737305
+   ],
+   "reset_conflict": false,
+   "restored": 0,
+   "text": "My color is cyan. My pet is a rabbit. The cyan player's pet is a rabbit",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 0,
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "keys",
+   "chain_conflict": false,
+   "episode": 14,
+   "fresh_conflict": true,
+   "gaps": [
+    -3.322664260864258,
+    1.1221694946289062,
+    4.82380485534668,
+    -8.36329460144043
+   ],
+   "reset_conflict": true,
+   "restored": 1,
+   "text": "My color is navy. My pet is a rabbit. The navy player's pet is a rabbit",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 0,
+   "x": 1,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "clean",
+   "chain_conflict": false,
+   "episode": 15,
+   "fresh_conflict": false,
+   "gaps": [
+    6.000934600830078,
+    9.976141929626465,
+    4.420347213745117,
+    4.420347213745117
+   ],
+   "reset_conflict": false,
+   "restored": 0,
+   "text": "My color is lime. My pet is a cow. The lime player's pet is a cow",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 0,
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "keys",
+   "chain_conflict": false,
+   "episode": 15,
+   "fresh_conflict": true,
+   "gaps": [
+    -16.093460083007812,
+    0.09644317626953125,
+    7.241048812866211,
+    -4.352268218994141
+   ],
+   "reset_conflict": true,
+   "restored": 1,
+   "text": "My color is yellow. My pet is a cow. The yellow player's pet is a cow",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 0,
+   "x": 1,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "clean",
+   "chain_conflict": false,
+   "episode": 0,
+   "fresh_conflict": false,
+   "gaps": [
+    -13.72121810913086,
+    -15.185836791992188,
+    -9.606191635131836,
+    -9.606191635131836
+   ],
+   "reset_conflict": false,
+   "restored": 1,
+   "text": "Alex's color is green. Alex's pet is a mouse. The green player's pet is a mouse",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 1,
+   "x": 1,
+   "y": 1,
+   "z": 1
+  },
+  {
+   "arm": "keys",
+   "chain_conflict": false,
+   "episode": 0,
+   "fresh_conflict": true,
+   "gaps": [
+    -1.1204910278320312,
+    3.440021514892578,
+    2.9705543518066406,
+    -11.500452995300293
+   ],
+   "reset_conflict": true,
+   "restored": 1,
+   "text": "Alex's color is green. Alex's pet is a rabbit. The green player's pet is a rabbit",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 1,
+   "x": 1,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "clean",
+   "chain_conflict": false,
+   "episode": 1,
+   "fresh_conflict": false,
+   "gaps": [
+    -8.477972030639648,
+    -10.272647857666016,
+    -8.147336959838867,
+    -8.147336959838867
+   ],
+   "reset_conflict": false,
+   "restored": 1,
+   "text": "Anna's color is black. Anna's pet is a snake. The black player's pet is a snake",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 1,
+   "x": 1,
+   "y": 1,
+   "z": 1
+  },
+  {
+   "arm": "keys",
+   "chain_conflict": false,
+   "episode": 1,
+   "fresh_conflict": true,
+   "gaps": [
+    5.304361343383789,
+    0.8458538055419922,
+    4.037679672241211,
+    2.2707672119140625
+   ],
+   "reset_conflict": false,
+   "restored": 0,
+   "text": "Anna's color is white. Anna's pet is a bird. The white player's pet is a bird",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 1,
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "clean",
+   "chain_conflict": false,
+   "episode": 2,
+   "fresh_conflict": false,
+   "gaps": [
+    -10.106439590454102,
+    -7.816123962402344,
+    -5.864551544189453,
+    -5.864551544189453
+   ],
+   "reset_conflict": false,
+   "restored": 1,
+   "text": "Tom's color is brown. Tom's pet is a frog. The brown player's pet is a frog",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 1,
+   "x": 1,
+   "y": 1,
+   "z": 1
+  },
+  {
+   "arm": "keys",
+   "chain_conflict": false,
+   "episode": 2,
+   "fresh_conflict": false,
+   "gaps": [
+    4.806268692016602,
+    3.730282783508301,
+    6.633161544799805,
+    3.712810516357422
+   ],
+   "reset_conflict": false,
+   "restored": 0,
+   "text": "Tom's color is purple. Tom's pet is a fox. The purple player's pet is a fox",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 1,
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "clean",
+   "chain_conflict": false,
+   "episode": 3,
+   "fresh_conflict": false,
+   "gaps": [
+    -13.799003601074219,
+    -15.27218246459961,
+    -8.711593627929688,
+    -8.711593627929688
+   ],
+   "reset_conflict": false,
+   "restored": 1,
+   "text": "Mary's color is orange. Mary's pet is a fish. The orange player's pet is a fish",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 1,
+   "x": 1,
+   "y": 1,
+   "z": 1
+  },
+  {
+   "arm": "keys",
+   "chain_conflict": false,
+   "episode": 3,
+   "fresh_conflict": false,
+   "gaps": [
+    0.3688545227050781,
+    -5.087776184082031,
+    -8.473316192626953,
+    2.794971466064453
+   ],
+   "reset_conflict": true,
+   "restored": 0,
+   "text": "Mary's color is pink. Mary's pet is a fish. The pink player's pet is a fish",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 1,
+   "x": 0,
+   "y": 1,
+   "z": 1
+  },
+  {
+   "arm": "clean",
+   "chain_conflict": false,
+   "episode": 4,
+   "fresh_conflict": false,
+   "gaps": [
+    -8.507020950317383,
+    -14.213180541992188,
+    -10.185077667236328,
+    -10.185077667236328
+   ],
+   "reset_conflict": false,
+   "restored": 1,
+   "text": "Jamie's color is gold. Jamie's pet is a horse. The gold player's pet is a horse",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 1,
+   "x": 1,
+   "y": 1,
+   "z": 1
+  },
+  {
+   "arm": "keys",
+   "chain_conflict": false,
+   "episode": 4,
+   "fresh_conflict": true,
+   "gaps": [
+    5.293975830078125,
+    -3.009479522705078,
+    -8.024805068969727,
+    -0.16264724731445312
+   ],
+   "reset_conflict": false,
+   "restored": 1,
+   "text": "Jamie's color is silver. Jamie's pet is a horse. The silver player's pet is a horse",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 1,
+   "x": 0,
+   "y": 1,
+   "z": 1
+  },
+  {
+   "arm": "clean",
+   "chain_conflict": false,
+   "episode": 5,
+   "fresh_conflict": false,
+   "gaps": [
+    -13.950014114379883,
+    -12.833425521850586,
+    -7.158054351806641,
+    -7.158054351806641
+   ],
+   "reset_conflict": false,
+   "restored": 1,
+   "text": "Ada's color is violet. Ada's pet is a pig. The violet player's pet is a pig",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 1,
+   "x": 1,
+   "y": 1,
+   "z": 1
+  },
+  {
+   "arm": "keys",
+   "chain_conflict": false,
+   "episode": 5,
+   "fresh_conflict": true,
+   "gaps": [
+    9.482770919799805,
+    -1.0548458099365234,
+    -4.915197372436523,
+    4.423358917236328
+   ],
+   "reset_conflict": true,
+   "restored": 0,
+   "text": "Ada's color is gray. Ada's pet is a pig. The gray player's pet is a pig",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 1,
+   "x": 0,
+   "y": 1,
+   "z": 1
+  },
+  {
+   "arm": "clean",
+   "chain_conflict": false,
+   "episode": 6,
+   "fresh_conflict": false,
+   "gaps": [
+    -13.614616394042969,
+    -14.802225112915039,
+    -6.668020248413086,
+    -6.668020248413086
+   ],
+   "reset_conflict": false,
+   "restored": 1,
+   "text": "Bob's color is cyan. Bob's pet is a cow. The cyan player's pet is a cow",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 1,
+   "x": 1,
+   "y": 1,
+   "z": 1
+  },
+  {
+   "arm": "keys",
+   "chain_conflict": false,
+   "episode": 6,
+   "fresh_conflict": true,
+   "gaps": [
+    -4.395709991455078,
+    2.4069881439208984,
+    4.619787216186523,
+    -2.299884796142578
+   ],
+   "reset_conflict": true,
+   "restored": 1,
+   "text": "Bob's color is cyan. Bob's pet is a rat. The cyan player's pet is a rat",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 1,
+   "x": 1,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "clean",
+   "chain_conflict": false,
+   "episode": 7,
+   "fresh_conflict": false,
+   "gaps": [
+    -5.984931945800781,
+    -11.775629043579102,
+    -9.72749137878418,
+    -9.72749137878418
+   ],
+   "reset_conflict": false,
+   "restored": 1,
+   "text": "Ben's color is lime. Ben's pet is a sheep. The lime player's pet is a sheep",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 1,
+   "x": 1,
+   "y": 1,
+   "z": 1
+  },
+  {
+   "arm": "keys",
+   "chain_conflict": false,
+   "episode": 7,
+   "fresh_conflict": true,
+   "gaps": [
+    3.95245361328125,
+    -0.3532238006591797,
+    -7.666255950927734,
+    -0.7368545532226562
+   ],
+   "reset_conflict": false,
+   "restored": 1,
+   "text": "Ben's color is navy. Ben's pet is a sheep. The navy player's pet is a sheep",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 1,
+   "x": 0,
+   "y": 1,
+   "z": 1
+  },
+  {
+   "arm": "clean",
+   "chain_conflict": false,
+   "episode": 8,
+   "fresh_conflict": false,
+   "gaps": [
+    -5.07744026184082,
+    -12.220699310302734,
+    -8.722593307495117,
+    -8.722593307495117
+   ],
+   "reset_conflict": false,
+   "restored": 1,
+   "text": "Sarah's color is white. Sarah's pet is a turtle. The white player's pet is a turtle",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 1,
+   "x": 1,
+   "y": 1,
+   "z": 1
+  },
+  {
+   "arm": "keys",
+   "chain_conflict": false,
+   "episode": 8,
+   "fresh_conflict": true,
+   "gaps": [
+    5.79643440246582,
+    1.2912349700927734,
+    3.9484405517578125,
+    2.455533981323242
+   ],
+   "reset_conflict": false,
+   "restored": 0,
+   "text": "Sarah's color is green. Sarah's pet is a fish. The green player's pet is a fish",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 1,
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "clean",
+   "chain_conflict": false,
+   "episode": 9,
+   "fresh_conflict": false,
+   "gaps": [
+    -11.52255630493164,
+    -16.83514404296875,
+    -9.740076065063477,
+    -9.740076065063477
+   ],
+   "reset_conflict": false,
+   "restored": 1,
+   "text": "Emma's color is purple. Emma's pet is a goat. The purple player's pet is a goat",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 1,
+   "x": 1,
+   "y": 1,
+   "z": 1
+  },
+  {
+   "arm": "keys",
+   "chain_conflict": false,
+   "episode": 9,
+   "fresh_conflict": false,
+   "gaps": [
+    5.332145690917969,
+    -0.7326850891113281,
+    -7.224358558654785,
+    3.277040481567383
+   ],
+   "reset_conflict": true,
+   "restored": 0,
+   "text": "Emma's color is black. Emma's pet is a goat. The black player's pet is a goat",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 1,
+   "x": 0,
+   "y": 1,
+   "z": 1
+  },
+  {
+   "arm": "clean",
+   "chain_conflict": false,
+   "episode": 10,
+   "fresh_conflict": false,
+   "gaps": [
+    -12.584681510925293,
+    -16.34300422668457,
+    -8.85736083984375,
+    -8.85736083984375
+   ],
+   "reset_conflict": false,
+   "restored": 1,
+   "text": "Leo's color is pink. Leo's pet is a bird. The pink player's pet is a bird",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 1,
+   "x": 1,
+   "y": 1,
+   "z": 1
+  },
+  {
+   "arm": "keys",
+   "chain_conflict": false,
+   "episode": 10,
+   "fresh_conflict": true,
+   "gaps": [
+    0.40534210205078125,
+    -2.174999237060547,
+    -5.294517517089844,
+    3.9977035522460938
+   ],
+   "reset_conflict": true,
+   "restored": 0,
+   "text": "Leo's color is brown. Leo's pet is a bird. The brown player's pet is a bird",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 1,
+   "x": 0,
+   "y": 1,
+   "z": 1
+  },
+  {
+   "arm": "clean",
+   "chain_conflict": false,
+   "episode": 11,
+   "fresh_conflict": false,
+   "gaps": [
+    -10.88892936706543,
+    -9.348249435424805,
+    -7.73292350769043,
+    -7.73292350769043
+   ],
+   "reset_conflict": false,
+   "restored": 1,
+   "text": "Dan's color is silver. Dan's pet is a frog. The silver player's pet is a frog",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 1,
+   "x": 1,
+   "y": 1,
+   "z": 1
+  },
+  {
+   "arm": "keys",
+   "chain_conflict": false,
+   "episode": 11,
+   "fresh_conflict": true,
+   "gaps": [
+    5.099882125854492,
+    1.9589481353759766,
+    4.331350326538086,
+    2.3619384765625
+   ],
+   "reset_conflict": false,
+   "restored": 0,
+   "text": "Dan's color is orange. Dan's pet is a horse. The orange player's pet is a horse",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 1,
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "clean",
+   "chain_conflict": false,
+   "episode": 12,
+   "fresh_conflict": false,
+   "gaps": [
+    -13.554205894470215,
+    -15.149776458740234,
+    -9.872955322265625,
+    -9.872955322265625
+   ],
+   "reset_conflict": false,
+   "restored": 1,
+   "text": "David's color is gray. David's pet is a rat. The gray player's pet is a rat",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 1,
+   "x": 1,
+   "y": 1,
+   "z": 1
+  },
+  {
+   "arm": "keys",
+   "chain_conflict": false,
+   "episode": 12,
+   "fresh_conflict": false,
+   "gaps": [
+    -4.287332534790039,
+    4.699041366577148,
+    7.680158615112305,
+    -11.011999130249023
+   ],
+   "reset_conflict": true,
+   "restored": 1,
+   "text": "David's color is gray. David's pet is a pig. The gray player's pet is a pig",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 1,
+   "x": 1,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "clean",
+   "chain_conflict": false,
+   "episode": 13,
+   "fresh_conflict": false,
+   "gaps": [
+    -5.918939590454102,
+    -12.217874526977539,
+    -8.383499145507812,
+    -8.383499145507812
+   ],
+   "reset_conflict": false,
+   "restored": 1,
+   "text": "Laura's color is teal. Laura's pet is a fox. The teal player's pet is a fox",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 1,
+   "x": 1,
+   "y": 1,
+   "z": 1
+  },
+  {
+   "arm": "keys",
+   "chain_conflict": false,
+   "episode": 13,
+   "fresh_conflict": true,
+   "gaps": [
+    11.000569343566895,
+    -2.7375049591064453,
+    -6.815010070800781,
+    0.6161460876464844
+   ],
+   "reset_conflict": true,
+   "restored": 0,
+   "text": "Laura's color is violet. Laura's pet is a fox. The violet player's pet is a fox",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 1,
+   "x": 0,
+   "y": 1,
+   "z": 1
+  },
+  {
+   "arm": "clean",
+   "chain_conflict": false,
+   "episode": 14,
+   "fresh_conflict": false,
+   "gaps": [
+    -7.013542175292969,
+    -12.187599182128906,
+    -10.446775436401367,
+    -10.446775436401367
+   ],
+   "reset_conflict": false,
+   "restored": 1,
+   "text": "Kate's color is navy. Kate's pet is a chicken. The navy player's pet is a chicken",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 1,
+   "x": 1,
+   "y": 1,
+   "z": 1
+  },
+  {
+   "arm": "keys",
+   "chain_conflict": false,
+   "episode": 14,
+   "fresh_conflict": true,
+   "gaps": [
+    8.973531723022461,
+    0.23990821838378906,
+    3.979236602783203,
+    3.8635787963867188
+   ],
+   "reset_conflict": false,
+   "restored": 0,
+   "text": "Kate's color is cyan. Kate's pet is a rabbit. The cyan player's pet is a rabbit",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 1,
+   "x": 0,
+   "y": 0,
+   "z": 0
+  },
+  {
+   "arm": "clean",
+   "chain_conflict": false,
+   "episode": 15,
+   "fresh_conflict": false,
+   "gaps": [
+    -13.09129524230957,
+    -15.891971588134766,
+    -7.355379104614258,
+    -7.355379104614258
+   ],
+   "reset_conflict": false,
+   "restored": 1,
+   "text": "Jack's color is yellow. Jack's pet is a snake. The yellow player's pet is a snake",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 1,
+   "x": 1,
+   "y": 1,
+   "z": 1
+  },
+  {
+   "arm": "keys",
+   "chain_conflict": false,
+   "episode": 15,
+   "fresh_conflict": false,
+   "gaps": [
+    -6.221139907836914,
+    3.468996047973633,
+    6.484165191650391,
+    -8.195873260498047
+   ],
+   "reset_conflict": true,
+   "restored": 1,
+   "text": "Jack's color is yellow. Jack's pet is a cow. The yellow player's pet is a cow",
+   "top": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "top_all": true,
+   "who": 1,
+   "x": 1,
+   "y": 0,
+   "z": 0
+  }
+ ],
+ "summary": {
+  "clean": {
+   "chain": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "chain_by_role": [
+    0.0,
+    0.0
+   ],
+   "direct_both_wrong": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fresh": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reduction": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "reset": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "restoration": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "top_all": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "top_conflict": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "keys": {
+   "chain": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "chain_by_role": [
+    0.0,
+    0.0
+   ],
+   "direct_both_wrong": [
+    0.25,
+    0.125,
+    0.375
+   ],
+   "fresh": [
+    0.78125,
+    0.625,
+    0.90625
+   ],
+   "reduction": [
+    0.78125,
+    0.625,
+    0.90625
+   ],
+   "reset": [
+    0.6875,
+    0.5625,
+    0.8125
+   ],
+   "restoration": [
+    -0.6875,
+    -0.8125,
+    -0.5625
+   ],
+   "top_all": [
+    0.9375,
+    0.84375,
+    1.0
+   ],
+   "top_conflict": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
+}
