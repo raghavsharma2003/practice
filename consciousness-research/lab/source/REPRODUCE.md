@@ -70,3 +70,5 @@ done
 ```
 
 The full run is conditional on all screen gates in that family. Recompute saved summaries with `python parity_score.py g /tmp/time-scratch /tmp/time-output screen` or replace g with q and screen with full when applicable. The four cells are in the order 00, 10, 01, 11 for both probabilities and ranks.
+
+Post hoc, on the saved scratch logits of the original two-recording study, run `python rays.py g /tmp/assignment-scratch /tmp/assignment-output` and repeat for q. See RAYS.md. The three elements of each row are the lower and upper numerical estimates of the optimal target probability, then the scale or endpoint.
