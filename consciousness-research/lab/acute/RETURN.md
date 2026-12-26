@@ -19,3 +19,9 @@ Predict ≥.80 ordinary paired success for the blank-story clean “Who” probe
 ## Commands
 
 Run python return_run.py H and R under pinned tokenizers in acute/. Smoke with mkdir -p /tmp/returntrial1 and python return_run.py g /tmp/returntrial1 and q. Workers use STUDY_MODEL=H bash remote.sh and R. Archive via gzip -n. Reserve $6 per tagged worker under the existing 85 minute timeout and 100 minute shutdown, $133.60 cumulative ceiling with every outstanding commitment included.
+
+## Analysis lock
+
+Run python return_stats.py g /tmp/returntrial1 and q after the 0b64ccc local smoke tests. With large outputs use python return_stats.py H export /tmp/returnH and similarly R under pinned tokenizers. Place masked first and second readings in review/return/H and R as in BROAD.md. Run python return_stats.py H score and similarly R. Ratings cover the exact token-clipped first answers and the full follow-up lines including the supplied “I”. A missing machine statement alone is insufficient for the self role. The name audit counts literal mention even if negated. Keep the “What” result secondary. Topic weighting as in PHYSICAL.md.
+
+An independent review gives a counterexample before either worker. A system can accept a false premise about an episode, then reread the cue only when asked about identity. It could pass every test here without using the speaker during narration. Even perfect performance would demonstrate conditional recoverability, leaving the role's causal contribution to storytelling open.
