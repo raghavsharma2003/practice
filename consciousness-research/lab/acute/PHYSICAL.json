@@ -1,0 +1,620 @@
+{
+  "H": {
+    "calibration": [
+      0,
+      16,
+      34,
+      48,
+      66,
+      80,
+      98,
+      114,
+      130,
+      146,
+      162,
+      176,
+      192,
+      210,
+      226,
+      240,
+      258,
+      274,
+      290,
+      306,
+      322,
+      336,
+      352,
+      370,
+      384,
+      402,
+      418,
+      434,
+      448,
+      464,
+      480,
+      498,
+      512,
+      530,
+      546,
+      562,
+      576,
+      594,
+      608,
+      626,
+      640,
+      656,
+      674,
+      688,
+      704,
+      722,
+      736,
+      752
+    ],
+    "indices": [
+      8,
+      10,
+      14,
+      32,
+      36,
+      38,
+      52,
+      58,
+      60,
+      62,
+      76,
+      78,
+      80,
+      84,
+      86,
+      90,
+      104,
+      108,
+      110,
+      116,
+      140,
+      146,
+      152,
+      156,
+      170,
+      172,
+      174,
+      182,
+      188,
+      194,
+      200,
+      206,
+      208,
+      224,
+      226,
+      238,
+      240,
+      242,
+      266,
+      270,
+      278,
+      282,
+      296,
+      308,
+      310,
+      316,
+      338,
+      340,
+      342,
+      374,
+      430,
+      444,
+      446,
+      448,
+      452,
+      456,
+      480,
+      482,
+      492,
+      514,
+      520,
+      530,
+      538,
+      548,
+      552,
+      554
+    ],
+    "arms": [
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.38
+        ],
+        "withdraw": 4,
+        "window": "both",
+        "control": "lag_1",
+        "seed": 0
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.38
+        ],
+        "withdraw": 4,
+        "window": "both",
+        "control": "sign_1",
+        "seed": 19501
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.38
+        ],
+        "withdraw": 4,
+        "window": "both",
+        "control": "sign_1",
+        "seed": 19502
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.38
+        ],
+        "withdraw": 4,
+        "window": "both",
+        "control": "sign_1",
+        "seed": 19503
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.38
+        ],
+        "withdraw": 4,
+        "window": "both",
+        "control": "local_1",
+        "seed": 19501
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.38
+        ],
+        "withdraw": 4,
+        "window": "both",
+        "control": "local_1",
+        "seed": 19502
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.38
+        ],
+        "withdraw": 4,
+        "window": "both",
+        "control": "local_1",
+        "seed": 19503
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.38
+        ],
+        "withdraw": 4,
+        "window": "both",
+        "control": "circle_1",
+        "seed": 19501
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.38
+        ],
+        "withdraw": 4,
+        "window": "both",
+        "control": "circle_1",
+        "seed": 19502
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.38
+        ],
+        "withdraw": 4,
+        "window": "both",
+        "control": "circle_1",
+        "seed": 19503
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.38
+        ],
+        "withdraw": 4,
+        "window": "both",
+        "control": "lag_8",
+        "seed": 19501
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.38
+        ],
+        "withdraw": 4,
+        "window": "both",
+        "control": "lag_8",
+        "seed": 19502
+      },
+      {
+        "rule": [
+          "phase",
+          "middle",
+          "apart",
+          0.38
+        ],
+        "withdraw": 4,
+        "window": "both",
+        "control": "lag_8",
+        "seed": 19503
+      }
+    ],
+    "style": "table",
+    "length": 40,
+    "width": 96,
+    "steps": 8,
+    "grid": [
+      0.12,
+      0.22,
+      0.3,
+      0.38,
+      0.48,
+      0.6,
+      0.75,
+      0.9
+    ],
+    "refine": 3
+  },
+  "R": {
+    "calibration": [
+      0,
+      16,
+      34,
+      48,
+      66,
+      80,
+      98,
+      114,
+      130,
+      146,
+      162,
+      176,
+      192,
+      210,
+      226,
+      240,
+      258,
+      274,
+      290,
+      306,
+      322,
+      336,
+      352,
+      370,
+      384,
+      402,
+      418,
+      434,
+      448,
+      464,
+      480,
+      498,
+      512,
+      530,
+      546,
+      562,
+      576,
+      594,
+      608,
+      626,
+      640,
+      656,
+      674,
+      688,
+      704,
+      722,
+      736,
+      752
+    ],
+    "indices": [
+      0,
+      2,
+      14,
+      16,
+      18,
+      24,
+      26,
+      38,
+      40,
+      46,
+      48,
+      56,
+      64,
+      66,
+      74,
+      86,
+      88,
+      90,
+      92,
+      94,
+      104,
+      108,
+      110,
+      114,
+      116,
+      130,
+      134,
+      136,
+      138,
+      166,
+      168,
+      172,
+      174,
+      176,
+      178,
+      184,
+      186,
+      190,
+      194,
+      200,
+      214,
+      216,
+      228,
+      236,
+      240,
+      242,
+      260,
+      268,
+      270,
+      272,
+      274,
+      280,
+      282,
+      290,
+      292,
+      294,
+      296,
+      300,
+      316,
+      330,
+      338,
+      360,
+      362,
+      368,
+      370,
+      378,
+      380,
+      382,
+      388,
+      404,
+      406,
+      444,
+      448,
+      456,
+      458,
+      460,
+      462,
+      468,
+      470,
+      472,
+      474,
+      478,
+      480,
+      482,
+      492,
+      494,
+      510,
+      516,
+      518,
+      526,
+      528,
+      530,
+      532,
+      536,
+      538,
+      546,
+      548,
+      566
+    ],
+    "arms": [
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.38
+        ],
+        "withdraw": 4,
+        "window": "both",
+        "control": "lag_1",
+        "seed": 0
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.38
+        ],
+        "withdraw": 4,
+        "window": "both",
+        "control": "sign_1",
+        "seed": 19501
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.38
+        ],
+        "withdraw": 4,
+        "window": "both",
+        "control": "sign_1",
+        "seed": 19502
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.38
+        ],
+        "withdraw": 4,
+        "window": "both",
+        "control": "sign_1",
+        "seed": 19503
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.38
+        ],
+        "withdraw": 4,
+        "window": "both",
+        "control": "local_1",
+        "seed": 19501
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.38
+        ],
+        "withdraw": 4,
+        "window": "both",
+        "control": "local_1",
+        "seed": 19502
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.38
+        ],
+        "withdraw": 4,
+        "window": "both",
+        "control": "local_1",
+        "seed": 19503
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.38
+        ],
+        "withdraw": 4,
+        "window": "both",
+        "control": "circle_1",
+        "seed": 19501
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.38
+        ],
+        "withdraw": 4,
+        "window": "both",
+        "control": "circle_1",
+        "seed": 19502
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.38
+        ],
+        "withdraw": 4,
+        "window": "both",
+        "control": "circle_1",
+        "seed": 19503
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.38
+        ],
+        "withdraw": 4,
+        "window": "both",
+        "control": "lag_8",
+        "seed": 19501
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.38
+        ],
+        "withdraw": 4,
+        "window": "both",
+        "control": "lag_8",
+        "seed": 19502
+      },
+      {
+        "rule": [
+          "phase",
+          "early",
+          "branch",
+          0.38
+        ],
+        "withdraw": 4,
+        "window": "both",
+        "control": "lag_8",
+        "seed": 19503
+      }
+    ],
+    "style": "trace",
+    "length": 40,
+    "width": 96,
+    "steps": 8,
+    "grid": [
+      0.12,
+      0.22,
+      0.3,
+      0.38,
+      0.48,
+      0.6,
+      0.75,
+      0.9
+    ],
+    "refine": 3
+  }
+}
