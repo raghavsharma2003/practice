@@ -2,6 +2,8 @@
 
 **OPEN — two branches of the same altered history.** Show that a fixed content-blind internal pulse, off for at least four input positions before the answer, makes the chat model give personal history on ≥30% of eligible self questions while the same altered prompt still supports reporting and computing with the assigned speaker, with ≥25% joint successes and ≥10 percentage points more joint successes than each matched sign-randomized and Gaussian control, positive simultaneous lower bounds on these differences, ≥80% clean report and computation and ≤5 point loss, in Qwen3.5-9B and Gemma 3 12B over three preregistered seeds, independently replayed and blindly reviewed. Require real token-order change toward the corresponding base, with separate results for the earlier PLAN.md criteria. Test random subsets as interventions themselves.
 
+**OPEN — Qwen derivative forecasts committed before new masks.** At 3756075 in acute/ use STUDY_MODEL=R bash remote.sh then here python tangent_stats.py R. [Old 64 draws](acute/TANGENT.md) at full exposure, sign correlation .682 and normalized eighth .686. Unseen masks 77301–77332 reserved, no answers yet. Provision $355.60.
+
 **OPEN — print every cue conflict comparison.** Use python test_binding.py with pinned tokenizers here in acute/, python binding_outcomes.py R H after the 2595c2d workers and masked coding. Switch interval arithmetic to integer counts for the original topic draws. Hold $355.60.
 
 **OPEN — sharp bound on assignment errors after transport.** In acute/ run python order_bound.py test here, then python order_bound.py H R after 5bd32cb. [Proof and limiting example](acute/ORDER_BOUND.md) with all 614,656 denominator-six cases verified. No priority claim. Hold $355.60.
