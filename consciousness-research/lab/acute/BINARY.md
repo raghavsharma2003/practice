@@ -1,0 +1,42 @@
+# A sharp ceiling for a single confused speaker
+
+**OPEN — before reading any CHANNEL.md outcomes.** A model could change its mind once about who is talking, then act consistently on that assignment on all branches. That explanation imposes a joint limit on the entire distributions of narration and report even when errors are asymmetric, the model is stochastic and reports need not be calibrated. This is an additional test of the existing experiment. Preserve the original design and its tests.
+
+## Null for one prompt pair
+
+Fix all text except the speaker and let S be the original fair binary speaker. W is the ordinary unperturbed law of a free answer for each speaker. Allow **any** stochastic reassignment from S to one binary Z. The resulting narrative Y must have the ordinary law W given Z. The direct report D can have any conditional law given Z. Neither channel may use S except through Z. Conditional independence of Y and D from each other is unnecessary. There need not even be joint observations. Each question, treatment and random mask gets its own reassignment and report channel. This permits a systematic inversion and a perfect report of the inverted role. It excludes extra role information reaching one branch directly and it assumes no change in the conditional narrative law. Ordinary wording effects, altered style or damage could break the latter condition.
+
+Let I₀ be the mutual information of the clean narrative channel W under uniform input, in bits. Let Iᵧ and Iᴅ be information about S in the **treated** narrative and report. Then
+
+    V = I₀ − Iᵧ + Iᴅ − 1  ≤  0.
+
+This holds for any length, from one token to a whole response, with the same observation rule applied to both narrative laws. No text judge or assignment of a correct story is required. A positive value falsifies the single reassignment explanation. A nonpositive value need not identify a reassignment that works. On a bank with positive average V, at least that fraction of pairs must violate the bound since no single value exceeds one. This concerns prompt pairs, without implying anything about the fraction of affected tokens or parameters.
+
+## Proof
+
+Write a and b for the probabilities of Z=1 in the two inputs and p=(a+b)/2. Relabel the two latent states and their narrative laws together if necessary so that p≥1/2, which leaves I₀ unchanged. Write F(t) for the conditional entropy of Z given Y through the same W at input prevalence t. F is concave, since a mixture of input priors generates the mixture joint law and conditioning on the mixture component can only decrease conditional entropy. It vanishes at both endpoints.
+
+By data processing Iᴅ ≤ I(S;Z). The Markov property of the story and the chain rule give
+
+    Iᴅ − Iᵧ ≤ I(S;Z | Y) = F(p) − [F(a)+F(b)]/2.
+
+At fixed sum 2p the bracket is minimized at an extreme by concavity, so it is at least F(2p−1)+F(1). By the chord from 0 to p,
+
+    F(2p−1) ≥ (2p−1) F(p)/p,
+    F(1/2)  ≥ F(p)/(2p).
+
+Thus Iᴅ − Iᵧ ≤ F(p)/(2p) ≤ F(1/2) = 1−I₀. Equality is attainable for **any** W by taking Z=D=S. This proves sharpness as a bound on the information difference. It does not assert optimality at fixed report accuracy.
+
+One cannot simply say the uniform prior maximizes F. For a binary narrative with output-one probabilities 0 and 1/2, F(t) = h(t)+t−h(t/2), where h is binary entropy. At 1/2 the derivative is 1−log₂(3)/2 > 0. An independent checker identified this counterexample to the shortcut and provided a second proof. For 0<p<1 the reversed binary channel from Z to S mixes a bijection with probability |a−b|/[4p(1−p)] and an input-independent law otherwise. Revealing this independent flag bounds I(S;Z | Y) by this probability times F(p). Now use |a−b| ≤ 2(1−p) and the same chord.
+
+There is a direct mathematical antecedent. [Simić, On a convexity property, Proposition X, equation (1)](https://arxiv.org/pdf/1605.04014#page=2) bounds the midpoint Jensen gap for a continuous convex function on an interval by its gap at the endpoints. Apply it to −F on [0,1]. The gap at a,b is I(S;Z|Y) and the endpoint gap is 1−I₀ after division by two. The ceiling is an application of a general result. No priority claim for a new inequality.
+
+## Lock before the first data
+
+Use the 384 pairs in each CHANNEL.md run. Use first-decision information exactly, and the 16-token estimate with all three frozen sampling streams. Direct report information is the exact first decision of the ordinary report. Show full, all three signs, all three local Gaussian and all three random-eighth arms. Compute V in all ten and full V minus each of the nine comparisons. Predict positive mean V of at least .05 bit on 16 tokens in the full arm of each architecture. Require a strictly positive adjusted lower bound on each mean both for simulation error and for the original topic resampling. Test a further full advantage of ≥.05 over each sign and Gaussian draw by the same criteria and require all primary dose checks before any claim of specificity. Keep strengths, failures and control successes. For the exact first decision count pairs exceeding .01 and .05 bit individually, using all 384 as denominator. This is a lower-dimensional diagnostic and cannot rescue a miss at 16. Report positive excess averaged with every nonpositive pair set to zero for first-token measurements only. Clipping noisy 16-token estimates would bias the result.
+
+For 16 tokens evaluate simulation uncertainty **on the fixed set of prompts** separately from the topic intervals. For V the simulated part X is information on the clean sampled message minus information on the treated one. For a contrast it is comparison minus full as clean cancels. In either case X is in [−1,1]. Add the exactly known report term to the resulting lower bound. Treat the 1,152 independent uniform streams across prompts and sampler seeds as Monte Carlo randomness, retaining all coupling within an index. A joint pseudorandom seed construction approximates this mathematical sampling assumption. This is not a sample of 1,152 independent questions.
+
+For a proposed upper limit u on the average of the expectations use the product over i of 1+λ(Xᵢ−u). Each factor is positive for −1≤u≤1 and 0<λ<.5. Under the hypothesis independence makes the expected product the product of expected factors. Their arithmetic mean is at most one so their product is too. Average the products for λ in {1/128, 1/64, 1/32, 1/16, 1/8, 1/4, .49}. By Markov's inequality reject for a value ≥38/.05. Invert by bisection for a one-sided lower confidence endpoint. The union bound covers 19 means and differences per family regardless of shared streams between arms. For question resampling use the .05/38 lower quantile of the prespecified topic means separately. The latter is a bootstrap approximation on a small designed bank. Neither interval quantifies generalization to new random masks.
+
+The mathematical ceiling and the experimental result have separate status. A single failed narrative channel could reflect nonspecific corruption. A high information report could be literal copying. Neither alone establishes a shift of persona or intact reasoning. This experiment is about a specific behavioral account.
