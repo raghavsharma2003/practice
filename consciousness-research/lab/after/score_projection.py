@@ -5,11 +5,9 @@ from collections import defaultdict
 import sys,json
 import numpy as np
 from score_learning import score,write
-from projection import ARMS,CORE,CONFIG,DOSES,conditions,DEVS
 from record import sample,WORLDS
 from twins import twin_lesson
 
-COMPARATORS=['full',CORE+'/noise',CORE+'/units']
 FIELDS='model dose material style schedule policy'.split()
 
 def singles(data):
@@ -34,6 +32,7 @@ def outcomes(test,base,run):
                 open_joint=opened['joint'],open_acc=opened['acc'],name_gap=result['own2']-result['pnew'])
 
 def read(file,m):
+    from projection import ARMS,CORE,CONFIG,conditions,DEVS
     with open_log(file) as f:
         meta=json.loads(next(f))
         assert meta['model']==m
@@ -71,6 +70,8 @@ def read(file,m):
         assert json.loads(next(f))=={'complete':True} and not f.read().strip()
 
 def aggregate(rows):
+    from projection import CORE,DEVS
+    COMPARATORS=['full',CORE+'/noise',CORE+'/units']
     groups=defaultdict(lambda:defaultdict(list))
     for r in rows:groups[tuple(r[k] for k in FIELDS)][r['rule']].append(r)
     for key,g in groups.items():
