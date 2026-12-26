@@ -4,6 +4,8 @@ import sys,json,gzip
 from pathlib import Path
 from capacity_run import plan,displays
 from model import tokenizer
+from reuse import make
+from ability import tasks,check
 from evaluate_phase import rate
 from analyze import write
 from carrier_audit import grouping
@@ -45,7 +47,9 @@ def summary(path,m,dev=False,expected=None):
             for v in [0]+spec['levels']:
                 d=take()
                 assert d['arm']==(spec['rule']+[v] if v else None) and d['role']==role
-                if not v:items=d['items']
+                if not v:
+                    items=d['items']
+                    assert items==make(t,'cpu',role)[2]
                 assert list(d['winners'])==scales(v)
                 for label,z in d['winners'].items():
                     measures=thresholds(items,z)
@@ -57,10 +61,17 @@ def summary(path,m,dev=False,expected=None):
                        recipient=measures[-2],donor=measures[-1],
                        rates=' '.join(str(r) for r in measures[:-2])))
         if not dev:
+            ordinary=list(tasks(m,'plain',distinct=True))
+            check(t,ordinary)
             for v in [0]+spec['levels']:
                 d=take()
                 assert d['arm']==(spec['rule']+[v] if v else None) and list(d['tasks'])==scales(v)
                 for label,z in d['tasks'].items():
+                    assert len(z)==4
+                    for step,report in enumerate(z):
+                        size=48 if step else 72
+                        assert report['answer']==[ordinary[j^step]['correct'] for j in range(size)]
+                        assert len(report['win'])==size
                     x=rate(z)
                     if not v:ref=x
                     good=valid(x,ref)

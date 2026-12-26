@@ -58,6 +58,12 @@ def read(path,m):
                                 clean=int(first[u][j]==target),raw=int(raw==target),scaled=int(top==target),
                                 one=int(top==one),gap=g[j],raw_gap=note['raw'][j],scaled_gap=gap[j],
                                 alpha=alpha[j],raw_kl=note['kl'][j]))
+            if i==0 and not tiny:
+                assert not accepted
+                with gzip.open('outputs/persistence/R.tail6.txt.gz','rt') as old:
+                    assert json.loads(next(old))['spec']==spec
+                    next(old)
+                    for record in ids:assert json.loads(next(old))['winners']==record
             if accepted:selected[i]=ids
         assert take()==dict(complete=True,selected=list(selected)) and not f.read()
     return selected,screen,audit
