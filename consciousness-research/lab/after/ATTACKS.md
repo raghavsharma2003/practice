@@ -33,3 +33,9 @@ The second term can move a partner's answer even if first-person gradients canno
 * Use shared randomness over the quartet. Label-independent fixed noise alone has zero source effect. Fresh independent noise in each world inflates absolute leakage. Compare to supervised updates with random alterations, matching site, calibration opportunity and dose.
 * Control the neutral audit separately. Test outcomes over a dose curve and a frozen step, then compare estimates at overlapping doses. A match on a few calibration positions is weak evidence.
 * Require complete manifests, paired examples and tests of the production four-copy batching before confirmation.
+
+### Leave the trained name out at scoring
+
+At the revision adding name_check.py, run python name_check.py outputs/competition on the c931de1 development outputs. No prompts are synthesized. All three names/roles were evaluated before this attack. Replace both trained partner answers on each conflict pair with the two corresponding answers for the uninvolved name. Require correct **partner** choices both times, and keep both first-person choices correct. The untouched role never received teaching labels. This test uses two menu orders per topic as dependent observations. Counting successes here does not supply an inferential sample size.
+
+For a graded diagnostic, subtract each name's own mean T across the four worlds for the same item and order. Use the untouched person's centered changes to predict the trained partner's changes with no fitted parameters. Divide summed squared residuals by the summed squared changes of the trained partner. This statistic only describes the changes with world, without fitting a baseline name preference. It cannot show that the neural representations are the same. Name exchangeability at output is strong evidence against interpreting the conflict switch count alone as identification of individuals.
