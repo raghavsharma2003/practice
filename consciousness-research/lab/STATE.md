@@ -22,6 +22,10 @@
 
 ## Attribution checks
 
+**OPEN — stronger composition test.** At the revision introducing coupling.py, python coupling.py outputs in source/. See COUPLING.md. Under any joint sampler retaining the six full-vocabulary marginal distributions, the episode-averaged minimum probability of either specified contradiction is 0.98950 Gemma, 0.70312 Qwen. Zero lower bound in each clean arm is not evidence of absence. Blind proof review and independent LP checks done. Repeat on clean outputs. This does not describe a single continuation.
+
+**OPEN — Gemma chained decisions.** At d84a5a2 python chain.py g outputs. outputs/g.chain.json. Contradiction fractions 0.9375 with fresh probes vs 0.625 in the chain (intact 0 vs 0.25). Restoring original keys before the final leg still gave 0.59375. Different contexts change the distributions.
+
 **OPEN — Qwen free recall.** At 8d8cdba python free.py q outputs, outputs/q.free.json. All 16 clean continuations contain both original color-pet pairs once. Only 5 of 16 after K exchange contained each attribute exactly once, all with crossed pairings. Four spliced outputs reached the 56-token limit, all with repeated assignments. Both models fail general report preservation. Compare literal text. Neither set of parsed transcripts had underscore-wrapped targets.
 
 **OPEN — Qwen timing transfers.** At bb86332 run python timing.py q /workspace/truth outputs. Early only 0.88012, late only 0.12067, late minus early −0.75945 [−0.83143,−0.67948]. The split is temporal and does not equate semantic content. Blind review led to pre-execution carrier guards and an exploratory KR arm. Use the revision introducing this entry for carrier.py and the clean secondary replay.
