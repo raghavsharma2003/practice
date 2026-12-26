@@ -19,13 +19,14 @@ def combine(clean,exposed,prefix,components):
             assert torch.equal(dst.values[:,:,:prefix],src.values[:,:,:prefix])
             if 'K' in components:dst.keys[:,:,prefix:].copy_(src.keys[:,:,prefix:])
             if 'V' in components:dst.values[:,:,prefix:].copy_(src.values[:,:,prefix:])
-        elif 'R' in components:
-            for attr in ['conv_states','recurrent_states']:
+        elif set(components).intersection('RCM'):
+            for code,attr in [('C','conv_states'),('M','recurrent_states')]:
+                if 'R' not in components and code not in components:continue
                 state=getattr(src,attr)
                 assert isinstance(state,dict) and any(isinstance(v,torch.Tensor) and v.numel()>0 for v in state.values())
                 setattr(dst,attr,copy.deepcopy(state))
                 count+=1
-    if 'R' in components:assert count>0
+    if set(components).intersection('RCM'):assert count>0
     return result
 
 def summary(gaps):
@@ -36,13 +37,17 @@ def summary(gaps):
         v=a.mean(axis=1)
         return [v.mean(),*np.quantile(v[idx].mean(1),[.025,.975])]
     result.update({k:interval(v) for k,v in x.items()})
+    if 'M' in x:
+        result['M_minus_C']=interval(x['M']-x['C'])
+        return result
     result['V_minus_K']=interval(x['V']-x['K'])
     result['all_minus_V']=interval(x.get('KVR',x['KV'])-x['V'])
     if 'R' in x:result['R_minus_KV']=interval(x['R']-x['KV'])
     return result
 
 @torch.inference_mode()
-def run(m,path):
+def run(m,path,mode='carrier'):
+    assert mode=='carrier' or (mode=='split' and m=='q')
     start=time.monotonic()
     prior=json.loads((Path(path)/f'{m}.timing.json').read_text())['gaps']
     t=tokenizer(m)
@@ -55,6 +60,7 @@ def run(m,path):
     pair=network(m,True)
     net=pair[0]
     arms=['clean','K','V','KV']+(['R','VR','KR','KVR'] if m=='q' else [])
+    if mode=='split':arms=['C','M','R']
     scores={a:[] for a in arms}
     for off in range(0,16,4):
         inputs={key:v[2*off:2*(off+4)] for key,v in p.items()}
@@ -75,11 +81,14 @@ def run(m,path):
             del cache
         del orig,clean,exposed
         print(m,off,round(time.monotonic()-start,1),flush=True)
-    for new,old in [('clean','00'),(arms[-1],'10')]:
+    if mode=='split':
+        rows=json.loads((Path(path)/'q.carrier.json').read_text())['gaps']
+        np.testing.assert_allclose(rows['R'],scores['R'],rtol=0,atol=1e-5)
+    for new,old in ([] if mode=='split' else [('clean','00'),(arms[-1],'10')]):
         err=np.max(np.abs(np.array(scores[new])-prior[old]))
         assert err<.001 and np.array_equal(np.sign(scores[new]),np.sign(prior[old])),err
     result=summary(scores)
     print(m,result)
-    (Path(path)/f'{m}.carrier.json').write_text(json.dumps(dict(summary=result,gaps=scores),
+    (Path(path)/f'{m}.{mode}.json').write_text(json.dumps(dict(summary=result,gaps=scores),
                allow_nan=False,sort_keys=True,indent=1)+'\n')
 if __name__=='__main__':run(*sys.argv[1:])

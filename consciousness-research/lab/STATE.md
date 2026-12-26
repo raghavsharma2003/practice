@@ -22,6 +22,8 @@
 
 ## Attribution checks
 
+**OPEN — hybrid check.** At the revision introducing split mode in source/, python carrier.py q outputs split. C transfers only conv_states, M only recurrent_states. Require joint agreement with saved R. Do not infer how many tokens a signal lasts from this route check.
+
 **OPEN — opposite routes.** At 47ce336 run python carrier.py q outputs. W after grafting only the new ordinary-attention K and V was 0.00685. Grafting only the joint convolution and recurrent history gave 0.87952. Difference +0.87267 [0.81362,0.92590]. Gemma V dominance does not transfer. Compare outputs/q.carrier.json and g.carrier.json. HYBRID.md specifies a split between the two nonstandard fields before that intervention. Clean secondary replay in progress.
 
 **OPEN — feedback checks.** Use the pre-execution safeguard revision with this entry for both runs of feedback.py. Require earlier gaps, top choices and tokenization to agree, distinguish direct top flips from signed change in pet 1 victories.
