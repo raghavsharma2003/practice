@@ -15,8 +15,9 @@ def blocks(rows):
 def prepare(m,spec):
     t=tokenizer(m,1)
     bank=build(m,t,spec['calibration'],list(pairs(m)))
-    if spec.get('bank')=='transfer':
-        panel=list(pairs(m,bank='transfer'))
+    if spec.get('bank') in ('transfer','paired'):
+        from paired_events import events
+        panel=events(m) if spec['bank']=='paired' else list(pairs(m,bank='transfer'))
         complete=build(m,t,list(range(0,len(panel),2)),panel)
         evaluation=[complete[i+j] for i in spec['indices'] for j in [0,1]]
     else:

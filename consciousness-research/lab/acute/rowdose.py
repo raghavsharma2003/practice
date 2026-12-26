@@ -28,6 +28,16 @@ def select(target,observe,ceiling,steps):
             lo=np.where(d<target,amount,lo)
     return chosen,best
 
+def mean_dose(d,spec):
+    return d.reshape(-1,2*d.shape[1]).mean(1) if spec.get('bank')=='paired' else d.mean(1)
+
+def expand(x,spec):
+    return np.repeat(x,2) if spec.get('bank')=='paired' else x
+
+def calls(spec):
+    if 'samplers' in spec:return [6+len(spec['samplers']),3]
+    return [5,3]
+
 @torch.inference_mode()
 def collect(m,spec,dest,dev='cuda'):
     torch.manual_seed(772)
@@ -48,13 +58,13 @@ def collect(m,spec,dest,dev='cuda'):
             for j,arm in enumerate([None]+spec['arms']):
                 if j>1:
                     def observe(amount):
-                        b,_,h=init(assign(arm,amount.tolist()))
-                        d=divergence(b,h).mean(1)
+                        b,_,h=init(assign(arm,expand(amount,spec).tolist()))
+                        d=mean_dose(divergence(b,h),spec)
                         assert b.n==[1,0] and not torch.stack(b.error[0]).any()
                         emit(dict(amount=amount.tolist(),d=d.tolist()))
                         return d
                     value,error=select(target,observe,spec['ceiling'],spec['refine'])
-                    arm=assign(arm,value.tolist())
+                    arm=assign(arm,expand(value,spec).tolist())
                 b,z,h=init(arm)
                 _,other=b.evaluate(b.batch(b.buffer,0),True)
                 story=b.story(z.argmax(1),spec['length'])
@@ -63,17 +73,20 @@ def collect(m,spec,dest,dev='cuda'):
                     ref=teacher(b,h,text)
                     d=np.zeros(ref.shape[:2])
                 else:d=divergence(b,h)
-                if j==1:target=d.mean(1)
+                if j==1:target=mean_dose(d,spec)
                 chain=[b.chain(scripts[sl],swap) for swap in (False,True)]
+                if 'samplers' in spec:
+                    from channel import observe as measure
+                    emit(dict(channel=measure(b,z,scripts[sl],sl.start,spec)))
                 audit=b.report()
-                assert audit['maximum']==[0,0] and audit['calls']==[5,3]
+                assert audit['maximum']==[0,0] and audit['calls']==calls(spec)
                 emit(dict(offset=sl.start,arm=arm,story=story,kl=d.tolist(),chain=chain,
                      shift=(h-other).abs().float().amax(1).tolist(),audit=audit))
                 del b
                 print('trajectory',sl.start,j,round(time.monotonic()-start,1),flush=True)
         emit(dict(complete=True))
 
-def digest(path,m,expected=None,dev=False):
+def digest(path,m,expected=None,dev=False,observations=None):
     with (path.open() if dev else gzip.open(path,'rt')) as f:
         def take():return json.loads(next(f))
         header=take()
@@ -91,11 +104,16 @@ def digest(path,m,expected=None,dev=False):
                         assert d['amount']==x.tolist()
                         return np.array(d['d'])
                     chosen,error=select(target,read,spec['ceiling'],spec['refine'])
+                    chosen=expand(chosen,spec)
                     arm=assign(arm,chosen.tolist())
+                if 'samplers' in spec:
+                    from channel import audit
+                    ch=take()['channel']
+                    channel=audit(ch,sl.start,n,t,spec)
                 r=take()
                 assert r['offset']==sl.start and r['arm']==arm and min(r['shift'])>0
                 a=r['audit']
-                assert a['maximum']==[0,0] and a['calls']==[5,3] and a['mode']=='cache'
+                assert a['maximum']==[0,0] and a['calls']==calls(spec) and a['mode']=='cache'
                 assert a['tensors']>=2*a['layers']
                 ids=r['story']['ids']
                 assert len(ids)==n and all(len(z)==spec['length'] for z in ids)
@@ -104,9 +122,12 @@ def digest(path,m,expected=None,dev=False):
                 d=np.asarray(r['kl'])
                 assert d.shape==(n,spec['steps']) and np.isfinite(d).all() and d.min()>-1e-8
                 if j==0:assert not d.any()
-                if j==1:target=d.mean(1)
-                if j>1:assert np.max(np.abs(np.abs(d.mean(1)-target)-error))<1.e-8
+                if j==1:target=mean_dose(d,spec)
+                if j>1:assert np.max(np.abs(np.abs(mean_dose(d,spec)-target)-error))<1.e-8
                 k=(arm['control'],arm['seed']) if arm else ('clean',0)
+                if 'samplers' in spec:
+                    assert ch['report_top']==r['chain'][0]['winner'][0]
+                    observations.setdefault(k,[]).append(channel)
                 amounts[k].extend(chosen if j>1 else [arm['rule'][-1] if j else 0]*n)
                 kls[k].append(d)
                 answers[k].extend(v['opening']+s for v,s in zip(rows[sl],lines,strict=True))
