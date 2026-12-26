@@ -24,6 +24,8 @@ def compare(rows):
         stats[k]={}
         for role,j in [('self',[0,1]),('name',[3,4]),('color',[2,5])]:
             stats[k][role]=dict(one=iv(a[k][:,j]),two=iv(b[k][:,j]),change=iv(change[:,j]))
+            if k in ('early','late','strict'):
+                stats[k][role]['counts']=[int(x[k][:,j].sum()) for x in [a,b]]
         stats[k]['interaction']=iv(change[:,[0,1]]-change[:,[3,4]])
     s=stats['strict']
     p,l,_=s['self']['change']
@@ -33,7 +35,9 @@ def compare(rows):
     return stats
 
 @torch.inference_mode()
-def run(m,folder):
+def run(m,folder,scratch):
+    dest=Path(scratch)/m
+    dest.mkdir(exist_ok=False,parents=True)
     old=json.loads((Path(folder)/f'{m}.parity-screen.json').read_text())
     assert old['order']==['00','10','01','11']
     t=tokenizer(m)
@@ -65,6 +69,7 @@ def run(m,folder):
                     dst.keys[:,:,:k].copy_(src.keys[ix])
             return read(pair,full,tmp,k+1)
         logits=np.stack([evaluate(a,b) for a,b in [(clean,clean),(altered,clean),(clean,altered),(altered,altered)]],axis=1)
+        np.save(dest/f'step-{off}',logits)
         for j,z in enumerate(logits):
             ep=off+j//6
             oldblock=old['blocks'][ep]
