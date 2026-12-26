@@ -99,3 +99,5 @@ No GPU launched as of this entry.
 - Both fresh replay jobs at 0280ffe returned exit 0. Observed shutting-down at 1,267 s (Gemma) and 1,382 s (Qwen) or earlier. All files retrieved. Hold $1.50 each, $23.40 cumulative. EC2 confirmed cleangem1 terminated. swapgem1 launched after that Spot request closed, at 3607f13. swapqwen1 queued pending on-demand quota. Current ceiling $35.40 including both stress runs.
 
 - Both original and replay workers confirmed terminated. Running sum of reservation-to-observed-termination time at $2.27/hour $16.65, cumulative reserve $23.40 through replays. swapgem1 (one-time Spot) and swapqwen1 (on-demand) running 3607f13 in 1a. A workspace 503 interrupted the Qwen launch queue. Inventory showed no duplicate, the identical launch request succeeded on retry. Cumulative ceiling $35.40.
+
+- swapgem1 exit 0. Fetched both archives, observed shutting-down by 1,321 seconds (≤$0.84 through observation). Hold $1.50 for it, $24.90 cumulative plus up to $6 for swapqwen1. No new launch yet.
