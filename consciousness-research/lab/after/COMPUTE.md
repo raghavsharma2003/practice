@@ -36,3 +36,5 @@ No GPU launched as of this entry.
 - Next attempt ordinary1 at b87eaff per 4fb0ba9 uses a fresh on-demand g6e.2xlarge and the same three termination safeguards. Reserve $6 more, cumulative $8.60.
 
 - reverse2 observed terminated by 873 seconds. Ceiling through that observation $0.56. ordinary1 launched at approximately 08:02 UTC, tagged on-demand g6e.2xlarge in us-east-1a. Commit b87eaff. Same $8.60 maximum cumulative reserve.
+
+- ordinary1 exit 0, outputs downloaded. DescribeInstances showed shutting-down within 468 seconds, $0.30 through observation, allow $0.70 including shutdown. Cumulative reserve $3.30 with prior jobs, alarm and other overhead.
