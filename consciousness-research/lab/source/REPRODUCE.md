@@ -51,3 +51,5 @@ For the secondary truth check run `python truth.py outputs g q` from a revision 
 Use `python roles.py g verify` and repeat for q to check the tokenization without running inference. Then use `python roles.py g /tmp/assignment-output` and repeat for q to run the speaker exchange in ROLES.md. This needs only the pinned checkpoints. Each episode records the two original prefixes, the full received prompt under each assignment, the probe text and both answer options ordered true first.
 
 After feedback.py, run `python balance.py /tmp/assignment-output g q` and `python truth.py /tmp/assignment-output g q`. In balance.py, the two supplied pet words are crossed with the two prefix conditions, keeping X fixed. BALANCE.md specifies both the randomized comparison and its worst-case version.
+
+After feedback.py, run `python feedback.py g /tmp/assignment-output other` and repeat for q. This mode in feedback.py regenerates and checks the original data, then other.py analyzes the four cells in OTHER.md.
