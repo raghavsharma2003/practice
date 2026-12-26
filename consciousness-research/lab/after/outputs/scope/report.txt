@@ -1,0 +1,24 @@
+G1 high-low and pair interval, log-odds high-low and pair interval, switches
+ask +0.0201 [-0.0337, +0.0705] +9.3183 [+8.0158, +10.5187] [2, 2]
+film -0.0399 [-0.0820, -0.0004] -3.1204 [-4.1079, -2.0400] [1, 2]
+last +0.0376 [+0.0055, +0.0782] +1.7644 [+0.8052, +2.8716] [3, 0]
+original -0.1040 [-0.1736, -0.0394] -0.9396 [-2.3845, +0.3720] [1, 8]
+question -0.0747 [-0.1304, -0.0201] -1.6746 [-2.8471, -0.6274] [1, 6]
+report -0.0539 [-0.1022, -0.0139] +0.5551 [-0.1922, +1.3285] [0, 6]
+title -0.0423 [-0.0902, +0.0080] -2.8901 [-4.1833, -1.2103] [1, 4]
+Q1 high-low and pair interval, log-odds high-low and pair interval, switches
+ask -0.2616 [-0.2910, -0.2335] -2.3569 [-2.6870, -2.0285] [0, 13]
+film +0.0395 [+0.0183, +0.0639] +2.1177 [+1.6747, +2.5346] [5, 0]
+last +0.0005 [-0.0068, +0.0067] +0.9785 [+0.7592, +1.2811] [1, 0]
+original +0.0577 [+0.0371, +0.0819] +3.2936 [+2.8209, +3.8135] [9, 0]
+question +0.0444 [+0.0274, +0.0639] +2.6284 [+2.1640, +3.1387] [9, 0]
+report +0.0116 [+0.0047, +0.0216] +0.7878 [+0.6686, +0.9064] [2, 0]
+title +0.0298 [+0.0107, +0.0534] +3.1399 [+2.8448, +3.4630] [3, 0]
+G0 high-low and pair interval, log-odds high-low and pair interval, switches
+original +0.0126 [+0.0057, +0.0213] +3.9415 [+3.3764, +4.5155] [0, 0]
+Q0 high-low and pair interval, log-odds high-low and pair interval, switches
+original +0.0058 [+0.0013, +0.0133] +1.7719 [+1.5754, +1.9693] [1, 0]
+g1 high-low and pair interval, log-odds high-low and pair interval, switches
+original +0.2227 [+0.1445, +0.3067] +5.9601 [+4.8630, +7.0676] [17, 0]
+q1 high-low and pair interval, log-odds high-low and pair interval, switches
+original +0.1159 [+0.0674, +0.1711] +3.1060 [+2.8162, +3.4006] [10, 0]
