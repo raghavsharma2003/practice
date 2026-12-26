@@ -44,3 +44,5 @@ No GPU launched as of this entry.
 - ordinary1 observed terminated by 841 seconds, $0.54 upper estimate. binding1 started at approximately 08:13 UTC with commit 107b413 on a tagged g6e.2xlarge Spot in 1d after capacity errors in 1a and 1b. Previous worker was shutting down. No change to the $9.30 reserve.
 
 - Plan sign1 from commit 1cf2aec after binding completes. Allow $1.10 now for binding1 through shutdown, on top of the prior $3.30. Cap sign1 at $6 with same time and termination limits. Total conservative reserve $10.40. Check before requesting.
+
+- binding1 exit 0, worker shutting down by 626 seconds, estimate ≤$0.40 through observation. Reserve $1.10 for its full lifecycle as above and proceed with sign1.
