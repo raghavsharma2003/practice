@@ -12,6 +12,7 @@ def kl(p,q):
     return float(p@(np.log(p)-np.log(q)))
 
 def match(l,p,v,d,bounded):
+    if d==0:return 0.,l.copy()
     v=v-p@v
     def gap(a):
         # Stable cumulant generating function

@@ -9,3 +9,6 @@ for family in smol qwen; do
   python collect.py "$family" "$1"
   python score.py "$family" "$1" "$2"
 done
+python analyze.py "$2"
+python sensitivity.py "$1" "$2"
+python test_ceiling.py

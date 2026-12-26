@@ -27,7 +27,7 @@ class Cone:
         if dose is None or h2(p,a*a)<=dose:return a*a
         if dose<=0:return p.copy()
         x=np.sqrt(p)
-        def at(t):return self.project((1-t)*y+t*x)
+        def at(t):return x if t==1 else self.project((1-t)*y+t*x)
         def gap(t):return .5*np.square(at(t)-x).sum()-dose
         r=at(brentq(gap,0.,1.,xtol=1e-12))
         return r*r

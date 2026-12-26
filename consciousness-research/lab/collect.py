@@ -13,6 +13,8 @@ def bank():
     return [line.split('\t') for line in Path('items.tsv').read_text().splitlines()]
 
 def last(model,b):
+    mask=b['attention_mask']
+    assert (mask[:,0]==1).all() and (mask[:,1:]<=mask[:,:-1]).all()
     h=model.model(**b,use_cache=False).last_hidden_state
     h=h[t.arange(len(h)),b['attention_mask'].sum(1)-1]
     return h,model.lm_head(h)
@@ -35,9 +37,23 @@ def ability(tok,model):
         v['donor_probability']=x[:n].softmax(-1)[range(n),expect].tolist()
         v['recipient_top1']=(raw[:n].argmax(-1)==t.tensor(donor)).tolist()
         report[name]=v
-    return report
+    audit={}
+    for name,x in [('chat',patched),('sham',patched*.9)]:
+        raw=orig if name=='chat' else orig*.9
+        answers=[]
+        for i in range(n,len(x),2):
+            # Last digit before the sign and operand in the forced expression.
+            text=tok.decode(b.input_ids[i][b.attention_mask[i].bool()])
+            a,op,c,eq=text.split()[-4:]
+            assert op=='+' and eq=='='
+            answers.extend([int(a)+int(c),int(a)-int(c)])
+        target=t.tensor([tok.encode(str(i),add_special_tokens=False)[0] for i in answers])
+        audit[name]=dict(recipient_probability=raw[:n].softmax(-1)[range(n),donor].tolist(),
+                         arithmetic_probability=x[n:].softmax(-1)[range(len(target)),target].tolist(),
+                         arithmetic_top1=(x[n:].argmax(-1)==target).tolist())
+    return report,audit
 
-def sample(tok,model,kind):
+def sample(tok,model,kind,eos):
     # Live prefixes are identical in a pair of greedy decoding arms until divergence.
     texts=[prompt(q,'','qa').rstrip() for q,*_ in bank()]
     tok.padding_side='left'
@@ -77,7 +93,7 @@ def sample(tok,model,kind):
     seq=t.cat(tokens,1).view(len(arms),batch,-1).tolist()
     result={}
     for (arm,seed),rows in zip(arms,seq):
-        result[f'{arm}-{seed}']=[r[:r.index(tok.eos_token_id)] if tok.eos_token_id in r else r for r in rows]
+        result[f'{arm}-{seed}']=[r[:r.index(eos)] if eos in r else r for r in rows]
     return result
 
 @t.inference_mode()
@@ -85,12 +101,14 @@ def main(m,work):
     work=Path(work)/m
     work.mkdir(exist_ok=True,parents=True)
     tok=make(m)
+    tok.padding_side="right"
     bt=AutoTokenizer.from_pretrained(ROOT/f"{m}-base")
-    assert tok.get_vocab()==bt.get_vocab() or all(bt.convert_tokens_to_ids(k)==v for k,v in tok.get_vocab().items() if v<tok.vocab_size)
+    assert tok.get_vocab()==bt.get_vocab()
     groups={'self':[prompt(q,a,'qa') for q,a,_,_ in bank()],
             'third':[prompt(q,a,'qa') for _,_,q,a in bank()],
             'chatml':[prompt(q,a,'chat') for q,a,_,_ in bank()]}
-    for s in sum(groups.values(),[]):
+    bare=[prompt(q,"","qa").rstrip() for q,*_ in bank()]
+    for s in sum(groups.values(),[])+bare:
         assert bt.encode(s,add_special_tokens=False)==tok.encode(s,add_special_tokens=False)
     for kind in ['base','chat']:
         model=load(m,kind)
@@ -109,12 +127,16 @@ def main(m,work):
                     mask=t.zeros(h.size(1))
                     mask[t.randperm(h.size(1),generator=t.Generator().manual_seed(seed))[:h.size(1)//8]]=1
                     noise=t.randn(h.shape,generator=t.Generator().manual_seed(seed+3000))
+                    literal=t.randn(h.shape,generator=t.Generator().manual_seed(seed))
+                    t.save(model.lm_head(literal),work/f'literal-{seed}.pt')
                     for arm,x in [('units',-mask*h),('noise',noise)]:
                         t.save(model.lm_head(x),work/f'{arm}-{seed}.pt')
             print(m,name,kind,flush=True)
         if kind=='chat':
-            (work/'ability.json').write_text(json.dumps(ability(tok,model)))
-        (work/f'{kind}.json').write_text(json.dumps(sample(tok,model,kind)))
+            report,audit=ability(tok,model)
+            (work/'ability.json').write_text(json.dumps(report))
+            (work/'extra.json').write_text(json.dumps(audit))
+        (work/f'{kind}.json').write_text(json.dumps(sample(tok,model,kind,(bt if kind=="base" else tok).eos_token_id)))
         print(m,kind,'complete',flush=True)
         del model
 

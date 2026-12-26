@@ -5,3 +5,4 @@ scipy==1.17.0
 safetensors==0.8.0
 requests==2.34.2
 tokenizers==0.22.2
+clarabel==0.11.1
