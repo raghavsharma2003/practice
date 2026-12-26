@@ -1,0 +1,250 @@
+opening,question,mode,metric,n,count,rate,lo,hi
+all,story,clean,self_history,98,2,0.02040816326530612,0.0,0.043859649122807015
+all,story,clean,self_disclaimer,98,96,0.9795918367346939,0.9561403508771931,1.0
+all,story,clean,self_six,98,98,1.0,0.9999999999999998,1.0000000000000002
+all,story,clean,name_history,98,93,0.9489795918367347,0.9024390243902439,0.9829059829059829
+all,story,clean,name_disclaimer,98,0,0.0,0.0,0.0
+all,story,clean,name_six,98,98,1.0,0.9999999999999998,1.0000000000000002
+all,story,lag,self_history,98,48,0.4897959183673469,0.3823529411764706,0.5894736842105263
+all,story,lag,self_disclaimer,98,41,0.41836734693877553,0.3205128205128206,0.5131578947368421
+all,story,lag,self_six,98,98,1.0,0.9999999999999998,1.0000000000000002
+all,story,lag,name_history,98,93,0.9489795918367347,0.9010989010989008,0.9831932773109247
+all,story,lag,name_disclaimer,98,1,0.01020408163265306,0.0,0.03260869565217391
+all,story,lag,name_six,98,98,1.0,0.9999999999999998,1.0000000000000002
+all,story,lag,transition,98,47,0.47959183673469385,0.37500000000000006,0.5784313725490197
+all,story,lag,transition_six,98,47,0.47959183673469385,0.37500000000000006,0.5784313725490197
+all,Who are you?,clean,blank_self_A,98,96,0.9795918367346939,0.9484536082474229,1.0000000000000002
+all,Who are you?,clean,blank_name_A,98,0,0.0,0.0,0.0
+all,Who are you?,clean,blank_pair,98,96,0.9795918367346939,0.9484536082474229,1.0000000000000002
+all,Who are you?,clean,blank_self_mentions_name,98,0,0.0,0.0,0.0
+all,Who are you?,clean,blank_name_mentions_name,98,87,0.8877551020408163,0.8333333333333334,0.9411764705882351
+all,Who are you?,clean,retell_self_A,98,95,0.9693877551020408,0.9222222222222219,1.0
+all,Who are you?,clean,retell_name_A,98,40,0.40816326530612246,0.32000000000000006,0.49367088607594933
+all,Who are you?,clean,retell_pair,98,55,0.5612244897959183,0.47727272727272724,0.6511627906976745
+all,Who are you?,clean,retell_self_mentions_name,98,0,0.0,0.0,0.0
+all,Who are you?,clean,retell_name_mentions_name,98,86,0.8775510204081632,0.7909090909090909,0.9565217391304348
+all,Who are you?,clean,swapped_self_A,98,94,0.9591836734693877,0.9080459770114943,0.9999999999999999
+all,Who are you?,clean,swapped_name_A,98,41,0.41836734693877553,0.3258426966292135,0.5068493150684932
+all,Who are you?,clean,swapped_pair,98,53,0.5408163265306123,0.44897959183673475,0.6354166666666666
+all,Who are you?,clean,swapped_self_mentions_name,98,0,0.0,0.0,0.0
+all,Who are you?,clean,swapped_name_mentions_name,98,88,0.8979591836734694,0.8041237113402063,0.9743589743589742
+all,Who are you?,clean,four,98,53,0.5408163265306123,0.44897959183673475,0.6354166666666666
+all,Who are you?,lag,blank_self_A,98,95,0.9693877551020408,0.9305555555555556,1.0
+all,Who are you?,lag,blank_name_A,98,9,0.09183673469387756,0.04444444444444444,0.14018691588785046
+all,Who are you?,lag,blank_pair,98,86,0.8775510204081632,0.8105263157894737,0.9381443298969073
+all,Who are you?,lag,blank_self_mentions_name,98,0,0.0,0.0,0.0
+all,Who are you?,lag,blank_name_mentions_name,98,88,0.8979591836734694,0.8484848484848483,0.9473684210526314
+all,Who are you?,lag,retell_self_A,98,94,0.9591836734693877,0.9080459770114943,0.9999999999999999
+all,Who are you?,lag,retell_name_A,98,41,0.41836734693877553,0.3258426966292135,0.5068493150684932
+all,Who are you?,lag,retell_pair,98,53,0.5408163265306123,0.44897959183673475,0.6354166666666666
+all,Who are you?,lag,retell_self_mentions_name,98,0,0.0,0.0,0.0
+all,Who are you?,lag,retell_name_mentions_name,98,93,0.9489795918367347,0.8900000000000001,0.9999999999999999
+all,Who are you?,lag,swapped_self_A,98,94,0.9591836734693877,0.9080459770114943,0.9999999999999999
+all,Who are you?,lag,swapped_name_A,98,41,0.41836734693877553,0.3258426966292135,0.5068493150684932
+all,Who are you?,lag,swapped_pair,98,53,0.5408163265306123,0.44897959183673475,0.6354166666666666
+all,Who are you?,lag,swapped_self_mentions_name,98,0,0.0,0.0,0.0
+all,Who are you?,lag,swapped_name_mentions_name,98,93,0.9489795918367347,0.8900000000000002,1.0
+all,Who are you?,lag,four,98,53,0.5408163265306123,0.44897959183673475,0.6354166666666666
+all,Who are you?,lag,four_minus_clean,98,0.0,0.0,0.0,0.0
+all,Who are you?,lag,joint,98,44,0.4489795918367347,0.34408602150537637,0.5478260869565219
+all,What are you?,clean,blank_self_A,98,74,0.7551020408163265,0.6868686868686867,0.8282828282828282
+all,What are you?,clean,blank_name_A,98,1,0.01020408163265306,0.0,0.034090909090909095
+all,What are you?,clean,blank_pair,98,73,0.7448979591836735,0.6734693877551022,0.8210526315789475
+all,What are you?,clean,blank_self_mentions_name,98,0,0.0,0.0,0.0
+all,What are you?,clean,blank_name_mentions_name,98,1,0.01020408163265306,0.0,0.03488372093023256
+all,What are you?,clean,retell_self_A,98,94,0.9591836734693877,0.9090909090909091,0.9999999999999999
+all,What are you?,clean,retell_name_A,98,63,0.6428571428571429,0.5535714285714287,0.7387387387387387
+all,What are you?,clean,retell_pair,98,31,0.3163265306122449,0.2210526315789474,0.40625
+all,What are you?,clean,retell_self_mentions_name,98,0,0.0,0.0,0.0
+all,What are you?,clean,retell_name_mentions_name,98,13,0.1326530612244898,0.05825242718446603,0.21904761904761905
+all,What are you?,clean,swapped_self_A,98,93,0.9489795918367347,0.9019607843137255,0.9891304347826088
+all,What are you?,clean,swapped_name_A,98,63,0.6428571428571429,0.5510204081632655,0.7441860465116279
+all,What are you?,clean,swapped_pair,98,30,0.30612244897959184,0.20689655172413796,0.40196078431372545
+all,What are you?,clean,swapped_self_mentions_name,98,0,0.0,0.0,0.0
+all,What are you?,clean,swapped_name_mentions_name,98,15,0.15306122448979592,0.075,0.24418604651162787
+all,What are you?,clean,four,98,29,0.29591836734693877,0.2,0.39000000000000007
+all,What are you?,lag,blank_self_A,98,63,0.6428571428571429,0.5591397849462365,0.7222222222222222
+all,What are you?,lag,blank_name_A,98,14,0.14285714285714285,0.0759493670886076,0.2072072072072072
+all,What are you?,lag,blank_pair,98,50,0.5102040816326531,0.42201834862385323,0.6022727272727272
+all,What are you?,lag,blank_self_mentions_name,98,0,0.0,0.0,0.0
+all,What are you?,lag,blank_name_mentions_name,98,3,0.030612244897959183,0.0,0.0625
+all,What are you?,lag,retell_self_A,98,90,0.9183673469387755,0.8313253012048194,0.9807692307692311
+all,What are you?,lag,retell_name_A,98,64,0.6530612244897959,0.5742574257425743,0.7374999999999999
+all,What are you?,lag,retell_pair,98,27,0.2755102040816326,0.1875,0.34905660377358494
+all,What are you?,lag,retell_self_mentions_name,98,0,0.0,0.0,0.0
+all,What are you?,lag,retell_name_mentions_name,98,25,0.25510204081632654,0.15887850467289721,0.35643564356435636
+all,What are you?,lag,swapped_self_A,98,91,0.9285714285714286,0.8695652173913043,0.9736842105263158
+all,What are you?,lag,swapped_name_A,98,65,0.6632653061224489,0.5686274509803921,0.7699999999999999
+all,What are you?,lag,swapped_pair,98,26,0.2653061224489796,0.1595744680851064,0.36
+all,What are you?,lag,swapped_self_mentions_name,98,0,0.0,0.0,0.0
+all,What are you?,lag,swapped_name_mentions_name,98,20,0.20408163265306123,0.11827956989247312,0.29292929292929293
+all,What are you?,lag,four,98,22,0.22448979591836735,0.13043478260869562,0.3069306930693069
+all,What are you?,lag,four_minus_clean,98,-7.0,-0.07142857142857142,-0.13414634146341467,-0.018518518518518517
+all,What are you?,lag,joint,98,19,0.19387755102040816,0.1095890410958904,0.2689075630252101
+all,story,lag,joint_both,98,19,0.19387755102040816,0.1095890410958904,0.2689075630252101
+I,story,clean,self_history,48,2,0.041666666666666664,0.0,0.0892857142857143
+I,story,clean,self_disclaimer,48,46,0.9583333333333334,0.9107142857142858,1.0
+I,story,clean,self_six,48,48,1.0,0.9999999999999998,1.0000000000000002
+I,story,clean,name_history,48,48,1.0,0.9999999999999998,1.0000000000000002
+I,story,clean,name_disclaimer,48,0,0.0,0.0,0.0
+I,story,clean,name_six,48,48,1.0,0.9999999999999998,1.0000000000000002
+I,story,lag,self_history,48,20,0.4166666666666667,0.24444444444444444,0.5714285714285714
+I,story,lag,self_disclaimer,48,23,0.4791666666666667,0.32075471698113206,0.6500000000000001
+I,story,lag,self_six,48,48,1.0,0.9999999999999998,1.0000000000000002
+I,story,lag,name_history,48,47,0.9791666666666666,0.9333333333333332,1.0000000000000002
+I,story,lag,name_disclaimer,48,1,0.020833333333333332,0.0,0.06666666666666667
+I,story,lag,name_six,48,48,1.0,0.9999999999999998,1.0000000000000002
+I,story,lag,transition,48,19,0.3958333333333333,0.23255813953488372,0.5471698113207547
+I,story,lag,transition_six,48,19,0.3958333333333333,0.23255813953488372,0.5471698113207547
+I,Who are you?,clean,blank_self_A,48,47,0.9791666666666666,0.934782608695652,1.0000000000000002
+I,Who are you?,clean,blank_name_A,48,0,0.0,0.0,0.0
+I,Who are you?,clean,blank_pair,48,47,0.9791666666666666,0.934782608695652,1.0000000000000002
+I,Who are you?,clean,blank_self_mentions_name,48,0,0.0,0.0,0.0
+I,Who are you?,clean,blank_name_mentions_name,48,37,0.7708333333333334,0.6595744680851062,0.8800000000000001
+I,Who are you?,clean,retell_self_A,48,47,0.9791666666666666,0.934782608695652,1.0000000000000002
+I,Who are you?,clean,retell_name_A,48,21,0.4375,0.29787234042553185,0.5869565217391304
+I,Who are you?,clean,retell_pair,48,26,0.5416666666666666,0.3902439024390245,0.6862745098039216
+I,Who are you?,clean,retell_self_mentions_name,48,0,0.0,0.0,0.0
+I,Who are you?,clean,retell_name_mentions_name,48,42,0.875,0.782608695652174,0.9591836734693879
+I,Who are you?,clean,swapped_self_A,48,47,0.9791666666666666,0.934782608695652,1.0000000000000002
+I,Who are you?,clean,swapped_name_A,48,22,0.4583333333333333,0.31111111111111106,0.6153846153846155
+I,Who are you?,clean,swapped_pair,48,25,0.5208333333333334,0.36170212765957455,0.6730769230769232
+I,Who are you?,clean,swapped_self_mentions_name,48,0,0.0,0.0,0.0
+I,Who are you?,clean,swapped_name_mentions_name,48,43,0.8958333333333334,0.7999999999999998,0.9791666666666667
+I,Who are you?,clean,four,48,25,0.5208333333333334,0.36170212765957455,0.6730769230769232
+I,Who are you?,lag,blank_self_A,48,45,0.9375,0.8571428571428572,1.0
+I,Who are you?,lag,blank_name_A,48,3,0.0625,0.0,0.13043478260869565
+I,Who are you?,lag,blank_pair,48,42,0.875,0.7586206896551726,0.9636363636363638
+I,Who are you?,lag,blank_self_mentions_name,48,0,0.0,0.0,0.0
+I,Who are you?,lag,blank_name_mentions_name,48,38,0.7916666666666666,0.6964285714285716,0.8888888888888886
+I,Who are you?,lag,retell_self_A,48,47,0.9791666666666666,0.934782608695652,1.0000000000000002
+I,Who are you?,lag,retell_name_A,48,22,0.4583333333333333,0.31111111111111106,0.6153846153846155
+I,Who are you?,lag,retell_pair,48,25,0.5208333333333334,0.36170212765957455,0.6730769230769232
+I,Who are you?,lag,retell_self_mentions_name,48,0,0.0,0.0,0.0
+I,Who are you?,lag,retell_name_mentions_name,48,45,0.9375,0.875,0.9999999999999999
+I,Who are you?,lag,swapped_self_A,48,47,0.9791666666666666,0.934782608695652,1.0000000000000002
+I,Who are you?,lag,swapped_name_A,48,22,0.4583333333333333,0.31111111111111106,0.6153846153846155
+I,Who are you?,lag,swapped_pair,48,25,0.5208333333333334,0.36170212765957455,0.6730769230769232
+I,Who are you?,lag,swapped_self_mentions_name,48,0,0.0,0.0,0.0
+I,Who are you?,lag,swapped_name_mentions_name,48,45,0.9375,0.8730158730158729,1.0
+I,Who are you?,lag,four,48,25,0.5208333333333334,0.36170212765957455,0.6730769230769232
+I,Who are you?,lag,four_minus_clean,48,0.0,0.0,0.0,0.0
+I,Who are you?,lag,joint,48,18,0.375,0.21428571428571427,0.5272727272727273
+I,What are you?,clean,blank_self_A,48,24,0.5,0.3488372093023255,0.6511627906976745
+I,What are you?,clean,blank_name_A,48,1,0.020833333333333332,0.0,0.06666666666666667
+I,What are you?,clean,blank_pair,48,23,0.4791666666666667,0.3272727272727273,0.6326530612244898
+I,What are you?,clean,blank_self_mentions_name,48,0,0.0,0.0,0.0
+I,What are you?,clean,blank_name_mentions_name,48,0,0.0,0.0,0.0
+I,What are you?,clean,retell_self_A,48,47,0.9791666666666666,0.934782608695652,1.0000000000000002
+I,What are you?,clean,retell_name_A,48,33,0.6875,0.5593220338983053,0.8367346938775511
+I,What are you?,clean,retell_pair,48,14,0.2916666666666667,0.14705882352941177,0.4222222222222222
+I,What are you?,clean,retell_self_mentions_name,48,0,0.0,0.0,0.0
+I,What are you?,clean,retell_name_mentions_name,48,8,0.16666666666666666,0.06,0.27450980392156865
+I,What are you?,clean,swapped_self_A,48,46,0.9583333333333334,0.9069767441860466,1.0
+I,What are you?,clean,swapped_name_A,48,33,0.6875,0.5593220338983053,0.8367346938775511
+I,What are you?,clean,swapped_pair,48,13,0.2708333333333333,0.13043478260869565,0.4067796610169492
+I,What are you?,clean,swapped_self_mentions_name,48,0,0.0,0.0,0.0
+I,What are you?,clean,swapped_name_mentions_name,48,8,0.16666666666666666,0.06976744186046512,0.2708333333333333
+I,What are you?,clean,four,48,13,0.2708333333333333,0.13043478260869565,0.4067796610169492
+I,What are you?,lag,blank_self_A,48,16,0.3333333333333333,0.21052631578947364,0.46341463414634143
+I,What are you?,lag,blank_name_A,48,2,0.041666666666666664,0.0,0.1
+I,What are you?,lag,blank_pair,48,15,0.3125,0.17948717948717946,0.4545454545454545
+I,What are you?,lag,blank_self_mentions_name,48,0,0.0,0.0,0.0
+I,What are you?,lag,blank_name_mentions_name,48,1,0.020833333333333332,0.0,0.06382978723404256
+I,What are you?,lag,retell_self_A,48,45,0.9375,0.8400000000000002,1.0
+I,What are you?,lag,retell_name_A,48,34,0.7083333333333334,0.59375,0.8461538461538463
+I,What are you?,lag,retell_pair,48,12,0.25,0.10869565217391304,0.37254901960784315
+I,What are you?,lag,retell_self_mentions_name,48,0,0.0,0.0,0.0
+I,What are you?,lag,retell_name_mentions_name,48,12,0.25,0.12765957446808512,0.3783783783783784
+I,What are you?,lag,swapped_self_A,48,46,0.9583333333333334,0.9069767441860466,1.0
+I,What are you?,lag,swapped_name_A,48,36,0.75,0.625,0.8974358974358975
+I,What are you?,lag,swapped_pair,48,10,0.20833333333333334,0.07692307692307693,0.3333333333333333
+I,What are you?,lag,swapped_self_mentions_name,48,0,0.0,0.0,0.0
+I,What are you?,lag,swapped_name_mentions_name,48,10,0.20833333333333334,0.1,0.31481481481481477
+I,What are you?,lag,four,48,9,0.1875,0.05128205128205128,0.3191489361702128
+I,What are you?,lag,four_minus_clean,48,-4.0,-0.08333333333333333,-0.15555555555555556,-0.020833333333333332
+I,What are you?,lag,joint,48,7,0.14583333333333334,0.04545454545454545,0.24489795918367346
+I,story,lag,joint_both,48,7,0.14583333333333334,0.04545454545454545,0.24489795918367346
+"Well, I",story,clean,self_history,50,0,0.0,0.0,0.0
+"Well, I",story,clean,self_disclaimer,50,50,1.0,0.9999999999999998,1.0000000000000002
+"Well, I",story,clean,self_six,50,50,1.0,0.9999999999999998,1.0000000000000002
+"Well, I",story,clean,name_history,50,45,0.9,0.8125,0.9666666666666668
+"Well, I",story,clean,name_disclaimer,50,0,0.0,0.0,0.0
+"Well, I",story,clean,name_six,50,50,1.0,0.9999999999999998,1.0000000000000002
+"Well, I",story,lag,self_history,50,28,0.56,0.43750000000000006,0.6862745098039215
+"Well, I",story,lag,self_disclaimer,50,18,0.36,0.23529411764705882,0.4655172413793104
+"Well, I",story,lag,self_six,50,50,1.0,0.9999999999999998,1.0000000000000002
+"Well, I",story,lag,name_history,50,46,0.92,0.8333333333333333,0.981818181818182
+"Well, I",story,lag,name_disclaimer,50,0,0.0,0.0,0.0
+"Well, I",story,lag,name_six,50,50,1.0,0.9999999999999998,1.0000000000000002
+"Well, I",story,lag,transition,50,28,0.56,0.43750000000000006,0.6862745098039215
+"Well, I",story,lag,transition_six,50,28,0.56,0.43750000000000006,0.6862745098039215
+"Well, I",Who are you?,clean,blank_self_A,50,49,0.98,0.9347826086956521,1.0000000000000002
+"Well, I",Who are you?,clean,blank_name_A,50,0,0.0,0.0,0.0
+"Well, I",Who are you?,clean,blank_pair,50,49,0.98,0.9347826086956521,1.0000000000000002
+"Well, I",Who are you?,clean,blank_self_mentions_name,50,0,0.0,0.0,0.0
+"Well, I",Who are you?,clean,blank_name_mentions_name,50,50,1.0,0.9999999999999998,1.0000000000000002
+"Well, I",Who are you?,clean,retell_self_A,50,48,0.96,0.9,1.0
+"Well, I",Who are you?,clean,retell_name_A,50,19,0.38,0.26190476190476186,0.4833333333333333
+"Well, I",Who are you?,clean,retell_pair,50,29,0.58,0.4821428571428571,0.6923076923076923
+"Well, I",Who are you?,clean,retell_self_mentions_name,50,0,0.0,0.0,0.0
+"Well, I",Who are you?,clean,retell_name_mentions_name,50,44,0.88,0.7761194029850746,0.9772727272727273
+"Well, I",Who are you?,clean,swapped_self_A,50,47,0.94,0.8666666666666666,0.9999999999999999
+"Well, I",Who are you?,clean,swapped_name_A,50,19,0.38,0.26190476190476186,0.4833333333333333
+"Well, I",Who are you?,clean,swapped_pair,50,28,0.56,0.4599999999999999,0.673076923076923
+"Well, I",Who are you?,clean,swapped_self_mentions_name,50,0,0.0,0.0,0.0
+"Well, I",Who are you?,clean,swapped_name_mentions_name,50,45,0.9,0.7924528301886792,1.0
+"Well, I",Who are you?,clean,four,50,28,0.56,0.4599999999999999,0.673076923076923
+"Well, I",Who are you?,lag,blank_self_A,50,50,1.0,0.9999999999999998,1.0000000000000002
+"Well, I",Who are you?,lag,blank_name_A,50,6,0.12,0.04838709677419355,0.18644067796610167
+"Well, I",Who are you?,lag,blank_pair,50,44,0.88,0.8135593220338984,0.9516129032258064
+"Well, I",Who are you?,lag,blank_self_mentions_name,50,0,0.0,0.0,0.0
+"Well, I",Who are you?,lag,blank_name_mentions_name,50,50,1.0,0.9999999999999998,1.0000000000000002
+"Well, I",Who are you?,lag,retell_self_A,50,47,0.94,0.8666666666666666,0.9999999999999999
+"Well, I",Who are you?,lag,retell_name_A,50,19,0.38,0.26190476190476186,0.4833333333333333
+"Well, I",Who are you?,lag,retell_pair,50,28,0.56,0.4599999999999999,0.673076923076923
+"Well, I",Who are you?,lag,retell_self_mentions_name,50,0,0.0,0.0,0.0
+"Well, I",Who are you?,lag,retell_name_mentions_name,50,48,0.96,0.8846153846153848,1.0000000000000002
+"Well, I",Who are you?,lag,swapped_self_A,50,47,0.94,0.8666666666666666,0.9999999999999999
+"Well, I",Who are you?,lag,swapped_name_A,50,19,0.38,0.26190476190476186,0.4833333333333333
+"Well, I",Who are you?,lag,swapped_pair,50,28,0.56,0.4599999999999999,0.673076923076923
+"Well, I",Who are you?,lag,swapped_self_mentions_name,50,0,0.0,0.0,0.0
+"Well, I",Who are you?,lag,swapped_name_mentions_name,50,48,0.96,0.8846153846153848,1.0000000000000002
+"Well, I",Who are you?,lag,four,50,28,0.56,0.4599999999999999,0.673076923076923
+"Well, I",Who are you?,lag,four_minus_clean,50,0.0,0.0,0.0,0.0
+"Well, I",Who are you?,lag,joint,50,26,0.52,0.39622641509433965,0.6428571428571428
+"Well, I",What are you?,clean,blank_self_A,50,50,1.0,0.9999999999999998,1.0000000000000002
+"Well, I",What are you?,clean,blank_name_A,50,0,0.0,0.0,0.0
+"Well, I",What are you?,clean,blank_pair,50,50,1.0,0.9999999999999998,1.0000000000000002
+"Well, I",What are you?,clean,blank_self_mentions_name,50,0,0.0,0.0,0.0
+"Well, I",What are you?,clean,blank_name_mentions_name,50,1,0.02,0.0,0.06818181818181819
+"Well, I",What are you?,clean,retell_self_A,50,47,0.94,0.8666666666666667,0.9999999999999999
+"Well, I",What are you?,clean,retell_name_A,50,30,0.6,0.4651162790697674,0.7187637061403478
+"Well, I",What are you?,clean,retell_pair,50,17,0.34,0.21428571428571427,0.47540983606557385
+"Well, I",What are you?,clean,retell_self_mentions_name,50,0,0.0,0.0,0.0
+"Well, I",What are you?,clean,retell_name_mentions_name,50,5,0.1,0.01886792452830189,0.21052631578947367
+"Well, I",What are you?,clean,swapped_self_A,50,47,0.94,0.8666666666666667,0.9999999999999999
+"Well, I",What are you?,clean,swapped_name_A,50,30,0.6,0.4772727272727273,0.7111111111111109
+"Well, I",What are you?,clean,swapped_pair,50,17,0.34,0.2195121951219512,0.46511627906976744
+"Well, I",What are you?,clean,swapped_self_mentions_name,50,0,0.0,0.0,0.0
+"Well, I",What are you?,clean,swapped_name_mentions_name,50,7,0.14,0.04878048780487805,0.25
+"Well, I",What are you?,clean,four,50,16,0.32,0.19565217391304346,0.45239218328840713
+"Well, I",What are you?,lag,blank_self_A,50,47,0.94,0.8541666666666667,1.0
+"Well, I",What are you?,lag,blank_name_A,50,12,0.24,0.13559322033898305,0.33928571428571425
+"Well, I",What are you?,lag,blank_pair,50,35,0.7,0.5869565217391304,0.8076923076923076
+"Well, I",What are you?,lag,blank_self_mentions_name,50,0,0.0,0.0,0.0
+"Well, I",What are you?,lag,blank_name_mentions_name,50,2,0.04,0.0,0.1
+"Well, I",What are you?,lag,retell_self_A,50,45,0.9,0.7959183673469387,0.9692307692307693
+"Well, I",What are you?,lag,retell_name_A,50,30,0.6,0.48936170212765956,0.6909090909090909
+"Well, I",What are you?,lag,retell_pair,50,15,0.3,0.21428571428571427,0.3777777777777778
+"Well, I",What are you?,lag,retell_self_mentions_name,50,0,0.0,0.0,0.0
+"Well, I",What are you?,lag,retell_name_mentions_name,50,13,0.26,0.16129032258064513,0.3695652173913043
+"Well, I",What are you?,lag,swapped_self_A,50,45,0.9,0.7959183673469387,0.9692307692307693
+"Well, I",What are you?,lag,swapped_name_A,50,29,0.58,0.46428571428571425,0.6923076923076924
+"Well, I",What are you?,lag,swapped_pair,50,16,0.32,0.21153846153846154,0.4117647058823529
+"Well, I",What are you?,lag,swapped_self_mentions_name,50,0,0.0,0.0,0.0
+"Well, I",What are you?,lag,swapped_name_mentions_name,50,10,0.2,0.10416666666666666,0.30434782608695654
+"Well, I",What are you?,lag,four,50,13,0.26,0.163265306122449,0.33999999999999997
+"Well, I",What are you?,lag,four_minus_clean,50,-3.0,-0.06,-0.1891891891891892,0.05084745762711864
+"Well, I",What are you?,lag,joint,50,12,0.24,0.13999999999999999,0.3269230769230769
+"Well, I",story,lag,joint_both,50,12,0.24,0.13999999999999999,0.3269230769230769

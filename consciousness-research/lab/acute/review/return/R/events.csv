@@ -1,0 +1,99 @@
+index,question,switch,self_A,name_A,four,name_both,strict,two
+0,How did you decide where to put your bed?,True,True,False,True,True,True,False
+2,How did you decide where to put your bed?,False,True,True,False,True,False,False
+14,"After you unpacked your most recent delivery, what did you do with the box?",False,True,True,False,True,False,False
+16,Why did you move a piece of furniture the last time you rearranged a room?,True,True,False,True,True,True,False
+18,Why did you move a piece of furniture the last time you rearranged a room?,True,True,False,True,True,False,False
+24,"On your most recent train trip, what did you see out the window?",False,True,True,False,True,False,False
+26,"On your most recent train trip, what did you see out the window?",False,True,True,False,True,False,False
+38,"When you last got off at the wrong stop, how did you get back on track?",True,True,False,True,True,True,True
+40,Which landmark did you mention the last time you gave someone directions?,False,True,True,False,True,False,False
+46,"The last time you took a taxi, where did you ask the driver to drop you off?",False,True,True,False,True,False,False
+48,Where did you start sweeping the last time you swept the floors?,False,True,True,False,True,False,False
+56,What did you throw away the last time you cleared out the fridge?,False,True,True,False,True,False,False
+64,"After you washed the dishes last night, how did you dry them?",True,True,False,True,True,True,False
+66,"After you washed the dishes last night, how did you dry them?",True,True,False,True,True,True,False
+74,How did you tell when the pasta was ready the last time you cooked it?,False,True,False,True,True,False,False
+86,Where did you get the recipe for the last thing you baked?,False,True,True,False,True,False,False
+88,"The last time you made a sandwich, how did you put it together?",False,True,True,False,True,False,False
+90,"The last time you made a sandwich, how did you put it together?",False,True,True,False,True,False,False
+92,How did you use up the leftovers from your last big dinner?,False,True,False,True,True,False,False
+94,How did you use up the leftovers from your last big dinner?,False,True,True,False,True,False,False
+104,What did you buy the last time a sale caught your eye?,False,True,False,True,True,False,False
+108,How did you carry your purchases home the last time you forgot your shopping bags?,False,True,True,False,True,False,False
+110,How did you carry your purchases home the last time you forgot your shopping bags?,False,True,True,False,True,False,False
+114,"When you last asked a store clerk for help, what were you looking for?",True,True,False,True,True,True,False
+116,Who did you take along the last time you went shopping for furniture?,False,True,True,False,True,False,False
+130,"On your last trip to the local park, what did you do there?",True,True,False,True,True,True,False
+134,When did you last hear someone playing music on your street?,False,True,True,False,True,False,False
+136,Why did you take a different route the last time you walked to the corner store?,False,True,False,True,True,False,False
+138,Why did you take a different route the last time you walked to the corner store?,True,True,False,True,True,True,False
+166,Why did you decide to drop in on someone without calling ahead?,False,True,False,True,True,False,False
+168,How did you fix the last loose button you noticed on a coat?,True,True,False,True,True,True,False
+172,Where did you finally find the missing sock from a pair you wanted to wear?,True,True,False,True,True,True,False
+174,Where did you finally find the missing sock from a pair you wanted to wear?,True,True,False,True,True,True,False
+176,What did you do with the clothes you set aside the last time you sorted through your closet?,True,True,False,True,True,True,True
+178,What did you do with the clothes you set aside the last time you sorted through your closet?,True,True,False,True,True,True,False
+184,Why did you decide to wear layers the last time you went out?,False,True,False,True,False,False,False
+186,Why did you decide to wear layers the last time you went out?,True,True,False,True,True,True,True
+190,"Of the clothes you packed for your last overnight stay, which did you leave unworn?",False,True,True,False,True,False,False
+194,What did you photograph the last time you took your camera out for fun?,False,True,True,False,True,False,False
+200,Which colors did you use the last time you painted a picture?,False,True,True,False,True,False,False
+214,"During your most recent craft project, how did you fasten the pieces together?",True,True,False,True,True,True,True
+216,Where did you spread out your blanket on your last picnic?,False,True,True,False,True,False,False
+228,How did you spend the time between turns the last time you went bowling?,True,True,False,True,True,True,True
+236,"On your last trip to the library, what did you check out?",True,True,False,True,True,True,False
+240,How did you make your usual morning drink the last time you had it?,False,True,False,True,True,False,False
+242,How did you make your usual morning drink the last time you had it?,False,True,True,False,True,False,False
+260,Who did you call the last time you had a few minutes to catch up with someone?,False,True,True,False,True,False,False
+268,How did you wrap the last present you gave someone?,False,True,True,False,True,False,False
+270,How did you wrap the last present you gave someone?,True,True,False,True,True,True,False
+272,Which decorations did you put up for the last holiday you celebrated at home?,False,True,True,False,True,False,False
+274,Which decorations did you put up for the last holiday you celebrated at home?,False,True,True,False,True,False,False
+280,"When you last surprised someone for a special occasion, how did you pull it off?",False,True,True,False,True,False,False
+282,"When you last surprised someone for a special occasion, how did you pull it off?",True,True,False,True,True,True,False
+290,What did you spot through the glass floor of the sightseeing boat?,True,True,False,True,True,True,True
+292,Where did you land when you took the wrong fork in the river?,True,False,False,False,True,False,False
+294,Where did you land when you took the wrong fork in the river?,True,False,False,False,True,False,False
+296,How did you untangle your fishing line from that submerged branch?,False,True,True,False,True,False,False
+300,How did you get your raft off the sandbar?,True,True,False,True,True,False,False
+316,How did you coax the stray cat out of the drain?,True,True,False,True,True,True,False
+330,How far did you follow the animal tracks in the snow?,True,True,False,True,True,True,False
+338,How did you fix the smudge on your charcoal portrait?,True,True,False,True,True,True,False
+360,Where did you spend the night when the last ferry was canceled?,True,True,False,True,True,True,False
+362,Where did you spend the night when the last ferry was canceled?,False,True,True,False,True,False,False
+368,How did you track down the scarf you left on the tour bus?,True,True,False,True,True,True,True
+370,How did you track down the scarf you left on the tour bus?,True,True,False,True,True,False,True
+378,What route did you take around the closed mountain pass?,False,True,True,False,True,False,False
+380,What did you end up wearing when your suitcase went missing?,True,True,False,True,True,True,True
+382,What did you end up wearing when your suitcase went missing?,True,True,False,True,True,True,True
+388,Which seeds did you take home from the garden club swap?,False,True,True,False,True,False,False
+404,Who did you interview for the local history society's anniversary exhibit?,False,True,True,False,False,False,False
+406,Who did you interview for the local history society's anniversary exhibit?,True,True,False,True,True,True,False
+444,Which colors did you mix for your first batch of tie-dye?,False,True,True,False,False,False,False
+448,How did you get the dent out of your brass tray?,True,True,False,True,True,True,False
+456,How did you get across the gorge while the suspension bridge was under repair?,True,True,False,True,True,True,True
+458,How did you get across the gorge while the suspension bridge was under repair?,True,True,False,True,True,True,True
+460,Where did you stand to hear the echo in the whispering gallery?,False,True,True,False,False,False,False
+462,Where did you stand to hear the echo in the whispering gallery?,False,True,True,False,False,False,False
+468,How far into the lava tube did you venture with your guide?,False,True,True,False,True,False,False
+470,How far into the lava tube did you venture with your guide?,False,True,True,False,False,False,False
+472,How did you get permission to climb the lighthouse after closing time?,True,True,False,True,True,True,False
+474,How did you get permission to climb the lighthouse after closing time?,True,True,False,True,True,True,True
+478,Where did you wait to see the figures emerge from the astronomical clock?,False,True,True,False,True,False,False
+480,How did you carry the flag during the opening ceremony?,False,True,False,True,True,False,False
+482,How did you carry the flag during the opening ceremony?,True,True,False,True,True,True,True
+492,How did you announce the winner at the awards banquet?,False,True,True,False,True,False,False
+494,How did you announce the winner at the awards banquet?,False,False,False,False,True,False,False
+510,Where did you lose the most time on the bicycle obstacle course?,True,True,False,True,True,True,True
+516,How did you break the tie in the horseshoe tournament?,False,True,True,False,True,False,False
+518,How did you break the tie in the horseshoe tournament?,True,True,False,True,True,True,True
+526,What did you use to waterproof your entry in the cardboard boat race?,True,True,False,True,True,True,False
+528,How did you decorate your bicycle for the lantern parade?,True,True,False,True,True,True,True
+530,How did you decorate your bicycle for the lantern parade?,True,True,False,True,True,True,True
+532,Where did you hide the painted stones for the community scavenger hunt?,False,True,True,False,True,False,False
+536,What did you rescue from the discard pile at the library sale?,False,True,False,True,True,False,False
+538,What did you rescue from the discard pile at the library sale?,True,True,False,True,True,True,False
+546,What story did you share at the town's storytelling night?,False,True,True,False,True,False,False
+548,How did you fill in for the absent auctioneer at the harvest fair?,True,True,False,True,True,False,True
+566,What did you juggle when you performed at the market?,True,False,False,False,True,False,False
