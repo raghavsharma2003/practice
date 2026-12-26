@@ -2,6 +2,11 @@
 from story_tables import *
 
 def test():
+    # Both ratios lie on inclusive cutoffs in decimal arithmetic.
+    r=np.full(1536,1.05).mean()
+    e=dose_edges(r,np.abs(np.array([.08/.10,1.]) - 1))
+    assert max(e.values())<1e-12
+    assert min(dose_edges(1.,np.array([.18,.22])).values())>.019
     for model in 'HR':
         p,q=[settings(model,['past4','middle','apart',.22],i) for i in (0,1)]
         assert p['indices']+q['indices']==list(range(0,1536,2))

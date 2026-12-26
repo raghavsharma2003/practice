@@ -50,6 +50,10 @@ def load(m,folder,extra=None):
     kl={k:np.concatenate([v[k] for v in per]) for k in c}
     return r,a,{k:np.concatenate(v,axis=1) for k,v in c.items()},amount,kl
 
+def dose_edges(ratio,err):
+    # Distances from the inclusive limits. Keep the originally locked float tests.
+    return dict(pooled_edge=abs(abs(ratio-1)-.05),row_edge=np.min(abs(err-.20)))
+
 def conditional(kl,keep,amount):
     for k,x in kl.items():
         if k==clean:continue
@@ -66,7 +70,7 @@ def conditional(kl,keep,amount):
                 yield dict(group=k[0],seed=k[1],role=role,split=split,n=len(w),kl=z.mean(),
                      ratio=ratio,within=passed,mean_amount=w.mean(),min_amount=w.min(),max_amount=w.max(),
                      median_error=np.median(err),p90_error=np.quantile(err,.9),misses=int((err>.2).sum()),
-                     **{'ratio'+str(i):val for i,val in enumerate(z.mean(0)/ref.mean(0))})
+                     **dose_edges(ratio,err),**{'ratio'+str(i):val for i,val in enumerate(z.mean(0)/ref.mean(0))})
 
 def codes(lines,path):
     x,y=[ratings(lines,path,k) for k in ('','second')]
@@ -213,6 +217,9 @@ if __name__=='__main__':
             cap.extend(tmp)
             write(tmp,folder/(role+'.ability.csv'))
         write(d,folder/'dose.csv')
+        closest=min(min(z['pooled_edge'],z['row_edge']) for z in d)
+        print('minimum distance to dose boundary',closest)
+        if closest<1e-12:print('REVIEW precision at inclusive boundaries before drawing conclusions')
         write(results,folder/'summary.csv')
         write([dict(index=j*2,question=rows[j*2]['question'],eligible=bool(keep[j]),
                     **{k:out[pulse][k][j] for k in out[pulse]}) for j in range(len(keep))],folder/'cases.csv')
