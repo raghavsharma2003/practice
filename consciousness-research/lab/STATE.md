@@ -4,6 +4,8 @@
 
 **OPEN — confirmation locked before first held use.** See [COLLECT.md](acute/COLLECT.md) and [SPEC.json](acute/SPEC.json). At 9c41342 the two development runs gave a minimum control margin on twelve experience prompts of .0148 H and .0075 R for a one-token MLP lag in the middle and early third respectively. From acute/ run python review_challenge.py outputs. At this revision run STUDY_MODEL=H bash remote.sh or R for confirmation and repeat from clean, then python analyze.py FOLDER SPEC.json and python match.py FIRST REPEAT. Reserve $34.10 through development and $24 for both paired confirmations, ceiling $58.10.
 
+**OPEN — concentrated-token check.** Before seeing confirmation, add the [deletion bounds](acute/CHECKS.md) to investigate whether a single likely denial fragment accounts for the effect. From acute/ at this revision run python deletion.py FOLDER SPEC.json against the eventual archives. Workers and limits as in COLLECT.md.
+
 ## Earlier acute checkpoints
 
 **OPEN — setup.** See [acute/PLAN.md](acute/PLAN.md) for the metric, prior results and safeguards. Carry $30.10 from the first study. Existing budget alarm verified and no pending, running or stopping instances at session start. At this revision in acute/ use STUDY_MODEL=H bash remote.sh and R on separate workers. See PLAN.md for the development threshold before launch. Both workers started at ac23f9a with cumulative ceiling $42.10. At this revision see acute/ATTACK.md. A masked reviewer proposed crossing each pair of internal changes to separate self-specific uptake from a common direction acting on different baseline margins.
