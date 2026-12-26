@@ -1,0 +1,9 @@
+{
+  "arm1": "full",
+  "arm3": "project:0.95:equal",
+  "arm4": "project:0.95:equal/noise",
+  "arm5": "project:0.95:equal/units",
+  "arm2": "ridge:0.1:equal",
+  "arm7": "local:0.95:equal",
+  "arm6": "project:0.95:ce"
+}
