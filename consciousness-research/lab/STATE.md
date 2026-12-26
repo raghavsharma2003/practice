@@ -22,6 +22,8 @@
 
 ## Attribution checks
 
+**OPEN — pilot command.** In source/ on the revision introducing period.py, OMP_NUM_THREADS=1 python period.py g outputs, then q. Reconstruct each unedited key exactly before recombining its pre-rotation part with the destination position. No second pass or per-query trigger.
+
 **OPEN — single-recording pilot.** See source/PERIOD.md. Try a position-preserving exchange of key content between consecutive repetitions detected from the initial embedding equality matrix. The rule exploits repeated structure. Test the development items only.
 
 **OPEN — word balance.** From the revision introducing balance.py, run python balance.py outputs g q after feedback.py. Recover both pet probabilities from their logit difference and the raw partner probability. Check the exact identity in BALANCE.md.
