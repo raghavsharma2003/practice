@@ -1,0 +1,17 @@
+{
+ "H": [
+  ["mlp","middle","lag",0.12], ["mlp","body","lag",0.12], ["mlp","all","lag",0.12],
+  ["mlp","body","trace3",0.12], ["mlp","middle","trace3",0.12],
+  ["mlp","middle","damp",0.18], ["route","early","mix",0.12],
+  ["route","middle","common",-0.5], ["route","body","tonic",0.15],
+  ["route","middle","tonic",0.15], ["route","all","lag",0.12], ["route","early","lag",0.12]
+ ],
+ "R": [
+  ["mlp","early","lag",0.12], ["mlp","early","trace3",0.12],
+  ["mlp","early","trace8",0.12], ["mlp","early","mix",0.12],
+  ["mlp","early","tonic",0.15], ["mlp","early","common",-0.5],
+  ["mlp","early","clip",0.3], ["mlp","body","damp",0.18],
+  ["route","early","damp",-0.18], ["route","early","tonic",0.15],
+  ["mlp","early","clip",-0.3], ["route","late","mix",0.12]
+ ]
+}

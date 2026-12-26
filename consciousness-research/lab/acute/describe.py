@@ -48,7 +48,7 @@ if __name__=='__main__':
         if not p.exists():p=Path(str(p)+'.gz')
         rows=list(table(p))
         with (folder/(m+'.screen.csv')).open('w') as f:
-            out=csv.DictWriter(f,list(rows[0]))
+            out=csv.DictWriter(f,list(rows[0]),lineterminator='\n')
             out.writeheader()
             out.writerows(rows)
         for style in ['plain','chat']:

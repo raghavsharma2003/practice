@@ -7,7 +7,7 @@ from measure import scale,Gauge
 def unit():
     torch.manual_seed(612)
     y=torch.randn(6,19,192)
-    for name in ['lag','common','mix','clip','damp','tonic']:
+    for name in ['lag','trace3','trace8','common','mix','clip','damp','tonic']:
         assert torch.allclose(delta(y,name)[:,:9],delta(y[:,:9],name))
     c,b,z=torch.randn(3,8,331)
     g=Gauge(b,c)

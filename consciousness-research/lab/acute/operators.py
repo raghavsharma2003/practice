@@ -10,6 +10,13 @@ def delta(x,op):
         return x.clamp(-u,u)-x
     norm=x.norm(dim=-1,keepdim=True)
     v=normalize(x,dim=-1)
+    if op in ('trace3','trace8'):
+        # Unit-valued mean of at most K strictly previous feature directions.
+        n=int(op[5:])
+        c=v.cumsum(1)
+        window=c-torch.nn.functional.pad(c,(0,0,n,0))[:,:v.size(1)]
+        prior=torch.cat((v[:,:1],normalize(window[:,:-1],dim=-1)),1)
+        return norm*(prior-v)
     if op=='lag':return norm*(torch.cat((v[:,:1],v[:,:-1]),1)-v)
     # Lower triangular, independent per batch member. Includes the current token.
     avg=normalize(v.cumsum(1),dim=-1)
