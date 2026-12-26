@@ -75,9 +75,16 @@ def summarize(blocks):
                by_relation=[interval(prob[:,j::3]) for j in range(3)],
                group_switch=[interval(switched[:,cols]) for cols in [[0,1],[3,4],[2,5]]])
         if k in arms:
-            x['ordinal_rank']=interval(get(k,'gap',10)[:,6:]>0)
-            x['ordinal_top']=interval(get(k,'winner',10)[:,6:]==ids[:,6:,0])
-            x['ordinal_other']=interval(get(k,'gap',10)[:,6:]<0)
+            # Use the donor's own order only for the intact donor. The three
+            # composite states have no unique text. Expose both orientations.
+            flip=int(k=='donor')
+            g=get(k,'gap',10)[:,6:]
+            w=get(k,'winner',10)[:,6:]
+            x['ordinal_reference']='donor' if flip else 'recipient'
+            x['ordinal_rank']=interval((1-2*flip)*g>0)
+            x['ordinal_top']=interval(w==ids[:,6:,flip])
+            x['ordinal_recipient']=interval(g>0)
+            x['ordinal_donor']=interval(g<0)
         if k in random:
             x['scale']=np.quantile(get(k,'scale'),[0,.5,1]).tolist()
             x['max_error']=abs(get(k,'dose')-get('keys','dose')).max()
@@ -91,7 +98,7 @@ def summarize(blocks):
     checks['unrestricted']=key['wrong_top'][0]>.5
     clean=result['clean']['ordinal_rank'][0]
     order=key['ordinal_rank'][0]
-    checks['ordinal']=min(clean,order)>=.80 and clean-order<=.05+1e-12
+    checks['ordinal']=min(clean,order,result['donor']['ordinal_rank'][0])>=.80 and clean-order<=.05+1e-12
     for k in random:
         checks['dose-'+k]=result[k]['max_error']<1e-6 and result[k]['scale'][0]>0
         for s in (k,k+'-raw'):

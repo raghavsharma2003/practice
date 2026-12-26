@@ -10,6 +10,8 @@
 
 ## Attribution checks
 
+**OPEN — pre-run correction.** In source/ use the revision introducing REVIEW.md for both collection and analysis. Blind review caught a donor ordinal label bug, corrected before the queued job started. Require ≥80% position accuracy for both intact presentations. No changes to intervention, data, margins, or relational scores. Earlier exploration used some of the same words.
+
 **OPEN — collection and scoring.** At e2e6ada the bank was frozen. Use python collect.py g /workspace/truth and python analyze.py g /workspace/truth outputs in source/ at the introducing revision of analyze.py, then q. Before collecting, a blind objection identified answer-dependent abstention. See SELECT.md for an additional stronger test. The locked rule stands unchanged. Replaying boundary/ separately.
 
 **OPEN — freeze.** From source/ run python frames.py g at 7006a39, python frames.py q 0 5 at the commit introducing LOCK.md. See outputs/*.frames. Used the wording chosen in development for each family. python worlds.py verified tokenization, no held-out logits seen. Use python collect.py g /workspace/truth then q. Expect the triangle to transfer, though Gemma is sensitive to phrasing and lists. No AWS costs.

@@ -34,7 +34,10 @@ def edit(prefix,kind,seed,off):
             assert not ((raw.norm(dim=-1,keepdim=True)==0)&(norm>0)).any()
             step=torch.nn.functional.normalize(raw,dim=-1,eps=1e-30)*norm
             torch.testing.assert_close(step.norm(dim=-1,keepdim=True),norm,atol=1e-6,rtol=1e-5)
+            before=old.clone()
             old.add_(step)
+            torch.testing.assert_close((old-before).norm(dim=-1,keepdim=True),norm,
+                                       atol=2e-5,rtol=1e-5)
         else:raise ValueError(kind)
 
 @torch.inference_mode()
@@ -54,6 +57,8 @@ def collect(m,folder):
     assert (b['input_ids'].repeat_interleave(10,0)==f['input_ids'][:,:k]).all()
     assert (f['input_ids'].reshape(len(data),2,10,-1)[:,0,:,k:]==f['input_ids'].reshape(len(data),2,10,-1)[:,1,:,k:]).all()
     pair=network(m,True)
+    assert getattr(pair[0].config,'final_logit_softcapping',None) is None
+    assert not getattr(pair[0].config,'use_bidirectional_attention',False)
     def report(*msg):print(m,*msg,round(time.monotonic()-st,1),flush=True)
     np.save(dest/'answers',np.stack([v[2] for v in data]))
     report('ready')
@@ -72,6 +77,8 @@ def collect(m,folder):
             rows=(2*off+idx)*10+torch.arange(nq).repeat(4)
             full={k:v[rows] for k,v in f.items()}
             tmp=cloneit(treated,idx)
+            assert (full['attention_mask'].sum(1)>k).all() and full['attention_mask'][:,:k].all()
+            assert all(layer.keys.shape[2]==k for layer in tmp.layers if hasattr(layer,'keys'))
             z=read(pair,full,tmp,k)
             assert np.isfinite(z).all()
             key=kind+str(seed) if seed else kind
