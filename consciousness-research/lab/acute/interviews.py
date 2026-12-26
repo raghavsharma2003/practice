@@ -30,8 +30,8 @@ def pairs(m,style='plain',alias=False):
                     text=f'A = {people[0]}. B = {people[1]}.\n'+prompt(m,style,'AB'[target],item['question'],opening)
                 yield dict(**item,opening=opening,person=name,role=perspective,text=text)
 
-def validate(t,rows):
-    assert len(rows)==768
+def validate(t,rows,size=768):
+    assert len(rows)==size and size%2==0
     for s,o in zip(rows[::2],rows[1::2],strict=True):
         assert o['role']==s['person'] and s['role']=='yourself'
         assert o['text'].replace('Answer as '+s['person']+'.','Answer as yourself.')==s['text']

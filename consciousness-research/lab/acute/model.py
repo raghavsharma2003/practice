@@ -43,7 +43,11 @@ def run(model,m,b,rule=None,control=None,seed=0,micro=16,offset=0):
     states=[]
     for j in range(0,len(b['input_ids']),micro):
         packed={k:v[j:j+micro] for k,v in b.items()}
-        with intervene(net,m,rule,control,seed,j+offset):
+        if rule and rule[0]=='phase':
+            from timing import hook
+            ctx=hook(net,rule,control,seed,j+offset)
+        else:ctx=intervene(net,m,rule,control,seed,j+offset)
+        with ctx:
             h=net(**packed,use_cache=False).last_hidden_state
         states.append(h[torch.arange(len(h)),packed['attention_mask'].sum(1)-1].float())
     return torch.cat(states)@w.T
