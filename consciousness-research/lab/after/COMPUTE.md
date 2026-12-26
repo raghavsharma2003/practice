@@ -21,3 +21,5 @@ No GPU launched as of this entry.
 - Pilot two completed. Job exit 0 and both output files fetched at about 07:41 UTC. DescribeInstances confirmed shutting-down within 200 seconds. At the on-demand ceiling plus storage and network items the first 200 seconds cost less than $0.13. Reserve $0.60 until observed terminal state. Approximate GPU use for both pilots through shutdown requests is $0.23 at on-demand ceiling. Reserve $1.30 for both workers, overhead, and the alarm, before another launch. These are conservative estimates, not a bill.
 
 - Reversal development scheduled on one fresh g6e.2xlarge. Budget up to $6 more including overhead, cumulative reserve $7.30. REVERSAL.md at 00f1b5a sets both numeric expectations and decisions before the run. Checkpoint downloads pinned in weights.py and ../boundary/download.py. Same termination safeguards. No other active GPU worker.
+
+- Run reverse1 started at approximately 07:44 UTC via bash after/remote.sh at 3d695b1 using the same on-demand instance class and termination limits. See REVIEW.md for a fault discovered during dispatch. Retain results as exploratory only.
