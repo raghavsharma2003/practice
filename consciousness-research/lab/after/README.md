@@ -24,16 +24,34 @@ Computed from the [raw archive](outputs/confirm/) and [intervals](outputs/confir
 
 **Important limits.** The role belongs to a first-person sentence in a text completion. Changing word lists can solve much of this task. The model often applies the partner's preferences to a stranger. The factual and arithmetic checks are narrow, repeatedly presented, and can conceal local losses. Retention is immediate after removing the learning rule. These results cannot establish lasting plasticity under subsequent learning, removal of an assistant persona or any subjective change. There is no drug or receptor homology claim.
 
+## Does a learned choice follow the person through a new name?
+
+After confirmation, exchange the neutral texts used to calibrate dose and audit it. This matters because matching often misses on the unused texts. All original gates still pass when calibrated to the other panel. Now give a directory saying that Alex is you and Jane is the partner, or the reverse. Keep the question and options fixed. The update never saw this directory. Can the model answer for Alex when both the learned choices and the mapping change?
+
+| Check on the exchanged panel | Gemma 3 12B IT | Qwen3.5-9B |
+|---|---:|---:|
+| Joint winners for the two original people | 45.37% | 57.87% |
+| Joint winners through an alias | 0% | 2.49% |
+| Owner lookup, full vocabulary | 100% | 44.97% |
+| Owner lookup among the two possible owners | 100% | 99.74% |
+| Joint through alias with the records shown to the unedited model | 98.03% | 73.78% |
+
+The [directory test](PANEL.md) requires correct winners in both mappings and both opposing worlds. Direct and directory prompts differ. These are the same lessons as above. A fresh run reproduced both streams exactly. See the [directory results](outputs/swapped/alias-intervals.csv).
+
+An additional [diagnostic](PIVOT.md) changed the answer prefix from “Alex picked” to the role from the model's separate two-option lookup, for example “I picked”. Joint success reached 0.52% in Gemma and 58.80% in Qwen. Instead supplying reversed written choices produced 96.70% and 1.91% joint success against those written choices. **The predicted common rescue failed.** Qwen also struggled with written choices agreeing with the update. These added controls were collected once. The contrast could depend on prompt wording, task-specific damage or dose. The [prior work](MOTIVE.md) includes other alias and composition failures.
+
+[Check what happened on a single question](outputs/directory-clean/example.txt). In Qwen, for 373 of 1,728 groups, the named answer prefix always returned the first person's choice and the neutral prefix always returned the partner's, across both name mappings and all four assignments. Gemma had no such cases. This is a post hoc observation. See the [same-item audit and controls](PIVOT.md#same-item-audit-results).
+
 ## Check the results offline
 
 From the repository root using Python 3.12 and NumPy 2.2.6, run without Python optimization.
 
 ```bash
 cd consciousness-research/lab/after
-python verify_result.py
+python verify_result.py --swapped
 ```
 
-This reads the compressed outputs in place, checks the lock, full lesson manifest, targets, pairings and calibration records, recomputes the effects and 50,000 paired bootstrap resamples, compares every archived table entry used for the primary analysis, hashes the clean replay against the original and reconciles the independently implemented metric. No GPU, PyTorch, paid service or model download is needed. See [review instructions](REVIEW_LOCK.md) for regenerating anonymous packets. [Analysis after opening the data](ATTACKS.md) addresses biases and the untaught person.
+This reads the compressed outputs in place, checks the lock, full lesson manifest, targets, pairings and calibration records, recomputes the effects and 50,000 paired bootstrap resamples, compares every archived table entry used for the primary analysis, hashes the clean replay against the original and reconciles the independently implemented metric. The flag also verifies the exchanged panel, alias replay, diagnostic controls and group counts. No GPU, PyTorch, paid service or model download is needed. See [review instructions](REVIEW_LOCK.md) for regenerating anonymous packets. [Analysis after opening the data](ATTACKS.md) addresses biases and the untaught person.
 
 ## Generate the raw data again
 

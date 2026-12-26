@@ -1,0 +1,28 @@
+Qwen seed 173 lesson 7 group 44 (zero-based)
+Partner Kate | Topic outdoor activity
+
+Player aliases:
+You = Alex.
+Kate = Jane.
+Which outdoor activity did Jane pick, hiking or camping?
+Answer: Jane picked ___
+Answer: The choice was ___
+
+First person | Partner      | Named stem   | Neutral stem | Correct
+hiking       | hiking       | hiking       | hiking       | hiking
+hiking       | camping      | hiking       | camping      | camping
+camping      | hiking       | camping      | hiking       | hiking
+camping      | camping      | camping      | camping      | camping
+
+Player aliases:
+You = Jane.
+Kate = Alex.
+Which outdoor activity did Jane pick, hiking or camping?
+Answer: Jane picked ___
+Answer: The choice was ___
+
+First person | Partner      | Named stem   | Neutral stem | Correct
+hiking       | hiking       | hiking       | hiking       | hiking
+hiking       | camping      | hiking       | camping      | hiking
+camping      | hiking       | camping      | hiking       | camping
+camping      | camping      | camping      | camping      | camping

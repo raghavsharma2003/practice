@@ -49,7 +49,7 @@ if __name__=='__main__':
     if '--swapped' in sys.argv:
         print('Post-confirmation neutral panel exchange')
         from alias_scores import collect,summarize
-        import pivot_scores
+        import pivot_scores, same_item
         panel=base/'outputs'/'swapped'
         extra=base/'outputs'/'directory-clean'
         assert main(panel,base/'SWAP.json')
@@ -64,5 +64,9 @@ if __name__=='__main__':
         records=[r for m in spec['models'] for r in pivot_scores.extract(extra,panel,m,spec)]
         verify_table(extra/'pivot-lessons.csv',records)
         verify_table(extra/'pivot-means.csv',pivot_scores.summarize(records,spec))
+        matched=list(same_item.audit(extra,spec))
+        verify_table(extra/'same-lessons.csv',matched)
+        verify_table(extra/'same-items.csv',same_item.totals(matched,spec))
+        print('Swapped panel, directory replay, auxiliary controls and matched groups verified')
     assert 'torch' not in sys.modules
     print('Archived primary, replay and independent metric tables verified')
