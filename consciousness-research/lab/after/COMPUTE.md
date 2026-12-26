@@ -84,3 +84,5 @@ No GPU launched as of this entry.
 - The workspace temporarily returned 503 for AWS, GitHub and independent HTTPS checks. Worker boot safeguards stayed active. Re-established API access and confirmed verbgem1 job exit 0 and shutdown by 2,393 seconds (≤$1.51 through observation). Verified all output files. Hold $2.10 for this worker through termination, $15.00 cumulative plus up to $6 for the active Qwen job.
 
 - verbgem1 termination confirmed. verbqwen1 exit 0, archive fetched and shutdown confirmed underway at 2,802 seconds (≤$1.77 at full ceiling through observation). Reserve $2.40 through its terminal state, $17.40 cumulative. Neither earlier worker is running. Both jobs preserved their files despite transient workspace connection errors.
+
+- First held study planned, lock at this revision. confirmgem1 on one-time Spot and confirmqwen1 on-demand with the same tagged g6e.2xlarge configuration after prior machines terminate. Same $6 upper allowance per job. Cumulative ceiling $29.40. Inference and lock commands, expectations and thresholds in INFERENCE.md. Archive excludes previous output directories, guaranteeing fresh results and reducing transfer.

@@ -1,0 +1,13 @@
+{
+  "locked": true,
+  "models": ["H", "R"],
+  "doses": {"H": 0.001, "R": 0.010},
+  "band": "late",
+  "site": "routing",
+  "schedule": "original",
+  "seeds": [173, 1187, 3917],
+  "count": 12,
+  "candidate": "project:0.95:equal",
+  "comparators": ["full", "project:0.95:equal/noise", "project:0.95:equal/units"],
+  "arms": ["full", "project:0.95:equal", "project:0.95:equal/noise", "project:0.95:equal/units", "ridge:0.1:equal", "local:0.95:equal", "project:0.95:ce"]
+}

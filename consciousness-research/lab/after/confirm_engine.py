@@ -8,7 +8,7 @@ from pathlib import Path
 from functools import partial
 import torch
 from learning import evaluate,ids,world_targets,neutral,distance,match,setup
-from plasticity import capture,sites,write,factors
+from plasticity import capture,sites,write,factors,length
 from competitive import geometry,local_update
 from more_learning import alternative,prepare
 from exposure import lessons
@@ -25,6 +25,29 @@ def backgrounds(pair,t,device):
     def concat(a,b):return torch.cat([torch.as_tensor(x,device=device) for x in (a,b)])
     c,a=concat(cal,first),concat(audit,second)
     return (c,neutral(pair,c),a,neutral(pair,a)),lines
+
+def tune(fast,cal,ref,modules,fs,dose):
+    alpha,path,norm=match(fast,cal,ref,modules,fs,dose,tol=.025,max_iter=18)
+    current=torch.tensor(norm,device=cal.device)
+    best=torch.tensor(path,device=cal.device)[:,1].div(dose).sub(1).abs().amin(0)
+    if best.max()>.04:
+        # A staircase can defeat bisection. Try a fixed fine neighborhood. No trial labels.
+        unit=1/length(fs)
+        start=current.clone()
+        for radius in [.002,.005,.01,.015,.025,.035,.05,.07,.10,.14]:
+            for direction in [-1,1]:
+                candidate=start*(1+radius*direction)
+                with write(modules,fs,candidate*unit):
+                    kl=distance(fast,cal,ref)
+                assert kl.isfinite().all()
+                err=(kl/dose-1).abs()
+                path.append(torch.stack([candidate,kl]).tolist())
+                current=torch.where(err<best,candidate,current)
+                best=torch.minimum(err,best)
+            if best.max()<=.04:break
+        alpha=current*unit
+        norm=current.tolist()
+    return alpha,path,norm
 
 def single_outputs(pair,fast,trial,modules,fs,alpha):
     rows=[]
@@ -61,7 +84,7 @@ def confirm(spec,pair,t,context,check,lesson,device):
                teacher_gap=gap.tolist(),worlds=WORLDS)
     for rule in spec['arms']:
         fs=build(rule)
-        alpha,path,norm=match(fast,cal,ref,modules,fs,spec['dose'],tol=.025,max_iter=22)
+        alpha,path,norm=tune(fast,cal,ref,modules,fs,spec['dose'])
         with write(modules,fs,alpha):
             kl=distance(fast,cal,ref).tolist()
             audit_kl=distance(fast,audit,ref2).tolist()
@@ -82,6 +105,7 @@ def run(m,out,lock):
     raw=Path(lock).read_bytes()
     spec=json.loads(raw)
     assert m in spec['models'] and spec['locked'] is True
+    spec['dose']=spec['doses'][m]
     pair,t,old,_,check=setup(m,device,held=True)
     del old
     context,lines=backgrounds(pair,t,device)

@@ -41,7 +41,7 @@ def parse(file,model,spec,sha):
                     assert len(a['kl'])==len(a['audit'])==4 and np.isfinite(a['kl']+a['audit']).all()
                     assert np.array(run['top']).shape==(4,len(test))
                     yield dict(model=model,seed=seed,index=j,rule=rule,policy=policy,
-                        kl=np.mean(a['kl']),worst=max(abs(np.array(a['kl'])/spec['dose']-1)),
+                        kl=np.mean(a['kl']),worst=max(abs(np.array(a['kl'])/spec['doses'][model]-1)),
                         audit=np.mean(a['audit']),norm=np.mean(d['norm']),
                         **outcomes(test,base,run))
         assert json.loads(next(f))=={'complete':True} and not f.read().strip()
