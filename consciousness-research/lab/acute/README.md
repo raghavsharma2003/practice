@@ -4,6 +4,8 @@
 
 The earlier [supervised study](../after/) showed how a learned choice could follow an answer prefix. Here the question is whether slowing a single kind of update inside a frozen chat network changes the relative influence of its prior about itself. Pretrained checkpoints are external references. No supervised update, example lookup or stored steering direction is used at inference.
 
+[Held result, controls and independent reviews](PLAIN.md). The preregistered rule failed both families. Both independent reruns matched byte for byte. See [the next development test](TIMING.md) for the same question at the two branches of the gated MLP.
+
 ## Reproduce the archives
 
 Start in this directory. Python 3.12 and NumPy 2.2.6 suffice for the result tables. Keep Python assertions on. For each model pass H or R as the last argument to limit a command to one family.
