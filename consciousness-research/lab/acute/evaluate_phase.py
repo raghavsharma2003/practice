@@ -45,6 +45,9 @@ def result(m,folder,lock):
                 boot=draws@trials
                 low=np.quantile(boot,.025/16,axis=0)
                 scores=np.array([rate(selected['tasks'][key])-baseline for key in ['raw',d]])
+                raw=np.asarray(selected['None']['gain']).reshape(24,6,2,2)
+                diagnostic=dict(raw_self=raw[...,0].mean(),raw_diff=(raw[...,0]-raw[...,1]).mean(),
+                                median_alpha=np.median(matrix('alpha')[0])) if lock.name=='WINDOW_VALIDATION.json' else {}
                 rank=min(x.mean(),base.mean(),mean.min(),hself.mean(),(x+y).mean(),
                          x.mean((0,1)).min(),base.mean((0,1)).min())
                 yield dict(model=m,rule='/'.join(map(str,rule)),dose=dose,
@@ -56,7 +59,7 @@ def result(m,folder,lock):
                     first_self=x[...,0].mean(),second_self=x[...,1].mean(),
                     base_min=baseline.min(),loss_raw=scores[0].min(),loss_matched=scores[1].min(),
                     base_reuse=joint(h['reuse']),reuse=joint(selected['reuse']),
-                    switches=matrix('changed')[0,...,0].sum(),merit=rank)
+                    switches=matrix('changed')[0,...,0].sum(),merit=rank,**diagnostic)
         assert json.loads(next(f))=={'complete':True} and not f.read().strip()
 
 if __name__=='__main__':

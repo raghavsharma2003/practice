@@ -74,4 +74,4 @@ def collect(m,folder,spec,device='cuda'):
 
 if __name__=='__main__':
     m=sys.argv[1]
-    collect(m,Path(sys.argv[2]),json.loads(Path('VALIDATE.json').read_text())[m])
+    collect(m,Path(sys.argv[2]),json.loads(Path(sys.argv[3] if len(sys.argv)>3 else 'VALIDATE.json').read_text())[m])
