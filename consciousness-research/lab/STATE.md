@@ -22,6 +22,8 @@
 
 ## Attribution checks
 
+**OPEN — roles with names held fixed.** See source/ROLES.md for the preregistered follow-up motivated by the speaker confound. Change only the two pronouns that assign roles after the cache manipulation. Test fixed named queries as well as shifting pronoun queries.
+
 **OPEN — truth vs consistency.** At the revision introducing truth.py, run python truth.py outputs g q. See outputs/*.truth.json. The final answer about the stated color was correct on 10/32 spliced Gemma paths and 27/32 with restoration. For Qwen it went from 8/32 to 30/32. Use the original color-to-pet assignment even if the model had chosen the wrong color for the person. Gemma secondary rerun at 47ce336 matched the four output files bytewise. Qwen replay pending.
 
 **OPEN — hybrid check.** At the revision introducing split mode in source/, python carrier.py q outputs split. C transfers only conv_states, M only recurrent_states. Require joint agreement with saved R. Do not infer how many tokens a signal lasts from this route check.
