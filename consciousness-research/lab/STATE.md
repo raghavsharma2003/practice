@@ -16,6 +16,8 @@
 
 **OPEN — phase development planned.** At this revision in acute/ use python timing_test.py g q then STUDY_MODEL=H bash remote.sh and R separately and python phase_stats.py outputs/phase. See [TIMING.md](acute/TIMING.md) for 70 settings per family, two doses, controls, prediction and selection rule. Use retired rows only. The first CPU clean comparison failed, then repeated exactly with a hook count check and with a single thread. The previous GPU replay is at a0b0b16. Cumulative ceiling through both new workers $70.10.
 
+**OPEN — capability scope.** At this revision see acute/PLAIN.md. Copy review/check_ability.py to the packet directory produced by python blind.py outputs/primary PACKET SPEC.json in acute/ and run the checker. All 12,960 labels reconciled. Plain performance holds on raw changes but matched protection already covers every correct Gemma answer. Native chat weakens. Do not interpret this as general preserved reasoning.
+
 ## Earlier acute checkpoints
 
 **OPEN — setup.** See [acute/PLAN.md](acute/PLAN.md) for the metric, prior results and safeguards. Carry $30.10 from the first study. Existing budget alarm verified and no pending, running or stopping instances at session start. At this revision in acute/ use STUDY_MODEL=H bash remote.sh and R on separate workers. See PLAN.md for the development threshold before launch. Both workers started at ac23f9a with cumulative ceiling $42.10. At this revision see acute/ATTACK.md. A masked reviewer proposed crossing each pair of internal changes to separate self-specific uptake from a common direction acting on different baseline margins.
