@@ -12,6 +12,8 @@
 
 ## Attribution checks
 
+**OPEN — check extreme doses.** Blinded Gemma numeric review independently identified column 11 (keys) and its margins. source/ROBUST.md adds deliberately favorable control scaling and oracle sensitivity after Gemma, before Qwen scoring. No change to the registered gates.
+
 **OPEN — one-recording screen misses.** python reflect.py g at c6abe96, source/outputs/g.reflect. Reflection on keys, W 0.5504, only 4 of 8 position reports correct on development. The two-recording result cannot stand in for a one-recording result. python blind.py g outputs /workspace/blindtri on its introducing revision prepares anonymized results for the independent reviewer.
 
 **OPEN — matching safeguard.** Initial scoring on Gemma encountered a random-unit direction that needed over a million-fold amplification to match forward KL. The original root search stopped. See source/REVIEW.md. Use the revision with this entry for python analyze.py g /workspace/truth outputs then q and audit.py. Keep every row, scale and raw control. Clean rerun must use the corrected solver.

@@ -1,0 +1,7 @@
+# Transfer to other choices of control magnitude
+
+Exploratory, after Gemma and before scoring Qwen. Motivated by extreme positive multipliers of the output displacement. Hold the control direction fixed. Does the interpretation hinge on exact extrapolation? Use a deliberately favorable upper bound for each control, independently by probe.
+
+Write a control as clean logits plus a times its displacement. Its two-choice error is a sigmoid of an affine function of a. The largest error on a closed interval occurs at an endpoint. Give every control the best result on the interval from zero through the larger of the internal control scale (one) or its matching multiplier. If the matched scale is outside [0.1,10], additionally let the control score a perfect one on that suffix regardless of any logits. Report results at [0.01,100] as well. Test whether the minimum paired advantage remains above 0.10 with a positive lower endpoint. These are sensitivity analyses, not new gates.
+
+Separately let an oracle choose among the twelve available control columns on each suffix after seeing the target. This destroys the common-cache constraint. Report raw and pairwise advantages, with no requirement to win. Assess the full-vocabulary statistic against every control individually as well. No control has been tested for ordinal performance. Claims of preserved ordinal recall are within-model contrasts to the intact states.
