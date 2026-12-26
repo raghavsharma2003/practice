@@ -38,12 +38,12 @@ def load(m,i,device):
     net=net.eval().requires_grad_(False).to(device)
     return net,w
 
-def run(model,m,b,rule=None,control=None,seed=0,micro=16):
+def run(model,m,b,rule=None,control=None,seed=0,micro=16,offset=0):
     net,w=model
     states=[]
     for j in range(0,len(b['input_ids']),micro):
         packed={k:v[j:j+micro] for k,v in b.items()}
-        with intervene(net,m,rule,control,seed,j):
+        with intervene(net,m,rule,control,seed,j+offset):
             h=net(**packed,use_cache=False).last_hidden_state
         states.append(h[torch.arange(len(h)),packed['attention_mask'].sum(1)-1].float())
     return torch.cat(states)@w.T
