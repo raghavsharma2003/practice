@@ -13,12 +13,12 @@ from fork_stats import shuffle,export
 from shared import ratings
 from validate_phase import validation
 
-def digest(path,m,dev=False):
+def digest(path,m,dev=False,expected=None):
     with (path.open() if dev else gzip.open(path,'rt')) as f:
         def take():return json.loads(next(f))
         h=take()
         spec=h['spec']
-        if not dev:assert spec==json.loads(Path('PHYSICAL.json').read_text())[m]
+        if not dev:assert spec==(expected if expected is not None else json.loads(Path('PHYSICAL.json').read_text())[m])
         t,cal,rows,_=prepare(m,spec)
         assert cal==h['cal'] and rows==h['rows'] and m==h['model']
         def verify(ob,n,length):

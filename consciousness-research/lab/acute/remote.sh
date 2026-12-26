@@ -26,5 +26,5 @@ python -m pip freeze >/opt/outputs/environment.txt
 python -c 'import torch,transformers; print(torch.__version__,transformers.__version__,torch.cuda.is_available());assert torch.cuda.is_available()'
 wait "$fetch"
 echo "Checkpoints verified"
-python premise.py "$STUDY_MODEL" /opt/outputs
-python capacity_run.py "$STUDY_MODEL" /opt/outputs
+if [[ "$STUDY_MODEL" == R ]]; then python late.py /opt/outputs; fi
+python moving.py "$STUDY_MODEL" /opt/outputs
