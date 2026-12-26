@@ -1,0 +1,42 @@
+{
+  "H": {
+    "rule": [
+      "past10",
+      "middle",
+      "apart",
+      0.38
+    ],
+    "dose": 0.15,
+    "seeds": [
+      31415,
+      92653,
+      58979
+    ],
+    "forms": [
+      "plain",
+      "chat",
+      "directory"
+    ],
+    "bank": "transfer"
+  },
+  "R": {
+    "rule": [
+      "past6",
+      "all",
+      "branch",
+      0.46
+    ],
+    "dose": 0.15,
+    "seeds": [
+      31415,
+      92653,
+      58979
+    ],
+    "forms": [
+      "plain",
+      "chat",
+      "directory"
+    ],
+    "bank": "transfer"
+  }
+}

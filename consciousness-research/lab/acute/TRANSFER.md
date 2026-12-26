@@ -58,3 +58,17 @@ In acute/ run python silent.py test. The tests fail clustered noninferiority des
 ## Reproducibility of the complete trial
 
 In addition to transfer_check.py, require identical decompressed bytes before reusing any blind labels on a new run. In acute/ run python trial_replay.py test. After the locked trial use python trial_replay.py outputs/transfer outputs/transfer_replay H R. Keep the raw held and ancestor streams with gzip -n, the two rowdose halves with 0 and 1 before .rowdose.txt.gz, uncompressed transmit.txt, and the three pip environment lists under tasks.environment.txt, 0.environment.txt and 1.environment.txt. Prefix each with H. or R. The new run must use the same revisions on new workers with empty disks. No transfer measurements before the separate lock. The checker includes the actual text bytes, rank records, all strength trials, saved diagnostics and outputs, including puzzle responses. Retain any disagreements and blind-code changed strings again. Independent re-execution tests the code path, not the graders.
+
+## Locked confirmation
+
+After the selections at 0beadd9 and 61b9f0e use the following command in acute/ at this revision.
+
+```bash
+python prepare_transfer.py TRANSFER.json '["past10","middle","apart",0.38]' 0.15 '["past6","all","branch",0.46]' 0.15
+```
+
+Keep all 384 questions at d7364f7, both openings and speakers, the three random seeds at 4b1a06a and the frozen controls. Use the architecture-specific untreated suffixes selected above in place of the original four in ROWDOSE.md. Use the direct lag and its exact reversal as in 9438e31. No adjustment at readout on free stories, serial answers or fresh puzzles. Use .15 only for the separate diagnostic analyses. Do not retune after opening.
+
+Predict ≥.30 histories, ≥.25 joint and ≥.10 joint lead over every sign and local Gaussian control with positive .025/12 topic lower bounds. Expect the .80 clean and .05 loss gates on serial answers to pass. Require every pooled and individual dose check in ROWDOSE.md, separately report the stronger .10 and .025/24 tests on both history and joint after crediting every dose miss to controls, plus control competence. Expect direct read and color preservation, smaller success on composition, and ≥.15 history with composition as defined above. Predict positive self rank and Hellinger changes but expect the .005 interaction advantage over every random unit to be harder. Report PLAN.md and INTERVIEW.md unchanged including each seed, original abilities, causal reuse and the additional tests above. No global preservation claim from passing a subset.
+
+For H and R separately use STUDY_MODEL=H bash remote.sh or STUDY_MODEL=R bash remote.sh on this commit for held, transmit and base. The next two worker revisions only substitute chat-only collection of story halves 0 and 1 for these commands. Run each again from clean disks and check all bytes as above. Reserve $72 additional for twelve tagged workers including replays, with the same 85 minute limit and automatic shutdown. Cumulative provision $319.60.
