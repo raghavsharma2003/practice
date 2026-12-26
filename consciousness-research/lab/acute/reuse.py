@@ -39,13 +39,16 @@ def make(t,device):
 
 def transmission(model,m,t,d,rule=None):
     src,rec,items=make(t,d)
+    if rule and rule[0].startswith('past'):
+        cutoff=int(rule[0][4:])
+        assert all(len(t.encode(v['text']))-v['pos']-1>=cutoff for v in items)
     point=model[0].layers[2]
     captured=[]
     def cache(mod,args):
         x=args[0]
         captured.append(x[torch.arange(16,device=d),src['attention_mask'].sum(1)-1].clone())
     handle=point.register_forward_pre_hook(cache)
-    try:run(model,m,src,rule)
+    try:run(model,m,src,rule,source=True)
     finally:handle.remove()
     state,=captured
     variants=[]

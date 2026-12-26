@@ -38,14 +38,15 @@ def load(m,i,device):
     net=net.eval().requires_grad_(False).to(device)
     return net,w
 
-def run(model,m,b,rule=None,control=None,seed=0,micro=16,offset=0):
+def run(model,m,b,rule=None,control=None,seed=0,micro=16,offset=0,source=False):
     net,w=model
     states=[]
     for j in range(0,len(b['input_ids']),micro):
         packed={k:v[j:j+micro] for k,v in b.items()}
-        if rule and rule[0]=='phase':
-            from timing import hook
-            ctx=hook(net,rule,control,seed,j+offset)
+        if rule and rule[0] in ('phase','past1','past4','past8','last'):
+            from timing import hook,schedule
+            active=schedule(rule[0],packed['attention_mask'],source)
+            ctx=hook(net,rule,control,seed,j+offset,active=active)
         else:ctx=intervene(net,m,rule,control,seed,j+offset)
         with ctx:
             h=net(**packed,use_cache=False).last_hidden_state

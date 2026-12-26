@@ -26,4 +26,4 @@ python -m pip freeze >/opt/outputs/environment.txt
 python -c 'import torch,transformers; print(torch.__version__,transformers.__version__,torch.cuda.is_available());assert torch.cuda.is_available()'
 wait "$fetch"
 echo "Checkpoints verified"
-python validate_phase.py "$STUDY_MODEL" /opt/outputs
+python phase.py "$STUDY_MODEL" /opt/outputs windows

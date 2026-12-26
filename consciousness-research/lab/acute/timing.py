@@ -46,8 +46,20 @@ def mask_change(d,seed,layer,offset,control):
         z=torch.randn((b//2,t,n),device=d.device,generator=gen).repeat_interleave(2,0)
     return normalize(z,dim=-1)*d.norm(dim=-1,keepdim=True)
 
+def schedule(mode,mask,source=False):
+    """Scheduled relative to readout. Source-only calls stop before the silent tail."""
+    if mode=='phase':return None
+    if mode=='last':k=0
+    elif mode.startswith('past'):k=int(mode[4:])
+    else:raise ValueError(mode)
+    assert k in [0,1,4,8]
+    remaining=mask.sum(1,keepdim=True)-1-torch.arange(mask.size(1),device=mask.device)
+    if source:
+        return mask.bool() if k else torch.zeros_like(mask,dtype=torch.bool)
+    return (remaining>=k) if k else (remaining==0)
+
 @contextmanager
-def hook(net,rule,control=None,seed=0,offset=0,verify=False):
+def hook(net,rule,control=None,seed=0,offset=0,verify=False,active=None):
     handles=[]
     try:
         if rule:
@@ -70,6 +82,10 @@ def hook(net,rule,control=None,seed=0,offset=0,verify=False):
                     d=proposed(g.float(),u.float(),op)
                     d=normalize(d,dim=-1)*x.float().norm(dim=-1,keepdim=True)
                     v=mask_change(d,seed,layer,offset,control)
+                    if active is not None:
+                        assert active.shape==x.shape[:2]
+                        v=v*active[:,:,None]
+                        if verify:d=d*active[:,:,None]
                     if verify:
                         assert torch.isfinite(v).all()
                         assert torch.allclose(d.norm(dim=-1),v.norm(dim=-1),rtol=1e-4,atol=1e-5)

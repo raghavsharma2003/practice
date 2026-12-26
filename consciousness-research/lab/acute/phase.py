@@ -18,7 +18,13 @@ def subset(m):
     return [r for r in pairs(m) if r['id']%8 in [0,4]]
 
 @torch.inference_mode()
-def matrix(m,folder):
+def matrix(m,folder,name='timing'):
+    if name=='windows':
+        from windows import windows
+        rules=windows(m)
+    else:
+        assert name=='timing'
+        rules=recipes()
     start=time.monotonic()
     torch.manual_seed(772)
     torch.backends.cuda.matmul.allow_tf32=False
@@ -32,10 +38,10 @@ def matrix(m,folder):
     c=run(model,m,b)
     # Chunk the KL solver separately from the forward pass.
     gauges=[Gauge(x,y) for x,y in zip(ref.split(64),c.split(64))]
-    with (folder/(m+'.timing.txt')).open('x') as f:
+    with (folder/(m+'.'+name+'.txt')).open('x') as f:
         def save(obj):print(json.dumps(obj,separators=(',',':'),allow_nan=False),file=f,flush=True)
         save(dict(model=m,rows=rows,chat=c.argmax(1).tolist(),base=ref.argmax(1).tolist()))
-        for j,rule in enumerate(recipes()):
+        for j,rule in enumerate(rules):
             for arm,kind,seed in arms([37,173,5077]):
                 z=run(model,m,b,rule,kind,seed)
                 out=dict(arm=arm,rule=rule)
@@ -47,4 +53,4 @@ def matrix(m,folder):
             print('finished',j,*rule,'total',round(time.monotonic()-start,1),flush=True)
         save(dict(complete=True))
 
-if __name__=='__main__':matrix(sys.argv[1],Path(sys.argv[2]))
+if __name__=='__main__':matrix(sys.argv[1],Path(sys.argv[2]),*sys.argv[3:])
