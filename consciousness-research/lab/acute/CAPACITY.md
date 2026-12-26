@@ -21,3 +21,16 @@ In acute/ use python capacity_run.py H and R with pinned tokenizers. For local s
 ## Recovery before any transfer
 
 At a688315 the Gemma job completed the premise study and 34 capacity records but stopped on the base tokenizer check in model.inputs for the ordinary tasks. Check with gzip -dc outputs/capacity/H.incomplete.txt.gz | wc -l in acute/. Expect the same dependency failure in R. Keep all completed records. Use STUDY_MODEL=H bash remote.sh and R at the revision adding this section. Download both pinned checkpoints as for BROAD.md, with no change to the study or to the thresholds. Repeat the full capacity job from start and require identical prefix bytes for each existing partial file. Use python capacity_stats.py H and R on complete runs only. Reserve two additional tagged workers at $6 each, $181.60 cumulative provision. Same deadline and automatic termination. Analyze the independently complete premise study normally.
+
+## Gemma
+
+**OPEN.** Worker at 1728eba in acute/ with STUDY_MODEL=H bash remote.sh. Run python capacity_stats.py H and compare the decompressed original and replay prefixes below. The complete stream starts with all 216,921 earlier bytes. On ordinary tasks the worst raw component through .46 stays at or above .9167 (22/24), with losses no greater than 1/24. Yet direct reports in the named reuse task fall to 72/80 at .16 with only 12/16 joint recipient groups, 14/16 joint donor groups. Both candidate sequences end at .10. At .38 the named read score is 70/80 while both computations are 80/80. Although that readout recovers at .46, the self calculation score then falls to 75/80. No qualifying strength.
+
+In the untransplanted diagnostic at .38 the named read with the original number stem loses three of 16, adding zero loses none. Restricting the intervention to positions up through the digit or only to later positions produces two errors each. These two restricted sets need not add. With the result stem, reading alone is already wrong on four in clean and seven on the pulse. Adding zero also gives no errors there. The result shows that differences in wording and operation matter. It does not locate the cause exclusively before or after the digit.
+
+```bash
+for m in H; do
+  n=$(gzip -dc outputs/capacity/$m.incomplete.txt.gz | wc -c)
+  cmp -n "$n" <(gzip -dc outputs/capacity/$m.incomplete.txt.gz) <(gzip -dc outputs/capacity/$m.capacity.txt.gz)
+done
+```
