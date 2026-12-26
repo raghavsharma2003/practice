@@ -5,6 +5,8 @@ import numpy as np
 import torch
 from pilot import batch,network,tokenizer
 from period import cycle,record,apply
+# The shared model loader prepends lab and boundary, which also have collect and analyze.
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 from collect import edit,seeds
 from loop import cloneit
 from isolate import read
