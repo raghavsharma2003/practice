@@ -2,13 +2,11 @@
 
 **ESTABLISHED — additional goal met on the locked probes.** Exchanging cached attention keys between two true orderings reverses both self and other token rankings and raises mean two-choice wrong-answer probability across three relations ≥0.05 above the coherent matching limit of 2/3, beating KL-matched and raw Gaussian and random-unit controls by ≥0.10 with positive paired 95% lower bounds, while ordinal recall loses at most five points in Qwen3.5 and Gemma 3 across three control seeds. Goal and test locked at e2e6ada. See [protocol](source/LOCK.md), [reproduction](source/REPRODUCE.md), [blind AI checks](source/REVIEW.md) and [closest precedents](source/SEARCH.md).
 
-**ESTABLISHED — inspect the first episode.** Run `python inspect_episode.py g 0` in source/ on the revision introducing that script. The first case assigns Alex green and a mouse and assigns the replying player yellow and a rabbit. After crossing keys, the model completed the first-person probes with green and mouse but chose rabbit for the green player's pet. It still reported the second position as yellow and rabbit. The visible questions are separate, not sequential.
+**ESTABLISHED — inspect the first episode.** Run `python inspect_episode.py g 0` in source/ at 428bc3b. The first case assigns Alex green and a mouse and assigns the replying player yellow and a rabbit. After crossing keys, the model completed the first-person probes with green and mouse but chose rabbit for the green player's pet. It still reported the second position as yellow and rabbit. The visible questions are separate, not sequential.
 
 **ESTABLISHED — scope.** In this task each of two players has a different color and pet. Any consistent reassignment can switch at most two of the three mappings (player to color, player to pet, color to pet). Both models exceeded the bound even counting only the opposite word's full-vocabulary probability. A query-independent mixture of faithful assignments cannot explain these responses. The stronger claim about hidden representations does not follow. The key exchange uses a second fact-preserving replay. Players are situational, prompts are fixed and the two templates differ in formatting instructions. Control seeds vary, the intervention is deterministic. Comparisons are pooled, not an advantage of ten points for every question type.
 
 **ESTABLISHED — replication.** In source/ at 9a1cd04 run `bash rerun.sh /workspace/clean_tri /workspace/outputs_tri` from a git archive in a separate virtual environment. The two *.triangle.json and *.audit.json files matched byte for byte. outputs/*.clean.json via `python ../boundary/compare.py outputs/q.triangle.json /workspace/outputs_tri/q.triangle.json` and g. outputs/*.replay.json show max logit error under 0.0001 in the separate unpadded and sequential checks. Independent blinded numeric analyses recovered the arms and thresholds. See outputs/*.referee, via `python blind.py g outputs /workspace/blindtri`, `python referee.py /workspace/blindtri/g.csv` at 5603397 and repeat for q. No human peer review.
-
-**OPEN — next.** The timing, unforced recall and within-continuation checks are downstream of this result. See source/TIMING.md, GENERATE.md and CHAIN.md. The single-input persona question remains open.
 
 **ESTABLISHED — Qwen locked result.** source/ at 9a1cd04. Run python collect.py q /workspace/truth and python analyze.py q /workspace/truth outputs then python audit.py q /workspace/truth outputs. See outputs/q.triangle.json, q.audit.json. W 0.84890 [0.80321,0.89274], raw 0.77393 [0.73610,0.81412]. Opposite token wins 83/96 unrestricted, ordinal correct 63/64 paired and 59/64 unrestricted. Weakest paired control margin against matched units 101 is 0.15746 [0.10048,0.21617]. Post hoc perfect-score stress at a tenfold cutoff 0.05632 [−0.00142,0.11033], so no broad robustness claim. python robust.py q outputs, python blind.py q outputs /workspace/blindtri and python referee.py /workspace/blindtri/q.csv at 5603397.
 
@@ -20,7 +18,21 @@
 
 **OPEN — resource audit.** $0 cumulative project AWS spend. No AWS actions or project instances here. AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY still absent (compgen -e, names only). Chat keys cannot be passed to shell without recording them in a tool invocation. Retain zero AWS spend and keep paid work off until a secure binding and budget alarm are available. No account inspection before alarm. Local downloads via python boundary/download.py g0 g1 q0 q1. Gemma weights via public Unsloth distribution, checked against Google's pinned upstream digests.
 
-## Attribution checks
+## Follow-up results on the same stories
+
+**ESTABLISHED — scope of replication.** The following timing, carrier, free generation, chain and truth results are exploratory beyond the locked goal. From source/ run bash secondary.sh /workspace/clean_tri /workspace/outputs_tri at 47ce336, then python truth.py /workspace/outputs_tri g q from archive 6aba07f, in the separate environment on the clean primary outputs. All ten files matched byte for byte. Run `python identical.py outputs /workspace/outputs_tri {g,q}.{timing,free,chain,carrier,truth}.json` at the revision introducing identical.py. See outputs/secondary.clean.json and REVIEW.md. No new sample or independent human review.
+
+**ESTABLISHED — early carry, opposite to prediction.** From the above secondary.sh rerun, exposing only the first two query tokens to the crossed memory produced wrong pair probabilities of 0.94868 in Gemma and 0.88012 in Qwen, versus 0.04467 and 0.12067 under late-only exposure. After restoring the original prefix, just the new tokens' ordinary attention values were sufficient in Gemma (0.98968). In Qwen even their joint keys and values gave only 0.00685. Moving only the convolution and recurrent histories gave 0.87952. A causal test at one boundary. No weight changes or evidence of durable learning.
+
+**ESTABLISHED — unforced generation fails.** In the same secondary.sh rerun, both intact models mentioned each of the four assigned attributes exactly once in all 16 episodes. After key exchange the counts were 1/16 and 5/16 for Gemma and Qwen, all with crossed pairs. Four Qwen answers reached the length limit. Preserved ordinal retrieval cannot stand in for general reporting ability.
+
+**ESTABLISHED — conditional truth versus agreement.** In the same secondary.sh and truth.py reruns, all 32 Qwen chained final choices agreed with the earlier pet, only 8 were true of the chosen color. Restoring the table keys before feeding the earlier pet word raised truth to 30/32 while lowering agreement to 10/32. Gemma truth rose from 10/32 to 27/32. Constrained greedy branching only. The two scores are complements when the earlier claims conflict. Read CHAIN.md and outputs/*.truth.json.
+
+**OPEN — next tests.** Check whether the earlier visible word caused later choices, which Qwen memory field carried the error, whether assigned speaker matters at fixed names, and whether a single recording suffices.
+
+## Attribution checkpoints in reverse order
+
+Earlier entries record what was known at the time. See the results above for completed reruns.
 
 **OPEN — pilot command.** In source/ on the revision introducing period.py, OMP_NUM_THREADS=1 python period.py g outputs, then q. Reconstruct each unedited key exactly before recombining its pre-rotation part with the destination position. No second pass or per-query trigger.
 
