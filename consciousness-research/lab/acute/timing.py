@@ -9,6 +9,21 @@ def previous(v):
 
 def proposed(g,u,operation):
     x=g*u
+    if '/' in operation:
+        op,event=operation.split('/')
+        proposal=proposed(g,u,op)
+        now=g>0
+        prior=torch.cat((now[:,:1],now[:,:-1]),1)
+        if event=='entered':include=now & ~prior
+        elif event=='left':include=prior & ~now
+        elif event=='stayed':include=prior & now
+        elif event=='switched':include=prior ^ now
+        elif event=='opposes':include=x*proposal<0
+        elif event=='supports':include=x*proposal>0
+        elif event=='weaker':include=abs(g)<previous(g).abs()
+        elif event=='stronger':include=abs(g)>previous(g).abs()
+        else:raise ValueError(event)
+        return proposal*include
     if operation=='damp':return -x
     if operation=='product':return previous(x)-x
     gate=previous(g)*u
