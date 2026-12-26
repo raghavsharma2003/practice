@@ -34,6 +34,8 @@
 
 Earlier entries record what was known at the time. See the results above for completed reruns.
 
+**OPEN — timing pilot.** In source/ at the revision introducing brief mode run OMP_NUM_THREADS=1 python period.py g outputs brief and repeat for q. Require clean and sustained pair probabilities to agree with the first run within 0.0001, likewise both raw label probabilities. No changes to the period detector.
+
 **OPEN — Qwen periodic exchange also fails.** At f0bb326 in source/, OMP_NUM_THREADS=1 python period.py q outputs. 2/12 opposite rankings and 3/8 correct positions. Unequal phases gave 8/12 opposite but no correct positions. In both families exchanging both phases together gave fewer reversals than either subset. Test whether shortening exposure changes this. See PERIOD.md.
 
 **OPEN — opposite feedback direction on Gemma.** At d184d06 run python feedback.py g outputs, then at 6aba07f run python balance.py outputs g. Visible-word sensitivity was −0.2707 [−0.4008,−0.1180] with crossed keys vs +0.1271 [0.0410,0.2279] after restoration. Negative excess −0.3978 [−0.5968,−0.1946], opposite the prediction. The worst-choice mean improvement in full-vocabulary truth about the selected color is +0.31268 [0.15201,0.45891]. Pending clean feedback replay.

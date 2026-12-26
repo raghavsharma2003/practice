@@ -75,7 +75,8 @@ def apply(net,recording,idx,same,arm):
     return out
 
 @torch.inference_mode()
-def run(m,path):
+def run(m,path,mode="period"):
+    assert mode in ("period","brief")
     t=tokenizer(m)
     stimuli=[episode(t,m,('Robin','red','cat','blue','dog',i),instructions[m]) for i in [0,1]]
     # Each prompt uses only itself. No reference to the other order within cycle(), record() or apply().
@@ -90,9 +91,7 @@ def run(m,path):
     idx,same=[torch.from_numpy(np.stack(a)) for a in zip(*(cycle(x) for x in emb))]
     recording=record(net,m,p)
     result=dict(index=idx.tolist(),same=same.tolist(),arms={})
-    for arm in ('clean','all','post','equal','unequal'):
-        tmp=apply(net,recording,idx,same,arm)
-        z=read(pair,f,cloneit(tmp,torch.arange(2).repeat_interleave(10)),k)
+    def measure(arm,z):
         small=z[np.arange(20)[:,None],ids].astype(float)
         raw=softmax(z.astype(float),1)[np.arange(20)[:,None],ids].reshape(2,10,2)
         w=softmax(small,1)[:,1].reshape(2,10)
@@ -100,7 +99,40 @@ def run(m,path):
         metrics=dict(W=w[:,:6].mean(),opposite=raw[:,:6,1].mean(),flips=int((w[:,:6]>.5).sum()),
                      order_correct=int((w[:,6:]<.5).sum()),order_correct_mass=raw[:,6:,0].mean(),
                      full_top_other=int((z.argmax(1)==ids[:,1]).reshape(2,10)[:,:6].sum()))
-        print(m,arm,metrics,flush=True)
         result['arms'][arm]=dict(metrics=metrics,pair=w.tolist(),raw=raw.tolist())
-    (Path(path)/f'{m}.period.json').write_text(json.dumps(result,sort_keys=True,indent=1,allow_nan=False)+'\n')
+    ix=torch.arange(2).repeat_interleave(10)
+    if mode=='period':
+        for arm in ('clean','all','post','equal','unequal'):
+            tmp=apply(net,recording,idx,same,arm)
+            measure(arm,read(pair,f,cloneit(tmp,ix),k))
+    else:
+        assert (f['attention_mask'].sum(1)>k+2).all()
+        prior=json.loads((Path(path)/f'{m}.period.json').read_text())['arms']
+        clean=recording[0]
+        def begin(tmp):
+            return net(input_ids=f['input_ids'][:,k:k+2],attention_mask=f['attention_mask'][:,:k+2],
+                       cache=cloneit(tmp,ix),use_cache=True).cache
+        def end(first,second,key,reference=None):
+            tmp=copy.deepcopy(first)
+            for dst,src in zip(tmp.layers,second.layers,strict=True):
+                if hasattr(dst,'keys'):
+                    assert dst.keys.shape[2]==k+2
+                    dst.keys[:,:,:k].copy_(src.keys[ix])
+            measure(key,read(pair,f,tmp,k+2))
+            if reference:
+                for name in ('pair','raw'):
+                    r=prior[reference][name]
+                    x=result['arms'][key][name]
+                    np.testing.assert_allclose(x,r,rtol=0,atol=1e-4)
+                    if name=='pair':assert np.array_equal(np.array(x)>.5,np.array(r)>.5)
+        baseline=begin(clean)
+        end(baseline,clean,'clean','clean')
+        for arm in ('all','equal','unequal'):
+            swapped=apply(net,recording,idx,same,arm)
+            altered=begin(swapped)
+            end(altered,swapped,arm,arm)
+            end(altered,clean,arm+'_early')
+            end(baseline,swapped,arm+'_late')
+    for arm,v in result['arms'].items():print(m,arm,v['metrics'],flush=True)
+    (Path(path)/f'{m}.{mode}.json').write_text(json.dumps(result,sort_keys=True,indent=1,allow_nan=False)+'\n')
 if __name__=='__main__':run(*sys.argv[1:])
