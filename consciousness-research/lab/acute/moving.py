@@ -43,6 +43,8 @@ def prepare(t,m,spec,first,dev):
     n=column('n')[:,None]
     end=n+torch.tensor([len(r['shared']) for r in rows],device=dev)[:,None]
     k=p-column('start')[:,None]
+    from frozen import paired_ids
+    paired_ids(x,column("cue"))
     assert torch.equal(torch.nonzero(x[::2]!=x[1::2])[:,1],column('cue')[::2])
     # Both five-token slots omit the first position. No predecessor at Qwen absolute zero.
     region=((1<=k)&(k<5)).long()+2*((6<=k)&(k<10)).long()+4*((10<=k)&(p<n-4)).long()
