@@ -5,10 +5,11 @@ case "${1:-}" in
     sign) revision=1cf2aec; checkpoints=(G1 Q1); runner=run_sign.sh ;;
     scope) revision=801a038; checkpoints=(G1 Q1 g1 q1 G0 Q0); runner=run_scope.sh ;;
     owner) revision=b7d59e6; checkpoints=(G1 Q1); runner=run_owner.sh ;;
+    alias) revision=bb30d1f; checkpoints=(G1 Q1); runner=run_alias.sh ;;
     binding) revision=107b413; checkpoints=(G1 Q1); runner=run_bind.sh ;;
     ordinary) revision=b87eaff; checkpoints=(G1 Q1); runner=run_opponent.sh ;;
     reversal) revision=20dce1a; checkpoints=(g1 q1 G1 Q1); runner=run_reversal.sh ;;
-    *) echo "usage: $0 {sign|scope|owner|binding|ordinary|reversal} NEW_DIRECTORY" >&2; exit 2 ;;
+    *) echo "usage: $0 {sign|scope|owner|alias|binding|ordinary|reversal} NEW_DIRECTORY" >&2; exit 2 ;;
 esac
 test "$#" = 2
 mkdir -- "$2"
