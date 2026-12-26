@@ -28,12 +28,21 @@ def pilot(m,out,device):
         s=stats(rows,values)
         d=divergence(pair,new,ref)
         result['arms'][label]=dict(stats=s,values=values,kl=d)
+        if label!='clean':
+            c=result['arms']['clean']
+            cases=list(zip(rows,c['values'],values,strict=True))
+            change=float(s['p']['effect']-c['stats']['p']['effect'])
+            new_win=sum(a['gap']>0>b['gap'] for r,a,b in cases if r['kind']=='evidence' and r['swap'] and r['relevant'])
+            lost=sum(a['winner']==r['ids'][0]!=b['winner'] for r,a,b in cases if r['kind']=='recall')
+            result['arms'][label]['decision']=dict(change=change,switched=new_win,lost=lost,
+                transfer=label.startswith('after') and change>.02 and new_win>0 and lost<=1)
         note(label,'KL',round(d,5),'effect',round(s['p']['effect'],5),'foil rank',s['win']['conflict'],
              'recall',s['recall']['accurate'],'arithmetic',s['arithmetic']['accurate'])
         save()
     assess('clean',model)
     for gain in (.75,1.25):
         with pulse(model[0],m,gain):assess('acute'+str(gain),model)
+        assert read(model,t,rows)==result['arms']['clean']['values']
         grad,info=learn(model,m,neutral,gain)
         result[str(gain)]=info
         note('gradient',info)
