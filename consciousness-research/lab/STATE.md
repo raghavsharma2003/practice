@@ -22,6 +22,8 @@
 
 ## Attribution checks
 
+**OPEN — new role and feedback diagnostics.** At the revision introducing roles.py run python roles.py g verify and repeat for q, then replace verify with outputs for inference. The two tokenizer checks passed. See source/BALANCE.md for the planned worst-case truthful recall check before feedback results.
+
 **OPEN — roles with names held fixed.** See source/ROLES.md for the preregistered follow-up motivated by the speaker confound. Change only the two pronouns that assign roles after the cache manipulation. Test fixed named queries as well as shifting pronoun queries.
 
 **OPEN — truth vs consistency.** At the revision introducing truth.py, run python truth.py outputs g q. See outputs/*.truth.json. The final answer about the stated color was correct on 10/32 spliced Gemma paths and 27/32 with restoration. For Qwen it went from 8/32 to 30/32. Use the original color-to-pet assignment even if the model had chosen the wrong color for the person. Gemma secondary rerun at 47ce336 matched the four output files bytewise. Qwen replay pending.
