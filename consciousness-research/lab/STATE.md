@@ -42,6 +42,8 @@ Earlier entries record what was known at the time. See the results above for com
 
 **OPEN — Qwen brief pilot and parity lock.** From source/ at c2f2b50, OMP_NUM_THREADS=1 python period.py q outputs brief. Early exposure gives 10/12 opposite rankings with raw opposite mass 0.69309 and 7/8 correct order. Late gives 12/12 opposite and no correct order. Sustained gives just 2/12 opposite. Compare g.brief.json and q.brief.json. The new goal has its own recombined assignment bank and gates. No promotion from pilots.
 
+**OPEN — Qwen scaling.** At 5e33d58 python rays.py q /workspace/truth outputs. The least fixed-direction advantage was 0.12260 [0.04192,0.20572] over units 101. Letting the oracle also choose the control per question yields −0.14018 [−0.19692,−0.08349]. Both rays files matched clean duplicates. Run python check_rays.py q /workspace/truth outputs at its introducing revision, then repeat for g, to check subtraction and the numerical lower envelope.
+
 **OPEN — Gemma scaling.** At 5e33d58 in source/ python rays.py g /workspace/truth outputs. Even allowing every control the full range of nonnegative scales and picking the best seed and mechanism separately on each prompt, the raw opposite-word advantage is 0.12126 [0.03631,0.20949]. The smallest fixed-mechanism fixed-seed lead is 0.49778 [0.37283,0.62266] over units 101. This is separate from the original two-choice metric.
 
 **OPEN — oracle command.** At the revision introducing rays.py, run python rays.py g /workspace/truth outputs then repeat for q. Repeat with the fresh primary scratch and output paths on a separate archive.
