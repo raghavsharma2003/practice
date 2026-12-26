@@ -14,6 +14,8 @@
 
 ## Attribution checks
 
+**OPEN — information diagnostic.** In source/ at the introducing revision, python info.py outputs. The minimum query dependence in bits for the hypothetical table explanation is 0.50086 for Gemma, 0.24770 for Qwen (clean 0.00013 and 0.00510). From raw masses with arbitrary omissions. See INFO.md and outputs/*.info.json for assumptions, numerical enclosures and secondary diagnostics. No claim about bits encoded by a network. Blind theory review done, repeat once the second replay file exists. Gemma clean scores and audit match exactly. python replay.py g /workspace/clean_tri /workspace/outputs_tri at 9a1cd04 produced g.replay.json with maximum absolute logit difference below 0.0001 on the selected prompts compared to unpadded execution.
+
 **OPEN — question dependence.** source/INFO.md specifies an exploratory bound motivated by a blind objection. Quantify how far a faithful table explanation would need to depend on each question even allowing off-pair omissions. This is a model of responses, not an estimate of information inside a transformer.
 
 **OPEN — Qwen blind review and cue sensitivity.** Blind numeric reanalysis identified the Qwen arm and passed the registered tests. In source/ at the introducing revision, python speakers.py outputs, outputs/*.speakers.json. Post hoc raw wrong-token self minus named gap +0.294 Qwen but +0.012 Gemma. Matched units 101 also shows a gap (+0.367 Qwen). Literal name repetition vs a pronoun shift is confounded. No evidence here for preferential loosening of the assistant persona. At c6abe96 python reflect.py q yields W 0.508 with 4 of 8 correct ordinal choices on the pilot (outputs/q.reflect). This one-recording approach failed in both.
