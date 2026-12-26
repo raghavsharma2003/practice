@@ -56,12 +56,13 @@ def score(h,paths,folder):
                 other=v-estimates('pulse')
                 # All gains signed as path minus clean or pulse minus this path.
                 diff=other[...,1]-other[...,0]
-                intervals=np.quantile(draws@np.stack([delta,diff],-1).mean((1,2)),[.025,.975],axis=0)
+                intervals=np.quantile(draws@np.stack([delta,diff],-1).mean((1,2)),[.025,.975,.025/14,1-.025/14],axis=0)
                 yield dict(model=h['model'],reader=reader,code=code,path=name,self_rate=v[...,0].mean(),
                     other_rate=v[...,1].mean(),self_delta=g[...,0].mean(),other_delta=g[...,1].mean(),
                     interaction=delta.mean(),lo=intervals[0,0],hi=intervals[1,0],
                     first=delta[:,:,0].mean(),second=delta[:,:,1].mean(),pulse_minus_path=diff.mean(),
-                    lower=intervals[0,1],upper=intervals[1,1])
+                    lower=intervals[0,1],upper=intervals[1,1],
+                    adj_lo=intervals[2,0],adj_hi=intervals[3,0],adj_lower=intervals[2,1],adj_upper=intervals[3,1])
 
 if __name__=='__main__':
     m=sys.argv[2]
