@@ -37,12 +37,14 @@ def read_grid(t,rows,records,compiler=compile_grid):
     return out
 
 def summarize(grid,keep,out=None):
-    draws=bootstrap('transfer')
+    from topic_counts import counts
+    draws=counts(bootstrap('transfer'))
     for label,mask in [('all',np.ones(768,bool)),('eligible',keep)]:
         if mask is None:continue
         cells=[]
         den=draws@mask.reshape(48,16).sum(1)
-        assert den.min()>0
+        good=den>0
+        if not good.any():continue
         for arm,g in grid.items():
             if out is not None:
                 extra=out[arm]
@@ -57,9 +59,9 @@ def summarize(grid,keep,out=None):
         for j in range(0,len(cells),24):
             part=cells[j:j+24]
             a=np.stack([(x*mask).reshape(48,16).sum(1) for r,x in part],1)
-            lo,hi,adj=np.quantile((draws@a)/den[:,None],[.025,.975,.025/16],axis=0)
+            lo,hi,adj=np.quantile((draws[good]@a)/den[good,None],[.025,.975,.025/16],axis=0)
             for i,(r,v) in enumerate(part):
-                yield dict(**r,n=int(mask.sum()),mean=v[mask].mean(),low=lo[i],high=hi[i],lower16=adj[i])
+                yield dict(**r,n=int(mask.sum()),mean=v[mask].mean(),low=lo[i],high=hi[i],lower16=adj[i],zero_draws=int((~good).sum()))
 
 def meets(table):
     vals={(r['arm'],r['term']):r for r in table if r['scope']=='all'}
@@ -115,7 +117,7 @@ if __name__=='__main__':
         if sys.argv[2:] and sys.argv[2]=='score':
             dest=Path('review/transfer')/m
             keep,index=labels(a,dest,m,'score',None)
-            out=metrics(rows,a,y,keep,index)
+            if keep.any():out=metrics(rows,a,y,keep,index)
         s=list(summarize(grid,keep,out))
         write(s,dest/(m+'.puzzle.csv'))
         print(m,dict(meets(s)))

@@ -69,8 +69,11 @@ def answer(model,m,t,rows,scripts,arm,ref,swap,width):
 
 def ok(rows,outputs):
     targets=np.array([[r['probes'][p]['target'] for r in rows] for p in ('read','number','add')])
-    return np.stack([np.array(out['winner'])==targets[:,np.arange(len(rows))^i]
-                     for i,out in enumerate(outputs)])
+    assert len(outputs)==2 and len(rows)%2==0 and len(rows)>0
+    winners=np.asarray([out['winner'] for out in outputs])
+    assert winners.shape==(2,3,len(rows)) and np.issubdtype(winners.dtype,np.integer)
+    assert winners.min()>=0
+    return np.stack([x==targets[:,np.arange(len(rows))^i] for i,x in enumerate(winners)])
 
 def merit(rows,outputs):
     correct=ok(rows,outputs)

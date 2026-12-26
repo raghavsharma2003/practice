@@ -7,6 +7,7 @@ from analyze import write
 from fork_plan import SEEDS
 
 def ratings(lines,directory,prefix):
+    if not lines:return np.array([],dtype=str)
     values=[]
     for j,ids in enumerate(np.array_split(np.arange(len(lines)),(len(lines)+999)//1000)):
         s=''.join((directory/f'{prefix}{j}.txt').read_text().split())

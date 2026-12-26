@@ -19,6 +19,12 @@ def paired_ids(ids,pos):
     assert torch.equal(torch.nonzero(ids[::2]!=ids[1::2]),
                        torch.stack([torch.arange(len(ids)//2,device=ids.device),pos[::2]],dim=1))
 
+def direction(arm):
+    # Preserve the original normalization conventions on earlier studies.
+    if arm.get('direct',False):
+        return {'lag_1':None,'reverse_1':'negate'}.get(arm['control'],arm['control'])
+    return arm['control']
+
 class State:
     def initialize(self,swap):
         net,w=self.model
@@ -38,7 +44,7 @@ class State:
             if arm['window']=='first':active &= clock<6
             elif arm['window']=='rest':active &= clock>=6
             else:assert arm['window']=='both'
-            kwargs=dict(rule=arm['rule'],control=arm['control'],seed=arm['seed'],active=active,clock=clock)
+            kwargs=dict(rule=arm['rule'],control=direction(arm),seed=arm['seed'],active=active,clock=clock)
         with cue(net,pos,swap),hook(net,**kwargs):
             result=net(input_ids=ids,attention_mask=mask.long(),position_ids=clock.clamp_min(0),use_cache=True)
         h=result.last_hidden_state[:,-1].contiguous()

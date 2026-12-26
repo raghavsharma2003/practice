@@ -20,7 +20,12 @@ def grid_scores(grid,out):
         lp=np.array(z['logp'])
         assert lp.shape==target.shape==(len(win),2)
         assert np.isfinite(lp).all() and ((np.exp(lp).sum(1))<=1.00000001).all()
+        assert win.shape==(len(target),) and np.issubdtype(win.dtype,np.integer) and win.min()>=0
         hit=target==win[:,None]
+        # An unrecorded third winner needs at least as much mass as either recorded token.
+        prob2=np.exp(lp)
+        other=~hit.any(1)
+        assert np.all(prob2[other].max(1)+prob2[other].sum(1)<=1.+1.e-8)
         assert not ((lp<lp.max(1)[:,None]-1e-6)&hit).any()
         correct[kind].append(hit)
         prob[kind].append(np.exp(lp))

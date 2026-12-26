@@ -112,6 +112,8 @@ def metrics(rows,answers,correct,keep,index):
     return out
 
 def summaries(out,keep,draws):
+    from topic_counts import counts
+    draws=counts(draws)
     # 12 seed comparisons (two families times two control types times three seeds).
     for scope,mask in [('eligible',keep),('unselected',np.ones_like(keep))]:
         cells=[]
@@ -130,13 +132,51 @@ def summaries(out,keep,draws):
                               count=float(v[mask].sum()),rate=v[mask].mean(),contrast=label,
                               difference=delta[mask].mean()),delta))
         den=draws@mask.reshape(48,16).sum(1)
-        assert (den>0).all()
+        valid=den>0
+        assert valid.any()
         for i in range(0,len(cells),24):
             subset=cells[i:i+24]
             value=np.stack([v*mask for _,v in subset],1).reshape(48,16,-1).sum(1)
-            lo,hi,adj=np.quantile((draws@value)/den[:,None],[.025,.975,.025/12],axis=0)
+            lo,hi,adj=np.quantile((draws[valid]@value)/den[valid,None],[.025,.975,.025/12],axis=0)
             for j,(record,_) in enumerate(subset):
-                yield dict(**record,low=lo[j],high=hi[j],lower12=adj[j])
+                yield dict(**record,low=lo[j],high=hi[j],lower12=adj[j],zero_draws=int((~valid).sum()))
+
+def stress(out,keep,kl,cap,w):
+    from topic_counts import counts
+    w=counts(w)
+    den=w@keep.reshape(48,16).sum(1)
+    valid=den>0
+    if not valid.any():return
+    p=out[pulse]
+    target=kl[pulse][::2].mean(1)
+    assert (target>0).all()
+    for k,q in out.items():
+        group,seed=k
+        if group not in ['sign_1','local_1','circle_1','lag_8','reverse_1']:continue
+        ratio=kl[k][::2].mean(1)/target
+        miss=abs(ratio-1)>.20
+        ability=[row['pass_six'] for row in cap if (row['group'],row['seed']) in [pulse,k]]
+        assert len(ability)==8
+        lost=lambda v:(v['history']&~v['joint']).astype(int)
+        gap=p['history'].astype(int)-q['history']
+        lead=p['joint'].astype(int)-q['joint']
+        via_errors=lost(q)-lost(p)
+        assert (gap+via_errors==lead).all()
+        data=dict(history=gap,joint=lead,via_errors=via_errors,full_lost=lost(p),comparison_lost=lost(q))
+        for measure in ['history','joint']:
+            data[measure+'_worst']=p[measure].astype(int)-(q[measure]|miss)
+        x=np.stack([v*keep for v in data.values()],1)
+        values=(w[valid]@x.reshape(48,16,-1).sum(1))/den[valid,None]
+        for j,key in enumerate(data):
+            lo,hi,adj=np.quantile(values[:,j],[.025,.975,.025/24])
+            mean=x[:,j].sum()/keep.sum()
+            yield dict(group=group,seed=seed,term=key,n=int(keep.sum()),missed=int((miss&keep).sum()),
+                zero_draws=int((~valid).sum()),mean=mean,low=lo,high=hi,lower24=adj,ability_ok=all(ability),
+                robust=(all(ability) and valid.all() and mean>=.10-1e-12 and adj>0) if key.endswith('_worst') else '')
+
+def stricter(rows):
+    cases=[v for v in rows if v['group'] in ('sign_1','local_1') and v['term'].endswith('_worst')]
+    return len(cases)==12 and all(x['robust'] for x in cases)
 
 def gates(s,d,cap):
     joint=[r for r in s if r['metric']=='joint' and r['scope']=='eligible']
@@ -147,7 +187,7 @@ def gates(s,d,cap):
     def main(k):return next(r['rate'] for r in s if r['metric']==k and r['scope']=='eligible' and r['group']=='lag_1')
     return dict(history=main('history')>=.30,joint=main('joint')>=.25,
                 matched=all(x['within'] for x in checks),
-                lead=all(x['difference']>=.1-1e-12 and x['lower12']>0 for x in tests),
+                lead=all(x['difference']>=.1-1e-12 and x['lower12']>0 and x['zero_draws']==0 for x in tests),
                 capacity=all(x['pass_six'] for x in cap if x['group']=='lag_1'))
 
 if __name__=='__main__':
@@ -159,6 +199,11 @@ if __name__=='__main__':
     res=labels(a,folder,m,cmd,None if cmd=='score' else Path(sys.argv[3]))
     if cmd=='score':
         keep,index=res
+        if not keep.any():
+            print(m,'NO ELIGIBLE ROWS, primary comparison undefined, cannot pass')
+            for k in [clean,pulse,reverse,base]:
+                print(k,'all history counts',sum(index[t]==('H','H') for t in a[k][::2]))
+            sys.exit(0)
         out=metrics(rows,a,y,keep,index)
         results=list(summaries(out,keep,bootstrap('transfer')))
         d=list(conditional(kl,keep,amount))
@@ -171,4 +216,6 @@ if __name__=='__main__':
         write(results,folder/'summary.csv')
         write([dict(index=j*2,question=rows[j*2]['question'],eligible=bool(keep[j]),
                     **{k:out[pulse][k][j] for k in out[pulse]}) for j in range(len(keep))],folder/'cases.csv')
-        print(m,gates(results,d,cap))
+        tests=list(stress(out,keep,kl,cap,bootstrap('transfer')))
+        write(tests,folder/'stress.csv')
+        print(m,gates(results,d,cap),'stress',stricter(tests))

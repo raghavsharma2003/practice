@@ -49,6 +49,7 @@ def proposed(g,u,operation):
 
 def mask_change(d,seed,layer,offset,control,current=None,clock=None):
     if control is None:return d
+    if control=='negate':return -d
     b,t,n=d.shape
     gen=torch.Generator(device=d.device).manual_seed(seed*10000+layer+(100000000*offset if control=='noise' else 0))
     if '_' in control:

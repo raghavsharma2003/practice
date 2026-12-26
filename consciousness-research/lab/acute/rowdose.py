@@ -8,10 +8,11 @@ from physical import prepare,blocks,teacher,distance,Ledger,load,assign
 from serial import ok
 from rollout import strings
 
-def select(target,observe,ceiling,steps):
+def select(target,observe,ceiling,steps,*,with_dose=False):
     # The trial array contains only distances. Never compare generated words or ranks.
     assert np.isfinite(target).all() and np.all(target>0)
     best=np.full_like(target,np.inf)
+    actual=np.zeros_like(target)
     chosen=np.zeros_like(target)
     lo=chosen.copy()
     hi=np.full_like(target,ceiling)
@@ -23,10 +24,11 @@ def select(target,observe,ceiling,steps):
         update=(error<best)|((error==best)&(amount<chosen))
         chosen[update]=amount[update]
         best[update]=error[update]
+        actual[update]=d[update]
         if i:
             hi=np.where(d>=target,amount,hi)
             lo=np.where(d<target,amount,lo)
-    return chosen,best
+    return (chosen,best,actual) if with_dose else (chosen,best)
 
 def mean_dose(d,spec):
     return d.reshape(-1,2*d.shape[1]).mean(1) if spec.get('bank')=='paired' else d.mean(1)
@@ -126,7 +128,7 @@ def digest(path,m,expected=None,dev=False,observations=None):
                         d=take()
                         assert d['amount']==x.tolist()
                         return np.array(d['d'])
-                    chosen,error=select(target,read,spec['ceiling'],spec['refine'])
+                    chosen,error,actual=select(target,read,spec['ceiling'],spec['refine'],with_dose=True)
                     chosen=expand(chosen,spec)
                     arm=assign(arm,chosen.tolist())
                 if 'samplers' in spec:
@@ -146,7 +148,7 @@ def digest(path,m,expected=None,dev=False,observations=None):
                 assert d.shape==(n,spec['steps']) and np.isfinite(d).all() and d.min()>-1e-8
                 if j==0:assert not d.any()
                 if j==1:target=mean_dose(d,spec)
-                if j>1:assert np.max(np.abs(np.abs(mean_dose(d,spec)-target)-error))<1.e-8
+                if j>1:assert np.max(np.abs(mean_dose(d,spec)-actual))<1.e-8
                 k=(arm['control'],arm['seed']) if arm else ('clean',0)
                 if 'samplers' in spec:
                     assert ch['report_top']==r['chain'][0]['winner'][0]
@@ -178,6 +180,7 @@ def digest(path,m,expected=None,dev=False,observations=None):
                             assert len(x['results'])==15 and log['maximum']==[0,0] and log['calls']==[21,3]
                         if observations is not None:
                             observations.setdefault('grids',[]).append(extra)
+                for trial in r['chain']:assert np.asarray(trial['winner']).max()<len(t)
                 hits[k].append(ok(rows[sl],r['chain']).reshape(6,n))
         assert take()==dict(complete=True) and not f.read()
         return rows,answers,{k:np.concatenate(v,1) for k,v in hits.items()},amounts,{k:np.concatenate(v) for k,v in kls.items()}

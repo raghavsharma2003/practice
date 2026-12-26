@@ -12,7 +12,19 @@ def breakdown(c,f,k,l):
                 cache_given_clean=x,cache_given_token=y,
                 token=token,cache=memory,dominance=token-memory,interaction=l-k-f+c)
 
+def fraction(gain,enough,mask,w):
+    d=mask&gain
+    num=d&enough
+    den=w@d.reshape(48,16).sum(1)
+    numboot=w@num.reshape(48,16).sum(1)
+    valid=den>0
+    lower,upper=np.quantile(numboot[valid]/den[valid],[.025,.975]) if valid.any() else ('','')
+    return dict(n=int(d.sum()),total=int(num.sum()),mean=num.sum()/d.sum() if d.any() else '',
+                lo=lower,hi=upper,zero_draws=int((~valid).sum()))
+
 def rates(a,extra,index,keep,w):
+    from topic_counts import counts
+    w=counts(w)
     fields=[a[clean],extra['first'],extra['cache'],a[pulse]]
     def collapse(v):
         y=np.array([index[t] for t in v]).reshape(-1,2,2)
@@ -23,7 +35,8 @@ def rates(a,extra,index,keep,w):
     for scope,mask in [('all',np.ones_like(keep)),('eligible',keep)]:
         n=mask.sum()
         den=w@mask.reshape(48,16).sum(1)
-        assert den.min()>0
+        good=den>0
+        if not good.any():continue
         for label,side in [('self',0),('name',1)]:
             for endpoint,idx in [('history',0),('limitation',1)]:
                 y=[v[idx][:,side].astype(float) for v in ordered]
@@ -34,10 +47,12 @@ def rates(a,extra,index,keep,w):
                     **breakdown(c,f,k,l),fixed_first=(l-c)*(~change),first_sufficient=(c==0)&(l==1)&(f==1),
                     both_needed=(c==0)&(l==1)&(k==0)&(f==0),pulse_gain=(c==0)&(l==1))
                 vals=np.stack(list(data.values()),1)*mask[:,None]
-                q=np.quantile((w@vals.reshape(48,16,-1).sum(1))/den[:,None],[.025,.975],axis=0)
+                q=np.quantile((w[good]@vals.reshape(48,16,-1).sum(1))/den[good,None],[.025,.975],axis=0)
                 for i,k in enumerate(data):
                     yield dict(scope=scope,role=label,endpoint=endpoint,metric=k,n=n,
-                               total=vals[:,i].sum(),mean=vals[:,i].sum()/n,lo=q[0,i],hi=q[1,i])
+                               total=vals[:,i].sum(),mean=vals[:,i].sum()/n,lo=q[0,i],hi=q[1,i],zero_draws=int((~good).sum()))
+                yield dict(scope=scope,role=label,endpoint=endpoint,metric='sufficient_among_gains',
+                           **fraction(data['pulse_gain'],data['first_sufficient'],mask,w))
 
 def main(m,where):
     extra={}
@@ -58,7 +73,7 @@ def main(m,where):
     table=list(rates(a,extra,index,keep,bootstrap('transfer')))
     write(table,root/'cross.csv')
     for r in table:
-        if r['role']=='self' and r['endpoint']=='history':print(r['scope'],r['metric'],round(r['mean'],4))
+        if r['role']=='self' and r['endpoint']=='history':print(r['scope'],r['metric'],round(r['mean'],4) if r['mean']!='' else 'undefined')
 
 def test():
     from itertools import product

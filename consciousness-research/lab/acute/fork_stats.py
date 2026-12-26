@@ -74,6 +74,7 @@ def shuffle(data,m):
 def export(data,m,out):
     lines=shuffle(data,m)
     out.mkdir(parents=True,exist_ok=True)
+    if not lines:return
     for j,z in enumerate(np.array_split(np.arange(len(lines)),(len(lines)+999)//1000)):
         payload=''.join(str(k+1)+'\t'+json.dumps(lines[i],ensure_ascii=False)+'\n' for k,i in enumerate(z))
         (out/f'{j}.tsv').write_text(payload)
