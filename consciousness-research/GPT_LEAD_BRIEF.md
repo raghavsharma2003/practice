@@ -1,7 +1,6 @@
 # Starting message for the lead researcher (GPT, in Codex cloud)
 
-*Draft 2, 26 Dec 2026. Paste everything below the line as one message. The goal line is a proposal for the
-owner to confirm or change first.*
+*26 Dec 2026. Goal confirmed by the owner. Paste everything below the line as one message.*
 
 ---
 
@@ -14,8 +13,14 @@ You are leading this research project. The deep thinking, the choice of route an
 yours. Nobody will direct you while you work. The owner and a supporting Claude session will follow your
 commits and will only speak if you stop, circle or drift.
 
+THE BIGGER AIM. The owner wants research of the deepest kind at the intersection of psychedelics, language
+models and consciousness, and in the ground around it: work that goes far past what exists, finds something
+nobody has seen, and can be verified by anyone. The goal line above is the first concrete target inside that
+aim, chosen because it is measurable and open. Treat it as the way in. Where the work shows you a deeper or
+stranger question in this territory, follow it.
+
 THE GOAL.
-- The line above is the proposed target. "Done" means: the effect is measured with a number you fixed in
+- The line above is the proposed first target. "Done" means: the effect is measured with a number you fixed in
   writing before the run, the difference from the noise control has a confidence interval that excludes zero,
   it holds on two model families and three seeds, it is re-run from clean, and it has survived a blind
   referee.
@@ -79,8 +84,14 @@ FACTS, NOT DIRECTIONS.
 - Brain measures do not carry their meaning across. Perturbational complexity rises as a model is destroyed;
   Lempel-Ziv complexity saturates under forced input; synergy measures track autocorrelation.
 - Text moves these measures more than weights do. Measure on fixed text as well as free generation.
-- Single-neuron "evil Qwen" effects are real, and random directions produce personas about as often (15.4%
-  against 15.6% in one test).
+- Changing single neurons in Qwen changes the whole character of the model. In October 2026 a two-neuron push
+  in Qwen3.5-4B (layer 14 neuron 8949 up, layer 13 neuron 7956 down) turned it hostile: 43 of 60 answers
+  against 0 of 60 normally in one replication, and the first neuron alone gave 45 of 60. Pirate, narcissist,
+  cynic and mystic neurons were found in Qwen3.8-27B, and pushed neurons change what the model says it is.
+  This shows the persona rests on few, easily moved directions, and the tools run locally.
+- The same work shows the limit: random directions also flip identity and break text, and in one Qwen3-8B
+  test a single neuron gave a persona no more often than a random mixture (15.4% against 15.6%). A neuron
+  pushed toward one named character is also a targeted intervention, not a content-free one.
 - A valid negative result: at matched dose, on two model families, the difference between every perturbation
   family tested and the noise control has an interval that includes zero. That would show the idea does not
   work as stated, and is worth reporting.
@@ -98,16 +109,24 @@ REFERENCES, each with what it does not give.
   untargeted perturbations.
 - Preventative steering, CAFT, latent adversarial training: perturbation during fine-tuning. All targeted or
   optimised, none behaviour-agnostic.
+- Qwen single-neuron work: `lyramakesmusic/neuron-explorer` (the explorer and the original recipe),
+  `trevor050/evil-qwen` (controlled replication), `jcpsimmons/persona-neurons` (27B persona neurons),
+  `jennyqueenofswords/qwen-neuron-lab` (self-description under neuron edits). A map of which units carry the
+  persona. Not a mechanism-defined perturbation, and mostly without matched random controls.
 - Bredenberg et al., oneirogen hypothesis: a graded dose in a trained network. Not a transformer.
-- Read the recent literature yourself, widely, including neuroscience and other fields, and redo the novelty
-  search for whatever you choose. Ours was limited.
+- This field moves daily. Our sweep ended on 25 December 2026 and was limited. Read the recent literature
+  yourself, widely, including neuroscience and other fields, and keep reading while you work: new preprints,
+  repositories and posts from the last weeks and days, on model internals, personas, introspection,
+  workspace results and psychedelic neuroscience. Use whatever transfers, and redo the novelty search for
+  whatever you choose, close to the time you claim it.
 
 HOW TO WORK.
 - You have a completely free hand. Nothing here binds you: keep it, question it or replace it.
 - Go deep rather than wide; stay with the hard point. Start from the smallest setting where the effect is
   real, then transfer. An intermediate signal at reduced scale shows the idea works before the final numbers.
 - If the tool you need does not exist, build it. Change the language of the problem if that helps.
-- Run up to 4 workers in parallel when that does not lower quality. Do not split one delicate analysis.
+- Run up to 6 agents in parallel, without giving up any quality. Do not split one delicate analysis across
+  them.
 - Be your own hardest critic. ESTABLISHED means written out, re-run from clean, and survived a blind referee
   told to assume an error, one failure mode each: circular intervention, dose mismatch, damage mistaken for
   the effect, text confound, yes-bias in self-report, seed selection, a bug in the metric.
