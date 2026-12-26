@@ -106,8 +106,8 @@ if __name__=='__main__':
         if action=='export':export(data,m,dest)
         if action=='score':
             write(list(score(data,m,dest)),dest/'outcomes.csv')
-            direct=[dict(row,ok={**row['ok'],'joint':row['ok']['both_paired']}) for row in data if row['scale']=='raw']
-            write(list(score(direct,m,dest)),dest/'attribution.csv')
+            direct=[dict(row,ok={**row['ok'],'joint':row['ok']['both_paired']}) for row in data]
+            write([x for x in score(direct,m,dest) if x['scale']=='raw'],dest/'attribution.csv')
             for row in data:row['ok']['joint']=row['ok']['chain_and_force']
             write(list(score(data,m,dest)),dest/'forced.csv')
     a=[x['audit'] for x in data if x['scale']=='raw']
