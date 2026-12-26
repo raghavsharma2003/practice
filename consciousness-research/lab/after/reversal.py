@@ -3,7 +3,7 @@ import torch,numpy as np
 from pathlib import Path
 import sys,json,time,gc
 from bench import read,stats
-from learn import create,tokenizer,pulse,put,params,logits,learn,divergence
+from learn import create,tokenizer,pulse,put,params,logits,learn,divergence,displacement,reference,probe_loss
 from stimuli import bank_rows,passages
 
 def auc(rows,values):
@@ -68,7 +68,8 @@ def run(m,out,device='cuda'):
     seed=17
     t=tokenizer(m)
     rows=bank_rows(t)
-    indices,adapt,test=passages(t,seed)
+    indices,adapt,test,independent=passages(t,seed,extra=True)
+    monitor=torch.tensor(independent,device=device)
     neutral=torch.tensor(adapt,device=device)
     valid=torch.tensor(test,device=device)
     arms={}
@@ -80,10 +81,14 @@ def run(m,out,device='cuda'):
     note('loaded')
     with torch.no_grad():
         ref=logits(model,valid).log_softmax(-1)
+        audit=logits(model,monitor).log_softmax(-1)
+        teachers=reference(model,neutral)
+        unseen=reference(model,monitor)
     def assess(label,model):
         vals=read(model,t,rows)
         s=stats(rows,vals)
         arm=arms[label]=dict(values=vals,stats=s,auc=auc(rows,vals),kl=divergence(model,valid,ref))
+        arm['audit_kl']=divergence(model,monitor,audit)
         arm['losses']=compare(rows,arms['clean']['values'],vals)
         note(label,round(arm['kl'],5),round(s['p']['irrelevant'],5),round(s['p']['relevant'],5),round(arm['auc'],5))
         save()
@@ -91,9 +96,18 @@ def run(m,out,device='cuda'):
     for label,gain in [('acute-down',.75),('acute-up',1.25)]:
         with pulse(model[0],m,gain):assess(label,model)
     assert read(model,t,rows)==arms['clean']['values']
-    for kind in ('gain','noise','units'):
+    ids=[next(j for j,v in enumerate(rows) if v['kind']==k) for k in ('evidence','arithmetic','recall')]
+    solo=read(model,t,[rows[j] for j in ids],bs=1)
+    result['padding_check']=[dict(index=j,solo=v) for j,v in zip(ids,solo)]
+    for j,v in zip(ids,solo):
+        a=arms['clean']['values'][j]
+        assert abs(a['gap']-v['gap'])<.01 and a['winner']==v['winner']
+    for kind in ('gain','noise','units','detached'):
         grad,info=learn(model,m,neutral,1.25,kind=kind,seed=seed)
         result[kind]=info
+        audit_seed=seed+19_000_007 if kind=='noise' else seed
+        info['unseen']=probe_loss(model,m,monitor,unseen,kind,audit_seed)
+        assert abs(info['kl']-probe_loss(model,m,neutral,teachers,kind,seed))<1e-5
         note(kind,'gradient',round(info['kl'],5),round(info['grad_norm'],5))
         del model
         gc.collect()
@@ -106,6 +120,10 @@ def run(m,out,device='cuda'):
             assess(label,model)
             arm=arms[label]
             arm['search']=path
+            arm['step_norm']=displacement(model[0],orig)
+            arm['reexposed']=probe_loss(model,m,neutral,teachers,kind,seed)
+            arm['reexposed_unseen']=probe_loss(model,m,monitor,unseen,kind,audit_seed)
+            save()
             assert abs(arm['kl']-target)<=.0005
         put(model[0],orig,grad,0.)
         assert read(model,t,rows)==arms['clean']['values']

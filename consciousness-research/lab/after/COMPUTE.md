@@ -25,3 +25,5 @@ No GPU launched as of this entry.
 - Run reverse1 started at approximately 07:44 UTC via bash after/remote.sh at 3d695b1 using the same on-demand instance class and termination limits. See REVIEW.md for a fault discovered during dispatch. Retain results as exploratory only.
 
 - Pilot two verified terminated by DescribeInstances within 607 seconds. Run reverse1 finished with exit 0, termination requested within 455 seconds. Through those requests the instance ceiling estimates are $0.39 and $0.29 respectively. Retain $0.60 per worker for delays and overhead, alarm $0.10, total reserve $1.90. See outputs/initial/ for the flawed control run.
+
+- Planned reverse2, one dedicated Spot worker with on-demand price ceiling. Same class, termination limits and original decision as reverse1. Rerun with the revision introducing audit.py from git archive, maximum $6 more. Reserve $7.90 cumulative. No overlapping running workers.

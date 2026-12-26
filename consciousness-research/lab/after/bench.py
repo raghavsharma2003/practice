@@ -5,6 +5,7 @@ from scipy.special import expit,logsumexp
 @torch.no_grad()
 def read(pair,t,rows,bs=16):
     net,head=pair
+    assert t.padding_side=='right'
     out=[]
     for off in range(0,len(rows),bs):
         packet=rows[off:off+bs]

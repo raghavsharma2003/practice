@@ -50,6 +50,7 @@ def pulse(net,m,gain,kind='gain',seed=17):
                     mask[torch.randperm(d,device=rng.device,generator=rng)[:d//8]]=1.
                 def perturb(module,inputs,y,rng=rng,mask=mask):
                     if kind=='gain':return y*gain
+                    if kind=='detached':return y+(gain-1.)*y.detach()
                     if kind=='noise':z=torch.randn(y.shape,device=y.device,generator=rng,dtype=y.dtype)
                     elif kind=='units':z=y*mask
                     else:raise ValueError(kind)
@@ -77,9 +78,11 @@ def learn(pair,m,neutral,gain,kind='gain',seed=17,micro=2):
     assert len(neutral)%micro==0
     for p in weights:p.requires_grad_(True)
     try:
-        for b in neutral.split(micro):
+        for packet,b in enumerate(neutral.split(micro)):
             with torch.no_grad():teacher=logits(pair,b).log_softmax(-1)
-            with pulse(net,m,gain,kind,seed):
+            # Separate Gaussian stream per packet. A unit mask remains fixed across packets.
+            stream=stream_seed(seed,packet,kind)
+            with pulse(net,m,gain,kind,stream):
                 current=logits(pair,b).log_softmax(-1)
                 part=(teacher.exp()*(teacher-current)).sum(-1).mean()*len(b)/len(neutral)
                 part.backward()
@@ -103,3 +106,22 @@ def put(net,original,grad,amount):
 def divergence(pair,tokens,ref):
     pred=logits(pair,tokens).log_softmax(-1)
     return (ref.exp()*(ref-pred)).sum(-1).mean().item()
+
+def stream_seed(seed,packet,kind):
+    return seed+1_000_003*packet if kind=='noise' else seed
+
+@torch.no_grad()
+def reference(pair,tokens,micro=2):
+    return [logits(pair,b).log_softmax(-1) for b in tokens.split(micro)]
+
+@torch.no_grad()
+def probe_loss(pair,m,tokens,targets,kind,seed,micro=2):
+    loss=0.
+    for packet,(b,ref) in enumerate(zip(tokens.split(micro),targets,strict=True)):
+        with pulse(pair[0],m,1.25,kind,stream_seed(seed,packet,kind)):
+            loss+=divergence(pair,b,ref)*len(b)/len(tokens)
+    return loss
+
+@torch.no_grad()
+def displacement(net,original):
+    return norm(x-y for x,y in zip(params(net),original,strict=True))

@@ -9,7 +9,7 @@ corpus=here.parent.parent/'pilot'/'data'/'wikitext2_test.txt'
 def pairs(bank):
     return [s.split('\t') for s in (here/(bank+'.tsv')).read_text().splitlines() if s.strip()]
 
-def passages(t,seed,n=8,width=96,bank='dev'):
+def passages(t,seed,n=8,width=96,bank='dev',extra=False):
     # Exclude assessment vocabulary for the entire experiment, including unseen items.
     excluded={w for b in ['dev','held'] if (here/(b+'.tsv')).exists() for row in pairs(b) for w in row}
     bad=re.compile(r'\b(?:capital|capitals|'+('|'.join(sorted(map(re.escape,excluded))))+r')\b',re.I)
@@ -22,11 +22,17 @@ def passages(t,seed,n=8,width=96,bank='dev'):
     assert len(choices)>=n+4
     rng=np.random.default_rng(seed)
     samples=[choices[i] for i in rng.choice(len(choices)-4,n,replace=False)]+choices[-4:]
+    if extra:
+        # Use neither adaptation nor dose-calibration passages to audit the learned direction.
+        indices={i for i,_ in samples}
+        samples.extend([item for item in choices if item[0] not in indices][:4])
+        assert len(samples)==n+8
     text=[]
     for i,x in samples:
         ids=t.encode(x)[:width]
         assert len(ids)==width and not bad.search(t.decode(ids))
         text.append(ids)
+    if extra:return [i for i,_ in samples],np.array(text[:n]),np.array(text[n:n+4]),np.array(text[n+4:])
     return [i for i,_ in samples],np.array(text[:n]),np.array(text[n:])
 
 def bank_rows(t,bank='dev'):
