@@ -7,7 +7,16 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'boundary'))
 from engine import network,tokenizer
 
 def create(m,device):
-    net,head=network(m,True)
+    if m=='G':
+        from transformers import Gemma3ForConditionalGeneration
+        from download import root
+        model,info=Gemma3ForConditionalGeneration.from_pretrained(root/'G1',dtype=torch.float32,
+           attn_implementation='sdpa',output_loading_info=True,local_files_only=True)
+        for k in ('missing_keys','mismatched_keys','error_msgs'):assert not info.get(k),(k,str(info[k])[:300])
+        net,head=model.model.language_model,model.lm_head
+    else:
+        net,head=network(m,True)
+    assert getattr(net.config,'final_logit_softcapping',None) is None and head.bias is None
     for obj in (net,head):
         obj.requires_grad_(False).eval().to(device)
     return net,head
@@ -30,7 +39,7 @@ def pulse(net,m,gain,kind='gain',seed=17):
     try:
         if gain!=1.:
             for j,layer in enumerate(layers(net)):
-                if m=='g':site=layer.post_attention_layernorm
+                if m.lower()=='g':site=layer.post_attention_layernorm
                 elif hasattr(layer,'linear_attn'):site=layer.linear_attn.out_proj
                 else:site=layer.self_attn.o_proj
                 rng=torch.Generator(device=next(site.parameters()).device).manual_seed(seed*100+j)

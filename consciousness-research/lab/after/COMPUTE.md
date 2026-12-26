@@ -19,3 +19,5 @@ No GPU launched as of this entry.
 - Pilot two launched on tagged one-time Spot g6e.2xlarge, us-east-1a at approximately 07:38 UTC, bd4bea1. Request tagging confirmed. Outputs tagged in the project bucket. Up to $6 reserved as planned. Independent monitor also sends termination on a completed status object.
 
 - Pilot two completed. Job exit 0 and both output files fetched at about 07:41 UTC. DescribeInstances confirmed shutting-down within 200 seconds. At the on-demand ceiling plus storage and network items the first 200 seconds cost less than $0.13. Reserve $0.60 until observed terminal state. Approximate GPU use for both pilots through shutdown requests is $0.23 at on-demand ceiling. Reserve $1.30 for both workers, overhead, and the alarm, before another launch. These are conservative estimates, not a bill.
+
+- Reversal development scheduled on one fresh g6e.2xlarge. Budget up to $6 more including overhead, cumulative reserve $7.30. REVERSAL.md at 00f1b5a sets both numeric expectations and decisions before the run. Checkpoint downloads pinned in weights.py and ../boundary/download.py. Same termination safeguards. No other active GPU worker.
