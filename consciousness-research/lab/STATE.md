@@ -12,6 +12,8 @@
 
 ## Attribution checks
 
+**OPEN — additional Gemma stress tests.** From source/ at this revision, python robust.py g outputs tests 8348f70. Giving a perfect score to controls outside [0.1,10] and the best along the remaining rays leaves a minimum pair lead 0.09725 [0.03519,0.16720], short of 0.10. Allowing a different control per question reduces the pair lead to 0.03520 [−0.00927,0.08888], raw lead 0.17945 [0.10132,0.26212]. Fixed controls are the registered comparisons. python blind.py g outputs /workspace/blindtri then python referee.py /workspace/blindtri/g.csv, outputs/g.referee. Independent reviewer replicated results and flagged conditional failures. No claim about general inter-episode sampling.
+
 **OPEN — check extreme doses.** Blinded Gemma numeric review independently identified column 11 (keys) and its margins. source/ROBUST.md adds deliberately favorable control scaling and oracle sensitivity after Gemma, before Qwen scoring. No change to the registered gates.
 
 **OPEN — one-recording screen misses.** python reflect.py g at c6abe96, source/outputs/g.reflect. Reflection on keys, W 0.5504, only 4 of 8 position reports correct on development. The two-recording result cannot stand in for a one-recording result. python blind.py g outputs /workspace/blindtri on its introducing revision prepares anonymized results for the independent reviewer.
