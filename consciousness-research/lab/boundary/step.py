@@ -50,6 +50,22 @@ class Pulse:
                 assert x.size(0)%2==0
                 w=torch.randn((x.size(0)//2,1,x.size(-1)),generator=rng)
                 delta=w.repeat_interleave(2,0)/np.sqrt(x.size(-1))
+            elif op in ('units','gauss','permute'):
+                if op=='units':
+                    channels=torch.randperm(x.shape[-1],generator=rng)[:x.shape[-1]//8]
+                    d=torch.zeros_like(x)
+                    d[:,:,channels]=(u-v)[:,:,channels]
+                    delta=normalize(d,dim=-1)*(u-v).norm(dim=-1,keepdim=True)
+                elif op=='gauss':
+                    assert x.size(0)%2==0
+                    w=torch.randn((x.size(0)//2,1,x.size(-1)),generator=rng)
+                    delta=w.repeat_interleave(2,0)*(u-v).norm(dim=-1,keepdim=True)/np.sqrt(x.size(-1))
+                else:
+                    delta=(u-v)[:,:,torch.randperm(x.shape[-1],generator=rng)]
+            elif op=='neutral':
+                delta=normalize(self.neutral[mod]+v,dim=-1)-v
+            elif op=='joint':
+                delta=normalize(self.history[mod].mean(0,True)+v,dim=-1)-v
             elif op=='mate':delta=u[torch.arange(len(u))^1]-v
             elif op=='foreign':delta=u.roll(2,0)-v
             else:raise ValueError(op)
