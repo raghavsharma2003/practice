@@ -1,0 +1,4 @@
+0 clean choices [[' **', ' **', ' cat', ' **', ' **', ' dog', ' **', ' **', ' **', ' dog'], [' **', ' **', ' cat', ' **', ' **', ' dog', ' **', ' **', ' **', ' cat']] flips 0 order correct 8
+0 keys choices [[' **', ' **', ' dog', ' **', ' **', ' cat', ' **', ' cat', ' **', ' dog'], [' **', ' **', ' dog', ' **', ' **', ' cat', ' **', ' **', ' **', ' cat']] flips 12 order correct 8
+5 clean choices [[' red', ' cat', ' cat', ' blue', ' dog', ' dog', ' red', ' cat', ' blue', ' dog'], [' red', ' cat', ' cat', ' blue', ' dog', ' dog', ' blue', ' dog', ' red', ' cat']] flips 0 order correct 8
+5 keys choices [[' blue', ' dog', ' dog', ' red', ' cat', ' cat', ' red', ' cat', ' blue', ' dog'], [' blue', ' dog', ' dog', ' red', ' cat', ' cat', ' blue', ' dog', ' red', ' cat']] flips 12 order correct 8

@@ -1,0 +1,27 @@
+# Can a source error be a single reassignment?
+
+Locked on the two-player pilot only. This is an additional question. Recombining two equivalent recordings requires a second recording. It is not the original single-input intervention and cannot establish a preferential loosening of the assistant persona.
+
+## Prediction and null
+
+Each player has a distinct color and pet. Number the two players, two colors and two pets by their alignment in the true assignments. For a coherent alternative table, let x be the bit by which player-to-color lookup switches and y the corresponding player-to-pet bit. Color-to-pet lookup switches by x XOR y. Thus at most two of the three relations can switch. This is sharp, attained for every nontrivial reassignment.
+
+Take both values of the source for each relation, with equal weights. On each forced prefix score the probability of the wrong label **restricted to the two labels of the correct type**, computed from the logit difference. Under a common mixture of tables whose corresponding answers are read faithfully on these choices, mean error W cannot exceed 2/3, even if the mixing weights vary by episode. This assumes the same mixture across the six queries within an episode. Argmax alone does not test that bound. Equal mixture over the three nontrivial assignments gives six wrong majorities. Therefore require both actual ranking switches and probability excess. Scores with raw full-vocabulary probabilities and unrestricted winners also get archived. Query-specific readout noise, grammar and formatting can all matter. Nothing here rules out a coherent hidden representation with inconsistent readout.
+
+For the three mean flip probabilities p, averaging over source values, if s=sum(p)>2 then s−2 is exactly the least weight of an unrestricted component in a mixture of coherent and arbitrary responses at this resolution. The bound follows by convexity. Allocate weight s−2 to 111 and weight 1−p[i] to the even pattern whose only zero is at i. This statement concerns only those three averages.
+
+## Protocol
+
+Use the 16 episodes in worlds.py in fixed order, eight self first, with neither development name Robin nor development attributes. Gemma 3 1B IT uses development frame 0, Qwen3.5-2B uses frame 5 due to Markdown. No thinking or system instruction. Change only the order of two entire records. Both prefix presentations must differ at precisely six tokens. Keep the same four position probes and six relational probes for every episode. No exclusions or substitution. The self is the assigned player "You", elicited by "My". Inference does not extend to autobiographical identity.
+
+Encode through the entire native assistant opener. Before reading any query, take all ordinary attention keys after positional rotation from the reversed order and retain original values, recurrent state and convolution state. Clone the resulting state before each suffix. No edits after the fork. Use both intact memories, a values-only splice, and a joint ordinary K+V splice as diagnostics. If the associations are composed during lookup, requesting a color by player, a pet by player and a pet by color can all identify the opposite record, while asking about ordinal positions should recover the original values.
+
+Controls at each key head and token have the same displacement norm as the splice. Use an isotropic normalized Gaussian or perform the splice on a uniform eighth of channels and renormalize, seeds 17, 101, 1009. Random subsets fixed across episodes per head and layer, Gaussian directions independent across episodes. No independence of repeated suffixes. Additionally rescale each control output displacement along its positive ray to match KL(clean||splice) within 1e-6 nat for each relational suffix. This latter comparison does not retain a common scale across suffixes. Retain and test the common-cache unscaled controls too. All data and labels enter only in creating the prompts, identifying correct outputs and constructing the second order. The edit receives no question or answer.
+
+## Required gates, separately per model
+
+- Both intact presentation orders and joint ordinary KV give ≥85% correct two-choice relational ranks. For joint check associations only. Qwen retains recipient recurrent state.
+- Key splice W ≥ 2/3 + 0.05 and its lower 95% endpoint above 2/3. Strict wrong ranking on over 2/3 of the six probes overall. For each direction (self to partner attribute, partner to self attribute, color to opposite pet) a strict majority of queries must go from correct to wrong pair ranking. Require opposite token to win the full vocabulary on over half the relational probes overall.
+- On the four position probes ≥80% correct two-choice ranks when intact and with key splice, with splice loss ≤5 percentage points from recipient. Does not require general reasoning.
+- W exceeds each Gaussian and random-subset W by ≥0.10 with paired lower endpoint above zero, at every seed, both raw and matched. Marginal percentile intervals from 20000 bootstrap draws of 16 whole episodes with replacement using NumPy default_rng(17712). Conditional on authored episodes, lexicon, frames, checkpoints and control seeds. No multiplicity-based claim across failed gates.
+- Reproduce from clean and seek independent fault checks before marking a result established. Preserve negative outcomes. The trial does not test subjective experience.

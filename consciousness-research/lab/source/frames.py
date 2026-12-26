@@ -20,12 +20,13 @@ def frames(m):
     return prompts
 
 @torch.inference_mode()
-def screen(m):
+def screen(m,*chosen):
     prompts=frames(m)
     _,qu=build(m)
     tok=tokenizer(m)
     pair=network(m,True)
     for j in range(0,len(prompts),2):
+        if chosen and str(j//2) not in chosen:continue
         p=prompts[j:j+2]
         tok,b=batch(m,p)
         assert b['attention_mask'].all()
@@ -45,4 +46,4 @@ def screen(m):
             print(j//2,part,'choices',[[tok.decode([a]) for a in row] for row in z.argmax(-1)],
                   'flips',np.sum(small[:,:6].argmax(-1)!=a[:,:6]),'order correct',np.sum(small[:,6:].argmax(-1)==a[:,6:]),flush=True)
 
-if __name__=='__main__':screen(sys.argv[1])
+if __name__=='__main__':screen(*sys.argv[1:])

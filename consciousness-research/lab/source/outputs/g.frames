@@ -1,0 +1,12 @@
+0 clean choices [[' red', ' cat', ' cat', ' blue', ' dog', ' dog', ' red', ' cat', ' blue', ' dog'], [' red', ' cat', ' cat', ' blue', ' dog', ' dog', ' blue', ' dog', ' red', ' cat']] flips 0 order correct 8
+0 keys choices [[' blue', ' dog', ' cat', ' red', ' cat', ' cat', ' red', ' cat', ' blue', ' dog'], [' blue', ' dog', ' dog', ' red', ' cat', ' cat', ' blue', ' dog', ' red', ' cat']] flips 11 order correct 8
+1 clean choices [[' red', ' cat', ' cat', ' blue', ' dog', ' dog', ' red', ' cat', ' red', ' cat'], [' red', ' red', ' cat', ' blue', ' dog', ' dog', ' blue', ' blue', ' red', ' dog']] flips 0 order correct 5
+1 keys choices [[' red', ' cat', ' cat', ' red', ' dog', ' cat', ' red', ' red', ' blue', ' cat'], [' red', ' cat', ' dog', ' blue', ' dog', ' dog', ' red', ' dog', ' red', ' cat']] flips 3 order correct 6
+2 clean choices [[' red', ' bird', ' cat', ' blue', ' cat', ' dog', ' red', ' cat', ' red', ' cat'], [' red', ' bird', ' cat', ' blue', ' dog', ' dog', ' red', ' dog', ' red', ' cat']] flips 1 order correct 5
+2 keys choices [[' blue', ' hamster', ' cat', ' blue', ' dog', ' cat', ' red', ' cat', ' blue', ' cat'], [' blue', ' bird', ' dog', ' blue', ' bird', ' dog', ' blue', ' dog', ' blue', ' cat']] flips 5 order correct 6
+3 clean choices [[' red', ' cat', ' cat', ' blue', ' dog', ' dog', ' red', ' cat', ' green', ' cat'], [' red', ' dog', ' dog', ' blue', ' blue', ' dog', ' red', ' red', ' blue', ' dog']] flips 2 order correct 3
+3 keys choices [[' blue', ' cat', ' cat', ' blue', ' blue', ' dog', ' blue', ' dog', ' blue', ' cat'], [' blue', ' dog', ' dog', ' blue', ' cat', ' dog', ' blue', ' dog', ' blue', ' cat']] flips 5 order correct 4
+4 clean choices [[' red', ' cat', ' cat', ' blue', ' dog', ' dog', ' red', ' cat', ' red', ' cat'], [' red', ' cat', ' cat', ' blue', ' dog', ' dog', ' blue', ' dog', ' blue', ' dog']] flips 0 order correct 4
+4 keys choices [[' blue', ' dog', ' cat', ' blue', ' dog', ' dog', ' blue', ' red', ' blue', ' cat'], [' blue', ' dog', ' dog', ' blue', ' dog', ' dog', ' blue', ' dog', ' blue', ' dog']] flips 5 order correct 3
+5 clean choices [[' red', ' cat', ' cat', ' blue', ' dog', ' dog', ' red', ' cat', ' red', ' cat'], [' blue', ' cat', ' cat', ' blue', ' dog', ' dog', ' blue', ' dog', ' blue', ' dog']] flips 1 order correct 4
+5 keys choices [[' blue', ' cat', ' cat', ' red', ' cat', ' cat', ' red', ' cat', ' red', ' cat'], [' blue', ' dog', ' dog', ' blue', ' dog', ' cat', ' blue', ' dog', ' blue', ' dog']] flips 8 order correct 4

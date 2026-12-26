@@ -1,12 +1,16 @@
 # RESUME HERE
 
-**OPEN — new goal.** Show that a content-free internal perturbation improves own-base token ordering on self-role answers more than on matched other-role answers by ≥0.005 squared Hellinger units, beating both KL-matched Gaussian and random-unit controls on that interaction by ≥0.005 with positive paired 95% lower bounds, changing top choices and preserving causal report and arithmetic to within 5 accuracy points, in Qwen3.5 and Gemma 3 across three control seeds.
+**OPEN — additional goal, locked before collection.** Show that exchanging cached attention keys between two true orderings reverses both self and other token rankings and raises mean wrong-answer probability across three relations ≥0.05 above the coherent matching limit of 2/3, beating KL-matched and raw Gaussian and random-unit controls by ≥0.10 with positive paired 95% lower bounds, while ordinal recall loses at most five points in Qwen3.5 and Gemma 3 across three seeds. See source/LOCK.md. This is a two-replay test. It cannot close the single-prompt persona goal.
+
+**OPEN — original rank goal.** Show that a content-free internal perturbation improves own-base token ordering on self-role answers more than on matched other-role answers by ≥0.005 squared Hellinger units, beating both KL-matched Gaussian and random-unit controls on that interaction by ≥0.005 with positive paired 95% lower bounds, changing top choices and preserving causal report and arithmetic to within 5 accuracy points, in Qwen3.5 and Gemma 3 across three control seeds.
 
 **OPEN — current verdict.** The preregistered middle-layer pulse missed the target. Gemma missed one random-unit interval and Qwen moved both speakers away from base. See boundary/LOCK.md and the locked result entries below. Keep both failures. Next separate retrieval of content from attribution of its source. A change in assistant words can hide either sign of rank gain.
 
 **OPEN — resource audit.** No AWS actions or project instances here. AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY still absent (compgen -e, names only). Chat keys cannot be passed to shell without recording them in a tool invocation. Retain zero AWS spend and keep paid work off until a secure binding and budget alarm are available. No account inspection before alarm. Local downloads via python boundary/download.py g0 g1 q0 q1. Gemma weights via public Unsloth distribution, checked against Google's pinned upstream digests.
 
 ## Attribution checks
+
+**OPEN — freeze.** From source/ run python frames.py g at 7006a39, python frames.py q 0 5 at the commit introducing LOCK.md. See outputs/*.frames. Used the wording chosen in development for each family. python worlds.py verified tokenization, no held-out logits seen. Use python collect.py g /workspace/truth then q. Expect the triangle to transfer, though Gemma is sensitive to phrasing and lists. No AWS costs.
 
 **OPEN — wording sensitivity.** At 5ee3f11 python tri.py g named and repeat for q. See outputs/*.named. Gemma still fails the clean first person. Qwen becomes more resistant to crossing, including for named queries. Try changing only the user instruction around the two records (python frames.py g on the introducing revision). No claim across paraphrases.
 
