@@ -27,6 +27,10 @@ def step(z,odds,u):
     mixture=w*p[:,0]+(1-w)*p[:,1]
     cdf=mixture.cumsum(1)
     token=torch.searchsorted(cdf,u[:,None].contiguous(),right=True).clamp_max(z.shape[-1]-1)
+    # Fresh execution checks the selected ID by counting, without binary search.
+    # Also reject any draw silently mapped to the last entry after an overflow.
+    count=(cdf<=u[:,None]).sum(1)
+    assert torch.equal(count,token[:,0])
     lower=torch.gather(cdf,1,(token-1).clamp_min(0)).masked_fill(token==0,0.)
     upper=torch.gather(cdf,1,token)
     likelihood=lp.gather(-1,token[:,None,:].expand(-1,2,1)).squeeze(-1)
@@ -75,7 +79,8 @@ def audit(data,first,count,t,spec,include_tv=False):
         ids=np.array(s['ids'])
         trace=np.array(s['trace'])
         assert ids.shape==(n,length) and trace.shape==(n,length,4)
-        assert np.isfinite(trace).all() and ids.min()>=0
+        assert np.isfinite(trace).all() and ids.dtype.kind in 'iu' and ids.min()>=0
+        if 'vocab_size' in spec:assert ids.max()<spec['vocab_size']
         u=uniforms(seed,first//2,n,length)
         lo,hi,a,b=np.moveaxis(trace,-1,0)
         assert (lo<=u).all() and (u<hi+1.e-12).all() and (hi>=lo).all()

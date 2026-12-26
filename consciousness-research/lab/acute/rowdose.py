@@ -134,7 +134,10 @@ def digest(path,m,expected=None,dev=False,observations=None,include_tv=False):
                 if 'samplers' in spec:
                     from channel import audit
                     ch=take()['channel']
-                    channel=audit(ch,sl.start,n,t,spec,include_tv)
+                    from model import root
+                    config=json.loads((root/(m+'1')/'config.json').read_text())
+                    vocab=config.get('text_config',config)['vocab_size']
+                    channel=audit(ch,sl.start,n,t,dict(spec,vocab_size=vocab),include_tv)
                 r=take()
                 assert r['offset']==sl.start and r['arm']==arm and min(r['shift'])>0
                 a=r['audit']
