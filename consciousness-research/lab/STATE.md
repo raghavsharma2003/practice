@@ -20,6 +20,8 @@
 
 ## Attribution checks
 
+**OPEN — carrier commands.** source/ at the revision introducing carrier.py, python carrier.py g outputs and repeat for q. Use the original outputs/*.timing.json to check the unchanged and whole-retained states. For clean replay run bash secondary.sh /workspace/clean_tri /workspace/outputs_tri. These checks do not change the primary gate.
+
 **OPEN — free recall falls apart on Gemma.** At 8d8cdba run python free.py g outputs in source/. All 16 intact responses contained all four attributes once. Just 1 of 16 spliced responses did and that pairing was crossed. See outputs/g.free.json for literal transcripts, many with duplicate assignments. Strictly limit preservation to prompted ordinal retrieval. Blind checks described in REVIEW.md. Use the revision including this entry for chain.py with token checks.
 
 **OPEN — surprising timing.** python timing.py g /workspace/truth outputs at bb86332, outputs/g.timing.json. W 0.94868 with only the first two query tokens exposed and original keys restored, 0.04467 with only later exposure. Late minus early −0.90402 [−0.93970,−0.86772], opposite prediction. See source/CARRIER.md, fixed after Gemma timing but before Qwen timing. Next test whether the new values carry this association.
