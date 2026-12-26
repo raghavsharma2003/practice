@@ -4,11 +4,15 @@
 
 **OPEN — original rank goal.** Show that a content-free internal perturbation improves own-base token ordering on self-role answers more than on matched other-role answers by ≥0.005 squared Hellinger units, beating both KL-matched Gaussian and random-unit controls on that interaction by ≥0.005 with positive paired 95% lower bounds, changing top choices and preserving causal report and arithmetic to within 5 accuracy points, in Qwen3.5 and Gemma 3 across three control seeds.
 
-**OPEN — current verdict.** The preregistered middle-layer pulse missed the target. Gemma missed one random-unit interval and Qwen moved both speakers away from base. See boundary/LOCK.md and the locked result entries below. Keep both failures. Next separate retrieval of content from attribution of its source. A change in assistant words can hide either sign of rank gain.
+**ESTABLISHED — failure of this one recipe on this test.** The preregistered middle-layer pulse missed the target. Gemma missed one random-unit interval and Qwen moved both speakers away from base. See boundary/LOCK.md and the locked result entries below. Run bash run.sh /workspace/clean26 /workspace/outputs26 from boundary/ on archive 0fac620. Both scored files matched bytewise. See outputs/*.clean.json and boundary/REVIEW.md. Neither a general null nor an estimate of the effect of every temporal intervention.
 
 **OPEN — resource audit.** No AWS actions or project instances here. AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY still absent (compgen -e, names only). Chat keys cannot be passed to shell without recording them in a tool invocation. Retain zero AWS spend and keep paid work off until a secure binding and budget alarm are available. No account inspection before alarm. Local downloads via python boundary/download.py g0 g1 q0 q1. Gemma weights via public Unsloth distribution, checked against Google's pinned upstream digests.
 
 ## Attribution checks
+
+**OPEN — new lead from the isolation test.** From source/, python reflect.py g and q at its introducing commit. For a local key L, reflect the full key about span(L). This exactly preserves its norm and projection along L and reverses the orthogonal component. No donor. Test on the original pilot only. Expect weaker attribution and possibly below-chance performance, risk of broad damage. This is independent of the two-recording confirmation.
+
+**OPEN — early timing.** At 0fac620 run python validate.py q /workspace/clean26 /workspace/outputs26 as part of boundary/run.sh. Full-forward carry interaction +0.00222 [0.00035,0.00418]. No top-choice discrepancy in either cached comparison, worst rank loss discrepancy below 0.000002. See outputs/q.validation.json in boundary/. This is transient retained context. No weight changes.
 
 **OPEN — scoring verification.** Run python test_score.py in source/ at its introducing revision. Regression tests cover abstention, the exact rank boundary, target KL and donor order. See source/REPRODUCE.md. Run bash rerun.sh from this revision on a separate clean archive for confirmation.
 
