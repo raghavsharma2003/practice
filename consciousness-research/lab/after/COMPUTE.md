@@ -46,3 +46,5 @@ No GPU launched as of this entry.
 - Plan sign1 from commit 1cf2aec after binding completes. Allow $1.10 now for binding1 through shutdown, on top of the prior $3.30. Cap sign1 at $6 with same time and termination limits. Total conservative reserve $10.40. Check before requesting.
 
 - binding1 exit 0, worker shutting down by 626 seconds, estimate ≤$0.40 through observation. Reserve $1.10 for its full lifecycle as above and proceed with sign1.
+
+- sign1 launched on a new tagged on-demand g6e.2xlarge, 1a, about 08:24 UTC. Commit 1cf2aec and bash remote.sh. The other instance was already shutting down.
