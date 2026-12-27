@@ -14,6 +14,8 @@ export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false OPENBLAS_NUM_THREADS=1 OMP_
 python review/unsaid/unsaid_math.py
 python review/unsaid/unsaid_audit.py
 python test_unsaid.py
+python review/unsaid/verify.py --test
+python review/unsaid/verify.py > "$work/reference.json"
 mv H.unsaid.json R.unsaid.json "$work/"
 for m in H R; do
     python unsaid_inputs.py freeze "$m" > "$work/loss"
@@ -37,3 +39,4 @@ for m in H R;do
         echo "PASS $name"
     done
 done
+python unsaid_compare.py "$work/reference.json"
