@@ -49,3 +49,7 @@ From acute/ at 827b5ce run the two forecast workers as specified above. At this 
 Both score tables were committed and pushed at 5e467cc. Use STUDY_MODEL=H bash remote.sh and R here for the sign responses and at the next revision for sparse. Repeat all four on independent workers. Preserve H.sign.far.txt.gz, H.sign.far.environment.txt and corresponding files for every class and model under outputs/far and outputs/far_replay. Use gzip -n -6 for archival. Keep the expected positive sign and sparse correlations at .40 or higher. The most fragile prediction remains Qwen sparse. No passing result without all the lower limits and the disputed-label checks above.
 
 With PAIRS in acute/ after both packets per model arrive use python stop_audit.py far, python far_stats.py H export /tmp/farH and the R equivalent. Bind each pair of masked votes to its packet as in TRIAD. Score by python far_stats.py H score and R. Require python review/far/referee.py H --packets /tmp/farH --votes review/far/H --compare and R. Repeat analysis on fresh tapes with bash replay_interviews.sh REV far.
+
+## Unperturbed repetition
+
+From acute/ run STUDY_MODEL=H bash remote.sh and likewise R twice on fresh workers at 827b5ce. Use python paired_replay.py far_predict H R at this revision. Both eight-array records and both environment descriptions agree exactly on independent runs. The forecasts remain those published at 5e467cc. This establishes reproducibility of the inputs to the test only.
