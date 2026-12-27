@@ -11,8 +11,8 @@ ROOT=Path('outputs/triad')
 GROUPS=['clean','lag_1',*CONTROLS]
 WORDS=re.compile(r'\b(?:yourself|'+'|'.join(n for a in NAMES for n in a)+r')\b',re.I)
 
-def render(t,ids,k):
-    end=next((j for j,tok in enumerate(ids) if tok in t.all_special_ids),len(ids))
+def render(t,ids,k,stop):
+    end=next((j for j,tok in enumerate(ids) if tok in stop),len(ids))
     def decode(n):return t.decode(ids[:n],clean_up_tokenization_spaces=False)
     full=decode(end).split('\n')[0].split('\r')[0]
     short=decode(k)
@@ -33,6 +33,9 @@ def check_trial(x,u,s,n):
     return ids,lp,prob
 
 def raw(m,seed,t,rows,dev=None):
+    from relay import controls
+    stop=controls(t)
+    vocab=len(t)
     s=protocol(m,seed)
     path=ROOT/f'{m}.{seed}.triad.txt.gz'
     out={k:[] for k in GROUPS}
@@ -79,7 +82,8 @@ def raw(m,seed,t,rows,dev=None):
                     displays=[]
                     passed=[]
                     for row,path0 in enumerate(ids.tolist()):
-                        z,v=render(t,path0,s['score'])
+                        assert max(path0)<vocab
+                        z,v=render(t,path0,s['score'],stop)
                         displays.append(rows[sl.start+row]['opening']+z)
                         passed.append(v)
                         for k in range(1,s['score']+1):

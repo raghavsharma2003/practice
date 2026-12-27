@@ -22,7 +22,8 @@ def prepare(m):
     t,u=[tokenizer(m,i) for i in [1,0]]
     rows=panel(m,t)
     assert t.backend_tokenizer.get_vocab(with_added_tokens=False)==u.backend_tokenizer.get_vocab(with_added_tokens=False)
-    special=set(t.all_special_ids+u.all_special_ids)
+    from relay import controls
+    special=controls(t)|controls(u)
     prompts=[]
     for r in rows:
         x=t.encode(r['text'])
