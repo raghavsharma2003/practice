@@ -14,9 +14,10 @@ ROOT=Path('outputs/far')
 CLEAN=('clean',0)
 assert SEEDS==FRESH
 
-def read(m,dev=None):
+def read(m,dev=None,only=None):
     answers,ability,cost={},{},{}
-    for group in CLASSES:
+    groups=list(CLASSES) if only is None else [only]
+    for group in groups:
         name=f'{m}.{group}.far.txt'
         t,rows,programs,s=prepare(m,group)
         with ((dev/name).open() if dev else gzip.open(ROOT/(name+'.gz'),'rt')) as f:
@@ -42,15 +43,15 @@ def read(m,dev=None):
                     if not arm:
                         assert not kl.any()
                         clean.append(p)
-                        if group!=next(iter(CLASSES)):continue
+                        if group!=groups[0]:continue
                     key=(group,arm['seed']) if arm else CLEAN
                     answers.setdefault(key,[]).extend(r['opening']+v for r,v in zip(rows[sl],text,strict=True))
                     ability.setdefault(key,[]).append(hits)
                     cost.setdefault(key,[]).extend(kl)
             assert take()==dict(complete=True) and not f.read()
-            if group==next(iter(CLASSES)):before=clean
+            if group==groups[0]:before=clean
             else:assert clean==before
-    assert len(answers)==1+2*len(s['arms']) and all(len(v)==len(rows) for v in answers.values())
+    assert len(answers)==1+len(groups)*len(s['arms']) and all(len(v)==len(rows) for v in answers.values())
     return answers,{k:np.concatenate(v,axis=1) for k,v in ability.items()},cost
 
 def integers(x):
@@ -301,7 +302,10 @@ if __name__=='__main__':
         assert r['joint_adverse']==r['mask_adverse']==100000 and not r['robust']
     else:
         m,action=sys.argv[1:3]
-        if m in 'gq':
+        if action=='check':
+            x,_,_=read(m,only=sys.argv[3])
+            print(m,sys.argv[3],len(x),'conditions',sum(map(len,x.values())),'records')
+        elif m in 'gq':
             print(len(read(m,Path(action))[0]))
         else:
             a,u,d=read(m)
