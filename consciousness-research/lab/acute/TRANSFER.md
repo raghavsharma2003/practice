@@ -166,3 +166,7 @@ Post hoc run python transfer_errors.py R H on these outputs and the correspondin
 In Qwen both correct falls .2962 to .1901. Swaps .0013 to .0010. Both choosing the first-listed person's result rises .6719 to .7741 (change +.1022, paired descriptive 95% topic limits .0869 to .1175). Both answering with the self mapping rises .3408 to .4310. In Gemma both correct rises .1986 to .2148 and both choosing the first owner falls .7725 to .7607 (change −.0117, limits −.0221 to −.0013). As in BINDING the phrase “first line” can be read as the table's first line.
 
 The Qwen color results also have a formatting problem. Top-one accuracy pooled across roles falls .31738 to .10026. Whitespace winners rise .6341 to .8743 for self and .5501 to .8587 for named, even though the correct color leads the alternative slightly more often for both. Do not replace the unrestricted scores with two-choice accuracy.
+
+## Qwen masked screen
+
+Using 5c45f68, a7c6884 and c663c76 from acute/ run python story_tables.py R comparison /tmp/comparisonR. Three masked readers each covered four packets in a rotation with two distinct readings per line. Across 5,358 strings agreement is .99888 on A versus others and .98992 on H versus others. 207/768 eligible and 3,470 unseen comparison strings. The same ambiguities about truncation and routine actions apply.
