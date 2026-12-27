@@ -15,7 +15,10 @@ python review/unsaid/unsaid_math.py
 python review/unsaid/unsaid_audit.py
 python test_unsaid.py
 mv H.unsaid.json R.unsaid.json "$work/"
-python unsaid_inputs.py freeze H R
+for m in H R; do
+    python unsaid_inputs.py freeze "$m" > "$work/loss"
+    cmp "$work/loss" "review/unsaid/$m.loss.txt"
+done
 for m in H R;do
     cmp "$m.unsaid.json" "$work/$m.unsaid.json"
     for suffix in learn sign.unsaid sparse.unsaid;do

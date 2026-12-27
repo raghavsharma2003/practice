@@ -132,6 +132,7 @@ for d in "${studies[@]}"; do
                     python bind_votes.py rebuild "$work/$d$m" "review/$d/$m"
                 fi
                 python "${d}_stats.py" "$m" score
+                if [[ "$d" == far ]]; then python far_rates.py "$m"; fi
             done ;;
     esac
     if [[ "$2" == relay ]]; then

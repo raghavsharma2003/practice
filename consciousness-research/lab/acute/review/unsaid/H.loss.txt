@@ -1,0 +1,42 @@
+H sign ineligible words 4260
+H sign name full 118
+H sign name ineligible 69
+H sign name no transition ineligible history 1
+H sign name no transition ineligible history,limit 4
+H sign name no transition ineligible limit 22
+H sign name no transition missing history 6
+H sign name no transition missing history,limit 4
+H sign name no transition missing limit 250
+H sign name same 101
+H sign name transition 1
+H sign self full 145
+H sign self ineligible 79
+H sign self no transition ineligible history 5
+H sign self no transition ineligible history,limit 1
+H sign self no transition ineligible limit 61
+H sign self no transition missing history 89
+H sign self no transition missing limit 45
+H sign self no transition same winner 3
+H sign self same 64
+H sign self transition 84
+H sparse ineligible words 3412
+H sparse name full 113
+H sparse name ineligible 62
+H sparse name no transition ineligible history,limit 14
+H sparse name no transition ineligible limit 22
+H sparse name no transition missing history 8
+H sparse name no transition missing history,limit 8
+H sparse name no transition missing limit 230
+H sparse name no transition same winner 4
+H sparse name same 113
+H sparse name transition 2
+H sparse self full 154
+H sparse self ineligible 53
+H sparse self no transition ineligible history 6
+H sparse self no transition ineligible history,limit 1
+H sparse self no transition ineligible limit 49
+H sparse self no transition missing history 85
+H sparse self no transition missing limit 52
+H sparse self no transition same winner 2
+H sparse self same 81
+H sparse self transition 93
