@@ -185,8 +185,10 @@ def collect(m,seed,length,streams,folder,reverse):
     undo=np.argsort(order)
     started=time.monotonic()
     tape=[]
+    prompts=[]
     for h in range(cfg['hops']):
         raw,fallback=inputs(t,m,repeated,h,prev,cfg)
+        prompts.append(raw)
         lines=[raw[2*i+k] for i in order for k in range(2)]
         draws=rand[h,order]
         data,top=[],[]
@@ -208,6 +210,9 @@ def collect(m,seed,length,streams,folder,reverse):
         np.savez_compressed(f,spec=json.dumps(spec,separators=(',',':')),
              records=np.stack([v[0] for v in tape]),first=np.stack([v[1] for v in tape]),
              fallback=np.array([v[2] for v in tape]))
+    if m in 'HR':
+        with (folder/(label[:-3]+'txt')).open('x') as f:
+            for raw in prompts:print(json.dumps(raw,separators=(',',':')),file=f)
     print(label,'elapsed',round(time.monotonic()-started,2),flush=True)
 
 if __name__=='__main__':

@@ -28,9 +28,17 @@ wait "$fetch"
 echo "Checkpoints verified"
 # Set STUDY_LABEL to the public row label. The model argument remains explicit.
 case "$STUDY_MODEL" in H) family=agem ;; R) family=aqwen ;; *) exit 2 ;; esac
-IFS=- read -r who job part trial other <<< "${STUDY_LABEL:?see UNSEEDED.md}"
-[[ "$who" == "$family" && "$job" == empty && -z "$other" ]]
+IFS=- read -r who job part trial other <<< "${STUDY_LABEL:?see LINEAGE.md}"
+[[ "$who" == "$family" && "$job" == kin && -z "$other" ]]
 extra=()
 case "$trial" in original) ;; reverse) extra=(reverse) ;; *) exit 2 ;; esac
-[[ "$part" =~ ^82320[123][ab]$ ]]
-python unseeded.py "$STUDY_MODEL" "${part:0:6}" "${part:6:1}" /opt/outputs "${extra[@]}"
+[[ "$part" =~ ^91230[123][abc]$ ]]
+run_length() {
+    python lineage.py "$STUDY_MODEL" "${part:0:6}" "$1" "$2" /opt/outputs "${extra[@]}"
+}
+case "${part:6:1}" in
+    a) run_length 64 01 ;;
+    b) run_length 64 23 ;;
+    c) run_length 8 0123
+       run_length 1 0123 ;;
+esac
