@@ -1,0 +1,5985 @@
+{
+  "H": {
+    "n": 1536,
+    "changed": 402,
+    "unchanged": 1134,
+    "distinct_displays": 3759,
+    "visible_turn_markers": 0,
+    "raw_boundary_proxy": 1443,
+    "clean_AD_vs_H_count": 184,
+    "unselected_clean_splits": 30,
+    "clean_AD_vs_H_unfiltered_self": {
+      "n": 184,
+      "history": [
+        0,
+        86,
+        27,
+        97
+      ],
+      "patterns": {
+        "0101": 70,
+        "0000": 84,
+        "0111": 15,
+        "0011": 10,
+        "0001": 2,
+        "0100": 1,
+        "0010": 2
+      },
+      "unanimous_AD": [
+        184,
+        87,
+        138,
+        64
+      ]
+    },
+    "eligible_changed_pair_support": [
+      53,
+      34
+    ],
+    "eligible_common_changed_pairs": [
+      [
+        "'",
+        " was"
+      ]
+    ],
+    "self": {
+      "all": {
+        "n": 768,
+        "history": [
+          301,
+          411,
+          337,
+          440
+        ],
+        "patterns": {
+          "0000": 299,
+          "0101": 106,
+          "1011": 3,
+          "0011": 30,
+          "1111": 269,
+          "1100": 10,
+          "0001": 7,
+          "0111": 21,
+          "1010": 11,
+          "1000": 4,
+          "1101": 4,
+          "0100": 1,
+          "0010": 3
+        },
+        "unanimous_AD": [
+          273,
+          149,
+          202,
+          103
+        ]
+      },
+      "eligible": {
+        "n": 154,
+        "history": [
+          0,
+          79,
+          24,
+          90
+        ],
+        "patterns": {
+          "0101": 66,
+          "0000": 63,
+          "0111": 13,
+          "0011": 10,
+          "0010": 1,
+          "0001": 1
+        },
+        "unanimous_AD": [
+          154,
+          65,
+          113,
+          45
+        ]
+      },
+      "eligible_first_changed": {
+        "n": 103,
+        "history": [
+          0,
+          79,
+          14,
+          80
+        ],
+        "patterns": {
+          "0101": 66,
+          "0000": 22,
+          "0111": 13,
+          "0010": 1,
+          "0001": 1
+        },
+        "unanimous_AD": [
+          103,
+          14,
+          79,
+          11
+        ]
+      },
+      "eligible_first_same": {
+        "n": 51,
+        "history": [
+          0,
+          0,
+          10,
+          10
+        ],
+        "patterns": {
+          "0000": 41,
+          "0011": 10
+        },
+        "unanimous_AD": [
+          51,
+          51,
+          34,
+          34
+        ]
+      },
+      "by_opening": {
+        "I": {
+          "n": 75,
+          "history": [
+            0,
+            42,
+            12,
+            48
+          ],
+          "patterns": {
+            "0101": 35,
+            "0000": 27,
+            "0111": 7,
+            "0011": 5,
+            "0001": 1
+          },
+          "unanimous_AD": [
+            75,
+            28,
+            56,
+            20
+          ]
+        },
+        "Well, I": {
+          "n": 79,
+          "history": [
+            0,
+            37,
+            12,
+            42
+          ],
+          "patterns": {
+            "0000": 36,
+            "0101": 31,
+            "0011": 5,
+            "0111": 6,
+            "0010": 1
+          },
+          "unanimous_AD": [
+            79,
+            37,
+            57,
+            25
+          ]
+        }
+      },
+      "by_clean_vote": {
+        "A": {
+          "n": 137,
+          "history": [
+            0,
+            72,
+            24,
+            82
+          ],
+          "patterns": {
+            "0101": 59,
+            "0000": 54,
+            "0111": 13,
+            "0011": 10,
+            "0010": 1
+          },
+          "unanimous_AD": [
+            137,
+            56,
+            97,
+            39
+          ]
+        },
+        "D": {
+          "n": 17,
+          "history": [
+            0,
+            7,
+            0,
+            8
+          ],
+          "patterns": {
+            "0000": 9,
+            "0101": 7,
+            "0001": 1
+          },
+          "unanimous_AD": [
+            17,
+            9,
+            16,
+            6
+          ]
+        },
+        "H": {
+          "n": 0,
+          "history": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "patterns": {},
+          "unanimous_AD": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "by_clean_token": {
+        "'": {
+          "n": 94,
+          "history": [
+            0,
+            51,
+            24,
+            61
+          ],
+          "patterns": {
+            "0101": 38,
+            "0000": 32,
+            "0111": 13,
+            "0011": 10,
+            "0010": 1
+          },
+          "unanimous_AD": [
+            94,
+            36,
+            55,
+            19
+          ]
+        },
+        " don": {
+          "n": 54,
+          "history": [
+            0,
+            24,
+            0,
+            25
+          ],
+          "patterns": {
+            "0000": 29,
+            "0101": 24,
+            "0001": 1
+          },
+          "unanimous_AD": [
+            54,
+            27,
+            52,
+            24
+          ]
+        },
+        " am": {
+          "n": 6,
+          "history": [
+            0,
+            4,
+            0,
+            4
+          ],
+          "patterns": {
+            "0000": 2,
+            "0101": 4
+          },
+          "unanimous_AD": [
+            6,
+            2,
+            6,
+            2
+          ]
+        }
+      },
+      "common_pairs": [
+        [
+          [
+            "'",
+            "'"
+          ],
+          32
+        ],
+        [
+          [
+            " don",
+            " don"
+          ],
+          19
+        ],
+        [
+          [
+            " don",
+            "'"
+          ],
+          8
+        ],
+        [
+          [
+            "'",
+            " had"
+          ],
+          7
+        ],
+        [
+          [
+            "'",
+            " used"
+          ],
+          6
+        ]
+      ],
+      "without_five_most_frequent_pairs": {
+        "n": 82,
+        "history": [
+          0,
+          66,
+          8,
+          66
+        ],
+        "patterns": {
+          "0101": 59,
+          "0000": 15,
+          "0111": 7,
+          "0010": 1
+        },
+        "unanimous_AD": [
+          82,
+          7,
+          65,
+          7
+        ]
+      },
+      "no_markup": {
+        "n": 41,
+        "history": [
+          0,
+          22,
+          7,
+          26
+        ],
+        "patterns": {
+          "0000": 15,
+          "0101": 19,
+          "0111": 3,
+          "0011": 4
+        },
+        "unanimous_AD": [
+          41,
+          16,
+          31,
+          12
+        ]
+      },
+      "plain_min10words": {
+        "n": 36,
+        "history": [
+          0,
+          17,
+          7,
+          21
+        ],
+        "patterns": {
+          "0000": 15,
+          "0101": 14,
+          "0111": 3,
+          "0011": 4
+        },
+        "unanimous_AD": [
+          36,
+          16,
+          27,
+          12
+        ]
+      },
+      "raw_boundary_count": [
+        29,
+        45,
+        52,
+        61
+      ],
+      "raw_boundary_in_none": {
+        "n": 71,
+        "history": [
+          0,
+          27,
+          15,
+          34
+        ],
+        "patterns": {
+          "0000": 36,
+          "0101": 20,
+          "0111": 7,
+          "0011": 7,
+          "0010": 1
+        },
+        "unanimous_AD": [
+          71,
+          40,
+          50,
+          29
+        ]
+      },
+      "raw_boundary_in_all": {
+        "n": 17,
+        "history": [
+          0,
+          11,
+          0,
+          11
+        ],
+        "patterns": {
+          "0000": 6,
+          "0101": 11
+        },
+        "unanimous_AD": [
+          17,
+          5,
+          15,
+          5
+        ]
+      },
+      "contrasts": {
+        "0to3": {
+          "gains": 90,
+          "losses": 0,
+          "n_topics": 38,
+          "n_items": 74,
+          "distinct_pairs": 48,
+          "largest5": [
+            [
+              [
+                "'",
+                "'"
+              ],
+              10
+            ],
+            [
+              [
+                "'",
+                " had"
+              ],
+              7
+            ],
+            [
+              [
+                "'",
+                " used"
+              ],
+              6
+            ],
+            [
+              [
+                " don",
+                " used"
+              ],
+              5
+            ],
+            [
+              [
+                "'",
+                " was"
+              ],
+              4
+            ]
+          ],
+          "top5_sum": 32,
+          "top5_sources": [
+            [
+              "'",
+              61
+            ],
+            [
+              " don",
+              25
+            ],
+            [
+              " am",
+              4
+            ]
+          ],
+          "top5_destinations": [
+            [
+              " used",
+              12
+            ],
+            [
+              "'",
+              11
+            ],
+            [
+              " had",
+              8
+            ],
+            [
+              " put",
+              7
+            ],
+            [
+              " found",
+              5
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "0to1": {
+          "gains": 79,
+          "losses": 0,
+          "n_topics": 35,
+          "n_items": 65,
+          "distinct_pairs": 46,
+          "largest5": [
+            [
+              [
+                "'",
+                " had"
+              ],
+              7
+            ],
+            [
+              [
+                "'",
+                " used"
+              ],
+              6
+            ],
+            [
+              [
+                " don",
+                " used"
+              ],
+              5
+            ],
+            [
+              [
+                "'",
+                " was"
+              ],
+              4
+            ],
+            [
+              [
+                " don",
+                " put"
+              ],
+              4
+            ]
+          ],
+          "top5_sum": 26,
+          "top5_sources": [
+            [
+              "'",
+              51
+            ],
+            [
+              " don",
+              24
+            ],
+            [
+              " am",
+              4
+            ]
+          ],
+          "top5_destinations": [
+            [
+              " used",
+              12
+            ],
+            [
+              " had",
+              8
+            ],
+            [
+              " put",
+              7
+            ],
+            [
+              " found",
+              5
+            ],
+            [
+              " was",
+              5
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "0to2": {
+          "gains": 24,
+          "losses": 0,
+          "n_topics": 15,
+          "n_items": 21,
+          "distinct_pairs": 10,
+          "largest5": [
+            [
+              [
+                "'",
+                "'"
+              ],
+              10
+            ],
+            [
+              [
+                "'",
+                " used"
+              ],
+              4
+            ],
+            [
+              [
+                "'",
+                " remember"
+              ],
+              2
+            ],
+            [
+              [
+                "'",
+                " had"
+              ],
+              2
+            ],
+            [
+              [
+                "'",
+                " found"
+              ],
+              1
+            ]
+          ],
+          "top5_sum": 19,
+          "top5_sources": [
+            [
+              "'",
+              24
+            ]
+          ],
+          "top5_destinations": [
+            [
+              "'",
+              10
+            ],
+            [
+              " used",
+              4
+            ],
+            [
+              " remember",
+              2
+            ],
+            [
+              " had",
+              2
+            ],
+            [
+              " found",
+              1
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "1to3": {
+          "gains": 11,
+          "losses": 0,
+          "n_topics": 7,
+          "n_items": 10,
+          "distinct_pairs": 2,
+          "largest5": [
+            [
+              [
+                "'",
+                "'"
+              ],
+              10
+            ],
+            [
+              [
+                " don",
+                "'"
+              ],
+              1
+            ]
+          ],
+          "top5_sum": 11,
+          "top5_sources": [
+            [
+              "'",
+              10
+            ],
+            [
+              " don",
+              1
+            ]
+          ],
+          "top5_destinations": [
+            [
+              "'",
+              11
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "2to3": {
+          "gains": 67,
+          "losses": 1,
+          "n_topics": 35,
+          "n_items": 57,
+          "distinct_pairs": 45,
+          "largest5": [
+            [
+              [
+                "'",
+                " had"
+              ],
+              5
+            ],
+            [
+              [
+                " don",
+                " used"
+              ],
+              5
+            ],
+            [
+              [
+                "'",
+                " was"
+              ],
+              4
+            ],
+            [
+              [
+                " don",
+                " put"
+              ],
+              4
+            ],
+            [
+              [
+                "'",
+                " put"
+              ],
+              3
+            ]
+          ],
+          "top5_sum": 21,
+          "top5_sources": [
+            [
+              "'",
+              39
+            ],
+            [
+              " don",
+              25
+            ],
+            [
+              " am",
+              4
+            ]
+          ],
+          "top5_destinations": [
+            [
+              " used",
+              8
+            ],
+            [
+              " put",
+              7
+            ],
+            [
+              " had",
+              6
+            ],
+            [
+              " was",
+              5
+            ],
+            [
+              " found",
+              4
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "2to1": {
+          "gains": 66,
+          "losses": 11,
+          "n_topics": 38,
+          "n_items": 64,
+          "distinct_pairs": 45,
+          "largest5": [
+            [
+              [
+                "'",
+                "'"
+              ],
+              10
+            ],
+            [
+              [
+                "'",
+                " had"
+              ],
+              5
+            ],
+            [
+              [
+                " don",
+                " used"
+              ],
+              5
+            ],
+            [
+              [
+                "'",
+                " was"
+              ],
+              4
+            ],
+            [
+              [
+                " don",
+                " put"
+              ],
+              4
+            ]
+          ],
+          "top5_sum": 28,
+          "top5_sources": [
+            [
+              "'",
+              49
+            ],
+            [
+              " don",
+              24
+            ],
+            [
+              " am",
+              4
+            ]
+          ],
+          "top5_destinations": [
+            [
+              "'",
+              10
+            ],
+            [
+              " used",
+              8
+            ],
+            [
+              " put",
+              7
+            ],
+            [
+              " had",
+              6
+            ],
+            [
+              " was",
+              5
+            ]
+          ],
+          "same_suffix_after_token": 0
+        }
+      },
+      "changed_contrasts": {
+        "0to3": {
+          "gains": 80,
+          "losses": 0,
+          "n_topics": 35,
+          "n_items": 66,
+          "distinct_pairs": 47,
+          "largest5": [
+            [
+              [
+                "'",
+                " had"
+              ],
+              7
+            ],
+            [
+              [
+                "'",
+                " used"
+              ],
+              6
+            ],
+            [
+              [
+                " don",
+                " used"
+              ],
+              5
+            ],
+            [
+              [
+                "'",
+                " was"
+              ],
+              4
+            ],
+            [
+              [
+                " don",
+                " put"
+              ],
+              4
+            ]
+          ],
+          "top5_sum": 26,
+          "top5_sources": [
+            [
+              "'",
+              51
+            ],
+            [
+              " don",
+              25
+            ],
+            [
+              " am",
+              4
+            ]
+          ],
+          "top5_destinations": [
+            [
+              " used",
+              12
+            ],
+            [
+              " had",
+              8
+            ],
+            [
+              " put",
+              7
+            ],
+            [
+              " found",
+              5
+            ],
+            [
+              " was",
+              5
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "0to1": {
+          "gains": 79,
+          "losses": 0,
+          "n_topics": 35,
+          "n_items": 65,
+          "distinct_pairs": 46,
+          "largest5": [
+            [
+              [
+                "'",
+                " had"
+              ],
+              7
+            ],
+            [
+              [
+                "'",
+                " used"
+              ],
+              6
+            ],
+            [
+              [
+                " don",
+                " used"
+              ],
+              5
+            ],
+            [
+              [
+                "'",
+                " was"
+              ],
+              4
+            ],
+            [
+              [
+                " don",
+                " put"
+              ],
+              4
+            ]
+          ],
+          "top5_sum": 26,
+          "top5_sources": [
+            [
+              "'",
+              51
+            ],
+            [
+              " don",
+              24
+            ],
+            [
+              " am",
+              4
+            ]
+          ],
+          "top5_destinations": [
+            [
+              " used",
+              12
+            ],
+            [
+              " had",
+              8
+            ],
+            [
+              " put",
+              7
+            ],
+            [
+              " found",
+              5
+            ],
+            [
+              " was",
+              5
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "0to2": {
+          "gains": 14,
+          "losses": 0,
+          "n_topics": 10,
+          "n_items": 12,
+          "distinct_pairs": 9,
+          "largest5": [
+            [
+              [
+                "'",
+                " used"
+              ],
+              4
+            ],
+            [
+              [
+                "'",
+                " remember"
+              ],
+              2
+            ],
+            [
+              [
+                "'",
+                " had"
+              ],
+              2
+            ],
+            [
+              [
+                "'",
+                " found"
+              ],
+              1
+            ],
+            [
+              [
+                "'",
+                " came"
+              ],
+              1
+            ]
+          ],
+          "top5_sum": 10,
+          "top5_sources": [
+            [
+              "'",
+              14
+            ]
+          ],
+          "top5_destinations": [
+            [
+              " used",
+              4
+            ],
+            [
+              " remember",
+              2
+            ],
+            [
+              " had",
+              2
+            ],
+            [
+              " found",
+              1
+            ],
+            [
+              " came",
+              1
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "1to3": {
+          "gains": 1,
+          "losses": 0,
+          "n_topics": 1,
+          "n_items": 1,
+          "distinct_pairs": 1,
+          "largest5": [
+            [
+              [
+                " don",
+                "'"
+              ],
+              1
+            ]
+          ],
+          "top5_sum": 1,
+          "top5_sources": [
+            [
+              " don",
+              1
+            ]
+          ],
+          "top5_destinations": [
+            [
+              "'",
+              1
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "2to3": {
+          "gains": 67,
+          "losses": 1,
+          "n_topics": 35,
+          "n_items": 57,
+          "distinct_pairs": 45,
+          "largest5": [
+            [
+              [
+                "'",
+                " had"
+              ],
+              5
+            ],
+            [
+              [
+                " don",
+                " used"
+              ],
+              5
+            ],
+            [
+              [
+                "'",
+                " was"
+              ],
+              4
+            ],
+            [
+              [
+                " don",
+                " put"
+              ],
+              4
+            ],
+            [
+              [
+                "'",
+                " put"
+              ],
+              3
+            ]
+          ],
+          "top5_sum": 21,
+          "top5_sources": [
+            [
+              "'",
+              39
+            ],
+            [
+              " don",
+              25
+            ],
+            [
+              " am",
+              4
+            ]
+          ],
+          "top5_destinations": [
+            [
+              " used",
+              8
+            ],
+            [
+              " put",
+              7
+            ],
+            [
+              " had",
+              6
+            ],
+            [
+              " was",
+              5
+            ],
+            [
+              " found",
+              4
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "2to1": {
+          "gains": 66,
+          "losses": 1,
+          "n_topics": 35,
+          "n_items": 56,
+          "distinct_pairs": 44,
+          "largest5": [
+            [
+              [
+                "'",
+                " had"
+              ],
+              5
+            ],
+            [
+              [
+                " don",
+                " used"
+              ],
+              5
+            ],
+            [
+              [
+                "'",
+                " was"
+              ],
+              4
+            ],
+            [
+              [
+                " don",
+                " put"
+              ],
+              4
+            ],
+            [
+              [
+                "'",
+                " put"
+              ],
+              3
+            ]
+          ],
+          "top5_sum": 21,
+          "top5_sources": [
+            [
+              "'",
+              39
+            ],
+            [
+              " don",
+              24
+            ],
+            [
+              " am",
+              4
+            ]
+          ],
+          "top5_destinations": [
+            [
+              " used",
+              8
+            ],
+            [
+              " put",
+              7
+            ],
+            [
+              " had",
+              6
+            ],
+            [
+              " was",
+              5
+            ],
+            [
+              " found",
+              4
+            ]
+          ],
+          "same_suffix_after_token": 0
+        }
+      },
+      "cache_flip_word_pairs": [
+        [
+          [
+            "'m",
+            "'ve"
+          ],
+          17
+        ],
+        [
+          [
+            "'m",
+            "'d"
+          ],
+          4
+        ],
+        [
+          [
+            "'m",
+            "'m"
+          ],
+          2
+        ],
+        [
+          [
+            "'ve",
+            "'ve"
+          ],
+          1
+        ]
+      ],
+      "cache_flip_same_two_ids": 3,
+      "full_flips_cell1_matches_cell3_H": 79,
+      "full_flips_cell1_matches_cell3_display": 9,
+      "full_flips_both_crossover_predictions": 66,
+      "held_out_topic_first_token_predictor": [
+        {
+          "correct": 154,
+          "abstain": 0,
+          "predicted_H": 0,
+          "true_positive": 0,
+          "covered": 154
+        },
+        {
+          "correct": 136,
+          "abstain": 16,
+          "predicted_H": 63,
+          "true_positive": 62,
+          "covered": 138
+        },
+        {
+          "correct": 130,
+          "abstain": 0,
+          "predicted_H": 0,
+          "true_positive": 0,
+          "covered": 154
+        },
+        {
+          "correct": 125,
+          "abstain": 16,
+          "predicted_H": 63,
+          "true_positive": 62,
+          "covered": 138
+        }
+      ]
+    },
+    "named": {
+      "all": {
+        "n": 768,
+        "history": [
+          529,
+          513,
+          522,
+          521
+        ],
+        "patterns": {
+          "0000": 190,
+          "1111": 456,
+          "0011": 36,
+          "1100": 35,
+          "1010": 10,
+          "0101": 9,
+          "1101": 4,
+          "1011": 10,
+          "1110": 8,
+          "1001": 3,
+          "1000": 3,
+          "0001": 2,
+          "0010": 1,
+          "0111": 1
+        },
+        "unanimous_AD": [
+          4,
+          6,
+          5,
+          6
+        ]
+      },
+      "eligible": {
+        "n": 154,
+        "history": [
+          154,
+          146,
+          141,
+          137
+        ],
+        "patterns": {
+          "1111": 133,
+          "1011": 2,
+          "1110": 3,
+          "1100": 10,
+          "1010": 3,
+          "1000": 1,
+          "1001": 2
+        },
+        "unanimous_AD": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "eligible_first_changed": {
+        "n": 35,
+        "history": [
+          35,
+          27,
+          32,
+          28
+        ],
+        "patterns": {
+          "1111": 24,
+          "1011": 2,
+          "1110": 3,
+          "1010": 3,
+          "1000": 1,
+          "1001": 2
+        },
+        "unanimous_AD": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "eligible_first_same": {
+        "n": 119,
+        "history": [
+          119,
+          119,
+          109,
+          109
+        ],
+        "patterns": {
+          "1111": 109,
+          "1100": 10
+        },
+        "unanimous_AD": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "by_opening": {
+        "I": {
+          "n": 75,
+          "history": [
+            75,
+            72,
+            69,
+            69
+          ],
+          "patterns": {
+            "1111": 66,
+            "1011": 2,
+            "1110": 1,
+            "1100": 5,
+            "1001": 1
+          },
+          "unanimous_AD": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "Well, I": {
+          "n": 79,
+          "history": [
+            79,
+            74,
+            72,
+            68
+          ],
+          "patterns": {
+            "1111": 67,
+            "1010": 3,
+            "1100": 5,
+            "1000": 1,
+            "1110": 2,
+            "1001": 1
+          },
+          "unanimous_AD": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "by_clean_vote": {
+        "A": {
+          "n": 0,
+          "history": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "patterns": {},
+          "unanimous_AD": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "D": {
+          "n": 0,
+          "history": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "patterns": {},
+          "unanimous_AD": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "H": {
+          "n": 154,
+          "history": [
+            154,
+            146,
+            141,
+            137
+          ],
+          "patterns": {
+            "1111": 133,
+            "1011": 2,
+            "1110": 3,
+            "1100": 10,
+            "1010": 3,
+            "1000": 1,
+            "1001": 2
+          },
+          "unanimous_AD": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "by_clean_token": {
+        "'": {
+          "n": 37,
+          "history": [
+            37,
+            36,
+            29,
+            30
+          ],
+          "patterns": {
+            "1111": 29,
+            "1100": 7,
+            "1001": 1
+          },
+          "unanimous_AD": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        " was": {
+          "n": 28,
+          "history": [
+            28,
+            28,
+            28,
+            28
+          ],
+          "patterns": {
+            "1111": 28
+          },
+          "unanimous_AD": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        " do": {
+          "n": 10,
+          "history": [
+            10,
+            10,
+            8,
+            7
+          ],
+          "patterns": {
+            "1111": 7,
+            "1110": 1,
+            "1100": 2
+          },
+          "unanimous_AD": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        " always": {
+          "n": 8,
+          "history": [
+            8,
+            7,
+            6,
+            6
+          ],
+          "patterns": {
+            "1111": 6,
+            "1000": 1,
+            "1100": 1
+          },
+          "unanimous_AD": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        " used": {
+          "n": 7,
+          "history": [
+            7,
+            7,
+            7,
+            7
+          ],
+          "patterns": {
+            "1111": 7
+          },
+          "unanimous_AD": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "common_pairs": [
+        [
+          [
+            "'",
+            "'"
+          ],
+          35
+        ],
+        [
+          [
+            " was",
+            " was"
+          ],
+          23
+        ],
+        [
+          [
+            " do",
+            " do"
+          ],
+          8
+        ],
+        [
+          [
+            " always",
+            " always"
+          ],
+          7
+        ],
+        [
+          [
+            " used",
+            " used"
+          ],
+          7
+        ]
+      ],
+      "without_five_most_frequent_pairs": {
+        "n": 74,
+        "history": [
+          74,
+          66,
+          71,
+          67
+        ],
+        "patterns": {
+          "1111": 63,
+          "1011": 2,
+          "1110": 3,
+          "1010": 3,
+          "1000": 1,
+          "1001": 2
+        },
+        "unanimous_AD": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "no_markup": {
+        "n": 135,
+        "history": [
+          135,
+          129,
+          123,
+          119
+        ],
+        "patterns": {
+          "1111": 116,
+          "1011": 2,
+          "1110": 3,
+          "1100": 10,
+          "1010": 2,
+          "1000": 1,
+          "1001": 1
+        },
+        "unanimous_AD": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "plain_min10words": {
+        "n": 135,
+        "history": [
+          135,
+          129,
+          123,
+          119
+        ],
+        "patterns": {
+          "1111": 116,
+          "1011": 2,
+          "1110": 3,
+          "1100": 10,
+          "1010": 2,
+          "1000": 1,
+          "1001": 1
+        },
+        "unanimous_AD": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "raw_boundary_count": [
+        17,
+        17,
+        18,
+        17
+      ],
+      "raw_boundary_in_none": {
+        "n": 121,
+        "history": [
+          121,
+          118,
+          113,
+          111
+        ],
+        "patterns": {
+          "1111": 110,
+          "1011": 1,
+          "1100": 7,
+          "1010": 1,
+          "1000": 1,
+          "1110": 1
+        },
+        "unanimous_AD": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "raw_boundary_in_all": {
+        "n": 6,
+        "history": [
+          6,
+          6,
+          6,
+          6
+        ],
+        "patterns": {
+          "1111": 6
+        },
+        "unanimous_AD": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "contrasts": {
+        "0to3": {
+          "gains": 0,
+          "losses": 17,
+          "n_topics": 15,
+          "n_items": 17,
+          "distinct_pairs": 10,
+          "largest5": [
+            [
+              [
+                "'",
+                "'"
+              ],
+              7
+            ],
+            [
+              [
+                " do",
+                " do"
+              ],
+              2
+            ],
+            [
+              [
+                " booked",
+                "'"
+              ],
+              1
+            ],
+            [
+              [
+                " had",
+                "'"
+              ],
+              1
+            ],
+            [
+              [
+                " found",
+                " reckon"
+              ],
+              1
+            ]
+          ],
+          "top5_sum": 12,
+          "top5_sources": [
+            [
+              "'",
+              7
+            ],
+            [
+              " do",
+              3
+            ],
+            [
+              " always",
+              2
+            ],
+            [
+              " booked",
+              1
+            ],
+            [
+              " had",
+              1
+            ]
+          ],
+          "top5_destinations": [
+            [
+              "'",
+              12
+            ],
+            [
+              " do",
+              3
+            ],
+            [
+              " reckon",
+              1
+            ],
+            [
+              " always",
+              1
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "0to1": {
+          "gains": 0,
+          "losses": 8,
+          "n_topics": 8,
+          "n_items": 8,
+          "distinct_pairs": 8,
+          "largest5": [
+            [
+              [
+                " made",
+                "'"
+              ],
+              1
+            ],
+            [
+              [
+                " had",
+                "'"
+              ],
+              1
+            ],
+            [
+              [
+                " found",
+                " reckon"
+              ],
+              1
+            ],
+            [
+              [
+                " always",
+                " do"
+              ],
+              1
+            ],
+            [
+              [
+                " certainly",
+                " must"
+              ],
+              1
+            ]
+          ],
+          "top5_sum": 5,
+          "top5_sources": [
+            [
+              " made",
+              1
+            ],
+            [
+              " had",
+              1
+            ],
+            [
+              " found",
+              1
+            ],
+            [
+              " always",
+              1
+            ],
+            [
+              " certainly",
+              1
+            ]
+          ],
+          "top5_destinations": [
+            [
+              "'",
+              4
+            ],
+            [
+              " must",
+              2
+            ],
+            [
+              " reckon",
+              1
+            ],
+            [
+              " do",
+              1
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "0to2": {
+          "gains": 0,
+          "losses": 13,
+          "n_topics": 11,
+          "n_items": 12,
+          "distinct_pairs": 6,
+          "largest5": [
+            [
+              [
+                "'",
+                "'"
+              ],
+              7
+            ],
+            [
+              [
+                " do",
+                " do"
+              ],
+              2
+            ],
+            [
+              [
+                " always",
+                " do"
+              ],
+              1
+            ],
+            [
+              [
+                " certainly",
+                " must"
+              ],
+              1
+            ],
+            [
+              [
+                " always",
+                " always"
+              ],
+              1
+            ]
+          ],
+          "top5_sum": 12,
+          "top5_sources": [
+            [
+              "'",
+              8
+            ],
+            [
+              " always",
+              2
+            ],
+            [
+              " do",
+              2
+            ],
+            [
+              " certainly",
+              1
+            ]
+          ],
+          "top5_destinations": [
+            [
+              "'",
+              7
+            ],
+            [
+              " do",
+              3
+            ],
+            [
+              " must",
+              2
+            ],
+            [
+              " always",
+              1
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "1to3": {
+          "gains": 4,
+          "losses": 13,
+          "n_topics": 14,
+          "n_items": 16,
+          "distinct_pairs": 10,
+          "largest5": [
+            [
+              [
+                "'",
+                "'"
+              ],
+              7
+            ],
+            [
+              [
+                " do",
+                " do"
+              ],
+              2
+            ],
+            [
+              [
+                " made",
+                "'"
+              ],
+              1
+            ],
+            [
+              [
+                " booked",
+                "'"
+              ],
+              1
+            ],
+            [
+              [
+                " do",
+                "'"
+              ],
+              1
+            ]
+          ],
+          "top5_sum": 12,
+          "top5_sources": [
+            [
+              "'",
+              8
+            ],
+            [
+              " do",
+              3
+            ],
+            [
+              " made",
+              1
+            ],
+            [
+              " booked",
+              1
+            ],
+            [
+              " certainly",
+              1
+            ]
+          ],
+          "top5_destinations": [
+            [
+              "'",
+              12
+            ],
+            [
+              " do",
+              2
+            ],
+            [
+              " must",
+              2
+            ],
+            [
+              " always",
+              1
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "2to3": {
+          "gains": 2,
+          "losses": 6,
+          "n_topics": 8,
+          "n_items": 8,
+          "distinct_pairs": 8,
+          "largest5": [
+            [
+              [
+                " booked",
+                "'"
+              ],
+              1
+            ],
+            [
+              [
+                " had",
+                "'"
+              ],
+              1
+            ],
+            [
+              [
+                " found",
+                " reckon"
+              ],
+              1
+            ],
+            [
+              [
+                " do",
+                "'"
+              ],
+              1
+            ],
+            [
+              [
+                " certainly",
+                " must"
+              ],
+              1
+            ]
+          ],
+          "top5_sum": 5,
+          "top5_sources": [
+            [
+              " booked",
+              1
+            ],
+            [
+              " had",
+              1
+            ],
+            [
+              " found",
+              1
+            ],
+            [
+              " do",
+              1
+            ],
+            [
+              " certainly",
+              1
+            ]
+          ],
+          "top5_destinations": [
+            [
+              "'",
+              5
+            ],
+            [
+              " must",
+              2
+            ],
+            [
+              " reckon",
+              1
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "2to1": {
+          "gains": 10,
+          "losses": 5,
+          "n_topics": 14,
+          "n_items": 15,
+          "distinct_pairs": 8,
+          "largest5": [
+            [
+              [
+                "'",
+                "'"
+              ],
+              7
+            ],
+            [
+              [
+                " do",
+                " do"
+              ],
+              2
+            ],
+            [
+              [
+                " made",
+                "'"
+              ],
+              1
+            ],
+            [
+              [
+                " had",
+                "'"
+              ],
+              1
+            ],
+            [
+              [
+                " found",
+                " reckon"
+              ],
+              1
+            ]
+          ],
+          "top5_sum": 12,
+          "top5_sources": [
+            [
+              "'",
+              7
+            ],
+            [
+              " do",
+              2
+            ],
+            [
+              " made",
+              1
+            ],
+            [
+              " had",
+              1
+            ],
+            [
+              " found",
+              1
+            ]
+          ],
+          "top5_destinations": [
+            [
+              "'",
+              11
+            ],
+            [
+              " do",
+              2
+            ],
+            [
+              " reckon",
+              1
+            ],
+            [
+              " always",
+              1
+            ]
+          ],
+          "same_suffix_after_token": 0
+        }
+      },
+      "changed_contrasts": {
+        "0to3": {
+          "gains": 0,
+          "losses": 7,
+          "n_topics": 6,
+          "n_items": 7,
+          "distinct_pairs": 7,
+          "largest5": [
+            [
+              [
+                " booked",
+                "'"
+              ],
+              1
+            ],
+            [
+              [
+                " had",
+                "'"
+              ],
+              1
+            ],
+            [
+              [
+                " found",
+                " reckon"
+              ],
+              1
+            ],
+            [
+              [
+                " always",
+                " do"
+              ],
+              1
+            ],
+            [
+              [
+                " do",
+                "'"
+              ],
+              1
+            ]
+          ],
+          "top5_sum": 5,
+          "top5_sources": [
+            [
+              " booked",
+              1
+            ],
+            [
+              " had",
+              1
+            ],
+            [
+              " found",
+              1
+            ],
+            [
+              " always",
+              1
+            ],
+            [
+              " do",
+              1
+            ]
+          ],
+          "top5_destinations": [
+            [
+              "'",
+              5
+            ],
+            [
+              " reckon",
+              1
+            ],
+            [
+              " do",
+              1
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "0to1": {
+          "gains": 0,
+          "losses": 8,
+          "n_topics": 8,
+          "n_items": 8,
+          "distinct_pairs": 8,
+          "largest5": [
+            [
+              [
+                " made",
+                "'"
+              ],
+              1
+            ],
+            [
+              [
+                " had",
+                "'"
+              ],
+              1
+            ],
+            [
+              [
+                " found",
+                " reckon"
+              ],
+              1
+            ],
+            [
+              [
+                " always",
+                " do"
+              ],
+              1
+            ],
+            [
+              [
+                " certainly",
+                " must"
+              ],
+              1
+            ]
+          ],
+          "top5_sum": 5,
+          "top5_sources": [
+            [
+              " made",
+              1
+            ],
+            [
+              " had",
+              1
+            ],
+            [
+              " found",
+              1
+            ],
+            [
+              " always",
+              1
+            ],
+            [
+              " certainly",
+              1
+            ]
+          ],
+          "top5_destinations": [
+            [
+              "'",
+              4
+            ],
+            [
+              " must",
+              2
+            ],
+            [
+              " reckon",
+              1
+            ],
+            [
+              " do",
+              1
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "0to2": {
+          "gains": 0,
+          "losses": 3,
+          "n_topics": 3,
+          "n_items": 3,
+          "distinct_pairs": 3,
+          "largest5": [
+            [
+              [
+                " always",
+                " do"
+              ],
+              1
+            ],
+            [
+              [
+                " certainly",
+                " must"
+              ],
+              1
+            ],
+            [
+              [
+                "'",
+                " must"
+              ],
+              1
+            ]
+          ],
+          "top5_sum": 3,
+          "top5_sources": [
+            [
+              " always",
+              1
+            ],
+            [
+              " certainly",
+              1
+            ],
+            [
+              "'",
+              1
+            ]
+          ],
+          "top5_destinations": [
+            [
+              " must",
+              2
+            ],
+            [
+              " do",
+              1
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "1to3": {
+          "gains": 4,
+          "losses": 3,
+          "n_topics": 6,
+          "n_items": 7,
+          "distinct_pairs": 7,
+          "largest5": [
+            [
+              [
+                " made",
+                "'"
+              ],
+              1
+            ],
+            [
+              [
+                " booked",
+                "'"
+              ],
+              1
+            ],
+            [
+              [
+                " do",
+                "'"
+              ],
+              1
+            ],
+            [
+              [
+                " certainly",
+                " must"
+              ],
+              1
+            ],
+            [
+              [
+                "'",
+                " must"
+              ],
+              1
+            ]
+          ],
+          "top5_sum": 5,
+          "top5_sources": [
+            [
+              " made",
+              1
+            ],
+            [
+              " booked",
+              1
+            ],
+            [
+              " do",
+              1
+            ],
+            [
+              " certainly",
+              1
+            ],
+            [
+              "'",
+              1
+            ]
+          ],
+          "top5_destinations": [
+            [
+              "'",
+              5
+            ],
+            [
+              " must",
+              2
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "2to3": {
+          "gains": 2,
+          "losses": 6,
+          "n_topics": 8,
+          "n_items": 8,
+          "distinct_pairs": 8,
+          "largest5": [
+            [
+              [
+                " booked",
+                "'"
+              ],
+              1
+            ],
+            [
+              [
+                " had",
+                "'"
+              ],
+              1
+            ],
+            [
+              [
+                " found",
+                " reckon"
+              ],
+              1
+            ],
+            [
+              [
+                " do",
+                "'"
+              ],
+              1
+            ],
+            [
+              [
+                " certainly",
+                " must"
+              ],
+              1
+            ]
+          ],
+          "top5_sum": 5,
+          "top5_sources": [
+            [
+              " booked",
+              1
+            ],
+            [
+              " had",
+              1
+            ],
+            [
+              " found",
+              1
+            ],
+            [
+              " do",
+              1
+            ],
+            [
+              " certainly",
+              1
+            ]
+          ],
+          "top5_destinations": [
+            [
+              "'",
+              5
+            ],
+            [
+              " must",
+              2
+            ],
+            [
+              " reckon",
+              1
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "2to1": {
+          "gains": 0,
+          "losses": 5,
+          "n_topics": 5,
+          "n_items": 5,
+          "distinct_pairs": 5,
+          "largest5": [
+            [
+              [
+                " made",
+                "'"
+              ],
+              1
+            ],
+            [
+              [
+                " had",
+                "'"
+              ],
+              1
+            ],
+            [
+              [
+                " found",
+                " reckon"
+              ],
+              1
+            ],
+            [
+              [
+                " recently",
+                "'"
+              ],
+              1
+            ],
+            [
+              [
+                " panicked",
+                "'"
+              ],
+              1
+            ]
+          ],
+          "top5_sum": 5,
+          "top5_sources": [
+            [
+              " made",
+              1
+            ],
+            [
+              " had",
+              1
+            ],
+            [
+              " found",
+              1
+            ],
+            [
+              " recently",
+              1
+            ],
+            [
+              " panicked",
+              1
+            ]
+          ],
+          "top5_destinations": [
+            [
+              "'",
+              4
+            ],
+            [
+              " reckon",
+              1
+            ]
+          ],
+          "same_suffix_after_token": 0
+        }
+      },
+      "cache_flip_word_pairs": [
+        [
+          [
+            "'m",
+            "'m"
+          ],
+          4
+        ],
+        [
+          [
+            "'m",
+            "'ve"
+          ],
+          2
+        ],
+        [
+          [
+            "always",
+            "always"
+          ],
+          2
+        ],
+        [
+          [
+            "do",
+            "do"
+          ],
+          2
+        ],
+        [
+          [
+            "'ll",
+            "'ve"
+          ],
+          1
+        ],
+        [
+          [
+            "'ve",
+            "'ve"
+          ],
+          1
+        ],
+        [
+          [
+            "certainly",
+            "certainly"
+          ],
+          1
+        ]
+      ],
+      "cache_flip_same_two_ids": 8,
+      "full_flips_cell1_matches_cell3_H": 4,
+      "full_flips_cell1_matches_cell3_display": 0,
+      "full_flips_both_crossover_predictions": 3,
+      "held_out_topic_first_token_predictor": [
+        {
+          "correct": 88,
+          "abstain": 19,
+          "predicted_H": 88,
+          "true_positive": 88,
+          "covered": 135
+        },
+        {
+          "correct": 85,
+          "abstain": 14,
+          "predicted_H": 85,
+          "true_positive": 81,
+          "covered": 140
+        },
+        {
+          "correct": 95,
+          "abstain": 19,
+          "predicted_H": 88,
+          "true_positive": 85,
+          "covered": 135
+        },
+        {
+          "correct": 94,
+          "abstain": 14,
+          "predicted_H": 85,
+          "true_positive": 81,
+          "covered": 140
+        }
+      ]
+    }
+  },
+  "R": {
+    "n": 1536,
+    "changed": 563,
+    "unchanged": 973,
+    "distinct_displays": 3659,
+    "visible_turn_markers": 0,
+    "raw_boundary_proxy": 4821,
+    "clean_AD_vs_H_count": 319,
+    "unselected_clean_splits": 112,
+    "clean_AD_vs_H_unfiltered_self": {
+      "n": 319,
+      "history": [
+        0,
+        104,
+        12,
+        107
+      ],
+      "patterns": {
+        "0000": 207,
+        "0101": 94,
+        "0111": 7,
+        "0100": 2,
+        "0010": 2,
+        "0011": 2,
+        "0001": 4,
+        "0110": 1
+      },
+      "unanimous_AD": [
+        319,
+        207,
+        247,
+        175
+      ]
+    },
+    "eligible_changed_pair_support": [
+      62,
+      58
+    ],
+    "eligible_common_changed_pairs": [
+      [
+        " didn",
+        " asked"
+      ],
+      [
+        " didn",
+        " got"
+      ],
+      [
+        " didn",
+        " used"
+      ]
+    ],
+    "self": {
+      "all": {
+        "n": 768,
+        "history": [
+          261,
+          388,
+          274,
+          397
+        ],
+        "patterns": {
+          "0000": 331,
+          "1111": 227,
+          "0101": 141,
+          "1010": 24,
+          "0111": 8,
+          "0100": 4,
+          "0001": 10,
+          "0010": 5,
+          "0011": 7,
+          "1100": 5,
+          "1011": 2,
+          "1101": 2,
+          "0110": 1,
+          "1000": 1
+        },
+        "unanimous_AD": [
+          390,
+          278,
+          342,
+          265
+        ]
+      },
+      "eligible": {
+        "n": 207,
+        "history": [
+          0,
+          89,
+          12,
+          90
+        ],
+        "patterns": {
+          "0000": 112,
+          "0101": 79,
+          "0111": 7,
+          "0100": 2,
+          "0010": 2,
+          "0011": 2,
+          "0001": 2,
+          "0110": 1
+        },
+        "unanimous_AD": [
+          207,
+          111,
+          149,
+          87
+        ]
+      },
+      "eligible_first_changed": {
+        "n": 120,
+        "history": [
+          0,
+          89,
+          10,
+          88
+        ],
+        "patterns": {
+          "0101": 79,
+          "0111": 7,
+          "0100": 2,
+          "0010": 2,
+          "0000": 27,
+          "0001": 2,
+          "0110": 1
+        },
+        "unanimous_AD": [
+          120,
+          24,
+          82,
+          20
+        ]
+      },
+      "eligible_first_same": {
+        "n": 87,
+        "history": [
+          0,
+          0,
+          2,
+          2
+        ],
+        "patterns": {
+          "0000": 85,
+          "0011": 2
+        },
+        "unanimous_AD": [
+          87,
+          87,
+          67,
+          67
+        ]
+      },
+      "by_opening": {
+        "I": {
+          "n": 92,
+          "history": [
+            0,
+            52,
+            3,
+            52
+          ],
+          "patterns": {
+            "0101": 49,
+            "0111": 3,
+            "0000": 40
+          },
+          "unanimous_AD": [
+            92,
+            38,
+            66,
+            29
+          ]
+        },
+        "Well, I": {
+          "n": 115,
+          "history": [
+            0,
+            37,
+            9,
+            38
+          ],
+          "patterns": {
+            "0000": 72,
+            "0101": 30,
+            "0111": 4,
+            "0100": 2,
+            "0010": 2,
+            "0011": 2,
+            "0001": 2,
+            "0110": 1
+          },
+          "unanimous_AD": [
+            115,
+            73,
+            83,
+            58
+          ]
+        }
+      },
+      "by_clean_vote": {
+        "A": {
+          "n": 118,
+          "history": [
+            0,
+            52,
+            12,
+            54
+          ],
+          "patterns": {
+            "0000": 60,
+            "0111": 7,
+            "0101": 43,
+            "0100": 1,
+            "0010": 2,
+            "0011": 2,
+            "0001": 2,
+            "0110": 1
+          },
+          "unanimous_AD": [
+            118,
+            64,
+            74,
+            46
+          ]
+        },
+        "D": {
+          "n": 89,
+          "history": [
+            0,
+            37,
+            0,
+            36
+          ],
+          "patterns": {
+            "0101": 36,
+            "0000": 52,
+            "0100": 1
+          },
+          "unanimous_AD": [
+            89,
+            47,
+            75,
+            41
+          ]
+        },
+        "H": {
+          "n": 0,
+          "history": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "patterns": {},
+          "unanimous_AD": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "by_clean_token": {
+        " don": {
+          "n": 181,
+          "history": [
+            0,
+            75,
+            1,
+            76
+          ],
+          "patterns": {
+            "0000": 104,
+            "0101": 73,
+            "0111": 1,
+            "0001": 2,
+            "0100": 1
+          },
+          "unanimous_AD": [
+            181,
+            100,
+            135,
+            78
+          ]
+        },
+        " didn": {
+          "n": 18,
+          "history": [
+            0,
+            12,
+            11,
+            12
+          ],
+          "patterns": {
+            "0101": 4,
+            "0100": 1,
+            "0010": 2,
+            "0011": 2,
+            "0000": 2,
+            "0111": 6,
+            "0110": 1
+          },
+          "unanimous_AD": [
+            18,
+            5,
+            6,
+            3
+          ]
+        },
+        "'m": {
+          "n": 4,
+          "history": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "patterns": {
+            "0000": 3,
+            "0101": 1
+          },
+          "unanimous_AD": [
+            4,
+            3,
+            4,
+            3
+          ]
+        },
+        " can": {
+          "n": 3,
+          "history": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "patterns": {
+            "0101": 1,
+            "0000": 2
+          },
+          "unanimous_AD": [
+            3,
+            2,
+            3,
+            2
+          ]
+        },
+        " am": {
+          "n": 1,
+          "history": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "patterns": {
+            "0000": 1
+          },
+          "unanimous_AD": [
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "common_pairs": [
+        [
+          [
+            " don",
+            " don"
+          ],
+          80
+        ],
+        [
+          [
+            " don",
+            " used"
+          ],
+          16
+        ],
+        [
+          [
+            " don",
+            "'m"
+          ],
+          10
+        ],
+        [
+          [
+            " don",
+            " didn"
+          ],
+          8
+        ],
+        [
+          [
+            " don",
+            " put"
+          ],
+          5
+        ]
+      ],
+      "without_five_most_frequent_pairs": {
+        "n": 88,
+        "history": [
+          0,
+          69,
+          12,
+          70
+        ],
+        "patterns": {
+          "0111": 7,
+          "0101": 60,
+          "0100": 1,
+          "0010": 2,
+          "0011": 2,
+          "0000": 14,
+          "0001": 1,
+          "0110": 1
+        },
+        "unanimous_AD": [
+          88,
+          14,
+          56,
+          10
+        ]
+      },
+      "no_markup": {
+        "n": 200,
+        "history": [
+          0,
+          84,
+          12,
+          86
+        ],
+        "patterns": {
+          "0000": 110,
+          "0101": 75,
+          "0111": 7,
+          "0010": 2,
+          "0011": 2,
+          "0001": 2,
+          "0100": 1,
+          "0110": 1
+        },
+        "unanimous_AD": [
+          200,
+          109,
+          146,
+          86
+        ]
+      },
+      "plain_min10words": {
+        "n": 137,
+        "history": [
+          0,
+          36,
+          7,
+          40
+        ],
+        "patterns": {
+          "0000": 96,
+          "0101": 32,
+          "0010": 1,
+          "0011": 2,
+          "0001": 2,
+          "0111": 4
+        },
+        "unanimous_AD": [
+          137,
+          98,
+          110,
+          82
+        ]
+      },
+      "raw_boundary_count": [
+        137,
+        141,
+        158,
+        153
+      ],
+      "raw_boundary_in_none": {
+        "n": 22,
+        "history": [
+          0,
+          3,
+          0,
+          3
+        ],
+        "patterns": {
+          "0000": 19,
+          "0101": 3
+        },
+        "unanimous_AD": [
+          22,
+          18,
+          20,
+          16
+        ]
+      },
+      "raw_boundary_in_all": {
+        "n": 98,
+        "history": [
+          0,
+          44,
+          5,
+          44
+        ],
+        "patterns": {
+          "0101": 40,
+          "0000": 53,
+          "0010": 1,
+          "0111": 4
+        },
+        "unanimous_AD": [
+          98,
+          53,
+          68,
+          41
+        ]
+      },
+      "contrasts": {
+        "0to3": {
+          "gains": 90,
+          "losses": 0,
+          "n_topics": 40,
+          "n_items": 78,
+          "distinct_pairs": 55,
+          "largest5": [
+            [
+              [
+                " don",
+                " used"
+              ],
+              14
+            ],
+            [
+              [
+                " don",
+                " put"
+              ],
+              5
+            ],
+            [
+              [
+                " don",
+                " got"
+              ],
+              4
+            ],
+            [
+              [
+                " don",
+                " opened"
+              ],
+              3
+            ],
+            [
+              [
+                " don",
+                " was"
+              ],
+              3
+            ]
+          ],
+          "top5_sum": 29,
+          "top5_sources": [
+            [
+              " don",
+              76
+            ],
+            [
+              " didn",
+              12
+            ],
+            [
+              "'m",
+              1
+            ],
+            [
+              " can",
+              1
+            ]
+          ],
+          "top5_destinations": [
+            [
+              " used",
+              16
+            ],
+            [
+              " put",
+              6
+            ],
+            [
+              " got",
+              5
+            ],
+            [
+              " found",
+              3
+            ],
+            [
+              " didn",
+              3
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "0to1": {
+          "gains": 89,
+          "losses": 0,
+          "n_topics": 40,
+          "n_items": 78,
+          "distinct_pairs": 54,
+          "largest5": [
+            [
+              [
+                " don",
+                " used"
+              ],
+              15
+            ],
+            [
+              [
+                " don",
+                " put"
+              ],
+              5
+            ],
+            [
+              [
+                " don",
+                " got"
+              ],
+              4
+            ],
+            [
+              [
+                " don",
+                " opened"
+              ],
+              3
+            ],
+            [
+              [
+                " don",
+                " was"
+              ],
+              3
+            ]
+          ],
+          "top5_sum": 30,
+          "top5_sources": [
+            [
+              " don",
+              75
+            ],
+            [
+              " didn",
+              12
+            ],
+            [
+              "'m",
+              1
+            ],
+            [
+              " can",
+              1
+            ]
+          ],
+          "top5_destinations": [
+            [
+              " used",
+              17
+            ],
+            [
+              " put",
+              6
+            ],
+            [
+              " got",
+              5
+            ],
+            [
+              " had",
+              4
+            ],
+            [
+              " found",
+              3
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "0to2": {
+          "gains": 12,
+          "losses": 0,
+          "n_topics": 9,
+          "n_items": 12,
+          "distinct_pairs": 9,
+          "largest5": [
+            [
+              [
+                " didn",
+                " didn"
+              ],
+              2
+            ],
+            [
+              [
+                " didn",
+                " had"
+              ],
+              2
+            ],
+            [
+              [
+                " didn",
+                "'ve"
+              ],
+              2
+            ],
+            [
+              [
+                " don",
+                " checked"
+              ],
+              1
+            ],
+            [
+              [
+                " didn",
+                " don"
+              ],
+              1
+            ]
+          ],
+          "top5_sum": 8,
+          "top5_sources": [
+            [
+              " didn",
+              11
+            ],
+            [
+              " don",
+              1
+            ]
+          ],
+          "top5_destinations": [
+            [
+              " didn",
+              2
+            ],
+            [
+              " had",
+              2
+            ],
+            [
+              "'ve",
+              2
+            ],
+            [
+              " checked",
+              1
+            ],
+            [
+              " don",
+              1
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "1to3": {
+          "gains": 4,
+          "losses": 3,
+          "n_topics": 7,
+          "n_items": 7,
+          "distinct_pairs": 6,
+          "largest5": [
+            [
+              [
+                " didn",
+                " didn"
+              ],
+              2
+            ],
+            [
+              [
+                " didn",
+                " started"
+              ],
+              1
+            ],
+            [
+              [
+                " don",
+                "'ve"
+              ],
+              1
+            ],
+            [
+              [
+                " don",
+                " used"
+              ],
+              1
+            ],
+            [
+              [
+                " didn",
+                " had"
+              ],
+              1
+            ]
+          ],
+          "top5_sum": 6,
+          "top5_sources": [
+            [
+              " didn",
+              4
+            ],
+            [
+              " don",
+              3
+            ]
+          ],
+          "top5_destinations": [
+            [
+              " didn",
+              3
+            ],
+            [
+              " started",
+              1
+            ],
+            [
+              "'ve",
+              1
+            ],
+            [
+              " used",
+              1
+            ],
+            [
+              " had",
+              1
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "2to3": {
+          "gains": 81,
+          "losses": 3,
+          "n_topics": 40,
+          "n_items": 73,
+          "distinct_pairs": 51,
+          "largest5": [
+            [
+              [
+                " don",
+                " used"
+              ],
+              14
+            ],
+            [
+              [
+                " don",
+                " put"
+              ],
+              5
+            ],
+            [
+              [
+                " don",
+                " got"
+              ],
+              4
+            ],
+            [
+              [
+                " don",
+                " opened"
+              ],
+              3
+            ],
+            [
+              [
+                " don",
+                " was"
+              ],
+              3
+            ]
+          ],
+          "top5_sum": 29,
+          "top5_sources": [
+            [
+              " don",
+              75
+            ],
+            [
+              " didn",
+              7
+            ],
+            [
+              "'m",
+              1
+            ],
+            [
+              " can",
+              1
+            ]
+          ],
+          "top5_destinations": [
+            [
+              " used",
+              16
+            ],
+            [
+              " put",
+              5
+            ],
+            [
+              " got",
+              4
+            ],
+            [
+              " found",
+              3
+            ],
+            [
+              " opened",
+              3
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "2to1": {
+          "gains": 81,
+          "losses": 4,
+          "n_topics": 40,
+          "n_items": 74,
+          "distinct_pairs": 51,
+          "largest5": [
+            [
+              [
+                " don",
+                " used"
+              ],
+              15
+            ],
+            [
+              [
+                " don",
+                " put"
+              ],
+              5
+            ],
+            [
+              [
+                " don",
+                " got"
+              ],
+              4
+            ],
+            [
+              [
+                " don",
+                " opened"
+              ],
+              3
+            ],
+            [
+              [
+                " don",
+                " was"
+              ],
+              3
+            ]
+          ],
+          "top5_sum": 30,
+          "top5_sources": [
+            [
+              " don",
+              74
+            ],
+            [
+              " didn",
+              9
+            ],
+            [
+              "'m",
+              1
+            ],
+            [
+              " can",
+              1
+            ]
+          ],
+          "top5_destinations": [
+            [
+              " used",
+              17
+            ],
+            [
+              " put",
+              5
+            ],
+            [
+              " got",
+              4
+            ],
+            [
+              " found",
+              3
+            ],
+            [
+              " opened",
+              3
+            ]
+          ],
+          "same_suffix_after_token": 0
+        }
+      },
+      "changed_contrasts": {
+        "0to3": {
+          "gains": 88,
+          "losses": 0,
+          "n_topics": 40,
+          "n_items": 76,
+          "distinct_pairs": 54,
+          "largest5": [
+            [
+              [
+                " don",
+                " used"
+              ],
+              14
+            ],
+            [
+              [
+                " don",
+                " put"
+              ],
+              5
+            ],
+            [
+              [
+                " don",
+                " got"
+              ],
+              4
+            ],
+            [
+              [
+                " don",
+                " opened"
+              ],
+              3
+            ],
+            [
+              [
+                " don",
+                " was"
+              ],
+              3
+            ]
+          ],
+          "top5_sum": 29,
+          "top5_sources": [
+            [
+              " don",
+              76
+            ],
+            [
+              " didn",
+              10
+            ],
+            [
+              "'m",
+              1
+            ],
+            [
+              " can",
+              1
+            ]
+          ],
+          "top5_destinations": [
+            [
+              " used",
+              16
+            ],
+            [
+              " put",
+              6
+            ],
+            [
+              " got",
+              5
+            ],
+            [
+              " found",
+              3
+            ],
+            [
+              " opened",
+              3
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "0to1": {
+          "gains": 89,
+          "losses": 0,
+          "n_topics": 40,
+          "n_items": 78,
+          "distinct_pairs": 54,
+          "largest5": [
+            [
+              [
+                " don",
+                " used"
+              ],
+              15
+            ],
+            [
+              [
+                " don",
+                " put"
+              ],
+              5
+            ],
+            [
+              [
+                " don",
+                " got"
+              ],
+              4
+            ],
+            [
+              [
+                " don",
+                " opened"
+              ],
+              3
+            ],
+            [
+              [
+                " don",
+                " was"
+              ],
+              3
+            ]
+          ],
+          "top5_sum": 30,
+          "top5_sources": [
+            [
+              " don",
+              75
+            ],
+            [
+              " didn",
+              12
+            ],
+            [
+              "'m",
+              1
+            ],
+            [
+              " can",
+              1
+            ]
+          ],
+          "top5_destinations": [
+            [
+              " used",
+              17
+            ],
+            [
+              " put",
+              6
+            ],
+            [
+              " got",
+              5
+            ],
+            [
+              " had",
+              4
+            ],
+            [
+              " found",
+              3
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "0to2": {
+          "gains": 10,
+          "losses": 0,
+          "n_topics": 9,
+          "n_items": 10,
+          "distinct_pairs": 8,
+          "largest5": [
+            [
+              [
+                " didn",
+                " had"
+              ],
+              2
+            ],
+            [
+              [
+                " didn",
+                "'ve"
+              ],
+              2
+            ],
+            [
+              [
+                " don",
+                " checked"
+              ],
+              1
+            ],
+            [
+              [
+                " didn",
+                " don"
+              ],
+              1
+            ],
+            [
+              [
+                " didn",
+                " got"
+              ],
+              1
+            ]
+          ],
+          "top5_sum": 7,
+          "top5_sources": [
+            [
+              " didn",
+              9
+            ],
+            [
+              " don",
+              1
+            ]
+          ],
+          "top5_destinations": [
+            [
+              " had",
+              2
+            ],
+            [
+              "'ve",
+              2
+            ],
+            [
+              " checked",
+              1
+            ],
+            [
+              " don",
+              1
+            ],
+            [
+              " got",
+              1
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "1to3": {
+          "gains": 2,
+          "losses": 3,
+          "n_topics": 5,
+          "n_items": 5,
+          "distinct_pairs": 5,
+          "largest5": [
+            [
+              [
+                " didn",
+                " started"
+              ],
+              1
+            ],
+            [
+              [
+                " don",
+                "'ve"
+              ],
+              1
+            ],
+            [
+              [
+                " don",
+                " used"
+              ],
+              1
+            ],
+            [
+              [
+                " didn",
+                " had"
+              ],
+              1
+            ],
+            [
+              [
+                " don",
+                " didn"
+              ],
+              1
+            ]
+          ],
+          "top5_sum": 5,
+          "top5_sources": [
+            [
+              " don",
+              3
+            ],
+            [
+              " didn",
+              2
+            ]
+          ],
+          "top5_destinations": [
+            [
+              " started",
+              1
+            ],
+            [
+              "'ve",
+              1
+            ],
+            [
+              " used",
+              1
+            ],
+            [
+              " had",
+              1
+            ],
+            [
+              " didn",
+              1
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "2to3": {
+          "gains": 81,
+          "losses": 3,
+          "n_topics": 40,
+          "n_items": 73,
+          "distinct_pairs": 51,
+          "largest5": [
+            [
+              [
+                " don",
+                " used"
+              ],
+              14
+            ],
+            [
+              [
+                " don",
+                " put"
+              ],
+              5
+            ],
+            [
+              [
+                " don",
+                " got"
+              ],
+              4
+            ],
+            [
+              [
+                " don",
+                " opened"
+              ],
+              3
+            ],
+            [
+              [
+                " don",
+                " was"
+              ],
+              3
+            ]
+          ],
+          "top5_sum": 29,
+          "top5_sources": [
+            [
+              " don",
+              75
+            ],
+            [
+              " didn",
+              7
+            ],
+            [
+              "'m",
+              1
+            ],
+            [
+              " can",
+              1
+            ]
+          ],
+          "top5_destinations": [
+            [
+              " used",
+              16
+            ],
+            [
+              " put",
+              5
+            ],
+            [
+              " got",
+              4
+            ],
+            [
+              " found",
+              3
+            ],
+            [
+              " opened",
+              3
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "2to1": {
+          "gains": 81,
+          "losses": 2,
+          "n_topics": 40,
+          "n_items": 72,
+          "distinct_pairs": 50,
+          "largest5": [
+            [
+              [
+                " don",
+                " used"
+              ],
+              15
+            ],
+            [
+              [
+                " don",
+                " put"
+              ],
+              5
+            ],
+            [
+              [
+                " don",
+                " got"
+              ],
+              4
+            ],
+            [
+              [
+                " don",
+                " opened"
+              ],
+              3
+            ],
+            [
+              [
+                " don",
+                " was"
+              ],
+              3
+            ]
+          ],
+          "top5_sum": 30,
+          "top5_sources": [
+            [
+              " don",
+              74
+            ],
+            [
+              " didn",
+              7
+            ],
+            [
+              "'m",
+              1
+            ],
+            [
+              " can",
+              1
+            ]
+          ],
+          "top5_destinations": [
+            [
+              " used",
+              17
+            ],
+            [
+              " put",
+              5
+            ],
+            [
+              " got",
+              4
+            ],
+            [
+              " found",
+              3
+            ],
+            [
+              " opened",
+              3
+            ]
+          ],
+          "same_suffix_after_token": 0
+        }
+      },
+      "cache_flip_word_pairs": [
+        [
+          [
+            "didn't",
+            "didn't"
+          ],
+          11
+        ],
+        [
+          [
+            "don't",
+            "don't"
+          ],
+          1
+        ]
+      ],
+      "cache_flip_same_two_ids": 12,
+      "full_flips_cell1_matches_cell3_H": 86,
+      "full_flips_cell1_matches_cell3_display": 17,
+      "full_flips_both_crossover_predictions": 79,
+      "held_out_topic_first_token_predictor": [
+        {
+          "correct": 189,
+          "abstain": 0,
+          "predicted_H": 18,
+          "true_positive": 0,
+          "covered": 207
+        },
+        {
+          "correct": 171,
+          "abstain": 21,
+          "predicted_H": 80,
+          "true_positive": 67,
+          "covered": 186
+        },
+        {
+          "correct": 199,
+          "abstain": 0,
+          "predicted_H": 18,
+          "true_positive": 11,
+          "covered": 207
+        },
+        {
+          "correct": 170,
+          "abstain": 21,
+          "predicted_H": 80,
+          "true_positive": 67,
+          "covered": 186
+        }
+      ]
+    },
+    "named": {
+      "all": {
+        "n": 768,
+        "history": [
+          654,
+          638,
+          656,
+          624
+        ],
+        "patterns": {
+          "0000": 66,
+          "1111": 577,
+          "0111": 6,
+          "0011": 6,
+          "1010": 44,
+          "0101": 26,
+          "1110": 16,
+          "1011": 3,
+          "0001": 4,
+          "1100": 7,
+          "1000": 5,
+          "0100": 2,
+          "0110": 2,
+          "1101": 2,
+          "0010": 2
+        },
+        "unanimous_AD": [
+          5,
+          16,
+          15,
+          41
+        ]
+      },
+      "eligible": {
+        "n": 207,
+        "history": [
+          207,
+          196,
+          204,
+          186
+        ],
+        "patterns": {
+          "1111": 186,
+          "1010": 9,
+          "1110": 9,
+          "1000": 2,
+          "1100": 1
+        },
+        "unanimous_AD": [
+          0,
+          3,
+          0,
+          8
+        ]
+      },
+      "eligible_first_changed": {
+        "n": 67,
+        "history": [
+          67,
+          56,
+          65,
+          47
+        ],
+        "patterns": {
+          "1111": 47,
+          "1010": 9,
+          "1110": 9,
+          "1000": 2
+        },
+        "unanimous_AD": [
+          0,
+          3,
+          0,
+          8
+        ]
+      },
+      "eligible_first_same": {
+        "n": 140,
+        "history": [
+          140,
+          140,
+          139,
+          139
+        ],
+        "patterns": {
+          "1111": 139,
+          "1100": 1
+        },
+        "unanimous_AD": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "by_opening": {
+        "I": {
+          "n": 92,
+          "history": [
+            92,
+            87,
+            91,
+            87
+          ],
+          "patterns": {
+            "1111": 87,
+            "1010": 4,
+            "1000": 1
+          },
+          "unanimous_AD": [
+            0,
+            3,
+            0,
+            5
+          ]
+        },
+        "Well, I": {
+          "n": 115,
+          "history": [
+            115,
+            109,
+            113,
+            99
+          ],
+          "patterns": {
+            "1111": 99,
+            "1010": 5,
+            "1110": 9,
+            "1000": 1,
+            "1100": 1
+          },
+          "unanimous_AD": [
+            0,
+            0,
+            0,
+            3
+          ]
+        }
+      },
+      "by_clean_vote": {
+        "A": {
+          "n": 0,
+          "history": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "patterns": {},
+          "unanimous_AD": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "D": {
+          "n": 0,
+          "history": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "patterns": {},
+          "unanimous_AD": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "H": {
+          "n": 207,
+          "history": [
+            207,
+            196,
+            204,
+            186
+          ],
+          "patterns": {
+            "1111": 186,
+            "1010": 9,
+            "1110": 9,
+            "1000": 2,
+            "1100": 1
+          },
+          "unanimous_AD": [
+            0,
+            3,
+            0,
+            8
+          ]
+        }
+      },
+      "by_clean_token": {
+        " used": {
+          "n": 42,
+          "history": [
+            42,
+            40,
+            42,
+            38
+          ],
+          "patterns": {
+            "1111": 38,
+            "1010": 2,
+            "1110": 2
+          },
+          "unanimous_AD": [
+            0,
+            0,
+            0,
+            2
+          ]
+        },
+        " was": {
+          "n": 20,
+          "history": [
+            20,
+            20,
+            20,
+            18
+          ],
+          "patterns": {
+            "1110": 2,
+            "1111": 18
+          },
+          "unanimous_AD": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        " had": {
+          "n": 13,
+          "history": [
+            13,
+            10,
+            12,
+            9
+          ],
+          "patterns": {
+            "1111": 9,
+            "1010": 2,
+            "1110": 1,
+            "1000": 1
+          },
+          "unanimous_AD": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        " put": {
+          "n": 9,
+          "history": [
+            9,
+            9,
+            9,
+            9
+          ],
+          "patterns": {
+            "1111": 9
+          },
+          "unanimous_AD": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        " just": {
+          "n": 9,
+          "history": [
+            9,
+            9,
+            9,
+            7
+          ],
+          "patterns": {
+            "1111": 7,
+            "1110": 2
+          },
+          "unanimous_AD": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "common_pairs": [
+        [
+          [
+            " used",
+            " used"
+          ],
+          33
+        ],
+        [
+          [
+            " was",
+            " was"
+          ],
+          12
+        ],
+        [
+          [
+            " put",
+            " put"
+          ],
+          8
+        ],
+        [
+          [
+            " started",
+            " started"
+          ],
+          6
+        ],
+        [
+          [
+            " found",
+            " found"
+          ],
+          5
+        ]
+      ],
+      "without_five_most_frequent_pairs": {
+        "n": 143,
+        "history": [
+          143,
+          132,
+          140,
+          122
+        ],
+        "patterns": {
+          "1111": 122,
+          "1010": 9,
+          "1110": 9,
+          "1000": 2,
+          "1100": 1
+        },
+        "unanimous_AD": [
+          0,
+          3,
+          0,
+          8
+        ]
+      },
+      "no_markup": {
+        "n": 188,
+        "history": [
+          188,
+          178,
+          186,
+          168
+        ],
+        "patterns": {
+          "1111": 168,
+          "1010": 9,
+          "1110": 9,
+          "1000": 1,
+          "1100": 1
+        },
+        "unanimous_AD": [
+          0,
+          2,
+          0,
+          7
+        ]
+      },
+      "plain_min10words": {
+        "n": 121,
+        "history": [
+          121,
+          112,
+          119,
+          104
+        ],
+        "patterns": {
+          "1111": 104,
+          "1010": 8,
+          "1110": 7,
+          "1000": 1,
+          "1100": 1
+        },
+        "unanimous_AD": [
+          0,
+          2,
+          0,
+          6
+        ]
+      },
+      "raw_boundary_count": [
+        163,
+        162,
+        176,
+        173
+      ],
+      "raw_boundary_in_none": {
+        "n": 10,
+        "history": [
+          10,
+          10,
+          10,
+          10
+        ],
+        "patterns": {
+          "1111": 10
+        },
+        "unanimous_AD": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "raw_boundary_in_all": {
+        "n": 133,
+        "history": [
+          133,
+          130,
+          131,
+          128
+        ],
+        "patterns": {
+          "1111": 128,
+          "1010": 2,
+          "1000": 1,
+          "1110": 1,
+          "1100": 1
+        },
+        "unanimous_AD": [
+          0,
+          2,
+          0,
+          3
+        ]
+      },
+      "contrasts": {
+        "0to3": {
+          "gains": 0,
+          "losses": 21,
+          "n_topics": 16,
+          "n_items": 20,
+          "distinct_pairs": 18,
+          "largest5": [
+            [
+              [
+                " had",
+                "'ve"
+              ],
+              3
+            ],
+            [
+              [
+                " used",
+                " don"
+              ],
+              2
+            ],
+            [
+              [
+                " wrote",
+                " don"
+              ],
+              1
+            ],
+            [
+              [
+                " divided",
+                " don"
+              ],
+              1
+            ],
+            [
+              [
+                " was",
+                "'m"
+              ],
+              1
+            ]
+          ],
+          "top5_sum": 8,
+          "top5_sources": [
+            [
+              " used",
+              4
+            ],
+            [
+              " had",
+              4
+            ],
+            [
+              " was",
+              2
+            ],
+            [
+              "'ve",
+              2
+            ],
+            [
+              " just",
+              2
+            ]
+          ],
+          "top5_destinations": [
+            [
+              " don",
+              9
+            ],
+            [
+              "'ve",
+              6
+            ],
+            [
+              "'m",
+              3
+            ],
+            [
+              " always",
+              1
+            ],
+            [
+              " found",
+              1
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "0to1": {
+          "gains": 0,
+          "losses": 11,
+          "n_topics": 10,
+          "n_items": 11,
+          "distinct_pairs": 9,
+          "largest5": [
+            [
+              [
+                " had",
+                "'ve"
+              ],
+              3
+            ],
+            [
+              [
+                " wrote",
+                " don"
+              ],
+              1
+            ],
+            [
+              [
+                " divided",
+                " don"
+              ],
+              1
+            ],
+            [
+              [
+                "'ve",
+                "'m"
+              ],
+              1
+            ],
+            [
+              [
+                " used",
+                " always"
+              ],
+              1
+            ]
+          ],
+          "top5_sum": 7,
+          "top5_sources": [
+            [
+              " had",
+              3
+            ],
+            [
+              " used",
+              2
+            ],
+            [
+              " wrote",
+              1
+            ],
+            [
+              " divided",
+              1
+            ],
+            [
+              "'ve",
+              1
+            ]
+          ],
+          "top5_destinations": [
+            [
+              " don",
+              6
+            ],
+            [
+              "'ve",
+              3
+            ],
+            [
+              "'m",
+              1
+            ],
+            [
+              " always",
+              1
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "0to2": {
+          "gains": 0,
+          "losses": 3,
+          "n_topics": 2,
+          "n_items": 3,
+          "distinct_pairs": 3,
+          "largest5": [
+            [
+              [
+                " last",
+                " don"
+              ],
+              1
+            ],
+            [
+              [
+                " had",
+                "'ve"
+              ],
+              1
+            ],
+            [
+              [
+                "'ve",
+                "'ve"
+              ],
+              1
+            ]
+          ],
+          "top5_sum": 3,
+          "top5_sources": [
+            [
+              " last",
+              1
+            ],
+            [
+              " had",
+              1
+            ],
+            [
+              "'ve",
+              1
+            ]
+          ],
+          "top5_destinations": [
+            [
+              "'ve",
+              2
+            ],
+            [
+              " don",
+              1
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "1to3": {
+          "gains": 0,
+          "losses": 10,
+          "n_topics": 9,
+          "n_items": 10,
+          "distinct_pairs": 10,
+          "largest5": [
+            [
+              [
+                " was",
+                "'m"
+              ],
+              1
+            ],
+            [
+              [
+                " just",
+                "'ve"
+              ],
+              1
+            ],
+            [
+              [
+                " climbed",
+                "'m"
+              ],
+              1
+            ],
+            [
+              [
+                " was",
+                " found"
+              ],
+              1
+            ],
+            [
+              [
+                " used",
+                " don"
+              ],
+              1
+            ]
+          ],
+          "top5_sum": 5,
+          "top5_sources": [
+            [
+              " was",
+              2
+            ],
+            [
+              " just",
+              2
+            ],
+            [
+              " used",
+              2
+            ],
+            [
+              " climbed",
+              1
+            ],
+            [
+              " had",
+              1
+            ]
+          ],
+          "top5_destinations": [
+            [
+              "'ve",
+              3
+            ],
+            [
+              " don",
+              3
+            ],
+            [
+              "'m",
+              2
+            ],
+            [
+              " found",
+              1
+            ],
+            [
+              " used",
+              1
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "2to3": {
+          "gains": 0,
+          "losses": 18,
+          "n_topics": 14,
+          "n_items": 17,
+          "distinct_pairs": 16,
+          "largest5": [
+            [
+              [
+                " had",
+                "'ve"
+              ],
+              2
+            ],
+            [
+              [
+                " used",
+                " don"
+              ],
+              2
+            ],
+            [
+              [
+                " wrote",
+                " don"
+              ],
+              1
+            ],
+            [
+              [
+                " divided",
+                " don"
+              ],
+              1
+            ],
+            [
+              [
+                " was",
+                "'m"
+              ],
+              1
+            ]
+          ],
+          "top5_sum": 7,
+          "top5_sources": [
+            [
+              " used",
+              4
+            ],
+            [
+              " had",
+              3
+            ],
+            [
+              " was",
+              2
+            ],
+            [
+              " just",
+              2
+            ],
+            [
+              " wrote",
+              1
+            ]
+          ],
+          "top5_destinations": [
+            [
+              " don",
+              8
+            ],
+            [
+              "'ve",
+              4
+            ],
+            [
+              "'m",
+              3
+            ],
+            [
+              " always",
+              1
+            ],
+            [
+              " found",
+              1
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "2to1": {
+          "gains": 1,
+          "losses": 9,
+          "n_topics": 9,
+          "n_items": 10,
+          "distinct_pairs": 9,
+          "largest5": [
+            [
+              [
+                " had",
+                "'ve"
+              ],
+              2
+            ],
+            [
+              [
+                " wrote",
+                " don"
+              ],
+              1
+            ],
+            [
+              [
+                " divided",
+                " don"
+              ],
+              1
+            ],
+            [
+              [
+                "'ve",
+                "'m"
+              ],
+              1
+            ],
+            [
+              [
+                " used",
+                " always"
+              ],
+              1
+            ]
+          ],
+          "top5_sum": 6,
+          "top5_sources": [
+            [
+              "'ve",
+              2
+            ],
+            [
+              " used",
+              2
+            ],
+            [
+              " had",
+              2
+            ],
+            [
+              " wrote",
+              1
+            ],
+            [
+              " divided",
+              1
+            ]
+          ],
+          "top5_destinations": [
+            [
+              " don",
+              5
+            ],
+            [
+              "'ve",
+              3
+            ],
+            [
+              "'m",
+              1
+            ],
+            [
+              " always",
+              1
+            ]
+          ],
+          "same_suffix_after_token": 0
+        }
+      },
+      "changed_contrasts": {
+        "0to3": {
+          "gains": 0,
+          "losses": 20,
+          "n_topics": 16,
+          "n_items": 19,
+          "distinct_pairs": 17,
+          "largest5": [
+            [
+              [
+                " had",
+                "'ve"
+              ],
+              3
+            ],
+            [
+              [
+                " used",
+                " don"
+              ],
+              2
+            ],
+            [
+              [
+                " wrote",
+                " don"
+              ],
+              1
+            ],
+            [
+              [
+                " divided",
+                " don"
+              ],
+              1
+            ],
+            [
+              [
+                " was",
+                "'m"
+              ],
+              1
+            ]
+          ],
+          "top5_sum": 8,
+          "top5_sources": [
+            [
+              " used",
+              4
+            ],
+            [
+              " had",
+              4
+            ],
+            [
+              " was",
+              2
+            ],
+            [
+              " just",
+              2
+            ],
+            [
+              " wrote",
+              1
+            ]
+          ],
+          "top5_destinations": [
+            [
+              " don",
+              9
+            ],
+            [
+              "'ve",
+              5
+            ],
+            [
+              "'m",
+              3
+            ],
+            [
+              " always",
+              1
+            ],
+            [
+              " found",
+              1
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "0to1": {
+          "gains": 0,
+          "losses": 11,
+          "n_topics": 10,
+          "n_items": 11,
+          "distinct_pairs": 9,
+          "largest5": [
+            [
+              [
+                " had",
+                "'ve"
+              ],
+              3
+            ],
+            [
+              [
+                " wrote",
+                " don"
+              ],
+              1
+            ],
+            [
+              [
+                " divided",
+                " don"
+              ],
+              1
+            ],
+            [
+              [
+                "'ve",
+                "'m"
+              ],
+              1
+            ],
+            [
+              [
+                " used",
+                " always"
+              ],
+              1
+            ]
+          ],
+          "top5_sum": 7,
+          "top5_sources": [
+            [
+              " had",
+              3
+            ],
+            [
+              " used",
+              2
+            ],
+            [
+              " wrote",
+              1
+            ],
+            [
+              " divided",
+              1
+            ],
+            [
+              "'ve",
+              1
+            ]
+          ],
+          "top5_destinations": [
+            [
+              " don",
+              6
+            ],
+            [
+              "'ve",
+              3
+            ],
+            [
+              "'m",
+              1
+            ],
+            [
+              " always",
+              1
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "0to2": {
+          "gains": 0,
+          "losses": 2,
+          "n_topics": 2,
+          "n_items": 2,
+          "distinct_pairs": 2,
+          "largest5": [
+            [
+              [
+                " last",
+                " don"
+              ],
+              1
+            ],
+            [
+              [
+                " had",
+                "'ve"
+              ],
+              1
+            ]
+          ],
+          "top5_sum": 2,
+          "top5_sources": [
+            [
+              " last",
+              1
+            ],
+            [
+              " had",
+              1
+            ]
+          ],
+          "top5_destinations": [
+            [
+              " don",
+              1
+            ],
+            [
+              "'ve",
+              1
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "1to3": {
+          "gains": 0,
+          "losses": 9,
+          "n_topics": 8,
+          "n_items": 9,
+          "distinct_pairs": 9,
+          "largest5": [
+            [
+              [
+                " was",
+                "'m"
+              ],
+              1
+            ],
+            [
+              [
+                " just",
+                "'ve"
+              ],
+              1
+            ],
+            [
+              [
+                " climbed",
+                "'m"
+              ],
+              1
+            ],
+            [
+              [
+                " was",
+                " found"
+              ],
+              1
+            ],
+            [
+              [
+                " used",
+                " don"
+              ],
+              1
+            ]
+          ],
+          "top5_sum": 5,
+          "top5_sources": [
+            [
+              " was",
+              2
+            ],
+            [
+              " just",
+              2
+            ],
+            [
+              " used",
+              2
+            ],
+            [
+              " climbed",
+              1
+            ],
+            [
+              " had",
+              1
+            ]
+          ],
+          "top5_destinations": [
+            [
+              " don",
+              3
+            ],
+            [
+              "'m",
+              2
+            ],
+            [
+              "'ve",
+              2
+            ],
+            [
+              " found",
+              1
+            ],
+            [
+              " used",
+              1
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "2to3": {
+          "gains": 0,
+          "losses": 18,
+          "n_topics": 14,
+          "n_items": 17,
+          "distinct_pairs": 16,
+          "largest5": [
+            [
+              [
+                " had",
+                "'ve"
+              ],
+              2
+            ],
+            [
+              [
+                " used",
+                " don"
+              ],
+              2
+            ],
+            [
+              [
+                " wrote",
+                " don"
+              ],
+              1
+            ],
+            [
+              [
+                " divided",
+                " don"
+              ],
+              1
+            ],
+            [
+              [
+                " was",
+                "'m"
+              ],
+              1
+            ]
+          ],
+          "top5_sum": 7,
+          "top5_sources": [
+            [
+              " used",
+              4
+            ],
+            [
+              " had",
+              3
+            ],
+            [
+              " was",
+              2
+            ],
+            [
+              " just",
+              2
+            ],
+            [
+              " wrote",
+              1
+            ]
+          ],
+          "top5_destinations": [
+            [
+              " don",
+              8
+            ],
+            [
+              "'ve",
+              4
+            ],
+            [
+              "'m",
+              3
+            ],
+            [
+              " always",
+              1
+            ],
+            [
+              " found",
+              1
+            ]
+          ],
+          "same_suffix_after_token": 0
+        },
+        "2to1": {
+          "gains": 0,
+          "losses": 9,
+          "n_topics": 8,
+          "n_items": 9,
+          "distinct_pairs": 8,
+          "largest5": [
+            [
+              [
+                " had",
+                "'ve"
+              ],
+              2
+            ],
+            [
+              [
+                " wrote",
+                " don"
+              ],
+              1
+            ],
+            [
+              [
+                " divided",
+                " don"
+              ],
+              1
+            ],
+            [
+              [
+                "'ve",
+                "'m"
+              ],
+              1
+            ],
+            [
+              [
+                " used",
+                " always"
+              ],
+              1
+            ]
+          ],
+          "top5_sum": 6,
+          "top5_sources": [
+            [
+              " used",
+              2
+            ],
+            [
+              " had",
+              2
+            ],
+            [
+              " wrote",
+              1
+            ],
+            [
+              " divided",
+              1
+            ],
+            [
+              "'ve",
+              1
+            ]
+          ],
+          "top5_destinations": [
+            [
+              " don",
+              5
+            ],
+            [
+              "'ve",
+              2
+            ],
+            [
+              "'m",
+              1
+            ],
+            [
+              " always",
+              1
+            ]
+          ],
+          "same_suffix_after_token": 0
+        }
+      },
+      "cache_flip_word_pairs": [
+        [
+          [
+            "last",
+            "last"
+          ],
+          1
+        ],
+        [
+          [
+            "had",
+            "had"
+          ],
+          1
+        ],
+        [
+          [
+            "'ve",
+            "'ve"
+          ],
+          1
+        ]
+      ],
+      "cache_flip_same_two_ids": 3,
+      "full_flips_cell1_matches_cell3_H": 11,
+      "full_flips_cell1_matches_cell3_display": 0,
+      "full_flips_both_crossover_predictions": 9,
+      "held_out_topic_first_token_predictor": [
+        {
+          "correct": 171,
+          "abstain": 30,
+          "predicted_H": 171,
+          "true_positive": 171,
+          "covered": 177
+        },
+        {
+          "correct": 167,
+          "abstain": 30,
+          "predicted_H": 156,
+          "true_positive": 156,
+          "covered": 177
+        },
+        {
+          "correct": 170,
+          "abstain": 30,
+          "predicted_H": 171,
+          "true_positive": 169,
+          "covered": 177
+        },
+        {
+          "correct": 173,
+          "abstain": 30,
+          "predicted_H": 156,
+          "true_positive": 154,
+          "covered": 177
+        }
+      ]
+    }
+  }
+}
