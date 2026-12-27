@@ -20,3 +20,7 @@ In acute/ use python diversity.py test and python diversity.py H R with the same
 ### Gemma
 
 In acute/ use python diversity.py H at d3e88ef with PAIRS set. H agreement .97597 over 11,196 distinct sampled fragments. With the labels jointly required, clean to full, D .3420 to .3385, W .2638 to .3368, B .0782 to .0017. The adjusted lower limits for B loss are .0191 by topic and −.0364 by simulation, for W gain −.0206 and −.0579. The separation could be considerably larger than .0017. Taking the first column alone even gives a negative estimate of B, −.0034, which cannot be the underlying value. Keep the failures. The total variety of first generated tokens increases .0790, with .1125 more within-role variety. This measures lexical variation under the fixed role assignment and includes all tokens regardless of sense. Two sign draws increase W on history more than full.
+
+### Qwen
+
+On 31180ac draws run python diversity.py R here in acute/. H agreement .97871 over 11,881 displayed fragments. For packet 7 count newline-delimited JSON records. Index 617 contains U+2028 inside the JSON string, which splits into two pieces under Python splitlines(). There are 990 numbered responses, both readings have 990 labels. D .45660 to .43229, W .35010 to .35448, B .10650 to .07782. Respective signed simulation lower limits −.10529, −.12232, −.05558. No overall widening or reliable between-to-within shift across both architectures.
