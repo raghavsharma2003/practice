@@ -9,6 +9,7 @@ case "${2:?stage}" in
     origins) studies=() ; extra=(outputs/transfer review/transfer) ;;
     triad) studies=(triad) ; extra=(review/triad) ;;
     relay) studies=(relay) ; extra=(outputs/transfer review/transfer review/relay) ;;
+    incremental) studies=(triad incremental) ; extra=(review/triad incremental_inputs) ;;
     stranger) studies=(triad stranger) ; extra=(review/triad) ;;
     far) studies=(far_predict far) ; extra=(outputs/tangent review/far) ;;
     *) exit 2 ;;
@@ -44,6 +45,10 @@ for d in "${studies[@]}"; do
             done
             files=(outputs/relay/*.csv)
             expected=6 ;;
+        incremental)
+            python paired_replay.py incremental H R
+            files=(outputs/incremental/*.csv)
+            expected=4 ;;
         stranger)
             python paired_replay.py stranger H R
             files=(outputs/stranger/transfer.csv)
@@ -75,7 +80,7 @@ for d in "${studies[@]}"; do
         far_predict)
             for m in H R; do python far_predict.py "$m" table; done ;;
         *)
-            if [[ "$d" != relay ]]; then python stop_audit.py "$d"; fi
+            if [[ "$d" != relay && "$d" != incremental ]]; then python stop_audit.py "$d"; fi
             for m in H R; do python "${d}_stats.py" "$m" score; done ;;
     esac
     for f in "${files[@]}"; do
