@@ -28,14 +28,12 @@ wait "$fetch"
 echo "Checkpoints verified"
 # Set STUDY_LABEL to the public row label. The model argument remains explicit.
 case "$STUDY_MODEL" in H) family=agem ;; R) family=aqwen ;; *) exit 2 ;; esac
-IFS=- read -r who job part trial other <<< "${STUDY_LABEL:?see PASSAGE.md}"
-[[ "$who" == "$family" && "$job" == cross && -z "$other" ]]
+IFS=- read -r who job part trial other <<< "${STUDY_LABEL:?see UNSAID.md}"
+[[ "$who" == "$family" && "$job" == unspoken && -z "$other" ]]
 extra=()
 case "$trial" in original) ;; reverse) extra=(reverse) ;; *) exit 2 ;; esac
-[[ "$part" =~ ^61830[123][ab]$ ]]
-python workspace_lenses.py "$STUDY_MODEL"
-case "${part:6:1}" in
-    a) worker=passage.py ;;
-    b) worker=passage_steps.py ;;
+case "$part" in
+    learn) python unsaid_train.py "$STUDY_MODEL" /opt/outputs "${extra[@]}" ;;
+    sign|sparse) python unsaid.py "$STUDY_MODEL" "$part" /opt/outputs "${extra[@]}" ;;
+    *) exit 2 ;;
 esac
-python "$worker" "$STUDY_MODEL" "${part:0:6}" /opt/outputs "${extra[@]}"
