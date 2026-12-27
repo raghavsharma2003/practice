@@ -40,6 +40,7 @@ def study(m,group,folder,reverse=False):
     small=m in 'gq'
     todo=[0,1,8,17,24,25] if small else list(range(26))
     result={}
+    targets={}
     begin=time.monotonic()
     for k,(width,n,batch) in enumerate(batches(m,t,rows,trial,group,reverse)):
         idx,inputs,cases,query=zip(*batch,strict=True)
@@ -63,6 +64,8 @@ def study(m,group,folder,reverse=False):
         ans=np.stack(arms,1)
         assert np.isfinite(ans).all()
         for j,i in enumerate(idx):
+            ids=[query[j][r][1:3] for r in todo]
+            assert ids==targets.setdefault(i,ids)
             x=c.v[2*j:2*j+2]
             y=ans[j]
             z=pre[j]
@@ -77,7 +80,8 @@ def study(m,group,folder,reverse=False):
         del c
     key=sorted(result)
     x,y,z=[np.stack(v) for v in zip(*(result[k] for k in key),strict=True)]
-    np.savez_compressed(folder/f'{m}.{group}.unsaid.npz',idx=key,queries=todo,values=x,answers=y,prefix=z)
+    np.savez_compressed(folder/f'{m}.{group}.unsaid.npz',idx=key,queries=todo,
+                        target_ids=[targets[i] for i in key],values=x,answers=y,prefix=z)
 
 if __name__=='__main__':
     study(sys.argv[1],sys.argv[2],Path(sys.argv[3]),len(sys.argv)>4)

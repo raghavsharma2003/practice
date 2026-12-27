@@ -27,6 +27,7 @@ def detail(m,folder=ROOT,small=False):
     records=[]
     for group in CLASSES:
         with np.load(folder/f'{m}.{group}.unsaid.npz',allow_pickle=False) as f:
+            target=f['target_ids']
             ix,q,v,a,z=[f[k] for k in ('idx','queries','values','answers','prefix')]
         n=len(ix)
         assert ix.tolist()==[i for i,r in enumerate(trial) if r['group']==group and (not small or r['row']<2)]
@@ -38,8 +39,10 @@ def detail(m,folder=ROOT,small=False):
         score,size=read(v,w,cols,options)
         flipped,_=read(v[:,::-1],w,cols,options)
         assert np.array_equal(score,-flipped)
-        if small:continue
         for j,i in enumerate(ix):
+            questions=panels(t,rows[trial[i]['row']]['text'],options[j].tolist())
+            assert np.array_equal(target[j],[questions[l][1:3] for l in qs])
+            if small:continue
             p=trial[i]
             r=p['row']
             y=p['target']
@@ -49,7 +52,6 @@ def detail(m,folder=ROOT,small=False):
             sign=1 if y==sorted(y) else -1
             margin=(b[:,2]-b[:,3])*sign*np.array([1,-1])
             assert margin.min()>=0
-            questions=panels(t,rows[r]['text'],options[j].tolist())
             rating=score[j]*sign
             for cut,name in enumerate(['whole','last']):
                 item=dict(id=i,group=group,role='name' if r%2 else 'self',topic=r//4,row=r,
