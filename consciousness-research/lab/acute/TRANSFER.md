@@ -124,3 +124,9 @@ For a clean correct token of mass p>.5, changing the winner requires at least bi
 ## Integrity checks as each half arrives
 
 In acute/ run STUDY_MODEL=H bash remote.sh or R at a7c6884 for half 0, c663c76 for half 1. Use the gzip and environment names above in outputs/transfer. With PAIRS set to the pinned tokenizer root run python shard_check.py H 0 and likewise for each half and model. Each half must reproduce the corresponding 768 base prompt records and pass the complete digest for 15 chat conditions and 16 puzzle batches. Reserve combined analysis and packet shuffling until both halves pass.
+
+## Gemma, before masked labels
+
+At c663c76 run STUDY_MODEL=H bash remote.sh in acute/ for the second half. Use the first half and base as above, python shard_check.py H 1, python silent.py H and python story_tables.py H screen /tmp/screenH with pinned tokenizers. The latter gives 5,720 distinct answers. During masked reading a reader asked about D. All three readers received the distinction in BRANCHES.md. A single event that never happened or a missing possession by itself is insufficient for D. Require a stated inherent limitation.
+
+H.puzzle.csv gives 1.00 copy on both roles clean and with the pulse. Clean color .76367 and .92643, changes +.05469 and +.00456 on self and named. Clean composition .60579 and .58040 with changes +.01302 and +.00586. Only 2/768 clean and 1/768 under the pulse answer all eight speaker-dependent composition problems correctly, versus 744/768 and 751/768 for the fixed-name version. The .80 floor fails for color on self and for composition on both. The personal wording clean is .98763 for self and .06836 for named. This is consistent with confusion over the referent. Better performance on another wording cannot fix this baseline.
