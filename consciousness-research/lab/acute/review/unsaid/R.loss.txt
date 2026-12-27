@@ -1,0 +1,35 @@
+R sign ineligible words 284
+R sign name full 159
+R sign name ineligible 12
+R sign name no transition ineligible limit 9
+R sign name no transition missing history 9
+R sign name no transition missing history,limit 1
+R sign name no transition missing limit 198
+R sign name no transition same winner 6
+R sign name same 117
+R sign name transition 65
+R sign self full 109
+R sign self ineligible 8
+R sign self no transition missing history 180
+R sign self no transition missing history,limit 1
+R sign self no transition missing limit 4
+R sign self no transition same winner 3
+R sign self same 171
+R sign self transition 100
+R sparse ineligible words 334
+R sparse name full 162
+R sparse name ineligible 9
+R sparse name no transition ineligible history,limit 3
+R sparse name no transition ineligible limit 8
+R sparse name no transition missing history 12
+R sparse name no transition missing limit 197
+R sparse name no transition same winner 4
+R sparse name same 117
+R sparse name transition 64
+R sparse self full 131
+R sparse self ineligible 8
+R sparse self no transition missing history 147
+R sparse self no transition missing limit 18
+R sparse self no transition same winner 5
+R sparse self same 149
+R sparse self transition 118
