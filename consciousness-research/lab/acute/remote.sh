@@ -28,13 +28,9 @@ wait "$fetch"
 echo "Checkpoints verified"
 # Set STUDY_LABEL to the public row label. The model argument remains explicit.
 case "$STUDY_MODEL" in H) family=agem ;; R) family=aqwen ;; *) exit 2 ;; esac
-IFS=- read -r who job part trial other <<< "${STUDY_LABEL:?see REPORTING.md}"
-[[ "$who" == "$family" && "$job" == ask && -z "$other" ]]
+IFS=- read -r who job part trial other <<< "${STUDY_LABEL:?see RECURRENCE.md}"
+[[ "$who" == "$family" && "$job" == graph && -z "$other" ]]
 extra=()
 case "$trial" in original) ;; reverse) extra=(reverse) ;; *) exit 2 ;; esac
-case "$who-$part" in
-  agem-1|agem-2|agem-3) which=$part ;;
-  aqwen-123) which=all ;;
-  *) exit 2 ;;
-esac
-python reporting.py "$STUDY_MODEL" "$which" /opt/outputs "${extra[@]}"
+[[ "$part" =~ ^91230[123][18]$ ]]
+python recurrence.py "$STUDY_MODEL" "${part:0:6}" "${part:6:1}" /opt/outputs "${extra[@]}"
