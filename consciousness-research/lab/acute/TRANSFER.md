@@ -156,3 +156,13 @@ At 5c45f68, a7c6884 and c663c76 in acute/ use the three H workers as above. Here
 | Eighth | 60, 85, 55 | .7815, .9751, .8962 | 43, 3, 25 |
 
 The smallest full lead over Gaussian is .04545, ordinary topic interval −.0465 to .1325 and simultaneous lower −.0891. Granting that arm every dose miss leaves .00649 (lower24 −.1375). Dose, lead and stress criteria all fail. The 92653 eighth passes the pooled and self dose checks on both sets, misses named-only eligible (.94834), and is one joint success behind, difference .00649 (−.0584 to .0743). Granting its three self misses leaves no lead. This is a close count on a particular draw, not an equivalence test. Replacing the full operator with sparse delay cannot yet be justified as a general rule.
+
+## Qwen transfer puzzle and the source of the errors
+
+For the second Qwen half at c663c76 use STUDY_MODEL=R bash remote.sh in acute/. Use the pinned tokenizer root and first half and base as above. Run python shard_check.py R 1, python silent.py R and python story_tables.py R screen /tmp/screenR (5,358 distinct texts). Qwen clean and altered literal copy both 1.00. Composition .63704 for self and .65788 for named at baseline, changes −.01595 and −.08984. All eight pass on 2/768 clean and 0/768 altered. The fixed-name version passes on 760 and 756. The fresh color and composition thresholds fail.
+
+Post hoc run python transfer_errors.py R H on these outputs and the corresponding H records. See R.errors.csv and H.errors.csv. Separate whether both roles choose correctly within one assignment, both swap, both collapse to the first listed owner's result, both to the second, or either uses neither target. No composition winner lies outside the two target words. Unlike solving all assignments at once, these frequencies average the four separate key assignments per pair.
+
+In Qwen both correct falls .2962 to .1901. Swaps .0013 to .0010. Both choosing the first-listed person's result rises .6719 to .7741 (change +.1022, paired descriptive 95% topic limits .0869 to .1175). Both answering with the self mapping rises .3408 to .4310. In Gemma both correct rises .1986 to .2148 and both choosing the first owner falls .7725 to .7607 (change −.0117, limits −.0221 to −.0013). As in BINDING the phrase “first line” can be read as the table's first line.
+
+The Qwen color results also have a formatting problem. Top-one accuracy pooled across roles falls .31738 to .10026. Whitespace winners rise .6341 to .8743 for self and .5501 to .8587 for named, even though the correct color leads the alternative slightly more often for both. Do not replace the unrestricted scores with two-choice accuracy.
