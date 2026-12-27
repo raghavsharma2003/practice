@@ -85,3 +85,25 @@ From acute/ at 52a9454 repeat the four short report tests above, using /tmp/unid
 I expect the cache assignment to be easier than obtaining a report. I am less confident about its ≥.80 target in Qwen, or visible correctness ≥.90 on the requests to give the other word in either family. The gate is on the average marked performance across all instruction conditions. Expect the gap to be larger under the last-position diagnostic than with all earlier changes available. Keep the full criteria of 5f1f1e4 and publish every split including any miss. Interpret on the fixed drawn masks only.
 
 At this revision run STUDY_MODEL=H STUDY_LABEL=agem-unspoken-learn-original bash remote.sh in acute/. Replace learn by sign and sparse for the two kinds of response workers. Use R with aqwen rather than H with agem for Qwen. Repeat with reverse instead of original on clean workers. Twelve jobs altogether, 5,100 seconds of execution each at most, tagged and auto-terminating, subject to the shared incurred-cost check. Keep all output and package records as specified above. Run bash recheck_unsaid.sh REV with PAIRS after scoring from a revision containing both sets of records. With 130 jobs closed at 2cf73e7, the aggregate conditional planning amount for 262 jobs is $1,018.33, including $164.63 for those closed, $21.70 for earlier work, $40 for ancillary costs, and 132 workers at $6 each. This includes mutually contingent future jobs. The stop remains $450 actual spend.
+
+## Paused worker recovery
+
+On December 27 agem-unspoken-learn-original at f059a0a exited before training. The chat weights were staged, but broad.prepare also loads the paired base tokenizer to check every training ID. The failed worker returned only its package list under outputs/unsaid_failed. Preserve the label and its archive. Use agem-unspoken-learn-retry in its place once the pause ends. This is the original ordering. Leave every other label unchanged. For all twelve workers use the revision that added unsaid_tokenizer.py. The learn branch loads only the base tokenizer and configuration files from the existing pinned revisions and validates each file with the original downloader. No base tensors are needed. All model calls, comparison arms, gates, paired repetition and the 5,100-second limit remain fixed.
+
+Reproduce the preparation check from acute/ with the training environment active, using the existing verified chat tokenizer directories. For each family this constructed 96 rows with 64 mask arms at width 96 from initially absent base tokenizer directories. This is an input check only.
+
+```bash
+set -e
+export PAIRS=$(mktemp -d)
+for m in H R; do
+    ln -s "/tmp/atokens/${m}1" "$PAIRS/${m}1"
+    python unsaid_tokenizer.py "$m"
+done
+python - <<'PY'
+from unsaid_train import training
+for m in 'HR':
+    _,rows,arms,width=training(m)
+    assert (len(rows),len(arms),width)==(96,64,96)
+    print(m,len(rows),len(arms),width)
+PY
+```

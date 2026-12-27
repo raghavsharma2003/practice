@@ -31,9 +31,10 @@ case "$STUDY_MODEL" in H) family=agem ;; R) family=aqwen ;; *) exit 2 ;; esac
 IFS=- read -r who job part trial other <<< "${STUDY_LABEL:?see UNSAID.md}"
 [[ "$who" == "$family" && "$job" == unspoken && -z "$other" ]]
 extra=()
-case "$trial" in original) ;; reverse) extra=(reverse) ;; *) exit 2 ;; esac
+case "$trial" in original) ;; retry) [[ "$STUDY_LABEL" == agem-unspoken-learn-retry ]] ;; reverse) extra=(reverse) ;; *) exit 2 ;; esac
 case "$part" in
-    learn) python unsaid_train.py "$STUDY_MODEL" /opt/outputs "${extra[@]}" ;;
+    learn) python unsaid_tokenizer.py "$STUDY_MODEL"
+           python unsaid_train.py "$STUDY_MODEL" /opt/outputs "${extra[@]}" ;;
     sign|sparse) python unsaid.py "$STUDY_MODEL" "$part" /opt/outputs "${extra[@]}" ;;
     *) exit 2 ;;
 esac
