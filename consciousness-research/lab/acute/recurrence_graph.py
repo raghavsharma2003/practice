@@ -106,6 +106,12 @@ def test():
     assert solve(0,small,{})['last_merge'] is None
     small[0,2]=MERGED
     assert solve(0,small,{})['last_merge']==3
+    # Four-step return via a swapped pair. Swapping after step two
+    # sustains text separation but the second half cancels the first.
+    swapped={(i,1-i%2):(i+1)%4 for i in range(4)}
+    swapped.update({(i,2):MERGED for i in range(4)})
+    v=solve(0,swapped,{(i,1-i%2):1 if i<2 else -1 for i in range(4)})
+    assert v['avoid'] and v['high']==v['low']=='0' and not v['forward'] and not v['reverse']
     # Exhaust simple cycles independently in random tiny graphs. Retain parallel edges.
     rng=random.Random(79845)
     for n in range(1,8):

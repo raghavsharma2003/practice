@@ -94,6 +94,13 @@ def explore(t,s,cells,evaluate):
             g.bind(u,k,[visible(a),visible(b)],[visible(v[:s['memory']]) for v in [a,b]])
     for g in graphs:
         assert g.begin is not None and not g.pending and len(g.edges)==len(g.nodes)*2
+        # If the reversed ordered pair is also reachable, the same question
+        # must exchange the next two answers, even before checking votes.
+        for i,(k,c,f) in enumerate(g.nodes):
+            reverse=g.ids.get((k,f,c))
+            if reverse is None:continue
+            for j in range(3):
+                if j!=k:assert g.answers[i,j]==g.answers[reverse,j][::-1]
     return graphs,seen
 
 @torch.inference_mode()
