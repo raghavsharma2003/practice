@@ -48,6 +48,11 @@ def proposed(g,u,operation):
     return z
 
 def mask_change(d,seed,layer,offset,control,current=None,clock=None):
+    if isinstance(seed,tuple):
+        # Identical scalar-seed operation per prompt when regrouping two donors.
+        assert control in ('sign_1','lag_8') and len(seed)==len(d)
+        return torch.cat([mask_change(d[i:i+1],s,layer,offset,control)
+                          for i,s in enumerate(seed)])
     if control is None:return d
     if control=='negate':return -d
     b,t,n=d.shape

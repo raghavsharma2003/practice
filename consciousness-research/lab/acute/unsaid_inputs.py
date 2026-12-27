@@ -118,6 +118,14 @@ def select(m):
                 if 'full' not in banks:
                     cause='same' if len(set(winners[p::3]))==1 else 'ineligible'
                     stats[group,role,cause]+=1
+                if 'transition' not in banks:
+                    existing=set(votes[p::3])
+                    available={votes[j] for j in range(p,64,3) if allowed[j] is not None}
+                    both={'history','limit'}
+                    if not both<=existing:cause='missing '+','.join(sorted(both-existing))
+                    elif not both<=available:cause='ineligible '+','.join(sorted(both-available))
+                    else:cause='same winner'
+                    stats[group,role,'no transition',cause]+=1
                 for jk in dict.fromkeys(banks.values()):
                     include=[k for k in banks if banks[k]==jk]
                     for k in include:stats[group,role,k]+=1
