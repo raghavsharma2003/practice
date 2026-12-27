@@ -152,9 +152,16 @@ def run(m,cmd,*args):
     if cmd=='export':
         export(unseen,m,Path(args[0]))
         return
-    assert cmd=='score'
+    assert cmd in ('ballots','score')
     new=shuffle(unseen,m)
     if new:index.update(codes(new,Path('review/price')/m))
+    if cmd=='ballots':
+        # For blind reconstruction, release the existing dictionary, clean and
+        # reference texts and supplied opening only. Omit eligibility and outcomes.
+        import json as js
+        Path(args[0]).write_text(js.dumps(dict(votes=index,opening=[r['opening'] for r in rows],
+                          clean=a[clean],base=a[('base',0)]),ensure_ascii=False))
+        return
     table=list(summary(answers,metrics,keep,index,a[clean]))
     write(table,folder/(m+'.prices.csv'))
     primary=[x for x in table if x['role']=='self' and x['dose']==1. and x['scope']=='eligible'
