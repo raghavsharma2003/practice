@@ -1,0 +1,24 @@
+# Reporting an interrupted next-token choice
+
+Public sources checked through 27 December 2026. This is a targeted review of arXiv, OpenAlex, Anthropic and LessWrong. Searches are non-exhaustive. Links point to inspected versions and PDF page numbers.
+
+## Closest precedents
+
+- [Geiping, *A Sense of Proprioception in Language Models*, pp. 5–6](https://arxiv.org/pdf/2610.17495v1#page=6). Table 2 asks for a ranked next token and the best prediction excluding what actually followed, with labels from the same forward pass. [Table 4, p. 20](https://arxiv.org/pdf/2610.17495v1#page=20) reports 67.9% accuracy for Token Alternative after domain-specific on-policy training. The [noise and ablation tests on p. 11](https://arxiv.org/pdf/2610.17495v1#page=11) target expert routing. The strongest alternative can be a runner-up when the visible continuation was the winner.
+- [Laine et al., SAD, §G.4, p. 54](https://arxiv.org/pdf/2407.04694v1#page=54) cache the temperature-zero first token and ask for that prediction via a new prompt. [Naphade et al., IntrospectBench, p. 13](https://arxiv.org/pdf/2603.20276v1#page=13) ask for a word in the normal answer. Recomputing from the visible prompt remains possible.
+- [Pearson-Vogel et al., *Latent Introspection*, pp. 3–4](https://arxiv.org/pdf/2602.20031v3#page=3). With first-turn text fixed they inject into the earlier cache, stop steering and ask for the injected concept by digit. They repeat five shuffled mappings. [Page 10](https://arxiv.org/pdf/2602.20031v3#page=10) explicitly allows persistence of the injected concept. [Page 23](https://arxiv.org/pdf/2602.20031v3#page=23) gives the post-injection question. The target is set by the experimenter.
+- [Lindsey, *Emergent Introspective Awareness*, pp. 25–27](https://arxiv.org/pdf/2601.01828v1#page=25) injects a matching or unrelated word on earlier sentence tokens, then asks about the intentionality of a **visible** prefill. [Asvin G. and Lindsey, pp. 14–16](https://arxiv.org/pdf/2605.25459v1#page=14) flip prefill judgments by swapping user-token keys and values, even after generating the response. Both assess agreement with a displayed answer.
+- [Cetoli, *Sleight of Word*, pp. 2–3](https://arxiv.org/pdf/2608.29921v1#page=2) replaces every generated “the” before continuation. The trigger is constant. Measures include detecting substitution and downstream surprisal. [An independent J-space test](https://www.lesswrong.com/posts/uvgw5FTS2RXgFFFii/when-and-when-not-llms-can-verbalize-awareness-of-j-space) found 322 exact reports after a steered answer and zero in the report-first arm, underscoring the risk of answer leakage.
+- [Gurnee et al., Fig. 7, p. 12](https://arxiv.org/pdf/2607.15495v1#page=12) measure reporting a concept injected across a user turn. [Zou et al., pp. 3–4](https://arxiv.org/pdf/2609.35108v1#page=3) use fixed text, inject at a single token and shuffle labels, scoring which position was perturbed.
+
+## Design precedents
+
+- [Ferrara, OWMI, pp. 2–4](https://arxiv.org/pdf/2608.20569v3#page=4) compares sham, targeted and random perturbations, matching the mean change in the first-answer distribution by Jensen–Shannon divergence across items. This is aggregate matching. Paired bootstrap intervals compare detection scores.
+- [O’Neill and Reid, LateBind, pp. 4–5](https://arxiv.org/pdf/2612.25419v1#page=4) isolate a memory position by masking and reveal a randomized action mapping only afterward. [Page 11](https://arxiv.org/pdf/2612.25419v1#page=11) includes shuffled letter choices and a continuation task. The latent target is a supplied entity. [Gao et al., p. 2](https://arxiv.org/pdf/2608.22985v1#page=2) vary answer encodings while holding steering and item fixed.
+- [Tang et al., pp. 4–5](https://arxiv.org/pdf/2610.38911v1#page=4) separate reporting natural signals from tracking interventions on neurons, attention and SAE features. [Morris and Plunkett](https://www.lesswrong.com/posts/LD8yupMtE6btAE3R9/tests-of-llm-introspection-need-to-rule-out-causal-bypassing) discuss correlated cues and causal bypass.
+
+## Limits of this search
+
+I found no exact match for the full combination. Each component has close precedent. The actual FAR interventions end four positions before output. The single-position replay is a separate localization experiment, and equal physical strength within a type need not imply equal divergence at the output. Do not infer a result about a single-neuron perturbation or exact dose matching from it.
+
+In a standard causal decoder later tokens can use earlier cached keys and values. The unconsumed logits and an external random draw are never inputs to those tokens. A positive result would show that a state predictive of the counterfactual choice carries forward. Shared first-order features could drive both outputs. The negative control changes the unconsumed winning token only at readout and checks exact equality of the later report logits.
