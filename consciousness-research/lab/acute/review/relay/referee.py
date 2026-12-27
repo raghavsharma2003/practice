@@ -271,7 +271,7 @@ def topic_draws():
     # One row contains 16 replacement draws within each of three source strata.
     return rng.integers(0,16,(100000,48)) + np.repeat([0,16,32],16)
 
-def primary(m,records,results,votes):
+def primary(m,records,results,votes,reader='both'):
     ids=[i for src,i in records if src==m]
     draws=topic_draws()
     n=len(ids)
@@ -300,7 +300,7 @@ def primary(m,records,results,votes):
         hi=order_statistic(dist,-40)
         adj=order_statistic(dist,240)
         passed=sum(signed)*100>=3*n*pct and min(signed)>0 and empty==0 and adj>0
-        item=dict(receiver=m,source=m,reader='both',metric=metric,hop=hop,
+        item=dict(receiver=m,source=m,reader=reader,metric=metric,hop=hop,
                   mean=sum(signed)/(3*n),lo=lo,hi=hi,adj=adj,empty=empty,passed=passed,
                   **{'s'+str(s):a/n for s,a in zip(ORDERS,signed,strict=True)})
         print(json.dumps(dict(**item,seed_numerators=signed,per_seed_denominator=n,
@@ -349,6 +349,10 @@ def main():
         match(base,m,'pairs',['receiver','source','context','hop'],pairs)
         if not args.no_labels:
             match(base,m,'rates',['receiver','source','arm','hop'],descriptions)
+            # Include every diagnostic outcome carrying a nonempty pass flag.
+            for k,reader in enumerate(('one','two')):
+                single={text:pair[k]*2 for text,pair in votes.items()}
+                tests.extend(primary(m,records,tapes,single,reader))
             match(base,m,'tests',['receiver','source','reader','metric','hop'],tests)
 
 if __name__=='__main__':

@@ -12,6 +12,7 @@ git archive "$rev" -- "$lab/"{*.py,*.json,*.tsv,review/lineage,outputs/relay,out
 cd "$work/$lab"
 export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=4
 python review/lineage/mathcheck.py
+python review/lineage/onecheck.py --data
 PYTHONPATH=. python review/lineage/kernel.py
 python test_lineage_exchange.py
 python lineage_stats.py test
