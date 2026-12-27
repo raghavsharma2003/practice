@@ -40,6 +40,15 @@ def check(m):
         for positive in (True,False):
             votes={'X':('D','D'),'Y':('H','H' if positive else 'U')}
             rs.tables(m,records,votes)
+            import fair_stats
+            from review.recurrence.faircheck import check as certify
+            fair_stats.analyze(m,records,votes,SEEDS,rs.counts(rs.bootstrap('transfer')),rs.ROOT,certify)
+            for line in (rs.ROOT/(m+'.fair.jsonl')).read_text().splitlines():
+                item=json.loads(line)
+                if item['memory']==1:
+                    assert item['merge']==item['expected']=='1'
+                else:
+                    assert item['survive']=='1' and item['forward']==str(int(positive))
             out=[json.loads(line) for line in (rs.ROOT/(m+'.witnesses.jsonl')).read_text().splitlines()]
             for item in out:
                 if item['memory']==1:

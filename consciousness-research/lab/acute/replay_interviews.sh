@@ -58,7 +58,7 @@ for d in "${studies[@]}"; do
                 done
             done
             files=(outputs/recurrence/*.csv outputs/recurrence/*.jsonl)
-            expected=6 ;;
+            expected=10 ;;
         incremental)
             python paired_replay.py incremental H R
             files=(outputs/incremental/*.csv)

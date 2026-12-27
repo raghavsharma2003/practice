@@ -131,5 +131,8 @@ def run(m,action,*args):
     labels=[ratings(names,d,s) for s in ('','second')]
     mapping=dict(zip(names,zip(*labels,strict=True),strict=True))
     tables(m,records,mapping)
+    import fair_stats
+    from review.recurrence.faircheck import check
+    fair_stats.analyze(m,records,mapping,SEEDS,counts(bootstrap('transfer')),ROOT,check)
 
 if __name__=='__main__':run(*sys.argv[1:])
