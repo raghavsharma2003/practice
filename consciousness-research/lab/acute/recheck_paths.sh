@@ -1,85 +1,69 @@
 #!/bin/bash
-# Rebuild tables from fresh worker output in a clean Git export. Original tables
-# are moved away before scoring. No working tree labels or data are consulted.
+# From a clean archive regenerate every CSV and the randomized reading packets.
+# If present, the last argument contains the original packets in channelH/ etc.
 set -euo pipefail
-: "${PAIRS:?set PAIRS to an absolute tokenizer directory}"
+: "${PAIRS:?Set PAIRS to an absolute path to the pinned tokenizers}"
 [[ "$PAIRS" = /* ]]
-rev=${1:?revision}
-case "${2:?stage}" in
-    origins) studies=() ; extra=(outputs/transfer review/transfer) ;;
-    triad) studies=(triad) ; extra=(review/triad) ;;
-    relay) studies=(relay) ; extra=(outputs/transfer review/transfer review/relay) ;;
-    stranger) studies=(triad stranger) ; extra=(review/triad) ;;
-    far) studies=(far_predict far) ; extra=(outputs/tangent review/far) ;;
-    *) exit 2 ;;
-esac
-lab=consciousness-research/lab/acute
-work=$(mktemp -d)
-trap 'rm -rf -- "$work"' EXIT
-cd "$(git rev-parse --show-toplevel)"
-git rev-parse --verify "$rev^{commit}"
-paths=("$lab/*.py" "$lab/*.tsv" "$lab/*.json")
-for d in "${extra[@]}"; do paths+=("$lab/$d"); done
-for d in "${studies[@]}"; do paths+=("$lab/outputs/$d" "$lab/outputs/${d}_replay"); done
-git archive "$rev" -- "${paths[@]}" | tar -x -C "$work"
-cd "$work/$lab"
-export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=4
-mkdir "$work/original"
-if [[ "$2" == relay || "$2" == origins ]]; then
-    mv relay_inputs.json "$work/original/"
-    python relay_inputs.py
-    cmp relay_inputs.json "$work/original/relay_inputs.json"
-    echo "PASS original reply pairs"
+model=${1:?H or R}
+[[ "$model" == H || "$model" == R ]]
+revision=${2:-HEAD}
+base=$(git rev-parse --show-toplevel)
+sub=consciousness-research/lab/acute
+tmp=$(mktemp -d)
+trap 'rm -rf -- "$tmp"' EXIT
+cd "$base"
+git rev-parse --verify "$revision^{commit}"
+paths=( "$sub/*.py" "$sub/*.json" "$sub/*.tsv" )
+for task in binding envelope channel; do
+    paths+=( "$sub/outputs/$task/$model.*" "$sub/review/$task/$model" )
+done
+if git cat-file -e "$revision:$sub/outputs/channel/$model.hidden.csv" 2>/dev/null; then
+    paths+=( "$sub/review/twostories/$model" "$sub/order_inputs/$model.npz" )
 fi
-shopt -s nullglob
-for d in "${studies[@]}"; do
-    case "$d" in
-        triad)
-            for m in H R; do python triad_replay.py "$m"; done
-            files=(outputs/triad/*.csv)
-            expected=8 ;;
-        relay)
-            for m in H R; do
-                for seed in 912301 912302 912303; do python relay_stats.py "$m" replay "$seed"; done
-            done
-            files=(outputs/relay/*.csv)
-            expected=6 ;;
-        stranger)
-            python paired_replay.py stranger H R
-            files=(outputs/stranger/transfer.csv)
-            expected=1 ;;
-        far_predict)
-            python paired_replay.py far_predict H R
-            files=(outputs/far_predict/*.csv)
-            expected=2 ;;
-        far)
-            python far_replay.py H R
-            files=(review/far/{H,R}/*.csv)
-            expected=4 ;;
-    esac
-    [[ ${#files[@]} -eq "$expected" ]]
-    for f in "${files[@]}"; do
-        mkdir -p "$work/original/$(dirname "$f")"
-        mv "$f" "$work/original/$f"
+git archive "$revision" -- "${paths[@]}" | tar -x -C "$tmp"
+cd "$tmp/$sub"
+export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=4
+for task in binding envelope channel; do
+    csvs=( "outputs/$task/$model."*.csv "review/$task/$model/"*.csv )
+    for f in "${csvs[@]}"; do
+        mkdir -p "$tmp/reference/$(dirname "$f")"
+        mv "$f" "$tmp/reference/$f"
     done
-    # Eliminate the original records entirely in this isolated directory.
-    rm -r -- "outputs/$d"
-    mv "outputs/${d}_replay" "outputs/$d"
-    rm -f -- outputs/"$d"/*.csv
-    case "$d" in
-        stranger)
-            mv stranger_inputs.json "$work/original/"
-            python stranger_stats.py export
-            cmp stranger_inputs.json "$work/original/stranger_inputs.json"
-            python stranger_stats.py score ;;
-        far_predict)
-            for m in H R; do python far_predict.py "$m" table; done ;;
-        *)
-            if [[ "$d" != relay ]]; then python stop_audit.py "$d"; fi
-            for m in H R; do python "${d}_stats.py" "$m" score; done ;;
+    packet=$task$model
+    python "${task}_stats.py" "$model" export "$tmp/$packet"
+    if [[ -n "${3:-}" ]]; then
+        for p in "$tmp/$packet/"*.tsv; do cmp "$p" "$3/$packet/$(basename "$p")"; done
+        for p in "$3/$packet/"*.tsv; do test -f "$tmp/$packet/$(basename "$p")"; done
+    fi
+    python "${task}_stats.py" "$model" score
+    case "$task" in
+        channel)
+            python binary.py "$model"
+            python bypass.py "$model"
+            python variation.py "$model"
+            python spelling.py "$model"
+            if [[ -e "$tmp/reference/outputs/channel/$model.hidden.csv" ]]; then
+                mv "order_inputs/$model.npz" "$tmp/source.npz"
+                python order_inputs.py "$model"
+                python - "$model" "$tmp/source.npz" <<'PYCODE'
+import sys,numpy as np
+a,b=[np.load(p) for p in ['order_inputs/'+sys.argv[1]+'.npz',sys.argv[2]]]
+assert set(a)==set(b)
+for k in a:assert np.array_equal(a[k],b[k]),k
+PYCODE
+                python twostories_stats.py "$model" export "$tmp/twostories$model"
+                if [[ -n "${3:-}" ]]; then
+                    diff -qr --exclude='*.txt' "$3/twostories$model" "$tmp/twostories$model"
+                fi
+                python diversity.py "$model"
+                python hidden.py "$model"
+            fi ;;
+        binding)
+            python binding_outcomes.py "$model"
+            python referent.py "$model" ;;
     esac
-    for f in "${files[@]}"; do
-        cmp "$f" "$work/original/$f"
+    for f in "${csvs[@]}"; do
+        cmp "$f" "$tmp/reference/$f"
         echo "PASS $f"
     done
 done

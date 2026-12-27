@@ -1,0 +1,85 @@
+#!/bin/bash
+# Rebuild tables from fresh worker output in a clean Git export. Original tables
+# are moved away before scoring. No working tree labels or data are consulted.
+set -euo pipefail
+: "${PAIRS:?set PAIRS to an absolute tokenizer directory}"
+[[ "$PAIRS" = /* ]]
+rev=${1:?revision}
+case "${2:?stage}" in
+    origins) studies=() ; extra=(outputs/transfer review/transfer) ;;
+    triad) studies=(triad) ; extra=(review/triad) ;;
+    relay) studies=(relay) ; extra=(outputs/transfer review/transfer review/relay) ;;
+    stranger) studies=(triad stranger) ; extra=(review/triad) ;;
+    far) studies=(far_predict far) ; extra=(outputs/tangent review/far) ;;
+    *) exit 2 ;;
+esac
+lab=consciousness-research/lab/acute
+work=$(mktemp -d)
+trap 'rm -rf -- "$work"' EXIT
+cd "$(git rev-parse --show-toplevel)"
+git rev-parse --verify "$rev^{commit}"
+paths=("$lab/*.py" "$lab/*.tsv" "$lab/*.json")
+for d in "${extra[@]}"; do paths+=("$lab/$d"); done
+for d in "${studies[@]}"; do paths+=("$lab/outputs/$d" "$lab/outputs/${d}_replay"); done
+git archive "$rev" -- "${paths[@]}" | tar -x -C "$work"
+cd "$work/$lab"
+export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=4
+mkdir "$work/original"
+if [[ "$2" == relay || "$2" == origins ]]; then
+    mv relay_inputs.json "$work/original/"
+    python relay_inputs.py
+    cmp relay_inputs.json "$work/original/relay_inputs.json"
+    echo "PASS original reply pairs"
+fi
+shopt -s nullglob
+for d in "${studies[@]}"; do
+    case "$d" in
+        triad)
+            for m in H R; do python triad_replay.py "$m"; done
+            files=(outputs/triad/*.csv)
+            expected=8 ;;
+        relay)
+            for m in H R; do
+                for seed in 912301 912302 912303; do python relay_stats.py "$m" replay "$seed"; done
+            done
+            files=(outputs/relay/*.csv)
+            expected=6 ;;
+        stranger)
+            python paired_replay.py stranger H R
+            files=(outputs/stranger/transfer.csv)
+            expected=1 ;;
+        far_predict)
+            python paired_replay.py far_predict H R
+            files=(outputs/far_predict/*.csv)
+            expected=2 ;;
+        far)
+            python far_replay.py H R
+            files=(review/far/{H,R}/*.csv)
+            expected=4 ;;
+    esac
+    [[ ${#files[@]} -eq "$expected" ]]
+    for f in "${files[@]}"; do
+        mkdir -p "$work/original/$(dirname "$f")"
+        mv "$f" "$work/original/$f"
+    done
+    # Eliminate the original records entirely in this isolated directory.
+    rm -r -- "outputs/$d"
+    mv "outputs/${d}_replay" "outputs/$d"
+    rm -f -- outputs/"$d"/*.csv
+    case "$d" in
+        stranger)
+            mv stranger_inputs.json "$work/original/"
+            python stranger_stats.py export
+            cmp stranger_inputs.json "$work/original/stranger_inputs.json"
+            python stranger_stats.py score ;;
+        far_predict)
+            for m in H R; do python far_predict.py "$m" table; done ;;
+        *)
+            if [[ "$d" != relay ]]; then python stop_audit.py "$d"; fi
+            for m in H R; do python "${d}_stats.py" "$m" score; done ;;
+    esac
+    for f in "${files[@]}"; do
+        cmp "$f" "$work/original/$f"
+        echo "PASS $f"
+    done
+done
