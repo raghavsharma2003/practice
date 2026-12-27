@@ -140,3 +140,19 @@ Before computing the control scores, add the following secondary sensitivity che
 For changes of eligibility allow k more prompt pairs, where each clean label condition has at least one supporting reading. The chosen n eligible pairs remain eligible by unanimity on these conditions. For fixed-set signed count limits L,U a conservative interval is [(L−k)/(n+k),(U+k)/(n+k)]. Adding any number up to k with arbitrary signed outcomes stays within these bounds by monotonicity. These outer limits need not be sharp, especially when an answer in an extra row is reused. They do not include sampling error. Do not use adjudication to change the primary labels.
 
 Use python disputed.py test for explicit enumeration of a repeated-answer example and all denominator extensions up to three on small tables. Run python disputed.py H and R with pinned tokenizers after each set of masked readings. No new intervention or promotion rule.
+
+## Gemma original free responses
+
+At 5c45f68, a7c6884 and c663c76 in acute/ use the three H workers as above. Here run python story_tables.py H score, python silent.py H score and python disputed.py H with the pinned tokenizers. See review/transfer/H. Comparison H agreement .99543. The nearest observed dose boundary distance is .00006931, far outside the numerical warning.
+
+* On **all 768** paired openings, self H moves from 301 to 440, named from 529 to 521. Self gain .1810 with descriptive 95% topic limits .1471 to .2161. The differential is .1914 (.1484 to .2331). Self limitations go from 273 to 103. Self joint 296 to 430. Reversing gives 256 self histories. The strict directional event occurs 108 ways forward versus 5 the other way. Serial self all-six success goes from 758 to 754.
+* On **154 eligible** openings the pulse yields 90 histories (.5844) and 86 joint (.5584). Actual named histories fall to 137. Reverse gives 24 and 23 self. Strict direction 52 to 3. Taking all 12 potentially eligible disagreements and assigning them maximally against the pulse still gives a joint lead over clean ≥.44578. The strict composition intersection is 0/154. The history and serial gates pass, the separate reasoning requirement fails.
+
+| Control | Joint hits in seed order 31415, 92653, 58979 | Dose ratios on eligible self | Rows outside tolerance |
+|---|---|---|---|
+| Sign | 21, 65, 11 | .8124, .9297, .6602 | 35, 6, 71 |
+| Local Gaussian | 59, 25, 79 | .7372, .6015, .9005 | 65, 83, 10 |
+| Rotation | 58, 22, 79 | .6781, .5253, .8840 | 77, 98, 16 |
+| Eighth | 60, 85, 55 | .7815, .9751, .8962 | 43, 3, 25 |
+
+The smallest full lead over Gaussian is .04545, ordinary topic interval −.0465 to .1325 and simultaneous lower −.0891. Granting that arm every dose miss leaves .00649 (lower24 −.1375). Dose, lead and stress criteria all fail. The 92653 eighth passes the pooled and self dose checks on both sets, misses named-only eligible (.94834), and is one joint success behind, difference .00649 (−.0584 to .0743). Granting its three self misses leaves no lead. This is a close count on a particular draw, not an equivalence test. Replacing the full operator with sparse delay cannot yet be justified as a general rule.

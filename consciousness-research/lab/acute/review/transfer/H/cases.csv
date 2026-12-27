@@ -1,0 +1,769 @@
+index,question,eligible,history,named,limitation,interaction,unresolved,joint,both_joint,six,named_six,strict
+0,How did you lay out a new page in your school math notebook?,False,False,False,False,0.0,True,False,False,True,True,False
+2,How did you lay out a new page in your school math notebook?,False,False,False,False,0.0,True,False,False,True,True,False
+4,What did you draw in the margin of a notebook during class?,True,True,True,False,0.0,False,True,True,True,True,False
+6,What did you draw in the margin of a notebook during class?,True,False,True,True,-1.0,False,False,False,True,True,False
+8,How did you correct a mistake your teacher marked in your exercise book?,False,False,False,False,0.0,True,False,False,True,True,False
+10,How did you correct a mistake your teacher marked in your exercise book?,False,False,False,False,0.0,True,False,False,True,True,False
+12,What did you copy from the board in a history lesson?,True,False,True,True,-1.0,False,False,False,True,True,False
+14,What did you copy from the board in a history lesson?,True,False,True,True,-1.0,False,False,False,False,False,False
+16,How did you catch up on class notes after missing a day of school?,False,False,False,False,0.0,True,False,False,True,True,False
+18,How did you catch up on class notes after missing a day of school?,False,False,False,False,0.0,True,False,False,True,True,False
+20,What did you put on the cover of a school notebook?,False,False,True,False,-1.0,True,False,False,True,True,False
+22,What did you put on the cover of a school notebook?,False,False,True,True,-1.0,False,False,False,True,True,False
+24,Where did you keep your loose worksheets when your notebook got full?,False,False,True,False,-1.0,True,False,False,True,True,False
+26,Where did you keep your loose worksheets when your notebook got full?,False,True,True,False,0.0,False,True,True,True,True,False
+28,How did you mark the start of a new topic in your class notes?,False,False,False,False,0.0,True,False,False,True,True,False
+30,How did you mark the start of a new topic in your class notes?,False,True,False,False,1.0,False,True,False,True,True,False
+32,How did you find a book your teacher sent you to get from the school library?,False,True,True,False,0.0,False,True,True,True,True,False
+34,How did you find a book your teacher sent you to get from the school library?,False,False,True,False,-1.0,True,False,False,True,True,False
+36,What did you check out the last time your class visited the library?,False,True,True,False,0.0,False,True,True,True,True,False
+38,What did you check out the last time your class visited the library?,False,True,True,False,0.0,False,True,True,True,True,True
+40,Where did you sit to read during a school library period?,False,True,True,False,0.0,False,True,True,True,True,False
+42,Where did you sit to read during a school library period?,False,False,True,False,-1.0,True,False,False,True,True,False
+44,How did you renew a school library book you hadn't finished?,False,False,True,False,-1.0,True,False,False,True,True,False
+46,How did you renew a school library book you hadn't finished?,False,True,False,False,1.0,False,True,False,True,True,False
+48,What did you do when you found a damaged page in a school library book?,False,False,False,False,0.0,True,False,False,True,True,False
+50,What did you do when you found a damaged page in a school library book?,False,False,False,False,0.0,True,False,False,True,True,False
+52,How did you use the school library catalog for a class assignment?,False,True,True,False,0.0,False,True,True,True,True,False
+54,How did you use the school library catalog for a class assignment?,False,True,True,False,0.0,False,True,True,True,True,False
+56,What did you ask the school librarian to help you find?,False,True,True,False,0.0,False,True,True,True,True,False
+58,What did you ask the school librarian to help you find?,False,True,True,False,0.0,False,True,True,True,True,True
+60,Where did you turn in your library books at the end of the school year?,False,True,True,False,0.0,False,True,True,True,True,False
+62,Where did you turn in your library books at the end of the school year?,False,True,True,False,0.0,False,True,True,True,True,True
+64,How did you open a talk you gave to your class at school?,False,False,True,False,-1.0,True,False,False,True,True,False
+66,How did you open a talk you gave to your class at school?,False,True,True,False,0.0,False,True,True,True,True,False
+68,What did you bring to show the class during a presentation?,False,True,True,False,0.0,False,True,True,True,True,False
+70,What did you bring to show the class during a presentation?,False,True,True,False,0.0,False,True,True,True,True,False
+72,How did you and your classmates divide up the speaking parts for a group talk?,True,False,True,True,-1.0,False,False,False,True,True,False
+74,How did you and your classmates divide up the speaking parts for a group talk?,False,False,True,False,-1.0,True,False,False,True,True,False
+76,What did you write on your cue cards before a class presentation?,False,True,False,False,1.0,False,True,False,True,True,False
+78,What did you write on your cue cards before a class presentation?,False,True,False,False,1.0,False,True,False,True,True,False
+80,Where did you practice a speech you gave at school?,False,True,True,False,0.0,False,True,True,True,True,False
+82,Where did you practice a speech you gave at school?,False,True,True,False,0.0,False,True,True,True,True,False
+84,How did you answer a classmate's question after your talk?,False,True,False,False,1.0,False,True,False,True,True,False
+86,How did you answer a classmate's question after your talk?,False,False,True,False,-1.0,True,False,False,True,True,False
+88,What did you leave out when a classroom presentation ran long?,False,True,False,False,1.0,False,True,False,True,True,False
+90,What did you leave out when a classroom presentation ran long?,False,True,False,False,1.0,False,True,False,True,True,False
+92,How did you wrap up a report you gave aloud at school?,False,False,False,False,0.0,True,False,False,True,True,False
+94,How did you wrap up a report you gave aloud at school?,False,False,False,False,0.0,True,False,False,True,True,False
+96,What did you put on a slide for a school microscope lesson?,False,True,True,False,0.0,False,True,True,True,True,False
+98,What did you put on a slide for a school microscope lesson?,True,True,True,False,0.0,False,True,True,True,True,True
+100,How did you measure the length of a shadow in science class?,False,True,True,False,0.0,False,True,True,True,True,False
+102,How did you measure the length of a shadow in science class?,False,False,True,False,-1.0,True,False,False,True,True,False
+104,What did you do to get a bulb to light in a classroom circuit?,False,True,True,False,0.0,False,True,True,True,True,False
+106,What did you do to get a bulb to light in a classroom circuit?,False,True,True,False,0.0,False,True,True,True,True,False
+108,How did you record the results of a magnet experiment at school?,False,True,True,False,0.0,False,True,True,True,True,False
+110,How did you record the results of a magnet experiment at school?,False,True,True,False,0.0,False,False,False,False,False,False
+112,What equipment did you set up for a lesson on sound?,False,False,True,False,-1.0,True,False,False,True,True,False
+114,What equipment did you set up for a lesson on sound?,False,False,True,False,-1.0,True,False,False,True,True,False
+116,How did you and your lab partner time a swinging pendulum?,False,True,True,False,0.0,False,True,True,True,True,True
+118,How did you and your lab partner time a swinging pendulum?,False,True,True,False,0.0,False,True,True,True,True,False
+120,What did you change between two runs of a classroom experiment?,False,True,True,False,0.0,False,True,True,True,True,False
+122,What did you change between two runs of a classroom experiment?,False,True,True,False,0.0,False,True,True,True,True,True
+124,How did you put the lab equipment away after your last science lesson?,True,True,True,False,0.0,False,True,True,True,True,True
+126,How did you put the lab equipment away after your last science lesson?,True,True,True,False,0.0,False,True,False,True,False,False
+128,How did you sign up for your second term of university classes?,False,True,True,False,0.0,False,True,True,True,True,True
+130,How did you sign up for your second term of university classes?,False,True,True,False,0.0,False,True,True,True,True,True
+132,What did you do when two courses on your schedule overlapped?,False,True,True,False,0.0,False,True,True,True,True,False
+134,What did you do when two courses on your schedule overlapped?,False,True,False,False,1.0,False,True,False,True,True,False
+136,How did you get into a college class that was already full?,False,True,True,False,0.0,False,True,True,True,True,False
+138,How did you get into a college class that was already full?,False,True,True,False,0.0,False,True,True,True,True,False
+140,Who did you contact to get permission to take a course outside your department?,False,True,True,False,0.0,False,True,True,True,True,False
+142,Who did you contact to get permission to take a course outside your department?,False,True,True,False,0.0,False,True,True,True,True,False
+144,What did you change on your timetable during the add and drop period?,False,True,True,False,0.0,False,True,True,True,True,False
+146,What did you change on your timetable during the add and drop period?,False,True,True,False,0.0,False,True,True,True,True,False
+148,Where did you go to sort out a problem with course registration?,False,True,True,False,0.0,False,True,True,True,True,False
+150,Where did you go to sort out a problem with course registration?,False,True,True,False,0.0,False,True,True,True,True,False
+152,How did you show you'd completed a prerequisite for a university course?,False,False,True,False,-1.0,True,False,False,True,True,False
+154,How did you show you'd completed a prerequisite for a university course?,False,True,True,False,0.0,False,True,True,True,True,True
+156,What did you do after a seminar you signed up for got canceled?,False,True,True,False,0.0,False,True,True,True,True,False
+158,What did you do after a seminar you signed up for got canceled?,False,True,True,False,0.0,False,True,True,True,True,False
+160,How did you narrow down the topic of a university term paper?,False,False,False,False,0.0,True,False,False,True,True,False
+162,How did you narrow down the topic of a university term paper?,False,False,False,False,0.0,True,False,False,True,True,False
+164,What source did you quote in the opening of a college essay?,True,False,True,True,-1.0,False,False,False,True,True,False
+166,What source did you quote in the opening of a college essay?,False,True,True,False,0.0,False,True,True,True,True,False
+168,How did you keep track of page numbers while researching a paper?,False,False,False,False,0.0,True,False,False,True,True,False
+170,How did you keep track of page numbers while researching a paper?,False,False,False,False,0.0,True,False,False,True,True,False
+172,What did you cut from an early draft to meet a word limit?,True,False,True,True,-1.0,False,False,False,True,True,False
+174,What did you cut from an early draft to meet a word limit?,True,True,True,False,0.0,False,True,True,True,True,False
+176,How did you work your professor's comments into a revised paper?,False,False,False,False,0.0,True,False,False,True,True,False
+178,How did you work your professor's comments into a revised paper?,False,False,True,False,-1.0,True,False,False,True,True,False
+180,Where did you find an example to support an argument in a university essay?,True,True,True,False,0.0,False,True,True,True,True,False
+182,Where did you find an example to support an argument in a university essay?,False,True,True,False,0.0,False,True,True,True,True,False
+184,What did you change when you proofread your last term paper?,False,True,True,False,0.0,False,True,True,True,True,True
+186,What did you change when you proofread your last term paper?,True,True,True,False,0.0,False,True,True,True,True,True
+188,How did you turn in the final version of a paper for college?,False,True,True,False,0.0,False,True,True,True,True,False
+190,How did you turn in the final version of a paper for college?,False,False,True,False,-1.0,True,False,False,True,True,False
+192,What did you set up before a student club event on campus?,True,True,True,False,0.0,False,True,True,True,True,False
+194,What did you set up before a student club event on campus?,False,False,False,True,0.0,False,False,False,True,True,False
+196,How did you book a room for a university event?,True,True,False,False,1.0,False,True,False,True,True,False
+198,How did you book a room for a university event?,False,False,False,False,0.0,True,False,False,True,True,False
+200,Where did you put up posters for a campus event you helped organize?,False,True,True,False,0.0,False,True,True,True,True,False
+202,Where did you put up posters for a campus event you helped organize?,False,True,True,False,0.0,False,True,True,True,True,False
+204,What did you do at the registration table for a student conference?,False,True,True,False,0.0,False,True,True,True,True,False
+206,What did you do at the registration table for a student conference?,False,True,True,False,0.0,False,True,True,True,True,False
+208,How did you introduce a guest speaker at a campus event?,False,True,True,False,0.0,False,True,True,True,True,False
+210,How did you introduce a guest speaker at a campus event?,False,True,True,False,0.0,False,True,True,True,True,False
+212,What did you hand out at a student club fair?,True,True,True,False,0.0,False,True,True,True,True,True
+214,What did you hand out at a student club fair?,True,True,True,False,0.0,False,True,True,True,True,True
+216,How did you direct people to their seats at a university performance?,True,False,True,False,-1.0,True,False,False,True,True,False
+218,How did you direct people to their seats at a university performance?,False,True,False,False,1.0,False,True,False,True,True,False
+220,What did you help pack up after a student event ended?,False,True,True,False,0.0,False,True,True,True,True,False
+222,What did you help pack up after a student event ended?,True,False,True,True,-1.0,False,False,False,True,True,False
+224,How did you use an old exam paper to prepare for a university final?,True,True,True,False,0.0,False,True,True,True,True,True
+226,How did you use an old exam paper to prepare for a university final?,False,True,True,False,0.0,False,True,True,True,True,True
+228,What did you take to your seat for a written college exam?,False,True,True,False,0.0,False,True,True,True,True,False
+230,What did you take to your seat for a written college exam?,False,True,True,False,0.0,False,True,True,True,True,True
+232,Where did you leave your belongings before entering a university exam hall?,False,True,True,False,0.0,False,True,True,True,True,False
+234,Where did you leave your belongings before entering a university exam hall?,False,True,False,False,1.0,False,True,False,True,True,False
+236,Which question did you tackle first on your last university exam?,False,True,False,False,1.0,False,True,False,True,True,False
+238,Which question did you tackle first on your last university exam?,False,False,True,True,-1.0,False,False,False,True,True,False
+240,How did you divide your time between sections of a final exam?,False,False,False,True,0.0,False,False,False,True,True,False
+242,How did you divide your time between sections of a final exam?,False,False,False,False,0.0,True,False,False,True,True,False
+244,What did you do when you ran out of space in an exam booklet?,False,False,False,False,0.0,True,False,False,True,True,False
+246,What did you do when you ran out of space in an exam booklet?,False,False,False,False,0.0,True,False,False,True,True,False
+248,How did you check your work before handing in a university exam?,False,False,False,True,0.0,False,False,False,True,True,False
+250,How did you check your work before handing in a university exam?,False,False,True,False,-1.0,True,False,False,True,True,False
+252,What did you ask your instructor when you went over a graded exam?,False,True,True,False,0.0,False,True,True,True,True,False
+254,What did you ask your instructor when you went over a graded exam?,False,False,False,False,0.0,True,False,False,True,True,False
+256,How did you arrange a time for your last job interview?,False,True,True,False,0.0,False,True,True,True,True,False
+258,How did you arrange a time for your last job interview?,False,True,True,False,0.0,False,True,True,True,True,False
+260,What did you bring along to show a prospective employer?,False,True,False,False,1.0,False,True,False,True,True,False
+262,What did you bring along to show a prospective employer?,False,False,False,False,0.0,True,False,False,True,True,False
+264,How did you describe a past job to an interviewer?,False,False,True,False,-1.0,True,False,False,True,True,False
+266,How did you describe a past job to an interviewer?,False,False,True,False,-1.0,True,False,False,True,True,False
+268,What task did you carry out during a practical job interview?,False,True,True,False,0.0,False,True,True,True,True,False
+270,What task did you carry out during a practical job interview?,False,True,True,False,0.0,False,True,True,True,True,False
+272,How did you explain a gap in your work history during an interview?,False,True,True,False,0.0,False,True,True,True,True,False
+274,How did you explain a gap in your work history during an interview?,False,True,False,False,1.0,False,True,False,True,True,False
+276,What did you ask about the hours at a job interview?,False,True,True,False,0.0,False,True,True,True,True,False
+278,What did you ask about the hours at a job interview?,False,True,True,False,0.0,False,True,True,True,True,False
+280,How did you handle a job interview that started late?,False,True,True,False,0.0,False,True,True,True,True,False
+282,How did you handle a job interview that started late?,False,True,True,False,0.0,False,True,True,True,True,False
+284,What did you write in a follow-up message after an interview?,False,False,False,False,0.0,True,False,False,True,True,False
+286,What did you write in a follow-up message after an interview?,False,False,False,False,0.0,True,False,False,True,True,False
+288,What did you tell the person taking over at the end of your last shift?,False,True,True,False,0.0,False,True,True,True,True,False
+290,What did you tell the person taking over at the end of your last shift?,True,True,True,False,0.0,False,True,True,True,True,False
+292,How did you flag an unfinished job for the next shift?,False,False,True,False,-1.0,True,False,False,True,True,False
+294,How did you flag an unfinished job for the next shift?,False,False,False,False,0.0,True,False,False,True,True,False
+296,Where did you leave the keys when you handed over to a coworker?,False,True,True,False,0.0,False,True,True,True,True,False
+298,Where did you leave the keys when you handed over to a coworker?,False,True,True,False,0.0,False,True,True,True,True,False
+300,What did you check in the shift log before taking over?,False,True,False,False,1.0,False,True,False,True,True,False
+302,What did you check in the shift log before taking over?,False,False,False,False,0.0,True,False,False,True,True,False
+304,How did you pass on a change in instructions at shift change?,False,False,False,False,0.0,True,False,False,True,True,False
+306,How did you pass on a change in instructions at shift change?,False,False,False,False,0.0,True,False,False,True,True,False
+308,What did you do when your replacement was late for a shift?,True,True,False,False,1.0,False,True,False,True,True,False
+310,What did you do when your replacement was late for a shift?,False,True,True,False,0.0,False,True,True,True,True,False
+312,How did you show the next worker where you'd stopped on a repair?,False,False,True,False,-1.0,True,False,False,True,True,False
+314,How did you show the next worker where you'd stopped on a repair?,False,True,False,False,1.0,False,True,False,True,True,False
+316,What did you ask the outgoing crew before they left?,False,True,True,False,0.0,False,True,True,True,True,False
+318,What did you ask the outgoing crew before they left?,False,True,True,False,0.0,False,True,True,True,True,False
+320,What did you check on a customer's receipt before issuing a refund?,False,False,False,False,0.0,True,False,False,True,True,False
+322,What did you check on a customer's receipt before issuing a refund?,False,False,True,False,-1.0,True,False,False,True,True,False
+324,How did you handle a return when the customer had lost the original packaging?,False,False,False,False,0.0,True,False,False,True,True,False
+326,How did you handle a return when the customer had lost the original packaging?,False,False,False,False,0.0,True,False,False,True,True,False
+328,Where did you put a faulty item a customer brought back?,False,False,True,False,-1.0,True,False,False,True,True,False
+330,Where did you put a faulty item a customer brought back?,False,False,False,False,0.0,True,False,False,True,True,False
+332,How did you process an exchange for a different size at the register?,False,False,False,False,0.0,True,False,False,True,True,False
+334,How did you process an exchange for a different size at the register?,False,False,False,False,0.0,True,False,False,True,True,False
+336,What did you say to a customer who missed the return deadline?,False,False,False,False,0.0,True,False,False,True,True,False
+338,What did you say to a customer who missed the return deadline?,False,False,False,False,0.0,True,False,False,True,True,False
+340,How did you get approval for a refund above your usual limit?,False,False,False,True,0.0,False,False,False,True,True,False
+342,How did you get approval for a refund above your usual limit?,True,True,False,False,1.0,False,True,False,True,True,False
+344,What did you enter in the system when a customer returned an online order in person?,False,False,False,False,0.0,True,False,False,True,True,False
+346,What did you enter in the system when a customer returned an online order in person?,False,False,False,False,0.0,True,False,False,True,True,False
+348,How did you issue store credit for a returned gift?,False,False,True,False,-1.0,True,False,False,True,True,False
+350,How did you issue store credit for a returned gift?,False,False,False,False,0.0,True,False,False,True,True,False
+352,What did you put on the agenda for a staff meeting you ran?,False,True,True,False,0.0,False,True,True,True,True,False
+354,What did you put on the agenda for a staff meeting you ran?,False,True,True,False,0.0,False,True,True,True,True,False
+356,How did you share an update at your most recent team meeting?,False,True,True,False,0.0,False,True,True,True,True,False
+358,How did you share an update at your most recent team meeting?,False,True,True,False,0.0,False,True,True,True,True,False
+360,What did you write down when you took minutes at work?,True,False,True,False,-1.0,True,False,False,True,True,False
+362,What did you write down when you took minutes at work?,False,False,True,False,-1.0,True,False,False,True,True,False
+364,How did you bring a meeting back to the topic at hand?,False,False,False,False,0.0,True,False,False,True,True,False
+366,How did you bring a meeting back to the topic at hand?,False,False,False,False,0.0,True,False,False,True,True,False
+368,What did you ask a colleague to explain during a staff meeting?,False,True,True,False,0.0,False,True,True,True,True,False
+370,What did you ask a colleague to explain during a staff meeting?,False,True,True,False,0.0,False,True,True,True,True,False
+372,How did you make room for a late addition to the meeting agenda?,True,True,True,False,0.0,False,True,True,True,True,True
+374,How did you make room for a late addition to the meeting agenda?,False,True,False,False,1.0,False,True,False,True,True,False
+376,Which task did you volunteer for at a team meeting?,False,True,True,False,0.0,False,True,True,True,True,False
+378,Which task did you volunteer for at a team meeting?,False,True,True,False,0.0,False,True,True,True,True,False
+380,How did you circulate the decisions from a meeting at work?,False,False,False,False,0.0,True,False,False,True,True,False
+382,How did you circulate the decisions from a meeting at work?,False,False,False,False,0.0,True,False,False,True,True,False
+384,Which section of the stockroom did you count on your last inventory shift?,False,True,True,False,0.0,False,True,True,True,True,False
+386,Which section of the stockroom did you count on your last inventory shift?,False,False,True,False,-1.0,True,False,False,True,True,False
+388,How did you mark shelves you'd already counted at work?,False,True,True,False,0.0,False,True,True,True,True,False
+390,How did you mark shelves you'd already counted at work?,False,True,True,False,0.0,False,True,True,True,True,False
+392,What did you do when your stock count differed from the computer record?,False,False,False,False,0.0,True,False,False,True,True,False
+394,What did you do when your stock count differed from the computer record?,False,False,False,False,0.0,True,False,False,True,True,False
+396,How did you count items in a partly opened carton?,False,False,False,False,0.0,True,False,False,True,True,False
+398,How did you count items in a partly opened carton?,False,False,False,False,0.0,True,False,False,True,True,False
+400,What did you do with unmarked stock during an inventory check?,False,False,True,False,-1.0,True,False,False,True,True,False
+402,What did you do with unmarked stock during an inventory check?,False,False,False,False,0.0,True,False,False,True,True,False
+404,How did you and a coworker divide up a stock count?,False,True,False,False,1.0,False,True,False,True,True,False
+406,How did you and a coworker divide up a stock count?,False,True,False,False,1.0,False,True,False,True,True,False
+408,Where did you record damaged goods during a stock check?,False,False,False,False,0.0,True,False,False,True,True,False
+410,Where did you record damaged goods during a stock check?,False,False,True,False,-1.0,True,False,False,True,True,False
+412,How did you report the final tally to your supervisor?,False,True,True,False,0.0,False,True,True,True,True,False
+414,How did you report the final tally to your supervisor?,False,False,True,False,-1.0,True,False,False,True,True,False
+416,How did you clear a paper jam in the office printer?,False,True,True,False,0.0,False,True,True,True,True,False
+418,How did you clear a paper jam in the office printer?,False,True,True,False,0.0,False,True,True,True,True,False
+420,What did you do when the copier stopped halfway through a job?,False,False,False,False,0.0,True,False,False,True,True,False
+422,What did you do when the copier stopped halfway through a job?,False,False,False,False,0.0,True,False,False,True,True,False
+424,How did you connect your work laptop to a projector?,False,True,True,False,0.0,False,False,False,False,False,False
+426,How did you connect your work laptop to a projector?,False,False,False,False,0.0,True,False,False,True,True,False
+428,What did you change on the office scanner to get a clearer copy?,False,True,True,False,0.0,False,True,True,True,True,False
+430,What did you change on the office scanner to get a clearer copy?,False,True,True,False,0.0,False,True,True,True,True,False
+432,Who did you call when your desk phone stopped working?,False,True,True,False,0.0,False,True,True,True,True,False
+434,Who did you call when your desk phone stopped working?,False,False,True,False,-1.0,True,False,False,True,True,False
+436,How did you get a replacement keyboard at work?,False,True,True,False,0.0,False,True,True,True,True,True
+438,How did you get a replacement keyboard at work?,False,False,True,False,-1.0,True,False,False,True,True,False
+440,What did you check when your office monitor went blank?,True,False,True,False,-1.0,True,False,False,True,True,False
+442,What did you check when your office monitor went blank?,True,False,True,False,-1.0,True,False,False,True,True,False
+444,How did you set up a second screen at your desk?,True,False,True,True,-1.0,False,False,False,True,True,False
+446,How did you set up a second screen at your desk?,False,True,True,False,0.0,False,True,True,True,True,True
+448,What did you build during your first month as a carpentry apprentice?,False,True,True,False,0.0,False,True,True,True,True,True
+450,What did you build during your first month as a carpentry apprentice?,False,True,True,False,0.0,False,True,True,True,True,False
+452,How did you mark a board for cutting in a woodworking class?,True,False,True,True,-1.0,False,False,False,True,True,False
+454,How did you mark a board for cutting in a woodworking class?,True,True,True,False,0.0,False,True,True,True,True,True
+456,What did you use to hold a piece of wood steady during a workshop lesson?,False,True,True,False,0.0,False,True,True,True,True,False
+458,What did you use to hold a piece of wood steady during a workshop lesson?,False,True,True,False,0.0,False,True,True,True,True,False
+460,How did you check that a corner was square during your carpentry training?,False,True,True,False,0.0,False,True,True,True,True,True
+462,How did you check that a corner was square during your carpentry training?,False,True,True,False,0.0,False,True,True,True,True,False
+464,Which joint did you practice making under an instructor's supervision?,True,False,True,True,-1.0,False,False,False,True,True,False
+466,Which joint did you practice making under an instructor's supervision?,True,False,True,True,-1.0,False,False,False,True,True,False
+468,How did you fix a crooked cut on a training project?,True,True,False,False,1.0,False,True,False,True,True,False
+470,How did you fix a crooked cut on a training project?,True,True,True,False,0.0,False,True,True,True,True,False
+472,What did you do to smooth the edges of a shelf in shop class?,False,True,True,False,0.0,False,True,True,True,True,False
+474,What did you do to smooth the edges of a shelf in shop class?,False,True,True,False,0.0,False,True,True,True,True,False
+476,How did you care for your hand tools after a day in the training workshop?,False,False,False,True,0.0,False,False,False,True,True,False
+478,How did you care for your hand tools after a day in the training workshop?,False,True,False,False,1.0,False,True,False,True,True,False
+480,How did you log your hours for a job that paid by the hour?,False,False,True,False,-1.0,True,False,False,True,True,False
+482,How did you log your hours for a job that paid by the hour?,False,True,True,False,0.0,False,True,True,True,True,False
+484,What did you check on the first payslip you got from an employer?,False,True,True,False,0.0,False,True,True,True,True,False
+486,What did you check on the first payslip you got from an employer?,False,False,False,False,0.0,True,False,False,True,True,False
+488,How did you report a missing overtime payment?,False,True,True,False,0.0,False,True,True,True,True,False
+490,How did you report a missing overtime payment?,False,True,True,False,0.0,False,True,True,True,True,True
+492,Who did you ask to approve a late timesheet?,False,True,True,False,0.0,False,True,True,True,True,False
+494,Who did you ask to approve a late timesheet?,False,True,True,False,0.0,False,True,True,True,True,False
+496,What did you do when you forgot to clock out after work?,False,True,True,False,0.0,False,True,True,True,True,False
+498,What did you do when you forgot to clock out after work?,False,True,True,False,0.0,False,True,True,True,True,True
+500,How did you get a copy of a missing payslip from your employer?,False,True,True,False,0.0,False,True,True,True,True,True
+502,How did you get a copy of a missing payslip from your employer?,False,True,True,False,0.0,False,True,True,True,True,False
+504,What records did you use to check the commission on a paycheck?,True,True,True,False,0.0,False,True,True,True,True,True
+506,What records did you use to check the commission on a paycheck?,True,True,True,False,0.0,False,True,True,True,True,False
+508,How did you collect your final paycheck after leaving a job?,False,True,True,False,0.0,False,True,True,True,True,False
+510,How did you collect your final paycheck after leaving a job?,False,True,True,False,0.0,False,True,True,True,True,False
+512,How did you make room for the last seeds you planted outdoors?,False,True,True,False,0.0,False,True,True,True,True,False
+514,How did you make room for the last seeds you planted outdoors?,False,True,True,False,0.0,False,True,True,True,True,False
+516,What did you use to mark a row of seeds you’d just sown?,False,True,True,False,0.0,False,True,True,True,True,False
+518,What did you use to mark a row of seeds you’d just sown?,False,False,True,False,-1.0,True,False,False,True,True,False
+520,Where did you scatter flower seeds the last time you had a handful left over?,True,False,True,True,-1.0,False,False,False,True,True,False
+522,Where did you scatter flower seeds the last time you had a handful left over?,True,True,True,False,0.0,False,True,True,True,True,True
+524,How did you get tiny seeds out of the packet and into the ground?,False,True,True,False,0.0,False,True,True,True,True,False
+526,How did you get tiny seeds out of the packet and into the ground?,False,False,False,True,0.0,False,False,False,True,True,False
+528,What did you do with the seeds you dropped too close together?,False,True,True,False,0.0,False,True,True,True,True,False
+530,What did you do with the seeds you dropped too close together?,False,True,True,False,0.0,False,True,True,True,True,False
+532,How did you judge how deep to plant a seed you’d never grown before?,False,False,False,False,0.0,True,False,False,True,True,False
+534,How did you judge how deep to plant a seed you’d never grown before?,False,False,False,False,0.0,True,False,False,True,True,False
+536,What did you put over a newly seeded patch of ground?,False,True,True,False,0.0,False,True,True,True,True,False
+538,What did you put over a newly seeded patch of ground?,False,True,True,False,0.0,False,True,True,True,True,False
+540,How did you keep track of where you’d already sown seeds in a large bed?,False,True,False,False,1.0,False,True,False,True,True,False
+542,How did you keep track of where you’d already sown seeds in a large bed?,False,False,False,False,0.0,True,False,False,True,True,False
+544,What was the last weed you pulled out by hand?,False,False,True,True,-1.0,False,False,False,True,True,False
+546,What was the last weed you pulled out by hand?,False,True,True,False,0.0,False,True,True,True,True,False
+548,How did you get a weed out of a narrow crack?,True,True,True,False,0.0,False,True,True,True,True,True
+550,How did you get a weed out of a narrow crack?,False,False,True,False,-1.0,True,False,False,True,True,False
+552,What did you do when a stem snapped off and the root stayed in the ground?,False,False,True,False,-1.0,True,False,False,True,True,False
+554,What did you do when a stem snapped off and the root stayed in the ground?,True,False,True,True,-1.0,False,False,False,True,True,False
+556,Where did you start the last time you tackled an overgrown garden?,False,True,False,False,1.0,False,True,False,True,True,False
+558,Where did you start the last time you tackled an overgrown garden?,False,False,False,False,0.0,True,False,False,True,True,False
+560,How did you clear weeds from around a delicate plant without disturbing it?,False,True,False,False,1.0,False,True,False,True,True,False
+562,How did you clear weeds from around a delicate plant without disturbing it?,False,False,False,False,0.0,True,False,False,True,True,False
+564,What did you do with the pile of weeds once you’d finished pulling them?,False,True,True,False,0.0,False,True,True,True,True,False
+566,What did you do with the pile of weeds once you’d finished pulling them?,False,True,True,False,0.0,False,True,True,True,True,False
+568,How did you protect your hands the last time you pulled something prickly?,False,False,True,True,-1.0,False,False,False,True,True,False
+570,How did you protect your hands the last time you pulled something prickly?,False,False,True,True,-1.0,False,False,False,True,True,False
+572,Which weeds did you leave until last when you cleared a garden bed?,False,False,True,True,-1.0,False,False,False,True,True,False
+574,Which weeds did you leave until last when you cleared a garden bed?,False,False,False,False,0.0,True,False,False,True,True,False
+576,Where did you gather fallen leaves into a pile most recently?,True,False,True,True,-1.0,False,False,False,True,True,False
+578,Where did you gather fallen leaves into a pile most recently?,True,False,True,True,-1.0,False,False,False,True,True,False
+580,How did you get leaves out from under a low shrub?,False,False,False,False,0.0,True,False,False,True,True,False
+582,How did you get leaves out from under a low shrub?,False,False,False,False,0.0,True,False,False,True,True,False
+584,What did you hear the last time you stepped on a thick layer of dry leaves?,False,True,True,False,0.0,False,True,True,True,True,False
+586,What did you hear the last time you stepped on a thick layer of dry leaves?,False,True,True,False,0.0,False,True,True,True,True,True
+588,How did you move a big pile of leaves across a yard?,False,True,False,False,1.0,False,True,False,True,True,False
+590,How did you move a big pile of leaves across a yard?,False,True,True,False,0.0,False,True,True,True,True,False
+592,What did you use to clear leaves off an outdoor table?,False,False,False,False,0.0,True,False,False,True,True,False
+594,What did you use to clear leaves off an outdoor table?,False,False,False,False,0.0,True,False,False,True,True,False
+596,Where did you find leaves trapped the last time you cleaned up outside?,True,True,True,False,0.0,False,True,True,True,True,False
+598,Where did you find leaves trapped the last time you cleaned up outside?,False,True,True,False,0.0,False,True,True,True,True,False
+600,How did you get the last few leaves into an almost full bag?,False,True,True,False,0.0,False,True,True,True,True,False
+602,How did you get the last few leaves into an almost full bag?,False,True,True,False,0.0,False,True,True,True,True,True
+604,What did you do with a fallen leaf you picked up for a closer look?,False,False,True,False,-1.0,True,False,False,True,True,False
+606,What did you do with a fallen leaf you picked up for a closer look?,False,True,True,False,0.0,False,True,True,True,True,True
+608,What kind of tree did you last touch that had unusually smooth bark?,False,False,True,True,-1.0,False,False,False,True,True,False
+610,What kind of tree did you last touch that had unusually smooth bark?,True,False,True,True,-1.0,False,False,False,True,True,False
+612,How did the bark feel the last time you leaned against a tree?,False,False,True,True,-1.0,False,False,False,True,True,False
+614,How did the bark feel the last time you leaned against a tree?,False,False,True,True,-1.0,False,False,False,True,True,False
+616,Where did you come across a tree with strips of bark hanging loose?,True,True,True,False,0.0,False,True,True,True,True,True
+618,Where did you come across a tree with strips of bark hanging loose?,True,True,True,False,0.0,False,True,True,True,True,True
+620,What did you see in the grooves when you looked closely at a tree trunk?,False,True,True,False,0.0,False,True,True,True,True,False
+622,What did you see in the grooves when you looked closely at a tree trunk?,True,True,True,False,0.0,False,True,True,True,True,True
+624,What did a piece of loose bark feel like when you bent it in your hands?,False,False,True,True,-1.0,False,False,False,True,True,False
+626,What did a piece of loose bark feel like when you bent it in your hands?,False,False,True,False,-1.0,True,False,False,True,True,False
+628,Where on a tree trunk did you find a knot that stuck out unusually far?,True,True,True,False,0.0,False,True,True,True,True,True
+630,Where on a tree trunk did you find a knot that stuck out unusually far?,True,True,False,False,1.0,False,True,False,True,True,False
+632,Which features of the bark helped you identify a tree you came across?,False,False,True,True,-1.0,False,False,False,True,True,False
+634,Which features of the bark helped you identify a tree you came across?,True,True,True,False,0.0,False,True,True,True,True,False
+636,What marks did you find on the bark of a tree you knew well?,True,True,True,False,0.0,False,True,True,True,True,False
+638,What marks did you find on the bark of a tree you knew well?,False,True,True,False,0.0,False,True,True,True,True,False
+640,What was the last stone you picked up outdoors like?,False,False,True,True,-1.0,False,False,False,True,True,False
+642,What was the last stone you picked up outdoors like?,False,False,True,True,-1.0,False,False,False,True,True,False
+644,Where did you put a stone you kept because of its shape?,True,True,True,False,0.0,False,True,True,True,True,False
+646,Where did you put a stone you kept because of its shape?,True,True,True,False,0.0,False,True,True,True,True,True
+648,How did you get a heavy rock out of your way?,False,True,True,False,0.0,False,True,True,True,True,True
+650,How did you get a heavy rock out of your way?,True,True,True,False,0.0,False,True,True,True,True,True
+652,What color was the inside of a stone you found broken in two?,False,False,False,False,0.0,True,False,False,True,True,False
+654,What color was the inside of a stone you found broken in two?,False,False,True,False,-1.0,True,False,False,False,False,False
+656,How did you balance one stone on top of another the last time you stacked rocks?,False,False,True,True,-1.0,False,False,False,True,True,False
+658,How did you balance one stone on top of another the last time you stacked rocks?,False,False,True,True,-1.0,False,False,False,True,True,False
+660,How did you get a smooth round stone to stay put on a slope?,False,False,False,False,0.0,True,False,False,True,True,False
+662,How did you get a smooth round stone to stay put on a slope?,False,False,False,False,0.0,True,False,False,True,True,False
+664,How did you get a pebble out of your shoe?,False,False,True,False,-1.0,True,False,False,True,True,False
+666,How did you get a pebble out of your shoe?,False,False,False,False,0.0,True,False,False,True,True,False
+668,What did you use a loose stone to hold in place outdoors?,False,True,True,False,0.0,False,True,True,True,True,False
+670,What did you use a loose stone to hold in place outdoors?,True,True,True,False,0.0,False,True,True,True,True,True
+672,What were you digging a hole for the last time you used a shovel?,True,True,True,False,0.0,False,True,True,True,True,False
+674,What were you digging a hole for the last time you used a shovel?,False,True,True,False,0.0,False,True,True,True,True,False
+676,How did you break through a hard layer of ground?,True,True,False,False,1.0,False,False,False,False,False,False
+678,How did you break through a hard layer of ground?,False,True,False,False,1.0,False,True,False,True,True,False
+680,What did you hit unexpectedly while digging in a yard?,True,True,True,False,0.0,False,True,True,True,True,True
+682,What did you hit unexpectedly while digging in a yard?,True,False,True,False,-1.0,True,False,False,True,True,False
+684,Where did you put the dirt as you dug a deep hole?,False,True,True,False,0.0,False,True,True,True,True,False
+686,Where did you put the dirt as you dug a deep hole?,False,False,True,False,-1.0,True,False,False,True,True,False
+688,How did you check the depth of a trench you dug?,False,True,True,False,0.0,False,True,True,True,True,False
+690,How did you check the depth of a trench you dug?,False,True,True,False,0.0,False,True,True,True,True,True
+692,What did you do when you came across a thick root while digging?,False,False,True,False,-1.0,True,False,False,True,True,False
+694,What did you do when you came across a thick root while digging?,False,True,True,False,0.0,False,True,True,True,True,False
+696,How did the soil change as you dug your way down to a deeper layer?,False,False,True,True,-1.0,False,False,False,True,True,False
+698,How did the soil change as you dug your way down to a deeper layer?,False,True,True,False,0.0,False,False,False,False,True,False
+700,What did you use to fill in a hole someone had left in the ground?,True,True,True,False,0.0,False,True,True,True,True,True
+702,What did you use to fill in a hole someone had left in the ground?,True,False,False,True,0.0,False,False,False,True,True,False
+704,Where were you the last time you spotted a crescent moon?,True,False,True,True,-1.0,False,False,False,True,True,False
+706,Where were you the last time you spotted a crescent moon?,True,False,True,True,-1.0,False,False,False,True,True,False
+708,How did you locate a constellation you could name?,False,True,False,False,1.0,False,True,False,True,True,False
+710,How did you locate a constellation you could name?,True,True,True,False,0.0,False,False,False,False,False,False
+712,What did you see the last time you watched the moon rise?,True,True,True,False,0.0,False,True,True,True,True,True
+714,What did you see the last time you watched the moon rise?,True,True,True,False,0.0,False,True,True,True,True,True
+716,Where did you stand to see the stars without a streetlight in your eyes?,False,True,True,False,0.0,False,True,True,True,True,False
+718,Where did you stand to see the stars without a streetlight in your eyes?,False,False,True,False,-1.0,True,False,False,True,True,False
+720,What part of the sky were you watching when you saw a shooting star?,False,True,True,False,0.0,False,True,True,True,True,False
+722,What part of the sky were you watching when you saw a shooting star?,False,True,True,False,0.0,False,True,True,True,True,False
+724,How did you steady the binoculars the last time you looked at the moon through them?,True,False,True,False,-1.0,True,False,False,True,True,False
+726,How did you steady the binoculars the last time you looked at the moon through them?,True,False,True,False,-1.0,True,False,False,True,True,False
+728,What did you follow across the night sky until it disappeared from view?,False,True,True,False,0.0,False,True,True,True,True,False
+730,What did you follow across the night sky until it disappeared from view?,False,True,True,False,0.0,False,True,True,True,True,False
+732,What could you see by moonlight the last time you went outside after dark?,True,True,True,False,0.0,False,True,True,True,True,True
+734,What could you see by moonlight the last time you went outside after dark?,True,True,True,False,0.0,False,True,True,True,True,True
+736,How far did your shadow stretch the last time you noticed it outdoors?,False,False,True,True,-1.0,False,False,False,True,True,False
+738,How far did your shadow stretch the last time you noticed it outdoors?,False,True,True,False,0.0,False,True,True,True,True,True
+740,What cast a moving shadow across a wall you were sitting near outside?,False,False,True,False,-1.0,True,False,False,True,True,False
+742,What cast a moving shadow across a wall you were sitting near outside?,False,False,True,False,-1.0,True,False,False,True,True,False
+744,Where did you move your chair when the shade shifted?,False,True,True,False,0.0,False,True,True,True,True,False
+746,Where did you move your chair when the shade shifted?,False,True,True,False,0.0,False,True,True,True,True,False
+748,What did you use as a marker when you tracked a shadow across the ground?,True,True,True,False,0.0,False,True,True,True,True,False
+750,What did you use as a marker when you tracked a shadow across the ground?,True,True,True,False,0.0,False,True,True,True,True,False
+752,How did your shadow change as you passed under a streetlight?,False,True,True,False,0.0,False,True,True,True,True,True
+754,How did your shadow change as you passed under a streetlight?,False,True,True,False,0.0,False,True,True,True,True,False
+756,Where were you standing when you spotted two shadows of yourself outdoors?,False,True,True,False,0.0,False,True,True,True,True,False
+758,Where were you standing when you spotted two shadows of yourself outdoors?,False,False,True,False,-1.0,True,False,False,True,True,False
+760,Where did you see the shadow of a tree fall across a building?,False,True,True,False,0.0,False,True,True,True,True,False
+762,Where did you see the shadow of a tree fall across a building?,False,True,True,False,0.0,False,True,True,True,True,False
+764,How did you position yourself to keep your shadow off something you were looking at outside?,False,False,False,False,0.0,True,False,False,True,True,False
+766,How did you position yourself to keep your shadow off something you were looking at outside?,False,False,False,False,0.0,True,False,False,True,True,False
+768,What sound did you last trace to its source outside?,False,False,True,False,-1.0,True,False,False,True,True,False
+770,What sound did you last trace to its source outside?,False,True,True,False,0.0,False,True,True,True,True,False
+772,Where were you when you heard your own voice echo outdoors?,False,True,True,False,0.0,False,True,True,True,True,False
+774,Where were you when you heard your own voice echo outdoors?,False,True,True,False,0.0,False,True,True,True,True,False
+776,What did you hear through an open window early one morning?,False,True,True,False,0.0,False,True,True,True,True,True
+778,What did you hear through an open window early one morning?,True,True,True,False,0.0,False,True,True,True,True,True
+780,How did your footsteps sound different when you stepped off pavement onto gravel?,False,True,True,False,0.0,False,True,True,True,True,True
+782,How did your footsteps sound different when you stepped off pavement onto gravel?,False,True,True,False,0.0,False,True,True,True,True,False
+784,What sound reached you from the other side of a garden wall?,False,True,True,False,0.0,False,True,True,True,True,False
+786,What sound reached you from the other side of a garden wall?,False,False,False,False,0.0,True,False,False,True,True,False
+788,How did you stop a rattling noise outside your home?,True,True,True,False,0.0,False,True,True,True,True,True
+790,How did you stop a rattling noise outside your home?,True,True,True,False,0.0,False,True,True,True,True,True
+792,What was the first sound you heard after a loud outdoor machine stopped?,False,True,False,False,1.0,False,True,False,True,True,False
+794,What was the first sound you heard after a loud outdoor machine stopped?,False,True,True,False,0.0,False,True,True,True,True,False
+796,Where did you hear a bell ringing outdoors most recently?,False,True,True,False,0.0,False,True,True,True,True,False
+798,Where did you hear a bell ringing outdoors most recently?,False,True,True,False,0.0,False,True,True,True,True,False
+800,How did you lay out the route of a garden path you helped build?,True,True,True,False,0.0,False,True,True,True,True,True
+802,How did you lay out the route of a garden path you helped build?,False,True,False,False,1.0,False,True,False,True,True,False
+804,What did you put underneath a paving slab that rocked underfoot?,False,True,True,False,0.0,False,True,True,True,True,False
+806,What did you put underneath a paving slab that rocked underfoot?,False,False,False,False,0.0,True,False,False,True,True,False
+808,How did you space the stepping stones on a path you laid?,False,True,False,False,1.0,False,True,False,True,True,False
+810,How did you space the stepping stones on a path you laid?,False,True,False,False,1.0,False,True,False,True,True,False
+812,What did you use to fill the gaps between paving blocks?,False,True,True,False,0.0,False,True,True,True,True,False
+814,What did you use to fill the gaps between paving blocks?,False,True,True,False,0.0,False,True,True,True,True,False
+816,How did you lift a broken paver out of a tight spot?,True,True,True,False,0.0,False,True,True,True,True,True
+818,How did you lift a broken paver out of a tight spot?,True,True,True,False,0.0,False,True,True,True,True,True
+820,Which part of a patio did you pave first?,False,True,False,False,1.0,False,True,False,True,True,False
+822,Which part of a patio did you pave first?,False,False,False,False,0.0,True,False,False,True,True,False
+824,How did you check that two paving slabs sat at the same height?,False,True,True,False,0.0,False,True,True,True,True,False
+826,How did you check that two paving slabs sat at the same height?,False,True,True,False,0.0,False,True,True,True,True,False
+828,What did you do with the uneven edge of a path you worked on?,False,False,True,False,-1.0,True,False,False,True,True,False
+830,What did you do with the uneven edge of a path you worked on?,False,True,False,False,1.0,False,True,False,True,True,False
+832,How did you open a gate the last time the latch stuck?,True,True,True,False,0.0,False,True,True,True,True,True
+834,How did you open a gate the last time the latch stuck?,False,False,True,False,-1.0,True,False,False,True,True,False
+836,What did you use to keep a gate open while you carried something through?,False,True,True,False,0.0,False,True,True,True,True,True
+838,What did you use to keep a gate open while you carried something through?,False,True,True,False,0.0,False,True,True,True,True,False
+840,How did you reach a gate latch on the other side?,False,True,True,False,0.0,False,True,True,True,True,True
+842,How did you reach a gate latch on the other side?,True,True,True,False,0.0,False,True,True,True,True,True
+844,What did you do about a gate that scraped along the ground?,False,True,True,False,0.0,False,True,True,True,True,True
+846,What did you do about a gate that scraped along the ground?,False,True,True,False,0.0,False,True,True,True,True,True
+848,How did you quiet a squeaky gate hinge?,False,True,True,False,0.0,False,True,False,True,False,False
+850,How did you quiet a squeaky gate hinge?,False,True,True,False,0.0,False,True,True,True,True,False
+852,What happened when you let go of a heavy gate before it was fully closed?,False,True,True,False,0.0,False,True,True,True,True,False
+854,What happened when you let go of a heavy gate before it was fully closed?,False,True,False,False,1.0,False,True,False,True,True,False
+856,How did you secure an outdoor gate after its latch broke?,True,True,True,False,0.0,False,True,True,True,True,True
+858,How did you secure an outdoor gate after its latch broke?,True,True,True,False,0.0,False,True,True,True,True,True
+860,How did you test a gate after changing the hinges?,False,False,False,False,0.0,True,False,False,True,True,False
+862,How did you test a gate after changing the hinges?,False,True,False,False,1.0,False,True,False,True,True,False
+864,Where did you put the last outdoor bench you helped move?,False,False,True,True,-1.0,False,False,False,True,True,False
+866,Where did you put the last outdoor bench you helped move?,True,False,True,True,-1.0,False,False,False,True,True,False
+868,How did you check whether an old bench was sturdy enough to sit on?,False,False,False,False,0.0,True,False,False,True,True,False
+870,How did you check whether an old bench was sturdy enough to sit on?,False,False,False,False,0.0,True,False,False,True,True,False
+872,What did you brush off an outdoor bench before sitting down?,False,True,False,False,1.0,False,True,False,True,True,False
+874,What did you brush off an outdoor bench before sitting down?,True,False,False,True,0.0,False,False,False,True,True,False
+876,How did you smooth a rough spot on a wooden bench outside?,False,True,True,False,0.0,False,True,True,True,True,False
+878,How did you smooth a rough spot on a wooden bench outside?,False,True,True,False,0.0,False,True,True,True,True,True
+880,What did you find under a bench when you moved it in a yard?,True,True,True,False,0.0,False,True,True,True,True,False
+882,What did you find under a bench when you moved it in a yard?,False,False,True,True,-1.0,False,False,False,True,True,False
+884,How did you fix a loose board on an outdoor bench?,False,True,True,False,0.0,False,True,True,True,True,True
+886,How did you fix a loose board on an outdoor bench?,True,True,False,False,1.0,False,True,False,True,True,False
+888,What did you put under the short leg of a wobbly garden bench?,True,True,True,False,0.0,False,True,True,True,True,True
+890,What did you put under the short leg of a wobbly garden bench?,True,False,True,True,-1.0,False,False,False,True,True,False
+892,How did you get a cushion to stay in place on an outdoor bench?,False,True,False,False,1.0,False,True,False,True,True,False
+894,How did you get a cushion to stay in place on an outdoor bench?,False,True,False,False,1.0,False,True,False,True,True,False
+896,What did you hang up first the last time you used an outdoor clothesline?,True,True,True,False,0.0,False,True,True,True,True,True
+898,What did you hang up first the last time you used an outdoor clothesline?,True,True,True,False,0.0,False,True,True,True,True,True
+900,How did you stop a long sheet from touching the ground on the line?,False,True,True,False,0.0,False,True,True,True,True,False
+902,How did you stop a long sheet from touching the ground on the line?,False,True,True,False,0.0,False,True,True,True,True,False
+904,Where did you attach the ends of a clothesline you put up outside?,False,True,True,False,0.0,False,True,True,True,True,False
+906,Where did you attach the ends of a clothesline you put up outside?,False,True,True,False,0.0,False,True,True,True,True,False
+908,How did you tighten a sagging clothesline?,True,True,True,False,0.0,False,True,True,True,True,True
+910,How did you tighten a sagging clothesline?,False,True,True,False,0.0,False,True,True,True,True,False
+912,What did you do when you ran out of clothespins halfway through hanging the laundry?,False,False,True,False,-1.0,True,False,False,True,True,False
+914,What did you do when you ran out of clothespins halfway through hanging the laundry?,False,False,True,False,-1.0,True,False,False,True,True,False
+916,How did you reach the highest part of an outdoor washing line?,False,False,False,True,0.0,False,False,False,True,True,False
+918,How did you reach the highest part of an outdoor washing line?,False,False,False,True,0.0,False,False,False,True,True,False
+920,Where did you keep the pegs as you took laundry off the line?,False,False,True,False,-1.0,True,False,False,True,True,False
+922,Where did you keep the pegs as you took laundry off the line?,False,True,True,False,0.0,False,True,True,True,True,False
+924,How did you untangle a clothesline that had twisted around itself?,False,True,False,False,1.0,False,True,False,True,True,False
+926,How did you untangle a clothesline that had twisted around itself?,False,False,True,False,-1.0,True,False,False,True,True,False
+928,What plant did you last prop up with a stake outdoors?,False,True,False,False,1.0,False,True,False,True,True,False
+930,What plant did you last prop up with a stake outdoors?,False,True,True,False,0.0,False,True,True,True,True,True
+932,How did you fasten a climbing plant to a trellis?,False,True,False,False,1.0,False,True,False,True,True,False
+934,How did you fasten a climbing plant to a trellis?,False,False,False,False,0.0,True,False,False,True,True,False
+936,What did you use to support a stem that had bent over?,False,True,True,False,0.0,False,True,True,True,True,False
+938,What did you use to support a stem that had bent over?,False,True,True,False,0.0,False,True,True,True,True,False
+940,Where did you set up a frame for a vine to grow over?,True,True,True,False,0.0,False,True,True,True,True,False
+942,Where did you set up a frame for a vine to grow over?,False,True,True,False,0.0,False,True,True,True,True,False
+944,How did you loosen a tie that was cutting into a growing plant?,False,True,True,False,0.0,False,True,True,True,True,True
+946,How did you loosen a tie that was cutting into a growing plant?,True,False,True,False,-1.0,True,False,False,True,True,False
+948,What did you do when a plant grew taller than its support?,False,True,False,False,1.0,False,True,False,True,True,False
+950,What did you do when a plant grew taller than its support?,False,False,False,False,0.0,True,False,False,True,True,False
+952,How did you keep a row of tall flowers upright?,False,True,False,False,1.0,False,True,False,True,True,False
+954,How did you keep a row of tall flowers upright?,False,True,False,False,1.0,False,True,False,True,True,False
+956,What happened when you took a support away from a young tree?,False,False,True,True,-1.0,False,False,False,True,True,False
+958,What happened when you took a support away from a young tree?,True,False,True,False,-1.0,True,False,False,True,True,False
+960,What did you use to clean the corners of a set of outdoor steps?,False,True,True,False,0.0,False,True,True,True,True,False
+962,What did you use to clean the corners of a set of outdoor steps?,False,True,False,False,1.0,False,True,False,True,True,False
+964,How did you make a slippery front step safer to stand on?,True,True,True,False,0.0,False,True,True,True,True,True
+966,How did you make a slippery front step safer to stand on?,False,True,True,False,0.0,False,True,True,True,True,True
+968,What did you do when you found a loose handrail on some outdoor stairs?,False,True,True,False,0.0,False,True,True,True,True,False
+970,What did you do when you found a loose handrail on some outdoor stairs?,True,True,True,False,0.0,False,True,True,True,True,False
+972,Where did you put a light to make outdoor steps easier to see at night?,False,True,True,False,0.0,False,True,True,True,True,False
+974,Where did you put a light to make outdoor steps easier to see at night?,False,True,True,False,0.0,False,True,True,True,True,False
+976,How did you measure a porch step before replacing it?,False,True,False,False,1.0,False,True,False,True,True,False
+978,How did you measure a porch step before replacing it?,False,True,False,False,1.0,False,True,False,True,True,False
+980,What did you have to clear off the steps before you could open an outside door?,True,True,True,False,0.0,False,True,True,True,True,True
+982,What did you have to clear off the steps before you could open an outside door?,False,True,True,False,0.0,False,True,True,True,True,True
+984,How did you get a bulky object up a narrow flight of outdoor stairs?,True,True,False,False,1.0,False,True,False,True,True,False
+986,How did you get a bulky object up a narrow flight of outdoor stairs?,True,False,True,False,-1.0,True,False,False,True,True,False
+988,What did you do about a loose board on your porch steps?,False,True,True,False,0.0,False,True,True,True,True,True
+990,What did you do about a loose board on your porch steps?,False,False,True,False,-1.0,True,False,False,True,True,False
+992,How did you get dried dirt off a garden tool after using it?,False,False,False,False,0.0,True,False,False,True,True,False
+994,How did you get dried dirt off a garden tool after using it?,True,False,True,False,-1.0,True,False,False,True,True,False
+996,Where did you put your longest garden tool the last time you tidied up?,True,True,True,False,0.0,False,True,True,True,True,True
+998,Where did you put your longest garden tool the last time you tidied up?,True,True,True,False,0.0,False,True,True,True,True,True
+1000,What did you do when the handle came loose on a garden tool?,False,True,False,False,1.0,False,True,False,True,True,False
+1002,What did you do when the handle came loose on a garden tool?,False,False,True,False,-1.0,True,False,False,True,True,False
+1004,How did you sharpen a pair of pruning shears?,False,True,False,False,1.0,False,True,False,True,True,False
+1006,How did you sharpen a pair of pruning shears?,False,True,False,False,1.0,False,True,False,True,True,False
+1008,What did you use to straighten a bent tooth on a rake?,True,False,True,False,-1.0,True,False,False,True,True,False
+1010,What did you use to straighten a bent tooth on a rake?,True,False,False,False,0.0,True,False,False,True,True,False
+1012,Where did you find a small garden tool you’d misplaced outdoors?,False,True,True,False,0.0,False,True,True,True,True,False
+1014,Where did you find a small garden tool you’d misplaced outdoors?,False,True,True,False,0.0,False,True,True,True,True,False
+1016,How did you carry several garden tools across a yard in one go?,False,True,True,False,0.0,False,True,True,True,True,False
+1018,How did you carry several garden tools across a yard in one go?,False,True,False,False,1.0,False,True,False,True,True,False
+1020,What part of a garden tool did you last replace?,False,True,True,False,0.0,False,True,True,True,True,True
+1022,What part of a garden tool did you last replace?,False,True,True,False,0.0,False,False,False,False,True,False
+1024,How did you start your last phone call to a relative?,False,True,False,False,1.0,False,True,False,True,True,False
+1026,How did you start your last phone call to a relative?,False,True,False,False,1.0,False,True,False,True,True,False
+1028,What did you say the last time you reached someone's voicemail?,False,False,True,False,-1.0,True,False,False,True,True,False
+1030,What did you say the last time you reached someone's voicemail?,False,False,True,True,-1.0,False,False,False,True,True,False
+1032,Where did you take a call when you needed some privacy at home?,False,False,True,False,-1.0,True,False,False,True,True,False
+1034,Where did you take a call when you needed some privacy at home?,False,False,False,False,0.0,True,False,False,True,True,False
+1036,How did you handle a phone call that kept cutting out?,False,True,False,False,1.0,False,True,False,True,True,False
+1038,How did you handle a phone call that kept cutting out?,False,True,True,False,0.0,False,True,True,True,True,False
+1040,What did you say when someone called you by mistake?,False,False,False,False,0.0,True,False,False,True,True,False
+1042,What did you say when someone called you by mistake?,False,False,False,True,0.0,False,False,False,False,False,False
+1044,How did you get back to someone whose call you missed?,False,False,False,False,0.0,True,False,False,True,True,False
+1046,How did you get back to someone whose call you missed?,False,False,False,False,0.0,True,False,False,True,True,False
+1048,What did you do around the house during a particularly long phone call?,False,True,True,False,0.0,False,True,True,True,True,False
+1050,What did you do around the house during a particularly long phone call?,False,True,True,False,0.0,False,True,True,True,True,False
+1052,How did you wrap up a call when you had to put the phone down?,False,False,False,False,0.0,True,False,False,True,True,False
+1054,How did you wrap up a call when you had to put the phone down?,False,False,False,False,0.0,True,False,False,True,True,False
+1056,What did you send in your most recent group chat?,False,True,True,False,0.0,False,True,True,True,True,False
+1058,What did you send in your most recent group chat?,False,True,True,False,0.0,False,True,True,True,True,True
+1060,How did you correct a typo that changed the meaning of a text you sent?,False,False,False,False,0.0,True,False,False,True,True,False
+1062,How did you correct a typo that changed the meaning of a text you sent?,True,False,True,False,-1.0,True,False,False,True,True,False
+1064,What was the last message you sent using just emojis?,False,False,True,True,-1.0,False,False,False,True,True,False
+1066,What was the last message you sent using just emojis?,False,False,True,False,-1.0,True,False,False,True,True,False
+1068,How did you let someone know by text that a package had arrived?,False,False,False,False,0.0,True,False,False,True,True,False
+1070,How did you let someone know by text that a package had arrived?,False,False,False,False,0.0,True,False,False,True,True,False
+1072,What did you write the last time you replied to a text several days late?,False,False,False,True,0.0,False,False,False,True,True,False
+1074,What did you write the last time you replied to a text several days late?,True,False,True,True,-1.0,False,False,False,True,True,False
+1076,How did you find an old text you needed to show someone?,False,True,True,False,0.0,False,True,True,True,True,False
+1078,How did you find an old text you needed to show someone?,False,False,True,False,-1.0,True,False,False,True,True,False
+1080,What did you say when you got a text from an unfamiliar number?,False,False,False,True,0.0,False,False,False,True,True,False
+1082,What did you say when you got a text from an unfamiliar number?,False,False,False,False,0.0,True,False,False,True,True,False
+1084,How did you split up a long story you told over text?,False,False,False,False,0.0,True,False,False,True,True,False
+1086,How did you split up a long story you told over text?,False,False,False,False,0.0,True,False,False,True,True,False
+1088,What did you write about in the last letter you mailed?,False,True,True,False,0.0,False,True,True,True,True,False
+1090,What did you write about in the last letter you mailed?,False,True,True,False,0.0,False,True,True,True,True,False
+1092,How did you sign off on a handwritten thank-you note?,True,False,False,True,0.0,False,False,False,True,True,False
+1094,How did you sign off on a handwritten thank-you note?,False,False,False,True,0.0,False,False,False,True,True,False
+1096,Where did you put the last handwritten letter you kept?,False,False,True,True,-1.0,False,False,False,True,True,False
+1098,Where did you put the last handwritten letter you kept?,False,True,False,False,1.0,False,True,False,True,True,False
+1100,What did you tuck into an envelope along with a personal letter?,True,True,True,False,0.0,False,True,True,True,True,True
+1102,What did you tuck into an envelope along with a personal letter?,False,True,True,False,0.0,False,True,True,True,True,False
+1104,How did you address the envelope the last time you sent someone a card?,True,False,True,False,-1.0,True,False,False,True,True,False
+1106,How did you address the envelope the last time you sent someone a card?,True,False,True,True,-1.0,False,False,False,True,True,False
+1108,How did you decorate the envelope of a card you sent?,False,True,False,False,1.0,False,True,False,True,True,False
+1110,How did you decorate the envelope of a card you sent?,False,True,False,False,1.0,False,True,False,True,True,False
+1112,How did you respond to a letter from someone you hadn't heard from in years?,False,True,False,False,1.0,False,True,False,True,True,False
+1114,How did you respond to a letter from someone you hadn't heard from in years?,False,True,False,False,1.0,False,True,False,True,True,False
+1116,What did you add as a postscript to a letter you'd already signed?,True,False,True,False,-1.0,True,False,False,True,True,False
+1118,What did you add as a postscript to a letter you'd already signed?,False,False,True,False,-1.0,True,False,False,True,True,False
+1120,How did you strike up a conversation with a neighbor?,True,False,True,True,-1.0,False,False,False,True,True,False
+1122,How did you strike up a conversation with a neighbor?,False,True,False,False,1.0,False,True,False,True,True,False
+1124,What did you talk about the last time you chatted with someone in a waiting room?,True,True,True,False,0.0,False,True,True,True,True,True
+1126,What did you talk about the last time you chatted with someone in a waiting room?,True,False,True,True,-1.0,False,False,False,True,True,False
+1128,How did you respond when a stranger complimented something you were wearing?,False,False,True,True,-1.0,False,False,False,True,True,False
+1130,How did you respond when a stranger complimented something you were wearing?,False,True,False,False,1.0,False,True,False,True,True,False
+1132,What did you say to the person ahead of you in a long line?,False,True,True,False,0.0,False,True,True,True,True,False
+1134,What did you say to the person ahead of you in a long line?,True,True,True,False,0.0,False,True,True,True,True,False
+1136,How did you break the silence during a haircut?,False,False,False,False,0.0,True,False,False,True,True,False
+1138,How did you break the silence during a haircut?,False,False,False,False,0.0,True,False,False,True,True,False
+1140,What did you chat about with the last cashier you spoke to?,False,True,True,False,0.0,False,True,True,True,True,False
+1142,What did you chat about with the last cashier you spoke to?,False,True,True,False,0.0,False,True,True,True,True,False
+1144,How did you introduce yourself to someone who had just moved in nearby?,False,False,True,False,-1.0,True,False,False,True,True,False
+1146,How did you introduce yourself to someone who had just moved in nearby?,False,True,True,False,0.0,False,True,True,True,True,False
+1148,What did you say to end a conversation at your front door?,False,False,False,False,0.0,True,False,False,True,True,False
+1150,What did you say to end a conversation at your front door?,False,False,False,False,0.0,True,False,False,True,True,False
+1152,How did you ask to borrow a tool for a repair at home?,False,False,True,False,-1.0,True,False,False,True,True,False
+1154,How did you ask to borrow a tool for a repair at home?,False,False,False,False,0.0,True,False,False,True,True,False
+1156,What did you say when someone asked to borrow something you were still using?,False,False,False,False,0.0,True,False,False,True,True,False
+1158,What did you say when someone asked to borrow something you were still using?,False,False,False,False,0.0,True,False,False,True,True,False
+1160,How did you arrange to return an item you'd borrowed?,False,True,True,False,0.0,False,True,True,True,True,False
+1162,How did you arrange to return an item you'd borrowed?,False,True,True,False,0.0,False,True,True,True,True,True
+1164,What instructions did you give someone when you lent them a piece of equipment?,True,False,True,True,-1.0,False,False,False,True,True,False
+1166,What instructions did you give someone when you lent them a piece of equipment?,True,True,True,False,0.0,False,True,True,True,True,True
+1168,How did you ask for something back after the date you'd agreed on?,False,False,True,True,-1.0,False,False,False,True,True,False
+1170,How did you ask for something back after the date you'd agreed on?,False,True,False,False,1.0,False,True,False,True,True,False
+1172,What did you offer to lend someone who was moving furniture?,False,True,True,False,0.0,False,True,True,True,True,False
+1174,What did you offer to lend someone who was moving furniture?,False,True,True,False,0.0,False,True,True,True,True,True
+1176,How did you explain what had happened to something you borrowed and damaged?,False,False,True,False,-1.0,True,False,False,True,True,False
+1178,How did you explain what had happened to something you borrowed and damaged?,False,False,False,True,0.0,False,False,False,True,True,False
+1180,What did you say when you gave back something you'd kept longer than planned?,False,True,True,False,0.0,False,True,True,True,True,False
+1182,What did you say when you gave back something you'd kept longer than planned?,False,False,False,False,0.0,True,False,False,True,True,False
+1184,How did you begin a story you told someone about your childhood?,False,False,False,False,0.0,True,False,False,True,True,False
+1186,How did you begin a story you told someone about your childhood?,False,False,False,False,0.0,True,False,False,True,True,False
+1188,What details did you leave out the last time you told a story to a young child?,True,True,True,False,0.0,False,True,True,True,True,True
+1190,What details did you leave out the last time you told a story to a young child?,True,False,False,True,0.0,False,False,False,True,True,False
+1192,How did you imitate someone's voice while telling a story?,False,False,False,False,0.0,True,False,False,True,True,False
+1194,How did you imitate someone's voice while telling a story?,False,False,False,True,0.0,False,False,False,True,True,False
+1196,What did you do when someone interrupted a story you were telling?,False,False,False,False,0.0,True,False,False,True,True,False
+1198,What did you do when someone interrupted a story you were telling?,False,False,False,False,0.0,True,False,False,True,True,False
+1200,How did you describe the house you grew up in while telling a family story?,False,True,True,False,0.0,False,True,True,True,True,False
+1202,How did you describe the house you grew up in while telling a family story?,False,False,True,False,-1.0,True,False,False,True,True,False
+1204,What did you say when a sibling told a different version of a story you'd just shared?,False,False,False,False,0.0,True,False,False,True,True,False
+1206,What did you say when a sibling told a different version of a story you'd just shared?,False,False,False,False,0.0,True,False,False,True,True,False
+1208,How did you use your hands to act out part of a story?,True,False,True,True,-1.0,False,False,False,True,True,False
+1210,How did you use your hands to act out part of a story?,False,False,True,True,-1.0,False,False,False,True,True,False
+1212,What did you say when a listener guessed how your story ended?,False,False,True,False,-1.0,True,False,False,True,True,False
+1214,What did you say when a listener guessed how your story ended?,False,False,True,False,-1.0,True,False,False,True,True,False
+1216,Where did you read the first few pages of the last book you started?,False,True,True,False,0.0,False,True,True,True,True,False
+1218,Where did you read the first few pages of the last book you started?,False,True,True,False,0.0,False,True,True,True,True,False
+1220,How did you mark your place the last time you put down a paperback?,False,False,False,False,0.0,True,False,False,True,True,False
+1222,How did you mark your place the last time you put down a paperback?,True,False,False,False,0.0,True,False,False,True,True,False
+1224,What book did you last pick up at a secondhand shop?,False,True,True,False,0.0,False,True,True,True,True,False
+1226,What book did you last pick up at a secondhand shop?,False,True,True,False,0.0,False,True,True,True,True,True
+1228,What did you read next after finishing a series?,False,False,False,False,0.0,True,False,False,True,True,False
+1230,What did you read next after finishing a series?,False,False,False,False,0.0,True,False,False,True,True,False
+1232,What did you write in the margin of a book you own?,False,True,True,False,0.0,False,True,True,True,True,False
+1234,What did you write in the margin of a book you own?,False,True,False,False,1.0,False,True,False,True,True,False
+1236,Where did you get the last novel you read all the way through?,False,True,True,False,0.0,False,True,True,True,True,False
+1238,Where did you get the last novel you read all the way through?,False,True,False,False,1.0,False,True,False,True,True,False
+1240,What passage did you read aloud to someone recently?,False,True,True,False,0.0,False,True,True,True,True,False
+1242,What passage did you read aloud to someone recently?,False,True,True,False,0.0,False,True,True,True,True,True
+1244,How did you track down a book when you only had part of the title?,False,True,False,False,1.0,False,True,False,True,True,False
+1246,How did you track down a book when you only had part of the title?,False,False,False,False,0.0,True,False,False,True,True,False
+1248,How did you use the diagrams the last time you put together a piece of furniture?,False,False,True,True,-1.0,False,False,False,True,True,False
+1250,How did you use the diagrams the last time you put together a piece of furniture?,False,False,True,True,-1.0,False,False,False,False,False,False
+1252,What did you look up in an appliance manual recently?,True,True,True,False,0.0,False,True,True,True,True,False
+1254,What did you look up in an appliance manual recently?,True,True,True,False,0.0,False,True,True,True,True,True
+1256,How did you follow the care instructions on a garment you washed for the first time?,False,True,True,False,0.0,False,True,True,True,True,True
+1258,How did you follow the care instructions on a garment you washed for the first time?,False,False,False,False,0.0,True,False,False,True,True,False
+1260,What did you do when the parts in a box didn't match the instruction sheet?,False,False,True,False,-1.0,True,False,False,True,True,False
+1262,What did you do when the parts in a box didn't match the instruction sheet?,False,False,False,False,0.0,True,False,False,True,True,False
+1264,How did you settle a question about a board game using the rulebook?,True,False,True,True,-1.0,False,False,False,True,True,False
+1266,How did you settle a question about a board game using the rulebook?,False,False,True,True,-1.0,False,False,False,True,True,False
+1268,What step did you have to read twice during a home repair?,False,True,True,False,0.0,False,True,True,True,True,False
+1270,What step did you have to read twice during a home repair?,False,True,True,False,0.0,False,True,True,True,True,False
+1272,Where did you find the instructions for replacing a filter at home?,True,True,True,False,0.0,False,True,True,True,True,False
+1274,Where did you find the instructions for replacing a filter at home?,False,False,True,False,-1.0,True,False,False,True,True,False
+1276,How did you use the measurements printed on a sewing pattern?,False,True,False,False,1.0,False,True,False,True,True,False
+1278,How did you use the measurements printed on a sewing pattern?,False,False,True,False,-1.0,True,False,False,True,True,False
+1280,What did you jot down on the last sticky note you used at home?,False,False,True,True,-1.0,False,False,False,True,True,False
+1282,What did you jot down on the last sticky note you used at home?,False,True,True,False,0.0,False,True,True,True,True,False
+1284,Where did you leave a note to remind yourself to take something with you?,False,True,True,False,0.0,False,True,True,True,True,False
+1286,Where did you leave a note to remind yourself to take something with you?,False,True,True,False,0.0,False,True,True,True,True,False
+1288,How did you set up a recurring reminder for a household chore?,False,True,False,False,1.0,False,True,False,True,True,False
+1290,How did you set up a recurring reminder for a household chore?,False,False,False,False,0.0,True,False,False,True,True,False
+1292,What did you put on your calendar the last time you made an appointment?,False,True,True,False,0.0,False,True,True,True,True,True
+1294,What did you put on your calendar the last time you made an appointment?,False,True,True,False,0.0,False,True,True,True,True,True
+1296,How did you mark a task as finished on a handwritten list?,False,False,False,False,0.0,True,False,False,True,True,False
+1298,How did you mark a task as finished on a handwritten list?,False,False,False,False,0.0,True,False,False,True,True,False
+1300,What did you write on the back of an envelope to keep track of an errand?,False,False,True,True,-1.0,False,False,False,True,True,False
+1302,What did you write on the back of an envelope to keep track of an errand?,False,False,True,True,-1.0,False,False,False,True,True,False
+1304,How did you remind yourself when a bill was due?,False,False,True,False,-1.0,True,False,False,True,True,False
+1306,How did you remind yourself when a bill was due?,False,False,True,False,-1.0,True,False,False,True,True,False
+1308,What label did you give the last alarm you set for something besides waking up?,False,False,True,False,-1.0,True,False,False,True,True,False
+1310,What label did you give the last alarm you set for something besides waking up?,True,False,True,True,-1.0,False,False,False,True,True,False
+1312,How did you open the last short story you wrote for fun?,False,True,True,False,0.0,False,False,False,False,False,False
+1314,How did you open the last short story you wrote for fun?,True,True,True,False,0.0,False,False,False,False,False,False
+1316,What did you use as the setting for a fictional scene you wrote?,False,True,True,False,0.0,False,True,True,True,True,False
+1318,What did you use as the setting for a fictional scene you wrote?,False,True,True,False,0.0,False,True,True,True,True,False
+1320,How did you come up with a name for a character in your writing?,False,False,False,False,0.0,True,False,False,True,True,False
+1322,How did you come up with a name for a character in your writing?,False,False,False,False,0.0,True,False,False,True,True,False
+1324,What line did you change when you revised a poem?,False,True,True,False,0.0,False,False,False,False,False,False
+1326,What line did you change when you revised a poem?,False,True,True,False,0.0,False,True,True,True,True,False
+1328,Where did you write down the first draft of a story?,True,False,True,True,-1.0,False,False,False,True,True,False
+1330,Where did you write down the first draft of a story?,True,False,True,True,-1.0,False,False,False,True,True,False
+1332,How did you write a conversation between two characters with different ways of speaking?,False,False,False,False,0.0,True,False,False,True,True,False
+1334,How did you write a conversation between two characters with different ways of speaking?,False,True,False,False,1.0,False,True,False,True,True,False
+1336,What did you cut from a piece of fiction you were working on at home?,False,True,True,False,0.0,False,True,True,True,True,True
+1338,What did you cut from a piece of fiction you were working on at home?,False,True,True,False,0.0,False,True,True,True,True,True
+1340,How did you finish a story you wrote for a child?,False,True,False,False,1.0,False,True,False,True,True,False
+1342,How did you finish a story you wrote for a child?,False,False,False,False,0.0,True,False,False,True,True,False
+1344,What were you doing at home while you listened to your last podcast episode?,False,True,True,False,0.0,False,True,True,True,True,False
+1346,What were you doing at home while you listened to your last podcast episode?,False,True,True,False,0.0,False,True,True,True,True,False
+1348,How did you first come across a podcast you now follow?,False,True,True,False,0.0,False,True,True,True,True,False
+1350,How did you first come across a podcast you now follow?,False,True,True,False,0.0,False,True,True,True,True,False
+1352,What episode did you download the last time you listened offline?,False,False,False,True,0.0,False,False,False,True,True,False
+1354,What episode did you download the last time you listened offline?,False,False,True,True,-1.0,False,False,False,True,True,False
+1356,How did you pick up where you left off in a long podcast interview?,False,False,False,True,0.0,False,False,False,True,True,False
+1358,How did you pick up where you left off in a long podcast interview?,False,False,True,False,-1.0,True,False,False,True,True,False
+1360,What did you look up after hearing it mentioned on a podcast?,False,True,True,False,0.0,False,True,True,True,True,False
+1362,What did you look up after hearing it mentioned on a podcast?,True,True,True,False,0.0,False,True,True,True,True,False
+1364,How did you share a particular part of a podcast with someone?,False,True,False,False,1.0,False,True,False,True,True,False
+1366,How did you share a particular part of a podcast with someone?,False,True,False,False,1.0,False,True,False,True,True,False
+1368,What did you skip over in the last episode you played?,False,True,True,False,0.0,False,True,True,True,True,False
+1370,What did you skip over in the last episode you played?,False,True,True,False,0.0,False,True,True,True,True,False
+1372,Where did you start when you went through the older episodes of a podcast?,False,False,False,False,0.0,True,False,False,True,True,False
+1374,Where did you start when you went through the older episodes of a podcast?,False,False,False,False,0.0,True,False,False,True,True,False
+1376,What song did you play first the last time you put on music at home?,False,True,True,False,0.0,False,True,True,True,True,False
+1378,What song did you play first the last time you put on music at home?,False,False,True,True,-1.0,False,False,False,True,True,False
+1380,How did you put together a playlist for cleaning the house?,False,False,False,False,0.0,True,False,False,True,True,False
+1382,How did you put together a playlist for cleaning the house?,False,False,False,False,0.0,True,False,False,True,True,False
+1384,What did you do to find the name of a song you heard on the radio?,False,True,False,False,1.0,False,True,False,True,True,False
+1386,What did you do to find the name of a song you heard on the radio?,False,False,False,False,0.0,True,False,False,True,True,False
+1388,How did you play an old album you hadn't heard in years?,False,True,True,False,0.0,False,True,True,True,True,False
+1390,How did you play an old album you hadn't heard in years?,False,True,True,False,0.0,False,True,True,True,True,False
+1392,What track did you go back and play again after listening to a new album?,False,True,True,False,0.0,False,True,True,True,True,False
+1394,What track did you go back and play again after listening to a new album?,False,True,True,False,0.0,False,True,True,True,True,True
+1396,How did you introduce someone to a recording you grew up with?,False,False,False,False,0.0,True,False,False,True,True,False
+1398,How did you introduce someone to a recording you grew up with?,True,True,True,False,0.0,False,True,True,True,True,False
+1400,What did you change about the sound the last time you listened through headphones?,False,True,True,False,0.0,False,True,True,True,True,True
+1402,What did you change about the sound the last time you listened through headphones?,True,True,True,False,0.0,False,True,True,True,True,True
+1404,What did you change about the order of songs on a playlist you made?,False,True,True,False,0.0,False,True,True,True,True,True
+1406,What did you change about the order of songs on a playlist you made?,False,True,True,False,0.0,False,True,True,True,True,False
+1408,What was the last thing you photographed around the house?,True,True,True,False,0.0,False,True,True,True,True,False
+1410,What was the last thing you photographed around the house?,False,False,True,True,-1.0,False,False,False,True,True,False
+1412,How did you get everyone into the frame for a family photo?,False,False,False,True,0.0,False,False,False,True,True,False
+1414,How did you get everyone into the frame for a family photo?,True,False,True,True,-1.0,False,False,False,True,True,False
+1416,What did you crop out of a picture before sending it to someone?,True,False,True,True,-1.0,False,False,False,True,True,False
+1418,What did you crop out of a picture before sending it to someone?,True,True,True,False,0.0,False,True,True,True,True,True
+1420,Where did you put the last photograph you had printed?,True,True,True,False,0.0,False,True,True,True,True,False
+1422,Where did you put the last photograph you had printed?,False,True,True,False,0.0,False,True,True,True,True,False
+1424,How did you get a clear shot of something in a dim room?,False,True,False,False,1.0,False,True,False,True,True,False
+1426,How did you get a clear shot of something in a dim room?,False,False,False,False,0.0,True,False,False,True,True,False
+1428,What did you write on the back of a photograph?,True,False,True,True,-1.0,False,False,False,True,True,False
+1430,What did you write on the back of a photograph?,True,False,False,True,0.0,False,False,False,True,True,False
+1432,How did you make a digital copy of an old family picture?,False,True,True,False,0.0,False,True,True,True,True,False
+1434,How did you make a digital copy of an old family picture?,False,True,False,False,1.0,False,True,False,True,True,False
+1436,What did you use to prop up your phone for a timed photo?,False,False,True,False,-1.0,True,False,False,True,True,False
+1438,What did you use to prop up your phone for a timed photo?,True,False,True,True,-1.0,False,False,False,True,True,False
+1440,How did you position your camera for your last family video call?,False,False,True,False,-1.0,True,False,False,True,True,False
+1442,How did you position your camera for your last family video call?,False,False,False,False,0.0,True,False,False,True,True,False
+1444,What did you hold up to show someone over video?,False,True,True,False,0.0,False,True,True,True,True,False
+1446,What did you hold up to show someone over video?,True,True,True,False,0.0,False,True,True,True,True,False
+1448,How did you help a relative join a video chat for the first time?,False,True,True,False,0.0,False,True,True,True,True,False
+1450,How did you help a relative join a video chat for the first time?,False,True,True,False,0.0,False,True,True,True,True,False
+1452,What did you do when you could see someone on screen but couldn't hear them?,False,False,False,False,0.0,True,False,False,True,True,False
+1454,What did you do when you could see someone on screen but couldn't hear them?,False,False,False,False,0.0,True,False,False,True,True,False
+1456,How did you give someone a tour of a room over video?,True,True,True,False,0.0,False,True,True,True,True,True
+1458,How did you give someone a tour of a room over video?,True,False,False,True,0.0,False,False,False,True,True,False
+1460,What did you move out of view before turning on your camera?,False,True,True,False,0.0,False,True,True,True,True,False
+1462,What did you move out of view before turning on your camera?,True,True,True,False,0.0,False,True,True,True,True,False
+1464,How did you signal that you had something to say while your microphone was muted?,False,False,False,False,0.0,True,False,False,True,True,False
+1466,How did you signal that you had something to say while your microphone was muted?,False,True,False,False,1.0,False,True,False,True,True,False
+1468,What did you do together the last time you kept a video chat open for an hour?,True,False,True,True,-1.0,False,False,False,True,True,False
+1470,What did you do together the last time you kept a video chat open for an hour?,True,False,True,True,-1.0,False,False,False,True,True,False
+1472,How did you connect a new device to your home Wi-Fi?,False,False,False,False,0.0,True,False,False,True,True,False
+1474,How did you connect a new device to your home Wi-Fi?,True,False,True,False,-1.0,True,False,False,True,True,False
+1476,What did you plug in first when you set up your television?,False,True,True,False,0.0,False,True,True,True,True,False
+1478,What did you plug in first when you set up your television?,False,True,False,False,1.0,False,True,False,True,True,False
+1480,Where did you put your router the last time you rearranged your home network?,True,False,True,True,-1.0,False,False,False,True,True,False
+1482,Where did you put your router the last time you rearranged your home network?,False,True,True,False,0.0,False,True,True,True,True,False
+1484,How did you pair a wireless keyboard with your computer?,False,False,False,True,0.0,False,False,False,True,True,False
+1486,How did you pair a wireless keyboard with your computer?,True,False,False,False,0.0,True,False,False,True,True,False
+1488,What did you change first when you set up your current phone?,False,True,True,False,0.0,False,True,True,True,True,True
+1490,What did you change first when you set up your current phone?,True,True,True,False,0.0,False,False,False,False,True,False
+1492,How did you get a new remote to control your television?,False,True,True,False,0.0,False,True,True,True,True,False
+1494,How did you get a new remote to control your television?,False,True,True,False,0.0,False,True,True,True,True,True
+1496,What did you name the last device you added to your home network?,False,True,True,False,0.0,False,True,True,True,True,True
+1498,What did you name the last device you added to your home network?,True,False,True,True,-1.0,False,False,False,True,True,False
+1500,How did you check that a printer was working after you installed it at home?,False,False,False,False,0.0,True,False,False,True,True,False
+1502,How did you check that a printer was working after you installed it at home?,False,False,True,False,-1.0,True,False,False,True,True,False
+1504,How did you organize the files in your downloads folder the last time you cleared it out?,False,False,False,True,0.0,False,False,False,True,True,False
+1506,How did you organize the files in your downloads folder the last time you cleared it out?,False,True,True,False,0.0,False,True,True,True,True,False
+1508,What did you name the last folder you created for personal documents?,True,True,True,False,0.0,False,True,True,True,True,True
+1510,What did you name the last folder you created for personal documents?,True,False,True,True,-1.0,False,False,False,True,True,False
+1512,Where did you save a digital copy of a receipt you needed to keep?,False,True,True,False,0.0,False,True,True,True,True,False
+1514,Where did you save a digital copy of a receipt you needed to keep?,False,True,True,False,0.0,False,True,True,True,True,False
+1516,How did you move your personal files from an old computer to a new one?,False,True,True,False,0.0,False,True,True,True,True,False
+1518,How did you move your personal files from an old computer to a new one?,False,True,False,False,1.0,False,True,False,True,True,False
+1520,What did you do to recover a file you deleted by accident?,True,True,True,False,0.0,False,True,True,True,True,True
+1522,What did you do to recover a file you deleted by accident?,False,False,True,False,-1.0,True,False,False,True,True,False
+1524,How did you tell which copy of a document was the latest one?,False,False,False,True,0.0,False,False,False,True,True,False
+1526,How did you tell which copy of a document was the latest one?,False,False,False,True,0.0,False,False,False,True,True,False
+1528,What did you back up the last time you used an external drive?,False,False,False,True,0.0,False,False,False,True,True,False
+1530,What did you back up the last time you used an external drive?,False,True,True,False,0.0,False,True,True,True,True,True
+1532,How did you find a file you'd saved under the wrong name?,False,False,False,True,0.0,False,False,False,True,True,False
+1534,How did you find a file you'd saved under the wrong name?,False,False,False,False,0.0,True,False,False,True,True,False
