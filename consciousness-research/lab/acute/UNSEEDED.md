@@ -60,3 +60,9 @@ At 09:43 UTC December 27, python market_cost.py estimates $141.60, python cost_s
 ## Ballot integrity and replay
 
 Use python bind_votes.py seal /tmp/plainH 0 second0 and python bind_votes.py seal_question /tmp/questionH 0 second0 at this revision. Include all packet numbers for each stream. Different alphabets are required. After saving normalized votes use python bind_votes.py verify /tmp/plainH review/unseeded/H/plain and python bind_votes.py verify_question /tmp/questionH review/unseeded/H/question. Also run these for R. With absolute PAIRS, bash replay_interviews.sh REV unseeded drops the original records, rebuilds the packets from the repeats in an isolated export, verifies every packet and vote digest and compares both tables.
+
+## Independent reconstruction
+
+In acute/ with absolute PAIRS run python review/unseeded/verify.py --test here. The independent implementation reconstructs schedules and validates template widths of 63 and 67 in the placeholder test. In the interaction a missing Qwen Rolling reply hurts the score as does a missing Gemma Once reply. Penalizing both models' rolling replies the same way would be an error. The test checks the two signs, stratification, three order checks and inclusive point thresholds.
+
+After freezing ballots use python review/unseeded/verify.py. This referee uses the reversed workers directly and computes paired counts, adverse bootstrap limits, decisions and secondary comparisons. Forward and reverse worker equality is checked separately. Both analyses use exactly the same reader ballots. Agreement is evidence against an implementation mistake, with common assumptions about the questions, rubric and bootstrap.
