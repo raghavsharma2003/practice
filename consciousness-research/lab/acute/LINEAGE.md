@@ -59,3 +59,9 @@ In acute/ run PYTHONPATH=. python review/lineage/kernel.py here. The independent
 From acute/ at 3bd2ee7 create /tmp/lin-smoke/base and /tmp/lin-smoke/rev. Use python lineage.py g 912301 8 01 /tmp/lin-smoke/base then python lineage.py g 912301 8 01 /tmp/lin-smoke/rev reverse and cmp /tmp/lin-smoke/{base,rev}/g.8.01.lineage.npz. Repeat with q. Both smoke pairs match. No order effect ruled out beyond the tested permutations.
 
 For actual records an independent reviewer supplied python review/lineage/infer.py /tmp/lineage-check.csv to check the repeated IDs, interval membership, exact two-state update and confidence bounds. It does not validate tokenization by itself.
+
+## Corrected exchange check
+
+Use PYTHONPATH=. python review/lineage/kernel.py to reproduce the original counterexample then python test_lineage_exchange.py here. In a repeat worker permute the origins as before. Reverse the physical rows, exchange the two positions within each parent comparison, then roll the four columns by 0, 1, 2 and 3 positions before flattening. This exchanges every inner and outer position while separating neighboring rows. Invert the layout only at the logit readout. In both workers also require exactly matching screening sums and conditional masses when the two previous prompts are identical. The independent artificial bias now fails both the exchange test and the identical-parent test.
+
+Repeat the two small checks above using /tmp/lin-smoke/mixed instead of rev, with the reverse flag on the current code. Both agree with the original ordinary-order runs at 3bd2ee7. One projection and the two observed continuations can miss other artificial faults. All inference remains conditional on row-local computation.

@@ -91,7 +91,7 @@ def pack(t,cfg,lines,dev):
     return torch.tensor(x,device=dev),torch.tensor(mask,device=dev)
 
 @torch.inference_mode()
-def sample(model,t,cfg,lines,uniform,check,reverse=False):
+def sample(model,t,cfg,lines,uniform,check,reverse=False,exchange=False):
     net,w=model
     dev=w.device
     size=cfg['batch']//4
@@ -100,13 +100,25 @@ def sample(model,t,cfg,lines,uniform,check,reverse=False):
     n,_,length=uniform.shape
     assert n*2==len(lines)
     coins=torch.tensor(uniform[np.arange(size)%n],device=dev)
-    # In repeat runs reverse every physical row, including both replicas.
-    def flip(x):return x.flip(0) if reverse else x
+    # Reverse and reassign the inner and outer positions. Shift the four
+    # columns separately so virtual partners need not be physical neighbors.
+    if exchange:
+        assert reverse
+        order=np.arange(size*4)[::-1].reshape(size,4)[:,[1,0,3,2]]
+        order=np.stack([np.roll(order[:,i],i) for i in range(4)],axis=1).ravel()
+        assert np.all(np.isin(order%4,[0,3])!=np.isin(np.arange(size*4)%4,[0,3]))
+        into=torch.as_tensor(order,device=dev)
+        back=torch.as_tensor(np.argsort(order),device=dev)
+        def flip(x):return x.index_select(0,into)
+        def restore(x):return x.index_select(0,back)
+    else:
+        def flip(x):return x.flip(0) if reverse else x
+        restore=flip
     y=net(input_ids=flip(ids),attention_mask=flip(prefix),position_ids=flip(pos),use_cache=True)
     cache=y.cache
     outputs,ok=[],[]
     for j in range(length):
-        z=flip(y.last_hidden_state[:,-1].contiguous().float()@w.T)
+        z=restore(y.last_hidden_state[:,-1].contiguous().float()@w.T)
         token,data,winner,valid=choose(z,coins[:,:,j],check)
         if j==0:
             first=winner[:,:2]
@@ -141,6 +153,13 @@ def validate(a,u,vocab):
     assert (p[:,0][before]==q[:,1][before]).all() and (p[:,1][before]==q[:,0][before]).all()
     assert (own[:,0][shared]==other[:,1][shared]).all() and (own[:,1][shared]==other[:,0][shared]).all()
 
+def verify_equal_parents(raw,record,first):
+    same=np.array([x==y for x,y in zip(raw[::2],raw[1::2],strict=True)])
+    assert (first[same,0]==first[same,1]).all()
+    equal=record[same]
+    assert (equal[...,2]==equal[...,3]).all()
+    assert (equal[...,4]==equal[...,5]).all()
+
 @torch.inference_mode()
 def collect(m,seed,length,streams,folder,reverse):
     dev='cpu' if m in 'gq' else 'cuda'
@@ -172,13 +191,14 @@ def collect(m,seed,length,streams,folder,reverse):
         draws=rand[h,order]
         data,top=[],[]
         for sl in slabs(count,cfg['batch']//4):
-            a,q=sample(model,t,cfg,lines[2*sl.start:2*sl.stop],draws[sl],check,reverse)
+            a,q=sample(model,t,cfg,lines[2*sl.start:2*sl.stop],draws[sl],check,reverse,exchange=reverse)
             data.append(a)
             top.append(q)
             if sl.start%(16*cfg['batch']//4)==0:
                 print(m,seed,length,'hop',h+1,sl.start,round(time.monotonic()-started,2),flush=True)
         record=np.concatenate(data)[undo]
         validate(record,rand[h],size)
+        verify_equal_parents(raw,record,np.concatenate(top)[undo])
         # All sequences have the same number of scored tokens, including after stop.
         prev=[display(t,special,vocab,z) for z in record[...,0].reshape(-1,length).tolist()]
         tape.append((record,np.concatenate(top)[undo],fallback))
