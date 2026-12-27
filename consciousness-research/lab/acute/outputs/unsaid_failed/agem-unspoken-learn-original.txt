@@ -1,0 +1,3 @@
+Worker f059a0a, exit 1 before training. Only environment.txt was returned.
+broad.prepare requires both model tokenizers. remote.sh fetched H1 only.
+OSError: Repo id must be in the form 'repo_name' or 'namespace/repo_name': '/opt/models/H0'. Use `repo_type` argument if needed.
