@@ -19,6 +19,7 @@ python review/passage/kernel.py --stress
 python review/passage/review.py --test
 python review/passage/review.py >"$work/independent.json"
 python passage_stats.py test
+python test_passage_compare.py
 mv H.passage.json R.passage.json "$work/"
 python passage_inputs.py
 for m in H R;do
@@ -38,3 +39,4 @@ for file in {H,R}.{rates,tests,account}.csv; do
     cmp outputs/passage/"$file" "$work/original/$file"
     echo "PASS $file"
 done
+python compare_passage.py "$work/independent.json"

@@ -3,6 +3,7 @@
 python review/passage/review.py [outputs/passage_replay] > /tmp/passage-check.json
 python review/passage/review.py --test
 
+The additional own_hits and own_joint use each role’s own pair.
 All rates are fractions. The anchor pair for either role is always the self
 pair, except when checking original unrestricted endpoint replication. Signed
 amounts are totals over blocks, cases and the indicated seed(s). numeric_pass
@@ -93,6 +94,7 @@ def read_seed(folder, meta, seed):
         check((s[..., 3] >= s[..., 1:3].max(-1)).all(), (prefix, k, "winner logit"))
         same = winner[..., None] == original[:, :1, None, :]
         check((~same | (s[..., 3:4] == s[..., 1:3])).all(), (prefix, k, "anchor logit"))
+        out["own", k] = winner == original[:, :, ::-1]
         out["win", k] = winner == original[:, :1, ::-1]
         out["gap", k] = sign * (s[..., 2] - s[..., 1])
 
@@ -158,12 +160,15 @@ def dose(projected, rotated):
 
 def direction(data, role, base, topics, weights):
     wins = {k[1]: x[:, :, role, base] for k, x in data.items() if k[0] == "win"}
+    own = {k[1]: x[:, :, role, base] for k, x in data.items() if k[0] == "own"}
     result = {}
     for label, subset in [("pool", slice(None)), *zip(SEEDS, range(len(SEEDS)))]:
         votes = {k: v[subset] for k, v in wins.items()}
         row = result[str(label)] = {
             "n": votes["base"].size,
             "hits": {k: int(v.sum()) for k, v in votes.items()},
+            "own_hits": {k: int(v[subset].sum()) for k, v in own.items()},
+            "own_joint": {k: int(data["own", k][subset, :, role].all(-1).sum()) for k in own},
             "mean_gap": {k: float(data["gap", k][subset, :, role, base].mean()) for k in votes},
             "joint_hits": {k: int(data["win", k][subset, :, role].all(-1).sum()) for k in votes},
             "anchor_failures": int((~data["anchors"][subset, :, role, base]).sum()),

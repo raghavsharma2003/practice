@@ -142,8 +142,9 @@ def evaluate(x,m):
         group=list(x[0][ids[0],name,0]['scores'])
         def take(b,f):
             return np.array([[f(t[i,name,b]) for i in ids] for t in x])
-        def hits(k,b):
-            return take(b,lambda z:int(z['scores'][k][0]==z['winner']))
+        def hits(k,b,target=name):
+            return np.array([[int(t[i,name,b]['scores'][k][0]==t[i,target,b]['winner'])
+                              for i in ids] for t in x])
         for base in (0,1):
             sign=1-2*base
             prefix=dict(model=m,role='name' if name else 'self',action='repair' if base else 'induce',
@@ -157,7 +158,9 @@ def evaluate(x,m):
                 win=gap(k)-a
                 prev=take(base,lambda z:z['scores'][k][0]==z['scores']['base'][0])
                 rates.append(dict(**prefix,component=k,**interval(h,mult,1),
-                    both=(h*hits(k,1-base)).mean(),unchanged=prev.mean(),gap_mean=win.mean(),
+                    both=(h*hits(k,1-base)).mean(),self_target=hits(k,base,False).mean(),
+                    both_self_target=(hits(k,base,False)*hits(k,1-base,False)).mean(),
+                    unchanged=prev.mean(),gap_mean=win.mean(),
                     gap_median=np.median(win),past_donor=(win>d).mean()))
             for k,ctl in [('pc64',['rotate_pc64','random64']),('ai',['rotate_ai','random16','human','object'])]:
                 h=hits(k,base)
@@ -213,7 +216,14 @@ def exercise():
     assert all(check())
     for k,r in x[1].items():r['scores']['rotate_pc64'][0]=1
     assert check().count(False)==2
-    print('PASS absent seed, directional tests, cancellation and half-credit rule')
+    for t in x:
+        for (i,n,b),r in t.items():
+            if n:r['winner']=0
+    rates,_,_=evaluate(x,'test')
+    for row in rates:
+        if row['component']=='donor' and row['role']=='name':
+            assert row['mean']==row['both']==0 and row['self_target']==row['both_self_target']==1
+    print('PASS distinct targets, absent seed, directional tests, cancellation and half-credit rule')
 
 if __name__=='__main__':
     cmd,*args=sys.argv[1:]
