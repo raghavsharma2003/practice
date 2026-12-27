@@ -52,3 +52,5 @@ At 05:43 UTC on December 27, python cost_snapshot.py gives $136.00 upper-rate sp
 ## Unrated tapes
 
 With PAIRS in acute/ run STUDY_MODEL=R bash remote.sh at e52f2e1 then python relay_stats.py R distinct 912301 here. Reconstructed every prompt from the moving window. Of 6,248 responses, 5,269 distinct visible replies. Among 89 same-family native pairs, distinct at successive hops in 89, 88, 86, 84, 81, 80, 77, 74. No subsequent divergence after equality. This counts wording changes of any kind. A single punctuation difference qualifies. Text still being different is necessary for a reader to assign different outcomes and says nothing about direction.
+
+Likewise for Gemma with H at the same worker revision. Reconstructed every prompt. Of 5,848 responses, 5,352 distinct visible replies. Among 79 native pairs the distinct counts are 79, 79, 79, 79, 77, 77, 77, 77. No subsequent divergence after equality. Keep every pair including mergers.
