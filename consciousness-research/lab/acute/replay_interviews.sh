@@ -7,7 +7,7 @@ set -euo pipefail
 rev=${1:?revision}
 case "${2:?stage}" in
     origins) studies=() ; extra=(outputs/transfer review/transfer) ;;
-    reporting) studies=(triad incremental reporting) ; extra=(review/triad incremental_inputs reporting_inputs) ;;
+    reporting) studies=(triad incremental reporting) ; extra=(review/triad review/reporting incremental_inputs reporting_inputs) ;;
     recurrence) studies=(relay recurrence) ; extra=(outputs/transfer review/transfer review/relay review/recurrence) ;;
     triad) studies=(triad) ; extra=(review/triad) ;;
     relay) studies=(relay) ; extra=(outputs/transfer review/transfer review/relay outputs/{H,R}.attribution_overlap.csv outputs/branch_match.csv) ;;
@@ -63,7 +63,7 @@ for d in "${studies[@]}"; do
         reporting)
             for m in H R; do python reporting_stats.py "$m" replay; done
             files=(outputs/reporting/*.csv)
-            expected=4 ;;
+            expected=8 ;;
         recurrence)
             for m in H R; do
                 for seed in 912301 912302 912303; do
@@ -116,6 +116,8 @@ for d in "${studies[@]}"; do
                 cmp "reporting_inputs/$m.json" "$work/original/reporting_inputs/$m.json"
                 python reporting_stats.py "$m" score
                 python reporting_stats.py "$m" stepwise
+                python report_oracle.py "$m" score
+                python report_oracle.py "$m" verify
             done ;;
         stranger)
             mv stranger_inputs.json "$work/original/"
