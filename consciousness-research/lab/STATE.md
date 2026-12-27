@@ -2,6 +2,8 @@
 
 **OPEN — two branches of the same altered history.** Show that a fixed content-blind internal pulse, off for at least four input positions before the answer, makes the chat model give personal history on ≥30% of eligible self questions while the same altered prompt still supports reporting and computing with the assigned speaker, with ≥25% joint successes and ≥10 percentage points more joint successes than each matched sign-randomized and Gaussian control, positive simultaneous lower bounds on these differences, ≥80% clean report and computation and ≤5 point loss, in Qwen3.5-9B and Gemma 3 12B over three preregistered seeds, independently replayed and blindly reviewed. Require real token-order change toward the corresponding base, with separate results for the earlier PLAN.md criteria. Test random subsets as interventions themselves.
 
+**OPEN — TRIAD seed 80233.** From acute/ here run STUDY_MODEL=H bash remote.sh and R, defaulting to 80233. Same [locked trial](acute/TRIAD.md) as 730ddba. No change to the $336.73 cumulative provision.
+
 **OPEN — TRIAD seed 80232.** From acute/ here run STUDY_MODEL=H bash remote.sh and R, defaulting to 80232. Same [locked trial](acute/TRIAD.md) as 730ddba. No change to the $336.73 cumulative provision.
 
 **OPEN — TRIAD worker lock.** From acute/ here python triad_stats.py test and TRIAD_SEED=80231 STUDY_MODEL=H bash remote.sh then repeat R and the two remaining seeds as in [TRIAD.md](acute/TRIAD.md). Identical replay required for all six. This revision defaults to 80231. Reserve $72 additional including repeats, $336.73 total provision.
