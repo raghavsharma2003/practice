@@ -15,6 +15,7 @@ python review/lineage/mathcheck.py
 PYTHONPATH=. python review/lineage/kernel.py
 python test_lineage_exchange.py
 python lineage_stats.py test
+python lineage_single.py
 python review/lineage/infer.py "$work/inferred.csv"
 for m in H R; do
     for seed in 912301 912302 912303; do
@@ -29,7 +30,7 @@ mv outputs/lineage_replay outputs/lineage
 rm outputs/lineage/*.csv
 python lineage_stats.py score H R
 python lineage_stats.py compare "$work/inferred.csv"
-for file in {H,R}.{accuracy,streams}.csv; do
+for file in {H,R}.{accuracy,streams,single}.csv; do
     cmp outputs/lineage/"$file" "$work/original/$file"
     echo "PASS $file"
 done

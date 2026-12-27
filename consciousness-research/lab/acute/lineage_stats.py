@@ -9,6 +9,7 @@ from analyze import bootstrap,write
 from topic_counts import counts
 from trial_replay import compare
 from model import root as checkpoints
+import lineage_single
 
 ROOT=Path('outputs/lineage')
 SHARDS={64:('01','23'),8:('0123',),1:('0123',)}
@@ -128,7 +129,7 @@ def limit(x,n,high=False,cutoff=CRITICAL):
         else:right=p
     return (1+left)/2
 
-def summarize(m,L,h,x,merged):
+def summarize(m,L,h,x,merged,decision=True):
     # Each order and each independently seeded draw gets the entire bank.
     size=x[...,0].size
     loc,anc,gap=(math.fsum(x[...,i].flat)/size for i in range(3))
@@ -137,13 +138,13 @@ def summarize(m,L,h,x,merged):
     prior_by_stream=pos.any((0,2)).all()
     low,up=limit(loc,size),limit(anc,size,True)
     passed=None
-    if L==64 and h==8:
+    if decision and L==64 and h==8:
         assert min(abs(loc-.5),abs(anc-.1),abs(gap-.2),abs(low-.70),abs(up-.60))>1.e-11
         passed=bool(loc>=.50 and anc<=.10 and gap>=.20 and low>.70 and up<.60
                     and prior_by_order and prior_by_stream)
     return dict(model=m,length=L,hop=h,n=size,local=(1+loc)/2,ancestry=(1+anc)/2,
         local_lower=low,ancestry_upper=up,gap=gap,passed=passed,
-        equal=merged.mean(),per_order=prior_by_order,per_stream=prior_by_stream,
+        equal=None if merged is None else merged.mean(),per_order=prior_by_order,per_stream=prior_by_stream,
         **{f'{name}_{side}':limit(z,size,side=='high',math.log(40))
            for name,z in [('local',loc),('ancestry',anc)] for side in ('low','high')})
 
@@ -157,23 +158,34 @@ def analysis(m,t):
     assert den.min()>0
     results=[]
     bydraw=[]
+    stopped=[]
+    ordinary=set(t.get_vocab().values())-controls(t)
+    cfg=json.loads((checkpoints/(m+'1')/'config.json').read_text())
+    visible=np.zeros(cfg.get('text_config',cfg)['vocab_size'],bool)
+    visible[list(ordinary)]=True
     for L in LENGTHS:
         assert ''.join(SHARDS[L])=='0123'
         one=[]
         mergers=[]
         audits=[]
+        singles=[]
+        stops=[]
         for s in SEEDS:
             assert [r['topic'] for r in roster(m,s)[1][::2]]==topics
             data=[load_part(m,s,L,k,t,screen) for k in SHARDS[L]]
             tape=np.concatenate([v[0] for v in data],axis=1)
             same=np.concatenate([v[1] for v in data],axis=1)
             x=signal(tape)
+            read,end=lineage_single.observe(tape,visible)
+            singles.append(read.reshape(len(read),8,4,n,6))
+            stops.append(end)
             assert not (x[1:,:,1][same[:-1]]>0).any()
             signed=diagnostics(tape)
             np.testing.assert_array_equal(abs(signed[...,:2]),x[...,:2])
             audits.append(signed.reshape(8,4,n,4))
             one.append(x.reshape(8,4,n,4))
             mergers.append(same.reshape(8,4,n))
+        stopped.extend(lineage_single.tables(m,L,np.stack(singles,axis=2),np.stack(stops,axis=1),summarize))
         for h,(x,e) in enumerate(zip(np.stack(one,axis=1),np.stack(mergers,axis=1),strict=True),1):
             row=summarize(m,L,h,x,e)
             for name,v in zip(('signed_local','signed_origin','realized_local','realized_origin'),
@@ -196,6 +208,7 @@ def analysis(m,t):
     print(m,'conditional laws',screen.occurrences,'unique',len(screen.seen))
     write(results,ROOT/(m+'.accuracy.csv'))
     write(bydraw,ROOT/(m+'.streams.csv'))
+    write(stopped,ROOT/(m+'.single.csv'))
 
 def replay(m,s,L,k):
     fn=prefix(m,s,L,k)
