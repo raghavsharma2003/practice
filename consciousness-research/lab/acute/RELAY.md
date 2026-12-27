@@ -94,3 +94,17 @@ After seeing equal history totals in Qwen use python attribution_overlap.py R wi
 ## Additional source check on December 27
 
 [Benign changes to a self-feeding probe can change the measured quantity](https://arxiv.org/pdf/2608.10986v1). Vera Zúñiga separates properties of a token-ring construction from those that vary with the model. [Yellin Bergovoy, David and Gower, December 24 version, §4.3 and appendix C](https://arxiv.org/pdf/2612.07486v3) measure recovery of a commitment after multiple replacements of a token window, analyze restatement, and distinguish per-step error from contraction of the stochastic transition. Their central issue overlaps substantially with ours. A copied commitment, a common style, a sampled continuation and a different greedy completion are four different objects. [Zou et al., December 22 version](https://arxiv.org/pdf/2605.10870v2) explicitly define useful memory by retained decision quality. Failed recovery by one detector gives no upper bound for other possible detectors. No priority claim.
+
+## Gemma before repeat verification
+
+Same commands as for Qwen with H, plus python attribution_overlap.py H. Over 15,570 distinct displays agreement .97836 on four classes, .98484 on H. Histories at successive hops among 237 native paths from 79 switches of 768 self openings follow.
+
+| Prior reply | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| F | 73 | 83 | 99 | 112 | 118 | 116 | 109 | 121 |
+| C | 14 | 33 | 68 | 83 | 102 | 109 | 101 | 108 |
+| Each question alone | 8 | 15 | 10 | 9 | 11 | 11 | 6 | 16 |
+
+On the fourth question the F minus C gap .12236 (ordinary 95% topic interval .05063 to .19713, adjusted lower .02532) falls short of .15. F minus no history .43460 passes with lower .34259. The first quoted source interaction is .38397 with lower .25. For F, 52 stories under both labels, 99 only for “you”, five only for the name and 81 neither. For C, three only for “you”, 234 neither. The three requirements jointly miss. Reader variation does not bring the point estimate at hop four above .15, but the optimistic adjusted upper endpoint .23333 exceeds the target.
+
+By the end, 230 of 237 pairs still have different visible strings. Only 18 F paths and three C paths have histories throughout. The rise from C also occurs with Qwen seed texts received by Gemma, from 12/267 to 121/267. The blank condition gives fresh single-turn answers each time, never a chain that grew from scratch. A low value there does not tell us what initiated the rise. The seed record, the abbreviated history window, truncating the replies, repeated personal questions and the model's own answers could all matter.
