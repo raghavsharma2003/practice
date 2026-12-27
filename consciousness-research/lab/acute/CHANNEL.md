@@ -61,3 +61,7 @@ From acute/ run PAIRS=/tmp/atokens bash recheck_paths.sh H 2c7b15b /tmp and simi
 From acute/ use STUDY_MODEL=R bash remote.sh at 31180ac and again on a new worker at 520f097. Run python channel_replay.py R. All 23,666,005 uncompressed bytes and 1,228 environment bytes match. The new worker checks every sampled token by a separate count of cumulative masses no greater than the uniform draw, even after a special token. This addresses the substitution challenge in BINARY.md. It does not validate masked classifications.
 
 Also independently repeat both YOKED workers at 985ec31 and both ORDER workers at 5bd32cb, same commands and automatic shutdown. Expect equality of every uncompressed row including fitted strengths, off-diagonal statistics, cross-likelihoods, and all environment and array contents. Require exact equality, without tolerances or permitting exclusions. Use outputs/yoked_replay and outputs/order_replay. These replays test computation on identical inputs. They are not additional independent prompts or random effects.
+
+### Gemma replay
+
+Run STUDY_MODEL=H bash remote.sh at 31180ac and on a new worker at 520f097, then python channel_replay.py test H R in acute/ here. All 24,875,374 uncompressed bytes and 1,228 environment bytes match for Gemma, completing the two checks. The test fixture shows why matching selected probabilities without verifying the actual ID could fail.

@@ -1,0 +1,28 @@
+# Is the self instruction more sensitive because of where its probabilities start?
+
+**OPEN, following YOKED.** On two sets of selected interviews, the speaker predicted perturbation size even when assigned the opposite continuation. There is a second confound. Exactly the same logit change can have a very different KL from two starting distributions. Test whether the *change* itself carries the sensitivity or a common shift just lands in a more sensitive starting distribution. No new optimization of the pulse. Use both unchanged TRANSFER arms (full and reversal) and all sign, local Gaussian, rotation and random eighth seeds. Match **internal strength** to the full pulse in each case. Never fit a scalar to an outcome when measuring susceptibility. The results cannot replace any matched-output test.
+
+## Three independent roles in the calculation
+
+For each of the 768 question-opening pairs in TRANSFER use both original clean answer paths (self and named), with their actual first eight output IDs. Retain everything including line breaks and stops. At each prediction position on each fixed path, denote clean role i logits by c_i and the change in logits under the internal pulse for role j by u_j. Score
+
+    K(i,j,t) = KL(softmax(c_i) || softmax(c_i+u_j))
+
+averaged over the eight positions on path t. Score every i,j,t in self and named. Diagonal K(i,i,i) must recover the original full dose on that row within 1e−8. In both states the previous tokens are always the same. A cross-role shift is a diagnostic, computed after the unmodified physical trial. The vocabulary is shared. This addresses a common **additive logit** change, not every common form of damage or output remapping.
+
+For each path write
+
+    raw = K(s,s,t)−K(n,n,t)
+    crossed = K(n,s,t)−K(s,n,t)
+    change = (raw + crossed)/2
+    start = (raw − crossed)/2.
+
+Average these statistics over the two text paths with equal weights. Change holds the starting distribution fixed, once at each speaker, and switches the source of the change. Start holds the change fixed and switches the starting distribution. These effects add even with interactions. A perfectly common change has zero change effect. Record first-position values separately. Check the original diagonal and the opposite-path comparison in YOKED, as well as the clean and perturbed log odds favoring the named versus self eight-token path. Use every question. Selection for a large clean role difference can itself manufacture a large loss of that difference. No clean response screening in this experiment.
+
+## Who selects the speaker?
+
+In addition to the literal prompts, present the same task using **both** possible label assignments from interviews.pairs(alias=True), and **both** possible target letters for each assignment. Every prompt now contains yourself and the name once. Within an assignment only the single A or B target changes. Score all terms above separately for the two assignments and average the results by intended role. This is a difference of differences across letter choice and directory order. Any effect of A versus B that is unchanged by directory order cancels. Either lexical relation could still interact with position. No report request, no new sampled answer and no conditional selection. A manipulation check asks whether the difference in log odds for the direct named versus direct self path is positive for the correct named role relative to the self role in clean. Report failures including identically worded openings. Do not interpret susceptibility with no evidence that the assignment matters.
+
+## Predictions before collection
+
+Expect positive sensitivity on unfiltered direct prompts with attenuation on the letter assignments. For each family and presentation, expect positive clean log-odds separation, positive raw, positive change, and positive crossed (change greater than start). Require point estimates ≥.25 nat for clean separation over eight tokens, ≥.010 nat per position for raw and change and strictly positive for crossed. Check all four with lower limits above zero, resampling the 48 topics within writer as TRANSFER (.025/16 for all four in two families and two presentations). Treat the two presentations separately. Check whether a reader given only the scalar susceptibility could identify the self: report fraction of positive paired changes, half credit for ties. Report every comparison arm, including reversals. No claims of superiority from equal strength. Report whether the cells contributing most show losses on clean words or gains on the other speaker's words. A larger KL itself says nothing about relaxing a prior. Use log-odds shifts separately for evidence of direction. The baseline, directions, and hypotheses are informed by the other experiments. This is an attack on an explanation of those observations.
