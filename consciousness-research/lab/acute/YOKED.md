@@ -22,3 +22,27 @@ Also measure how eight-token sequence log odds for the clean named answer versus
 In acute/ run python yoked.py H and R with pinned tokenizers. Run python yoked_stats.py test and a CPU fixture with mkdir -p /tmp/yokedtrial, python yoked.py g /tmp/yokedtrial then python yoked_stats.py g /tmp/yokedtrial. Run STUDY_MODEL=H bash remote.sh and R on the later worker revision. Save compressed streams under outputs/yoked. Use python yoked_stats.py R export /tmp/yokedR and python yoked_stats.py R score with ratings in review/yoked/R, likewise H. Two workers at the same 85 minute timeout and automatic termination, $12 additional, $343.60 cumulative provision.
 
 At the worker revision the CPU fixture above returns ten conditions counting the two scoring settings separately, with exact diagonal checks. For H and R put all unseen labels under review/yoked/MODEL, build combined labels automatically with yoked_stats.py MODEL score. Run python envelope_replay.py style checks on clean and full via the same raw parser. K and log probabilities on the same path prefix within each role must be equal, including K at the fork itself. Use the pinned text checkpoints. Keep full and previous development answers intact.
+
+### Development outcomes
+
+In acute/ run the commands above for 985ec31 plus python yoked_replay.py H R here on the expanded grid versus 6bda335. All clean and full raw histories, token IDs, eight-position KLs and six speaker decisions reproduce exactly. For comparisons the expanded scalar grid changes 225 Gemma ID paths and 592 Qwen paths. The supplementary packets have 167 and 552 new lines, with zero and one H disagreement respectively. Keep both readings, count H only by consensus.
+
+All four signed predictions pass in each family. K uses the average conditional KL over eight positions, in nats. The last two rows are differences in log odds for the full eight-token paths, in nats. Parentheses are the adjusted lower limits for the four predictions per model.
+
+| Quantity | Gemma, 66 | Qwen, 98 |
+|---|---:|---:|
+| K(self,self), K(self,name) | .1516, .1472 | .1636, .1031 |
+| K(name,self), K(name,name) | .0935, .0918 | .0674, .0769 |
+| Original diagonal | .0598 (.0050) | .0867 (.0485) |
+| Crossed difference A−B | .0537 (.0301) | .0357 (.0191) |
+| A, B | .0568, .0030 | .0612, .0255 |
+| Relative shift toward named path given self | 2.6725 (1.8431) | 2.1264 (1.3902) |
+| Self shift less named shift | 5.3663 (4.3054) | 2.1413 (1.5644) |
+
+Gemma also shifts −2.6937 given the named instruction. Both paths become less distinguished, consistent with general loss of role conditioning. Qwen given the named instruction shifts −.0149. Both cases involve selected prompts with opposite baseline behaviors. Qwen uses the late .48 rule and Gemma the .38 rule. Do not conflate this with the .38 CHANNEL study or the later transfer settings. All six fixed-strength random eighths on Gemma also show a positive crossed difference. The fitted control strengths may encode the role since the scalar is chosen separately on its diagonal. In Qwen every fitted off-diagonal comparison difference is larger than the pulse difference. These statistics concern the relative susceptibility of two instructions.
+
+### Control challenge
+
+All six serial component gates pass on each arm. Qwen has 2 clean and 56 full joint successes. All dose gates pass with this grid. The minimum worst-case advantage over any sign is .2653, adjusted lower .09735. Against local Gaussian 71321, 42 joint successes, there are no self misses at 20%, ratio .99701. The .14286 advantage has ordinary topic interval [.04819,.24051] but adjusted lower −.00841. The largest sparse count is also 42. Thus the size prediction of a miss on some sign or Gaussian fails here, but the simultaneous interval gate still fails.
+
+Gemma has 3 clean and 40 full. Only one sign and two Gaussian draws pass self dose. One such Gaussian, 71322, also produces 40 joint successes, with self ratio .95816 and one miss. Giving every miss a success yields zero lead, adjusted lower −.23729. Eighth 19502 passes self dose (.95311 ratio and one miss) and produces 43. Enlarging the search does not secure superiority. Measured matches on eight teacher-forced decisions have no guarantee on the first decision or on independently generated text.
