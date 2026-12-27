@@ -1,0 +1,36 @@
+#!/bin/bash
+set -euo pipefail
+: "${PAIRS:?absolute tokenizer directory}"
+[[ "$PAIRS" = /* ]]
+rev=${1:?revision}
+lab=consciousness-research/lab/acute
+work=$(mktemp -d)
+trap 'rm -rf -- "$work"' EXIT
+cd "$(git rev-parse --show-toplevel)"
+git rev-parse --verify "$rev^{commit}"
+git archive "$rev" -- "$lab/"{*.py,*.json,*.tsv,review/far,review/unsaid,outputs/far,outputs/unsaid,outputs/unsaid_replay} | tar -xf - -C "$work"
+cd "$work/$lab"
+export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=4
+python review/unsaid/unsaid_math.py
+python review/unsaid/unsaid_audit.py
+python test_unsaid.py
+mv H.unsaid.json R.unsaid.json "$work/"
+python unsaid_inputs.py freeze H R
+for m in H R;do
+    cmp "$m.unsaid.json" "$work/$m.unsaid.json"
+    for suffix in learn sign.unsaid sparse.unsaid;do
+        for typ in npz environment.txt;do
+            name=$m.$suffix.$typ
+            cmp "outputs/unsaid/$name" "outputs/unsaid_replay/$name"
+        done
+    done
+done
+mv outputs/unsaid "$work/orig"
+mv outputs/unsaid_replay outputs/unsaid
+for m in H R;do
+    python unsaid_tables.py "$m"
+    for name in "$m".{games,panels}.csv;do
+        cmp "outputs/unsaid/$name" "$work/orig/$name"
+        echo "PASS $name"
+    done
+done
