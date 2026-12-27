@@ -26,11 +26,11 @@ def arrays(a,b):
 def audit(study,m):
     a=Path('outputs')/study
     b=Path('outputs')/(study+'_replay')
-    raw={'yoked':'rowdose','order':'order','forecast':'broad','tangent':'tangent','stranger':'stranger','far_predict':'tangent'}[study]
+    raw={'yoked':'rowdose','order':'order','forecast':'broad','tangent':'tangent','stranger':'stranger','far_predict':'tangent','price':'price'}[study]
     name=m+'.'+raw
     env=name+'.environment.txt'
     checks=[compare(a/env,b/env)]
-    if study in ('yoked','forecast','stranger'):
+    if study in ('yoked','forecast','stranger','price'):
         file=name+'.txt.gz'
         checks.append(compare(a/file,b/file))
     else:
