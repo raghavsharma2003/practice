@@ -83,10 +83,15 @@ def counts(w,p,codes):
                     prob_I=prob[j::3,0].mean(),free_only=(free&~fixed).sum(),forced_only=(fixed&~free).sum())
 
 def tests(h,d,weights):
+    # All contrasts are integers and all 96 cases are resampled.
+    # Recover counts before testing strict inequalities at zero.
+    counts=np.rint(weights*48)
+    np.testing.assert_allclose(counts,weights*48,rtol=0,atol=1e-10)
+    assert np.all(counts.sum(1)==48)
     def z(key,mode='natural',role=0):return h[key,mode][role::3].astype(int)
     def line(k,name,delta,limit,cut,inclusive=True):
         assert delta.shape==(96,)
-        lo,hi,lower=np.quantile(weights@delta.reshape(48,2).mean(1),[.025,.975,.025/20])
+        lo,hi,lower=np.quantile((counts@delta.reshape(48,2).sum(1))/96,[.025,.975,.025/20])
         mean=delta.mean()
         return dict(arm=k[0],seed=k[1],measure=name,mean=mean,low=lo,high=hi,lower20=lower,
             passed=(mean>=limit if inclusive else mean>limit) and lower>cut)
@@ -129,6 +134,13 @@ def test():
     assert not run()['forced']
     h[LAG,'natural'][2::3]=1
     assert not run()['shift']
+    centered=np.zeros(96,int)
+    centered[::4]=1
+    centered[2::4]=-1
+    h[LAG,'natural'][::3]=centered>0
+    h[CLEAN,'natural'][::3]=centered<0
+    t=next(tests(h,d,np.full((2,48),1./48)))
+    assert t['lower20']==0 and not t['passed']
     print('PASS default, named, forced and adverse dose fixture')
 
 if __name__=='__main__':
