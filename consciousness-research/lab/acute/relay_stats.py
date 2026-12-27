@@ -59,8 +59,8 @@ def interval(y,topic,w):
     sums=np.bincount(topic,weights=y.sum(0),minlength=48)
     den=(w@mult)*len(y)
     ok=den>0
-    z=(w[ok]@sums)/den[ok]
-    lo,hi,adj=np.quantile(z,[.025,.975,.025/6])
+    from ratio_bounds import bounds
+    lo,hi,adj=bounds(w[ok]@sums,den[ok],240)
     return dict(mean=y.mean(),lo=lo,hi=hi,adj=adj,empty=int((~ok).sum()),
                 **{'s'+str(k):r.mean() for k,r in zip(SEEDS,y,strict=True)})
 

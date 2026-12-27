@@ -59,7 +59,8 @@ def testing(y,topics,w):
     den=3*(w@np.bincount(topics,minlength=48))
     sums=w@np.bincount(topics,weights=y.sum(0),minlength=48)
     valid=den>0
-    lo,hi,adj=np.quantile(sums[valid]/den[valid],[.025,.975,.025/4])
+    from ratio_bounds import bounds
+    lo,hi,adj=bounds(sums[valid],den[valid],160)
     return dict(n=y.size,mean=y.mean(),lo=lo,hi=hi,adj=adj,empty=int((~valid).sum()),
                 **{'s'+str(seed):v.mean() for seed,v in zip(SEEDS,y,strict=True)})
 
