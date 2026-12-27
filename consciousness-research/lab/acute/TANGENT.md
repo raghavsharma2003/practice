@@ -80,3 +80,9 @@ One independent referee worked from the two tables per model without access to t
 ## Repeat lock
 
 Rerun STUDY_MODEL=H bash remote.sh in acute/ on clean workers at 3756075 and 2c7b15b. Repeat R. Require exact equality of all numerical arrays in the tangent records, the uncompressed response tapes and all environments. Require rebuilding all four primary results with the original ratings. Original pass criteria fixed above. Four more tagged workers at up to $6 allowance each, same timeout and automatic shutdown. Cumulative provision $360.73.
+
+## Independent raw reconstruction
+
+A separate blinded referee had access only to the gzip records, masked TSVs, ratings and pinned tokenizer files. From acute/ with PAIRS=/tmp/atokens use python forecast_stats.py R export /tmp/forecastR and repeat H for fresh TSVs. Then run python review/forecast/forecast_origin.py /tmp and python review/forecast/reconcile.py /tmp here. All 396 raw self and named rates and differences on 132 explicit trial arms agree exactly. The speaker inferred from the prompt is the treatment label even when an auxiliary speaker probe answers incorrectly. Keeping trailing spaces matters to exact masking.
+
+From acute/ with an absolute PAIRS run bash recheck_forecast.sh c5f1c12. All twelve derived tables reproduced byte-for-byte from an archive after removing derived results. Use bash recheck_forecast.sh REV replay once both clean workers per model are committed at REV. This will compare and then substitute the repeated data. No extra prompt or mask replications result from a clean re-execution.
