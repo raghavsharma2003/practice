@@ -7,7 +7,7 @@ set -euo pipefail
 rev=${1:?revision}
 case "${2:?stage}" in
     origins) studies=() ; extra=(outputs/transfer review/transfer) ;;
-    reporting) studies=(triad incremental reporting) ; extra=(review/triad review/reporting incremental_inputs reporting_inputs) ;;
+    reporting) studies=(triad incremental reporting) ; extra=(review/triad review/reporting incremental_inputs reporting_inputs elicitation{1,2,3}.txt) ;;
     recurrence) studies=(relay recurrence) ; extra=(outputs/transfer review/transfer review/relay review/recurrence) ;;
     triad) studies=(triad) ; extra=(review/triad) ;;
     relay) studies=(relay) ; extra=(outputs/transfer review/transfer review/relay outputs/{H,R}.attribution_overlap.csv outputs/branch_match.csv) ;;
