@@ -98,5 +98,10 @@ def build(model,t,obj,seed,reverse):
 
 def project(delta,q):
     assert delta.shape[0]==q.shape[0] and delta.shape[-1]==q.shape[1]
+    # Original prompts with a shared width can straddle two worker batches.
+    # Keep even the projector matrix dimensions fixed when moving those rows.
+    n=delta.shape[1]
+    if delta.is_cuda and n<48:
+        delta=torch.cat((delta,delta[:,:1].expand(-1,48-n,-1,-1)),1)
     a=delta.flatten(1,2)
-    return ((a@q)@q.transpose(1,2)).reshape_as(delta)
+    return ((a@q)@q.transpose(1,2)).reshape_as(delta)[:,:n].contiguous()
