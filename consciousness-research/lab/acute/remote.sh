@@ -26,4 +26,15 @@ python -m pip freeze >/opt/outputs/environment.txt
 python -c 'import torch,transformers; print(torch.__version__,transformers.__version__,torch.cuda.is_available());assert torch.cuda.is_available()'
 wait "$fetch"
 echo "Checkpoints verified"
-python far.py "$STUDY_MODEL" sparse /opt/outputs
+# Set STUDY_LABEL to the public row label. The model argument remains explicit.
+case "$STUDY_MODEL" in H) family=agem ;; R) family=aqwen ;; *) exit 2 ;; esac
+IFS=- read -r who job part trial other <<< "${STUDY_LABEL:?see REPORTING.md}"
+[[ "$who" == "$family" && "$job" == ask && -z "$other" ]]
+extra=()
+case "$trial" in original) ;; reverse) extra=(reverse) ;; *) exit 2 ;; esac
+case "$who-$part" in
+  agem-1|agem-2|agem-3) which=$part ;;
+  aqwen-123) which=all ;;
+  *) exit 2 ;;
+esac
+python reporting.py "$STUDY_MODEL" "$which" /opt/outputs "${extra[@]}"

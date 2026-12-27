@@ -89,11 +89,11 @@ def collect(m,which,folder,reverse=False):
         mask=np.zeros_like(data)
         for i,j in enumerate(np.resize(chosen,size)):
             row=ids[j]
-            data[i,:len(row)]=row
-            mask[i,:len(row)]=1
+            data[i,-len(row):]=row
+            mask[i,-len(row):]=1
         x,a=[torch.tensor(v,device=device) for v in (data,mask)]
-        h=net(input_ids=x,attention_mask=a,use_cache=False).last_hidden_state
-        z=h[torch.arange(size,device=device),a.sum(-1)-1].contiguous().float()@w.T
+        h=net(input_ids=x,attention_mask=a,position_ids=(a.cumsum(1)-1).clamp_min(0),use_cache=False).last_hidden_state
+        z=h[:,-1].contiguous().float()@w.T
         assert torch.isfinite(z).all()
         best=z.argmax(1)
         scores=torch.cat((z[:,letters],z.amax(1,keepdim=True)),1).double()

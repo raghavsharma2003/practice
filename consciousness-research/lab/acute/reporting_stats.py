@@ -8,6 +8,12 @@ from trial_replay import compare
 
 ROOT=Path('outputs/reporting')
 
+def orientation(prompt,text,marked):
+    # A marked tie is ordered by prompt in key(). Unmarked identical
+    # alternatives are never credited beyond chance.
+    if marked and text[0]==text[1]:return False
+    return (prompt[0]>prompt[1])!=(text[0]>text[1])
+
 def bank(m,stepwise=False):
     d=data(m)
     a=d['display']
@@ -39,10 +45,9 @@ def bank(m,stepwise=False):
         for j,(i,k) in enumerate(PAIRS):
             prompt=[full[i],full[k]]
             text=[choices[i],choices[k]]
-            rev=(prompt[0]>prompt[1])!=(text[0]>text[1])
             for marked in [False,True] if not ix%8 else [False]:
                 examples.append(dict(code=key(prompt,text,marked),index=ix,seed=SEEDS[s],rep=r,
-                    question=q,pair=j,marked=marked,reverse=rev,tied=text[0]==text[1],implicit=correct[j][s,r,q]))
+                    question=q,pair=j,marked=marked,reverse=orientation(prompt,text,marked),tied=text[0]==text[1],implicit=correct[j][s,r,q]))
     print(m,'triples',len(active),'retokenization changes',retok,concat,
           'ties',sum(z['tied'] and not z['marked'] for z in examples),flush=True)
     return examples

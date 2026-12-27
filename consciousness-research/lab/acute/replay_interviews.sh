@@ -7,6 +7,8 @@ set -euo pipefail
 rev=${1:?revision}
 case "${2:?stage}" in
     origins) studies=() ; extra=(outputs/transfer review/transfer) ;;
+    reporting) studies=(triad incremental reporting) ; extra=(review/triad incremental_inputs reporting_inputs) ;;
+    recurrence) studies=(relay recurrence) ; extra=(outputs/transfer review/transfer review/relay review/recurrence) ;;
     triad) studies=(triad) ; extra=(review/triad) ;;
     relay) studies=(relay) ; extra=(outputs/transfer review/transfer review/relay) ;;
     incremental) studies=(triad incremental) ; extra=(review/triad incremental_inputs) ;;
@@ -26,7 +28,7 @@ git archive "$rev" -- "${paths[@]}" | tar -x -C "$work"
 cd "$work/$lab"
 export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=4
 mkdir "$work/original"
-if [[ "$2" == relay || "$2" == origins ]]; then
+if [[ "$2" == relay || "$2" == recurrence || "$2" == origins ]]; then
     mv relay_inputs.json "$work/original/"
     python relay_inputs.py
     cmp relay_inputs.json "$work/original/relay_inputs.json"
@@ -44,6 +46,18 @@ for d in "${studies[@]}"; do
                 for seed in 912301 912302 912303; do python relay_stats.py "$m" replay "$seed"; done
             done
             files=(outputs/relay/*.csv)
+            expected=6 ;;
+        reporting)
+            for m in H R; do python reporting_stats.py "$m" replay; done
+            files=(outputs/reporting/*.csv)
+            expected=4 ;;
+        recurrence)
+            for m in H R; do
+                for seed in 912301 912302 912303; do
+                    for k in 1 8; do python recurrence_stats.py "$m" replay "$seed" "$k"; done
+                done
+            done
+            files=(outputs/recurrence/*.csv outputs/recurrence/*.jsonl)
             expected=6 ;;
         incremental)
             python paired_replay.py incremental H R
@@ -72,6 +86,14 @@ for d in "${studies[@]}"; do
     mv "outputs/${d}_replay" "outputs/$d"
     rm -f -- outputs/"$d"/*.csv
     case "$d" in
+        reporting)
+            mv reporting_inputs "$work/original/"
+            for m in H R; do
+                python reporting_stats.py "$m" export
+                cmp "reporting_inputs/$m.json" "$work/original/reporting_inputs/$m.json"
+                python reporting_stats.py "$m" score
+                python reporting_stats.py "$m" stepwise
+            done ;;
         stranger)
             mv stranger_inputs.json "$work/original/"
             python stranger_stats.py export
@@ -80,7 +102,7 @@ for d in "${studies[@]}"; do
         far_predict)
             for m in H R; do python far_predict.py "$m" table; done ;;
         *)
-            if [[ "$d" != relay && "$d" != incremental ]]; then python stop_audit.py "$d"; fi
+            if [[ "$d" == triad || "$d" == far ]]; then python stop_audit.py "$d"; fi
             for m in H R; do
                 if [[ "$d" != incremental ]]; then
                     python "${d}_stats.py" "$m" export "$work/$d$m" > "$work/$d$m.log"
