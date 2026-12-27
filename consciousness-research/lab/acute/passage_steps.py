@@ -13,8 +13,8 @@ def trace(machine,base,d,split,words,smoke=False):
         def step(i,h):
             if i>k:return h
             if i==k and edit is not None:
-                return (h.float()+edit).to(h.dtype)
-            t=(h.float()+d[i]).to(h.dtype)
+                return (h.double()+edit.double()).to(h.dtype)
+            t=(h.double()+d[i]).to(h.dtype)
             exact.append((machine.paths[1-base][1][i]==t).all())
             return t
         z=machine.checked(base,step)

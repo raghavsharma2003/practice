@@ -103,5 +103,5 @@ def project(delta,q):
     n=delta.shape[1]
     if delta.is_cuda and n<48:
         delta=torch.cat((delta,delta[:,:1].expand(-1,48-n,-1,-1)),1)
-    a=delta.flatten(1,2)
+    a=delta.flatten(1,2).to(q.dtype)
     return ((a@q)@q.transpose(1,2)).reshape_as(delta)[:,:n].contiguous()

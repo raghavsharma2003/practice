@@ -14,6 +14,10 @@ export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false OPENBLAS_NUM_THREADS=1 OMP_
 python test_passage_rotate.py
 python test_passage_spaces.py
 python review/passage/cancel.py
+python review/passage/kernel.py
+python review/passage/kernel.py --stress
+python review/passage/review.py --test
+python review/passage/review.py >"$work/independent.json"
 python passage_stats.py test
 mv H.passage.json R.passage.json "$work/"
 python passage_inputs.py

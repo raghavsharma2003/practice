@@ -84,17 +84,17 @@ class Receiver:
         z=self.checked(base,clamp)
         assert torch.equal(z,self.paths[1-base][2])
         raw=torch.stack(raw)
-        return donor.float()-raw.float(),raw
+        return donor.double()-raw.double(),raw
 
     def replay(self,base,edit,*,expect=None):
-        assert edit.shape==self.shape and edit.dtype==torch.float32
+        assert edit.shape==self.shape and edit.dtype in (torch.float32,torch.float64)
         record=[]
         tests=[]
         def add(k,a):
-            post=(a.float()+edit[k]).to(a.dtype)
+            post=(a.double()+edit[k].double()).to(a.dtype)
             if expect is not None:
                 tests.append((self.paths[expect][1][k]==post).all())
-            record.append(post.float()-a.float())
+            record.append(post.double()-a.double())
             return post
         z=self.checked(base,add)
         if expect is not None:
