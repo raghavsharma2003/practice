@@ -17,6 +17,9 @@ paths=( "$sub/*.py" "$sub/*.json" "$sub/*.tsv" )
 for task in binding envelope channel; do
     paths+=( "$sub/outputs/$task/$model.*" "$sub/review/$task/$model" )
 done
+if git cat-file -e "$revision:$sub/outputs/channel/$model.hidden.csv" 2>/dev/null; then
+    paths+=( "$sub/review/twostories/$model" "$sub/order_inputs/$model.npz" )
+fi
 git archive "$revision" -- "${paths[@]}" | tar -x -C "$tmp"
 cd "$tmp/$sub"
 export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=4
@@ -38,7 +41,23 @@ for task in binding envelope channel; do
             python binary.py "$model"
             python bypass.py "$model"
             python variation.py "$model"
-            python spelling.py "$model" ;;
+            python spelling.py "$model"
+            if [[ -e "$tmp/reference/outputs/channel/$model.hidden.csv" ]]; then
+                mv "order_inputs/$model.npz" "$tmp/source.npz"
+                python order_inputs.py "$model"
+                python - "$model" "$tmp/source.npz" <<'PYCODE'
+import sys,numpy as np
+a,b=[np.load(p) for p in ['order_inputs/'+sys.argv[1]+'.npz',sys.argv[2]]]
+assert set(a)==set(b)
+for k in a:assert np.array_equal(a[k],b[k]),k
+PYCODE
+                python twostories_stats.py "$model" export "$tmp/twostories$model"
+                if [[ -n "${3:-}" ]]; then
+                    diff -qr --exclude='*.txt' "$3/twostories$model" "$tmp/twostories$model"
+                fi
+                python diversity.py "$model"
+                python hidden.py "$model"
+            fi ;;
         binding)
             python binding_outcomes.py "$model"
             python referent.py "$model" ;;
