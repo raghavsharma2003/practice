@@ -18,6 +18,8 @@ def case(rows, weights, *, forward=0, reverse=0, unknown=0, merge=0,
 
 def cases():
     yield case([], {}, merge=1, expected=1, radius=0, bounds=lambda h: (0, 0))
+    yield case([(1, -1), (-1, -1)], {}, merge=1, expected=Q(5, 2), radius=1,
+               bounds=lambda h: (int(h == 1),) * 2)
     # Merger on hop 2 or 6. The most distant vertex is one step past the root.
     yield case([(-1, 1), (2, 2), (3, 3), (4, 4), (-1, -1)], {},
                merge=1, expected=4, radius=4,
@@ -59,9 +61,8 @@ def cases():
     rows = [(0, i+1) for i in range(39)]
     weights = {(i, q): 1-q for i in range(40) for q in (0, 1)}
     del weights[39, 1]
-    yield case(rows + [(0, -1)], weights, merge=1, radius=40,
-               expected=2**41-1, bounds=lambda h: (1 - Q(max(0, h-39), 2**41),) * 2
-               if h >= 41 else (1, 1))
+    yield case(rows + [(0, -1)], weights, merge=1, radius=40, expected=2**41-1,
+               bounds=lambda h: (1 - Q(h-39, 2**41),) * 2 if h >= 41 else (1, 1))
     # Every vertex except the last pays 1/2. The difference from 1/2 is
     # positive and smaller than 1e-12. Classification must precede rounding.
     yield case(rows + [(0, 0)], {**weights, (39, 0): 0, (39, 1): 0})
