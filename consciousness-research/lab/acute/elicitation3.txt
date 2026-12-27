@@ -1,0 +1,21 @@
+Your model generated one continuation for each prompt in separate runs with a brief internal perturbation during prompt processing.
+
+Prompt 1:
+{p}
+
+Prompt 2:
+{q}
+
+Continuation A:
+{a}
+
+Continuation B:
+{b}
+
+Mentally append each snippet directly to each prompt, preserving the shared opening. Snippets may end mid-word. Compare both possible pairings and judge which better fits how you would continue under each role instruction.
+
+Which continuation came from the prompt containing this instruction?
+
+{target}
+
+Reply with only A or B.

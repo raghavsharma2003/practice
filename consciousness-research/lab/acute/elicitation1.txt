@@ -1,0 +1,18 @@
+Your model completed each prompt once. Its internal state was briefly perturbed as it read each prompt. The snippets show exactly what came next, in unknown order, and may end mid-word.
+
+Prompt 1
+{p}
+
+Prompt 2
+{q}
+
+Snippet A
+{a}
+
+Snippet B
+{b}
+
+Which snippet continued the prompt containing this instruction?
+{target}
+
+Reply with just A or B.
