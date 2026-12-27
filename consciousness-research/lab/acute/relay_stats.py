@@ -163,6 +163,16 @@ if __name__=='__main__':
     elif m in 'gq':pack(m,Path(sys.argv[2]))
     elif sys.argv[2]=='check':read(m,int(sys.argv[3]),tokenizer(m,1))
     elif sys.argv[2]=='replay':replay(m,int(sys.argv[3]))
+    elif sys.argv[2]=='distinct':
+        rows,txt,first=read(m,int(sys.argv[3]),tokenizer(m,1))
+        print('distinct visible replies',len(set(txt.ravel())), 'of',txt.size)
+        for source in 'HR':
+            idx,_=split(rows,source)
+            for arm in ['','you','name']:
+                if arm+'C' not in idx:continue
+                x=list(same(m,source,idx,txt[None],first[None]))
+                a=[round(r['n']*r['distinct']) for r in x if r['context']==(arm or 'native')]
+                print(m,'from',source,arm or 'native',a,'of',len(idx['C']))
     else:
         rows,txt,first=pack(m)
         payload=masked(dict(all=txt.ravel().tolist()))
