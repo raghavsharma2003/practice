@@ -1,0 +1,25 @@
+# How precisely must a questioner control a conversation to keep a difference alive?
+
+**OPEN — robustness test of RECURRENCE, before solving for adaptive question selection or reading answers.** In Gemma 3 12B and Qwen3.5-9B, at ≥30% of all selected starting pairs show that a shared question sequence can preserve unequal eight-token memories indefinitely, yet **every** adaptive questioner with at least a one-in-four chance of either permitted question at each turn loses the distinction with probability ≥99% within 64 more questions. Require the same conjunction with an observed recurring ≥50-point personal-history advantage for F at ≥10% of all starts, a positive rate in each of three orders and simultaneous topic lower limits above zero on both measures in both models. Require fresh reconstruction and independent verification. The two claims are separate. Do not call a purely textual difference a personal one.
+
+## Scope and prior information
+
+The original RECURRENCE and COMMUTE decisions stand. First coverage at ca59bdb and 9a69dfe indicated frequent loops and high eventual merger probability with fair questions in Qwen, with larger search frontiers in Gemma. This is a follow-up prompted by those counts. That evidence does not show whether a controller that gets the usual question three times in four, even if it can see both replies and correct past mistakes, can keep the difference for a finite time. The goal allows the best controller to be different on every origin. It gives the controller both transcripts, full knowledge of the model and the number of turns left. It forbids sending different questions to the two branches. The probability floor is conditional on the entire past at every choice. A single private random seed at the outset that determines a repeated script with balanced marginal frequencies may fail this condition.
+
+Start after the compulsory first exchange, as in RECURRENCE. Take the existence of a loop and the forward and reverse labels from the original 40-state searches only. Use both readers on the same 24-token displays. Retain the same 79 and 89 origins including immediate mergers. No preference for either direction when measuring erasure. A forward success only establishes that it is possible to maintain this contrast and that uncertain choice almost always erases any difference by the deadline. Report the same comparison for reverse contrasts and both directions, and repeat with one token. The positive rates are witnessed lower bounds on these fixed banks. Use the RECURRENCE topic draws and paired orders, .025/4 lower percentiles and no empty draws. Do not use this analysis to claim a directional asymmetry.
+
+## Sharp bound with partial data
+
+Let V(n,s) be the maximum probability that the two memories are still distinct after n further questions given state s. On a merge V is zero forever. On any unequal state V(0,s) is one. Write x and y for V(n−1) at the two successors. For permitted minimum probability p,
+
+    V(n,s) = (1−p) max(x,y) + p min(x,y).
+
+Indeed the next choice gives a convex combination with both coefficients at least p, and the best remaining controls can be used in either child. Induction proves optimality even against policies using the entire past. To upper bound V on a partial graph allow an unknown unequal exit to remain distinct forever. For the lower bound let it merge on its very next choice. These bounds require no inference about any missing answer. An erased pair can never come apart in this system. Treat fixed feedback, the native serialization and deterministic common inputs as indispensable assumptions.
+
+Publish per-origin bounds at horizons 8, 16, 32, 64 and 128 and p in {0, 1/16, 1/8, 1/4, 1/2}. Use exact integer arithmetic with a common denominator and integer comparison at 1/100. Report the conservative count of origins meeting each threshold and the unresolved count. Retain the original graph as a separate baseline. The primary positive requires the **upper** survival bound ≤1/100 at p=1/4 and 64. If even the lower bound exceeds 1/100, failure on that graph is already settled.
+
+## Obtaining tighter bounds
+
+Before new paid work run this analysis first on published tapes. Reuse deterministic branch transitions verified against exact input IDs as in recurrence_coverage.py. For any extra calls freeze a separate worker allowance, search order and integrity checks before launch. Keep the question choices, time limits and scoring rules above. Add no new loop witnesses or semantic votes for this analysis. The expanded bound can certify erasure on an original loop. It cannot add new opportunities for maintaining the difference.
+
+This measures external control of a tiny discrete dialogue environment, including its severe memory bottleneck and repeated questions. The initial change is a first-token substitution selected from the earlier intervention. There is no persistent alteration to the model. The comparison concerns vulnerability of a memory in feedback, with no inference about consciousness or a clinical effect.
