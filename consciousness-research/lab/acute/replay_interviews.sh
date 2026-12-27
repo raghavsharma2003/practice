@@ -71,7 +71,7 @@ for d in "${studies[@]}"; do
                 done
             done
             files=(outputs/recurrence/*.csv outputs/recurrence/*.jsonl)
-            expected=10 ;;
+            expected=14 ;;
         incremental)
             python paired_replay.py incremental H R
             files=(outputs/incremental/*.csv)
@@ -134,6 +134,7 @@ for d in "${studies[@]}"; do
                     python bind_votes.py rebuild "$work/$d$m" "review/$d/$m"
                 fi
                 python "${d}_stats.py" "$m" score
+                if [[ "$d" == recurrence ]]; then python commute_stats.py "$m"; fi
                 if [[ "$d" == far ]]; then
                     python far_rates.py "$m"
                     python review/far/referee.py "$m" --packets "$work/$d$m" --votes "review/far/$m" --compare
