@@ -14,7 +14,7 @@ For each transfer row let D be the KL of the unrestricted first choice under the
 
     q(a) = softmax(c + a(z−c)).
 
-Move along that direction until KL(p || q(a)) equals D separately for every prompt and direction. The derivative is a times the variance of z−c under q(a) for a≥0. The solution exists and is unique unless the shift is constant. The full arm at D must use the original first token exactly. The other directions may require attenuation or extrapolation. Report this. The internal activation magnitudes are not matched by this operation. The evaluated output after choosing a token always comes from the clean cache, including the full arm, and so coincides with F for the latter. Repeat at D/4 and 4D as a dose curve. No answer, role judgment, base similarity or winner rank enters the calibration.
+Move along that direction until KL(p || q(a)) equals D separately for every prompt and direction. The derivative is E_q(a)[z−c] minus E_p[z−c], the integral from 0 to a of the variance of z−c under q(t). The solution exists and is unique unless the shift is constant. The full arm at D must use the original first token exactly. The other directions may require attenuation or extrapolation. Report this. The internal activation magnitudes are not matched by this operation. The evaluated output after choosing a token always comes from the clean cache, including the full arm, and so coincides with F for the latter. Repeat at D/4 and 4D as a dose curve. No answer, role judgment, base similarity or winner rank enters the calibration.
 
 ## A rule with no access to the perturbation direction
 
