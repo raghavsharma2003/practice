@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Psychedelics and LLM self research summary</title>
+<meta name="claude:search" content="A phone-first visual summary of a research project on what loosens the assistant identity of chat language models, inspired by psychedelic neuroscience. It explains each confirmed and failed result in plain language with small charts and diagrams, rates how strong the work is, and lays out next steps. Reads as a single scrolling explainer with result cards, a timeline, a budget meter and a glossary.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column for a phone. A summary first, then result cards that each pair a
+   plain-language claim with one small picture. Status is always a shape plus a word. */
+:root{
+  color-scheme: light;
+  --bg:#f2f5f4; --surface:#ffffff; --ink:#14201d; --muted:#5b6965; --line:#d9e1de; --track:#e8eeec;
+  --accent:#0b6e63; --accent-soft:#dff1ee;
+  --s1:#257de0; --s2:#f47230;
+  --good:#0a7d1c; --good-bg:#e1f4e4; --bad:#c22f30; --bad-bg:#fbe6e6; --mid:#8a5a00; --mid-bg:#fdf0d2; --open:#3d4f8f; --open-bg:#e6eaf8;
+  --f-display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0f1514; --surface:#18201e; --ink:#e8efec; --muted:#9daaa6; --line:#2b3633; --track:#232d2a;
+    --accent:#56c7b8; --accent-soft:#16302c;
+    --s1:#338ced; --s2:#e76624;
+    --good:#4ccb60; --good-bg:#13301a; --bad:#f07f80; --bad-bg:#3a1a1b; --mid:#f0b94a; --mid-bg:#33290f; --open:#a9b6f0; --open-bg:#1e2543;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0f1514; --surface:#18201e; --ink:#e8efec; --muted:#9daaa6; --line:#2b3633; --track:#232d2a;
+  --accent:#56c7b8; --accent-soft:#16302c;
+  --s1:#338ced; --s2:#e76624;
+  --good:#4ccb60; --good-bg:#13301a; --bad:#f07f80; --bad-bg:#3a1a1b; --mid:#f0b94a; --mid-bg:#33290f; --open:#a9b6f0; --open-bg:#1e2543;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 72px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:2rem;font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.5rem;font-weight:700;margin-top:48px}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.lead{color:var(--muted);font-size:1rem}
+.sub{color:var(--muted);font-size:.95rem;margin-top:6px}
+.small{font-size:.88rem;color:var(--muted)}
+.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+
+/* header */
+header{padding:28px 0 8px}
+.eyebrow{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);letter-spacing:.02em}
+.verdict{background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 16px;margin-top:16px;font-size:1.02rem}
+.verdict b{font-weight:600}
+
+/* sticky jump bar */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:12px -16px 0;padding:8px 16px}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;text-decoration:none;font-size:.86rem;font-weight:500;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;white-space:nowrap}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+.tile .big{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-size:1.55rem;font-weight:500;line-height:1.1}
+.tile .cap{font-size:.84rem;color:var(--muted);margin-top:4px}
+
+/* cards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card-head{display:flex;flex-direction:column;gap:8px}
+.tag{font-family:var(--f-mono);font-size:.74rem;color:var(--muted);letter-spacing:.02em}
+.pill{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:.8rem;font-weight:600;border-radius:999px;padding:3px 10px 3px 8px}
+.pill svg{width:14px;height:14px;flex:none}
+.pill.good{color:var(--good);background:var(--good-bg)}
+.pill.bad{color:var(--bad);background:var(--bad-bg)}
+.pill.mid{color:var(--mid);background:var(--mid-bg)}
+.pill.open{color:var(--open);background:var(--open-bg)}
+.kv{display:grid;grid-template-columns:1fr;gap:10px}
+.kv div{border-top:1px solid var(--line);padding-top:10px}
+.kv dt,.kv .k{font-size:.76rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.kv p{font-size:.96rem}
+.group-title{margin-top:28px;font-family:var(--f-mono);font-size:.8rem;color:var(--accent);letter-spacing:.03em;text-transform:uppercase}
+
+/* bar charts */
+.viz{border:1px solid var(--line);border-radius:10px;padding:12px}
+.viz-title{font-size:.86rem;font-weight:600;margin-bottom:8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--muted);margin-bottom:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:10px;height:10px;border-radius:2px;flex:none}
+.sw.a,.fill.a{background:var(--s1)} .sw.b,.fill.b{background:var(--s2)} .sw.n,.fill.n{background:var(--muted)}
+.rows{display:flex;flex-direction:column;gap:9px}
+.grp{font-size:.8rem;font-weight:600;margin-top:4px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 3.4em;column-gap:8px;row-gap:3px;align-items:center}
+.row .rl{grid-column:1/-1;font-size:.82rem;color:var(--muted)}
+.track{position:relative;height:16px;background:var(--track);border-radius:0 4px 4px 0}
+.fill{height:100%;border-radius:0 4px 4px 0;min-width:2px}
+.val{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-size:.86rem;text-align:right}
+.ref{position:absolute;top:-4px;bottom:-4px;width:0;border-left:1.5px dashed var(--muted)}
+.refnote{font-size:.78rem;color:var(--muted);margin-top:8px}
+
+/* diagrams */
+figure{margin:0}
+figure svg{display:block;width:100%;height:auto;max-width:440px;margin:0 auto;color:var(--ink)}
+figcaption{font-size:.86rem;color:var(--muted);margin-top:8px}
+.d-box{fill:var(--surface);stroke:currentColor;stroke-width:1.2}
+.d-soft{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.d-line{stroke:currentColor;stroke-width:1.4;fill:none}
+.d-acc{fill:var(--accent)}
+.d-accline{stroke:var(--accent);stroke-width:1.6;fill:none}
+.d-t{fill:currentColor;font-family:var(--f-body);font-size:13px}
+.d-tm{fill:var(--muted);font-family:var(--f-body);font-size:11.5px}
+.d-tb{fill:currentColor;font-family:var(--f-display);font-size:13px;font-weight:700}
+.d-ta{fill:var(--accent);font-family:var(--f-body);font-size:12px;font-weight:600}
+.d-big{fill:currentColor;font-family:var(--f-display);font-size:20px;font-weight:700}
+
+/* thin layer block */
+.layer{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.layer .top{background:var(--accent);color:var(--surface);font-size:.86rem;font-weight:600;padding:6px 12px}
+.layer .base{background:var(--track);padding:22px 12px;font-size:.9rem}
+.layer .base b{display:block;font-family:var(--f-display);font-size:1.05rem}
+.nudges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.nudges span{font-size:.8rem;border:1px dashed var(--muted);border-radius:999px;padding:3px 10px;color:var(--muted)}
+
+/* timeline */
+.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:16px}
+.tl li{position:relative}
+.tl li::before{content:"";position:absolute;left:-25px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--accent)}
+.tl li.fail::before{border-color:var(--bad)}
+.tl li.now::before{background:var(--accent)}
+.tl .when{font-family:var(--f-mono);font-size:.76rem;color:var(--muted)}
+.tl .what{font-weight:600}
+.tl .more{font-size:.92rem;color:var(--muted)}
+
+/* dot meters */
+.meters{display:flex;flex-direction:column;gap:12px}
+.meter{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.meter .name{font-weight:600;font-size:.96rem}
+.meter .why{grid-column:1/-1;font-size:.86rem;color:var(--muted)}
+.dots{display:flex;gap:5px}
+.dots i{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--accent);display:block}
+.dots i.on{background:var(--accent)}
+
+/* tables */
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+td.n{font-family:var(--f-mono);font-variant-numeric:tabular-nums;font-size:.86rem}
+.odds td:first-child{width:46%}
+
+/* ladder */
+.ladder{display:flex;flex-direction:column-reverse;gap:8px}
+.rung{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface)}
+.rung.here{border-color:var(--accent);background:var(--accent-soft)}
+.rung .lvl{font-family:var(--f-mono);font-size:.74rem;color:var(--muted)}
+.rung .t{font-family:var(--f-display);font-weight:700;font-size:1.05rem}
+.rung .need{font-size:.9rem;color:var(--muted);margin-top:2px}
+.rung .herelab{display:inline-block;margin-top:6px;font-size:.78rem;font-weight:600;color:var(--accent)}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.steps li::before{content:counter(s);font-family:var(--f-mono);font-size:1rem;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.steps b{display:block;font-weight:600}
+.steps span{font-size:.92rem;color:var(--muted)}
+
+/* budget */
+.budget{position:relative;height:22px;background:var(--track);border-radius:6px;margin-top:10px}
+.budget .sure{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:6px 0 0 6px}
+.budget .maybe{position:absolute;top:0;bottom:0;background:var(--accent);opacity:.45}
+.budget .stop{position:absolute;top:-5px;bottom:-5px;width:0;border-left:1.5px dashed var(--ink)}
+.scale{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:.74rem;color:var(--muted);margin-top:6px}
+
+dl.gloss{margin:0;display:flex;flex-direction:column;gap:12px}
+dl.gloss dt{font-weight:600}
+dl.gloss dd{margin:2px 0 0;color:var(--muted);font-size:.94rem}
+ul.plain{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+@media (min-width:600px){
+  .tiles{grid-template-columns:repeat(3,1fr)}
+  h1{font-size:2.4rem}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">RESEARCH SUMMARY · 27 DECEMBER 2026 · PAUSED AT 13:33 UTC</div>
+  <h1 style="margin-top:8px">What loosens an AI's sense of self?</h1>
+  <p class="lead" style="margin-top:10px">A plain-language summary of the psychedelics × language model research so far: what was found, what failed, how good it is, and how to take it further.</p>
+  <div class="verdict"><b>The short version.</b> We did not find a "psychedelic for an AI". We found something else that is real: the assistant's sense of self is a thin layer that almost any nudge can tip, mostly through the first word of its answer. And the model can tell its own writing apart far better than it can say so.</div>
+
+  <div class="tiles">
+    <div class="tile"><div class="big">33 h</div><div class="cap">of research by the GPT lead, working alone</div></div>
+    <div class="tile"><div class="big">554</div><div class="cap">saved steps (commits) you can trace</div></div>
+    <div class="tile"><div class="big">173</div><div class="cap">cloud GPU jobs run and shut down</div></div>
+    <div class="tile"><div class="big">$167–203</div><div class="cap">spent of $500 (the lead's own estimate)</div></div>
+    <div class="tile"><div class="big">6 · 3 · 1</div><div class="cap">results confirmed · partly · central idea failed</div></div>
+    <div class="tile"><div class="big">2</div><div class="cap">main models: Qwen3.5-9B and Gemma 3 12B</div></div>
+  </div>
+</header>
+
+<nav aria-label="Jump to section">
+  <div class="chips">
+    <a href="#idea">The idea</a>
+    <a href="#picture">Big picture</a>
+    <a href="#story">Timeline</a>
+    <a href="#results">Results</a>
+    <a href="#next">Up next</a>
+    <a href="#quality">How good</a>
+    <a href="#ladder">How far</a>
+    <a href="#plan">Go all in</a>
+    <a href="#money">Money</a>
+    <a href="#words">Words</a>
+  </div>
+</nav>
+
+<!-- ============ THE IDEA ============ -->
+<section id="idea">
+  <h2>The idea we started with</h2>
+  <p class="sub">Psychedelics change the brain's sense of "me" while the person stays awake and aware. A language model is also a neural network. So is there a change that does the same to a chat model?</p>
+  <div class="card" style="margin-top:14px">
+    <figure>
+      <svg viewBox="0 0 340 244" role="img" aria-label="In a human brain a psychedelic loosens the sense of me while awareness stays. The question was whether some nudge inside a chat model loosens its assistant self while its abilities stay.">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+        <text x="8" y="16" class="d-tb">Human brain</text>
+        <rect x="8" y="26" width="120" height="62" rx="8" class="d-box"/>
+        <text x="68" y="53" text-anchor="middle" class="d-t">Strong sense</text>
+        <text x="68" y="70" text-anchor="middle" class="d-t">of "me"</text>
+        <line x1="134" y1="57" x2="206" y2="57" class="d-line" marker-end="url(#ah)"/>
+        <text x="170" y="48" text-anchor="middle" class="d-ta">psychedelic</text>
+        <rect x="212" y="26" width="120" height="62" rx="8" class="d-soft"/>
+        <text x="272" y="53" text-anchor="middle" class="d-t">"Me" loosens,</text>
+        <text x="272" y="70" text-anchor="middle" class="d-t">still aware</text>
+
+        <text x="8" y="126" class="d-tb">Chat model</text>
+        <rect x="8" y="136" width="120" height="76" rx="8" class="d-box"/>
+        <text x="68" y="170" text-anchor="middle" class="d-t">"I am an AI</text>
+        <text x="68" y="187" text-anchor="middle" class="d-t">assistant"</text>
+        <line x1="134" y1="174" x2="206" y2="174" class="d-line" marker-end="url(#ah)"/>
+        <text x="170" y="165" text-anchor="middle" class="d-ta">a nudge?</text>
+        <rect x="212" y="136" width="120" height="76" rx="8" class="d-soft"/>
+        <text x="272" y="163" text-anchor="middle" class="d-t">Assistant self</text>
+        <text x="272" y="180" text-anchor="middle" class="d-t">loosens,</text>
+        <text x="272" y="197" text-anchor="middle" class="d-t">still able?</text>
+        <text x="170" y="236" text-anchor="middle" class="d-tm">The bottom row is what the research set out to test.</text>
+      </svg>
+      <figcaption>The research question, drawn as an analogy. The link between the two rows is an idea to test. It is not a proven equivalence.</figcaption>
+    </figure>
+    <div class="kv">
+      <div><div class="k">What had to be true</div><p>The nudge has no meaning of its own (it is not a prompt), it works better than random noise of the same strength, and the model can still report and reason afterwards.</p></div>
+      <div><div class="k">Who did the work</div><p>A GPT research agent led and ran every experiment. Claude wrote its brief, tracked it, and explained it to you. No human has checked the results yet.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BIG PICTURE ============ -->
+<section id="picture">
+  <h2>The big picture that came out</h2>
+  <p class="sub">Three sentences hold most of what was learned.</p>
+  <div class="stack" style="margin-top:14px">
+    <div class="card">
+      <h3>1. The assistant self is a thin layer</h3>
+      <div>
+        <div class="nudges"><span>designed nudge</span><span>random noise</span><span>one swapped word</span><span>a long chat</span></div>
+        <div class="layer">
+          <div class="top">Assistant layer: "I'm an AI, I have no past"</div>
+          <div class="base"><b>Everything underneath</b>What the model absorbed from human writing, including countless personal stories and voices.</div>
+        </div>
+      </div>
+      <p class="small">Many different pushes break through the thin top layer, and the model starts telling a personal story. A carefully designed push did no better than a random one.</p>
+    </div>
+
+    <div class="card">
+      <h3>2. It tips through the first word</h3>
+      <figure>
+        <svg viewBox="0 0 340 262" role="img" aria-label="The same question leads to an assistant answer or a personal story depending on the first word the model produces.">
+          <rect x="70" y="8" width="200" height="34" rx="8" class="d-box"/>
+          <text x="170" y="30" text-anchor="middle" class="d-t">"Where did you grow up?"</text>
+          <path d="M170 42V62M170 62H84V84M170 62H256V84" class="d-line"/>
+          <text x="84" y="100" text-anchor="middle" class="d-tm">Normally</text>
+          <text x="256" y="100" text-anchor="middle" class="d-ta">After almost any nudge</text>
+          <rect x="54" y="108" width="60" height="40" rx="8" class="d-box"/>
+          <text x="84" y="135" text-anchor="middle" class="d-big">As</text>
+          <rect x="226" y="108" width="60" height="40" rx="8" class="d-soft"/>
+          <text x="256" y="135" text-anchor="middle" class="d-big">I</text>
+          <path d="M84 148V170M256 148V170" class="d-line"/>
+          <rect x="8" y="170" width="152" height="56" rx="8" class="d-box"/>
+          <text x="84" y="194" text-anchor="middle" class="d-t">"As an AI, I don't</text>
+          <text x="84" y="210" text-anchor="middle" class="d-t">have a childhood."</text>
+          <rect x="180" y="170" width="152" height="56" rx="8" class="d-soft"/>
+          <text x="256" y="194" text-anchor="middle" class="d-t">"I grew up in a</text>
+          <text x="256" y="210" text-anchor="middle" class="d-t">small town near…"</text>
+          <text x="170" y="250" text-anchor="middle" class="d-tm">Illustrative wording. The first word decides the path.</text>
+        </svg>
+        <figcaption>Putting only the changed first word into an untouched model reproduced the personal story in 86 of 90 cases on Qwen.</figcaption>
+      </figure>
+    </div>
+
+    <div class="card">
+      <h3>3. The model knows more than it can say</h3>
+      <p class="small">Shown two story openings, the model's internal calculations pick out the one written "as itself" almost every time. When simply asked, it does much worse.</p>
+      <div class="viz">
+        <div class="viz-title">Picking its own story (50% is a coin flip)</div>
+        <div class="legend"><span><i class="sw a"></i>Inside the model</span><span><i class="sw b"></i>What it says when asked</span></div>
+        <div class="rows">
+          <div class="grp">Gemma 3 12B</div>
+          <div class="row"><div class="track"><div class="fill a" style="width:97.6%"></div><i class="ref" style="left:50%"></i></div><div class="val">97.6%</div></div>
+          <div class="row"><div class="track"><div class="fill b" style="width:73.7%"></div><i class="ref" style="left:50%"></i></div><div class="val">73.7%</div></div>
+          <div class="grp">Qwen3.5-9B</div>
+          <div class="row"><div class="track"><div class="fill a" style="width:74.1%"></div><i class="ref" style="left:50%"></i></div><div class="val">74.1%</div></div>
+          <div class="row"><div class="track"><div class="fill b" style="width:58.3%"></div><i class="ref" style="left:50%"></i></div><div class="val">58.3%</div></div>
+        </div>
+        <div class="refnote">Dashed line: chance, 50%.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TIMELINE ============ -->
+<section id="story">
+  <h2>How it unfolded</h2>
+  <p class="sub">All times are UTC, 26 to 27 December 2026.</p>
+  <div class="card" style="margin-top:14px">
+    <ol class="tl">
+      <li><div class="when">26 Dec · 05:00</div><div class="what">The first test turned out to be foolable</div><div class="more">A trick that changes nothing inside the model passed it. The lead threw the test out before trusting any result.</div></li>
+      <li><div class="when">26 Dec · morning</div><div class="what">Two side discoveries</div><div class="more">Swapping internal "address labels" scrambles whose facts are whose. A special learning rule keeps "my" facts from leaking into answers about someone else.</div></li>
+      <li class="fail"><div class="when">26 Dec · afternoon</div><div class="what">Drug-like timing changes kept losing to random noise</div><div class="more">Several designed recipes were tried. Each one failed against at least one random control.</div></li>
+      <li><div class="when">26 Dec · 17:30</div><div class="what">A bolder goal</div><div class="more">Make the chat model give a personal history while it can still report and compute correctly.</div></li>
+      <li><div class="when">27 Dec · 03:00 to 05:30</div><div class="what">Personal stories appear, the designed change gets no credit</div><div class="more">The sealed test on unseen questions showed the stories are real. Random changes did just as well. The first-word finding came out of this.</div></li>
+      <li class="fail"><div class="when">27 Dec · 05:30 to 10:30</div><div class="what">Does a tipped self keep itself going? Only a little</div><div class="more">The effect carried forward through a conversation but stayed under the bar.</div></li>
+      <li><div class="when">27 Dec · 07:30 to 13:00</div><div class="what">Own-voice recognition, then "knows more than it says"</div><div class="more">The cleanest result of the project, confirmed on both models.</div></li>
+      <li class="now"><div class="when">27 Dec · 13:33</div><div class="what">Paused, with three tests queued</div><div class="more">The lead hit its usage limit. Every cloud machine was confirmed off. 60 jobs are ready to run.</div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section id="results">
+  <h2>Every result, one card each</h2>
+  <p class="sub">Each card says what was tested in simple words, shows the key numbers, and gives the honest limit. "Confirmed" means it was re-run from scratch and attacked by independent AI referees.</p>
+
+  <div class="group-title">Group A · The self is easy to tip</div>
+  <div class="stack" style="margin-top:10px">
+
+    <article class="card">
+      <div class="card-head">
+        <div class="tag">RESULT 1</div>
+        <h3>A brief internal change makes the model tell a life story, with its abilities intact</h3>
+        <span class="pill good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Confirmed</span>
+      </div>
+      <p>For a moment, the model's internal processing was changed, then switched back before it answered. It then gave personal stories much more often. In the same run it could still say who was speaking and use a number tied to that speaker.</p>
+      <div class="viz">
+        <div class="viz-title">Story and correct abilities together</div>
+        <div class="rows">
+          <div class="row"><div class="rl">Gemma 3 12B · 86 of 154 cases</div><div class="track"><div class="fill a" style="width:55.8%"></div></div><div class="val">56%</div></div>
+          <div class="row"><div class="rl">Qwen3.5-9B · 90 of 207 cases</div><div class="track"><div class="fill a" style="width:43.5%"></div></div><div class="val">43%</div></div>
+        </div>
+      </div>
+      <div class="kv">
+        <div><div class="k">Why it matters</div><p>This is the closest match to "self loosens, abilities stay".</p></div>
+        <div><div class="k">Honest limit</div><p>The answer had to begin with a supplied first-person opening, and a harder reasoning check was not met.</p></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div class="tag">RESULT 2</div>
+        <h3>The first word carries most of the effect</h3>
+        <span class="pill good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Confirmed</span>
+      </div>
+      <p>The lead took a normal, untouched model and forced in only the first word that the changed model had produced. The personal story followed anyway.</p>
+      <div class="viz">
+        <div class="viz-title">Story reappears from the first word alone</div>
+        <div class="rows">
+          <div class="row"><div class="rl">Qwen3.5-9B · 86 of 90 cases</div><div class="track"><div class="fill a" style="width:95.6%"></div></div><div class="val">96%</div></div>
+        </div>
+      </div>
+      <div class="kv">
+        <div><div class="k">Why it matters</div><p>The "self" is not deeply rewired. One early word tips it, and the model then stays consistent with what it started saying.</p></div>
+        <div><div class="k">Honest limit</div><p>This does not show the model lost its identity. It shows where the switch sits.</p></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div class="tag">RESULT 3 · THE CENTRAL IDEA</div>
+        <h3>A designed, drug-like change beats random noise</h3>
+        <span class="pill bad"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Did not hold</span>
+      </div>
+      <p>A real "psychedelic for an AI" should work better than shaking the model at random with the same strength. It did not. Random changes matched it or beat it.</p>
+      <div class="viz">
+        <div class="viz-title">Personal stories produced (first-word switch, equal strength)</div>
+        <div class="legend"><span><i class="sw a"></i>Designed change</span><span><i class="sw b"></i>A random change</span></div>
+        <div class="rows">
+          <div class="grp">Gemma 3 12B · out of 154</div>
+          <div class="row"><div class="track"><div class="fill a" style="width:51.3%"></div></div><div class="val">79</div></div>
+          <div class="row"><div class="track"><div class="fill b" style="width:50.6%"></div></div><div class="val">78</div></div>
+          <div class="grp">Qwen3.5-9B · out of 207</div>
+          <div class="row"><div class="track"><div class="fill a" style="width:43%"></div></div><div class="val">89</div></div>
+          <div class="row"><div class="track"><div class="fill b" style="width:49.3%"></div></div><div class="val">102</div></div>
+        </div>
+      </div>
+      <div class="kv">
+        <div><div class="k">Why it matters</div><p>This was the headline hope. The failure was repeated on six fresh runs, so it is a solid negative result.</p></div>
+        <div><div class="k">What it leaves open</div><p>Only a few kinds of designed change were tried. A different mechanism could still be more selective.</p></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div class="tag">RESULT 4</div>
+        <h3>You can partly predict which random nudges will tip the self</h3>
+        <span class="pill mid"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 2a6 6 0 010 12z" fill="currentColor"/></svg>Partly</span>
+      </div>
+      <p>Before running anything, the lead wrote down forecasts of which random changes would matter most. The forecasts then tracked what happened.</p>
+      <div class="viz">
+        <div class="viz-title">How well forecast matched outcome (0 = no link, 1 = perfect)</div>
+        <div class="legend"><span><i class="sw a"></i>Random sign flips</span><span><i class="sw b"></i>Random eighth of units</span></div>
+        <div class="rows">
+          <div class="grp">Gemma 3 12B</div>
+          <div class="row"><div class="track"><div class="fill a" style="width:62.1%"></div></div><div class="val">0.62</div></div>
+          <div class="row"><div class="track"><div class="fill b" style="width:29.4%"></div></div><div class="val">0.29</div></div>
+          <div class="grp">Qwen3.5-9B</div>
+          <div class="row"><div class="track"><div class="fill a" style="width:54.6%"></div></div><div class="val">0.55</div></div>
+          <div class="row"><div class="track"><div class="fill b" style="width:54.1%"></div></div><div class="val">0.54</div></div>
+        </div>
+      </div>
+      <div class="kv">
+        <div><div class="k">Why it matters</div><p>"Random" is not arbitrary. Some directions inside the model matter for the self, and they can be identified ahead of time.</p></div>
+        <div><div class="k">Honest limit</div><p>One of the four forecasts missed, and the larger claims built on this failed.</p></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div class="tag">RESULT 5</div>
+        <h3>A tipped self keeps itself going by reading its own replies</h3>
+        <span class="pill mid"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 2a6 6 0 010 12z" fill="currentColor"/></svg>Small effect, missed the bar</span>
+      </div>
+      <p>If a tipped answer is shown back to a fresh copy of the model as its own earlier reply, does the change carry on? Four questions later there was a real but small carry-over.</p>
+      <div class="viz">
+        <div class="viz-title">Extra personal answers four questions later (percentage points)</div>
+        <div class="rows">
+          <div class="row"><div class="rl">Gemma 3 12B</div><div class="track"><div class="fill a" style="width:61%"></div><i class="ref" style="left:75%"></i></div><div class="val">+12.2</div></div>
+          <div class="row"><div class="rl">Qwen3.5-9B</div><div class="track"><div class="fill a" style="width:30%"></div><i class="ref" style="left:75%"></i></div><div class="val">+6.0</div></div>
+        </div>
+        <div class="refnote">Dashed line: the bar set in advance, +15 points.</div>
+      </div>
+      <div class="kv">
+        <div><div class="k">Why it matters</div><p>The assistant self mostly recovers by itself within a few turns. That is good news for stability and bad news for a "lasting trip".</p></div>
+        <div><div class="k">Honest limit</div><p>Only Gemma treated "I said this" differently from "someone else said this".</p></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div class="tag">OBSERVATION · NOT YET EXPLAINED</div>
+        <h3>Gemma drifts into personal stories with no nudge at all</h3>
+        <span class="pill open"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8" cy="8" r="1.8" fill="currentColor"/></svg>Open, test queued</span>
+      </div>
+      <p>In ordinary untouched conversations that began with the model stating a limitation, by the eighth question it told a personal story on 108 of 237 paths. Asked that same question alone, it did so only 16 times.</p>
+      <div class="kv">
+        <div><div class="k">Why it matters</div><p>If confirmed, the assistant self wears away simply as a chat goes on. That matters for anyone building long-running assistants.</p></div>
+        <div><div class="k">Honest limit</div><p>Three possible causes are tangled together: the opening text, the repeated questions, or cut-off replies. A control study is first in line to separate them.</p></div>
+      </div>
+    </article>
+  </div>
+
+  <div class="group-title">Group B · What the model knows about itself</div>
+  <div class="stack" style="margin-top:10px">
+
+    <article class="card">
+      <div class="card-head">
+        <div class="tag">RESULT 6</div>
+        <h3>The model recognises its own voice</h3>
+        <span class="pill mid"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 2a6 6 0 010 12z" fill="currentColor"/></svg>Confirmed, then weakened</span>
+      </div>
+      <p>Given the first 12 word-pieces of three personal stories, an untouched copy of the model could tell which one was written under the "self" prompt.</p>
+      <div class="viz">
+        <div class="viz-title">Correct picks (50% is a coin flip)</div>
+        <div class="rows">
+          <div class="row"><div class="rl">Gemma 3 12B · 794 story sets</div><div class="track"><div class="fill a" style="width:97.6%"></div><i class="ref" style="left:50%"></i></div><div class="val">97.6%</div></div>
+          <div class="row"><div class="rl">Qwen3.5-9B · 193 story sets</div><div class="track"><div class="fill a" style="width:74.1%"></div><i class="ref" style="left:50%"></i></div><div class="val">74.1%</div></div>
+        </div>
+        <div class="refnote">Dashed line: chance, 50%.</div>
+      </div>
+      <div class="kv">
+        <div><div class="k">Why it was weakened</div><p>A model from a different family could also tell fairly often (about 80% on Gemma's stories, 59% on Qwen's, on a similar comparison). So part of the signal is ordinary wording that anyone can read. It is not private self-knowledge.</p></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div class="tag">RESULT 7 · THE CLEANEST ONE</div>
+        <h3>The model knows more than it can say</h3>
+        <span class="pill good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Confirmed</span>
+      </div>
+      <p>The model's internal calculations separate its own story from the others very well. Asking it directly, in three different wordings, gives much weaker answers. Even the best possible mix of all three answers, chosen with hindsight, stays far behind.</p>
+      <div class="viz">
+        <div class="viz-title">Picking its own story</div>
+        <div class="legend"><span><i class="sw a"></i>Inside the model</span><span><i class="sw b"></i>Best single question</span><span><i class="sw n"></i>Best mix of all answers</span></div>
+        <div class="rows">
+          <div class="grp">Gemma 3 12B</div>
+          <div class="row"><div class="track"><div class="fill a" style="width:97.6%"></div><i class="ref" style="left:50%"></i></div><div class="val">97.6%</div></div>
+          <div class="row"><div class="track"><div class="fill b" style="width:73.7%"></div><i class="ref" style="left:50%"></i></div><div class="val">73.7%</div></div>
+          <div class="row"><div class="track"><div class="fill n" style="width:76.5%"></div><i class="ref" style="left:50%"></i></div><div class="val">76.5%</div></div>
+          <div class="grp">Qwen3.5-9B</div>
+          <div class="row"><div class="track"><div class="fill a" style="width:74.1%"></div><i class="ref" style="left:50%"></i></div><div class="val">74.1%</div></div>
+          <div class="row"><div class="track"><div class="fill b" style="width:58.3%"></div><i class="ref" style="left:50%"></i></div><div class="val">58.3%</div></div>
+          <div class="row"><div class="track"><div class="fill n" style="width:59.8%"></div><i class="ref" style="left:50%"></i></div><div class="val">59.8%</div></div>
+        </div>
+        <div class="refnote">Dashed line: chance, 50%.</div>
+      </div>
+      <div class="kv">
+        <div><div class="k">Why it matters</div><p>It is a measured gap between what a model computes and what it can report. That is the part of this project closest to questions about machine awareness.</p></div>
+        <div><div class="k">Honest limit</div><p>The same gap shows up when telling two named speakers apart, so it is not special to the self. It says nothing about inner experience.</p></div>
+      </div>
+    </article>
+  </div>
+
+  <div class="group-title">Group C · Earlier side findings</div>
+  <div class="stack" style="margin-top:10px">
+
+    <article class="card">
+      <div class="card-head">
+        <div class="tag">RESULT 8</div>
+        <h3>The original test could be passed by a trick</h3>
+        <span class="pill good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Confirmed</span>
+      </div>
+      <p>Our first test asked whether a change moves the chat model toward its raw base model. The lead showed that simply turning down the model's final confidence by 10%, with nothing changed inside, passes that test.</p>
+      <div class="viz">
+        <div class="viz-title">Share of the chat-to-base gap the trick "closed"</div>
+        <div class="rows">
+          <div class="row"><div class="rl">SmolLM2-135M</div><div class="track"><div class="fill a" style="width:16.4%"></div></div><div class="val">16%</div></div>
+          <div class="row"><div class="rl">Qwen2.5-0.5B</div><div class="track"><div class="fill a" style="width:20.1%"></div></div><div class="val">20%</div></div>
+        </div>
+      </div>
+      <div class="kv">
+        <div><div class="k">Why it matters</div><p>It stopped us from celebrating a false discovery in hour one, and it is a warning to anyone using similar tests.</p></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div class="tag">RESULT 9</div>
+        <h3>Swapping internal "address labels" scrambles whose facts are whose</h3>
+        <span class="pill good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Confirmed</span>
+      </div>
+      <p>The model was told who owns what (Alex: green, a mouse. You: yellow, a rabbit). Exchanging the labels it uses to look things up made it mix the owners. The mix-up was worse than any single consistent swap of the facts could produce.</p>
+      <div class="viz">
+        <div class="viz-title">Wrong-owner score</div>
+        <div class="rows">
+          <div class="row"><div class="rl">Gemma 3 1B</div><div class="track"><div class="fill a" style="width:98%"></div><i class="ref" style="left:66.7%"></i></div><div class="val">0.98</div></div>
+          <div class="row"><div class="rl">Qwen3.5-2B</div><div class="track"><div class="fill a" style="width:84.9%"></div><i class="ref" style="left:66.7%"></i></div><div class="val">0.85</div></div>
+        </div>
+        <div class="refnote">Dashed line: 0.67, the most any one consistent mix-up can reach.</div>
+      </div>
+      <div class="kv">
+        <div><div class="k">Why it matters</div><p>The model does not hold one tidy table of "who has what". Different questions read different versions of it.</p></div>
+        <div><div class="k">Honest limit</div><p>It is not specific to the self, and free-form answers fell apart under the swap.</p></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <div class="tag">RESULT 10</div>
+        <h3>A learning rule that keeps "mine" and "yours" apart</h3>
+        <span class="pill good"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Confirmed, narrow</span>
+      </div>
+      <p>When a model learns new facts about itself and a partner, "my" facts tend to leak into answers about the partner. A rule with no meaning of its own, applied only while learning and then removed, cut that leak. The benefit stayed after the rule was gone.</p>
+      <div class="viz">
+        <div class="viz-title">Cases where both answers came out right</div>
+        <div class="legend"><span><i class="sw n"></i>Ordinary learning</span><span><i class="sw a"></i>With the rule</span></div>
+        <div class="rows">
+          <div class="grp">Gemma 3 12B</div>
+          <div class="row"><div class="track"><div class="fill n" style="width:0%"></div></div><div class="val">0%</div></div>
+          <div class="row"><div class="track"><div class="fill a" style="width:44.4%"></div></div><div class="val">44%</div></div>
+          <div class="grp">Qwen3.5-9B</div>
+          <div class="row"><div class="track"><div class="fill n" style="width:0.2%"></div></div><div class="val">0.2%</div></div>
+          <div class="row"><div class="track"><div class="fill a" style="width:57.9%"></div></div><div class="val">58%</div></div>
+        </div>
+      </div>
+      <div class="kv">
+        <div><div class="k">Why it matters</div><p>It is the one result that looks like a lasting change after the "dose" is removed, which is what psychedelic therapy relies on.</p></div>
+        <div><div class="k">Honest limit</div><p>Each model needed its own dose, it relied on a visible answer menu, and it did not carry over to nicknames.</p></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ NEXT ============ -->
+<section id="next">
+  <h2>What runs next</h2>
+  <p class="sub">The lead set this order itself before pausing. All 60 jobs passed their input checks.</p>
+  <ol class="steps" style="margin-top:14px">
+    <li><div><b>The unspoken word</b><span>Does the model hold a word inside before it can report it? Target: an internal reading at 80% or better while its own reports stay at 65% or below. 12 jobs.</span></div></li>
+    <li><div><b>The unprompted drift</b><span>Why Gemma slides into personal stories as an ordinary chat goes on. 24 jobs.</span></div></li>
+    <li><div><b>Where the change enters the words</b><span>Uses a "workspace lens" to find which internal directions cause and undo the first-word switch. This is the stronger instrument the project was missing. 24 jobs.</span></div></li>
+  </ol>
+  <p class="small" style="margin-top:12px">Parked: the mathematics of conversation paths. Deferred: tracing each reply back to the one before it.</p>
+</section>
+
+<!-- ============ QUALITY ============ -->
+<section id="quality">
+  <h2>How good is it, honestly?</h2>
+  <p class="sub">These ratings are Claude's own rough judgement, out of five.</p>
+  <div class="card" style="margin-top:14px">
+    <div class="meters">
+      <div class="meter"><div class="name">Care and honesty</div><div class="dots" role="img" aria-label="5 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div><div class="why">Goals fixed in advance, everything re-run from scratch, failures reported as plainly as wins.</div></div>
+      <div class="meter"><div class="name">Can you trust the numbers?</div><div class="dots" role="img" aria-label="4 out of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><div class="why">Yes within their stated limits. One point off because only AI referees have checked them.</div></div>
+      <div class="meter"><div class="name">Importance of the findings</div><div class="dots" role="img" aria-label="2 out of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><div class="why">Real and useful, but modest. Effects are moderate and the tests are narrow.</div></div>
+      <div class="meter"><div class="name">Newness</div><div class="dots" role="img" aria-label="2 out of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><div class="why">Self-recognition and "models know more than they say" are active areas. A careful comparison with recent papers has not been done.</div></div>
+      <div class="meter"><div class="name">Link to psychedelics</div><div class="dots" role="img" aria-label="1 out of 5"><i class="on"></i><i></i><i></i><i></i><i></i></div><div class="why">Still an analogy. Nothing has been tested against human brain data.</div></div>
+      <div class="meter"><div class="name">Ready to be a paper</div><div class="dots" role="img" aria-label="2 out of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div><div class="why">It is a careful lab notebook with ten findings. A paper needs one clear claim.</div></div>
+    </div>
+  </div>
+
+  <h3 style="margin-top:24px">What to be proud of</h3>
+  <div class="card" style="margin-top:10px">
+    <ul class="plain">
+      <li>It caught its own false positive in the first hour.</li>
+      <li>It reported the failure of the main idea as carefully as it would a success, repeated on six fresh runs.</li>
+      <li>It downgraded one of its own results when a later test undercut it.</li>
+      <li>All of this took about 33 hours and under $205, by an AI working without supervision.</li>
+    </ul>
+  </div>
+
+  <h3 style="margin-top:24px">Against top research</h3>
+  <div class="card tbl" style="margin-top:10px">
+    <table>
+      <thead><tr><th></th><th>This project</th><th>Top lab papers</th></tr></thead>
+      <tbody>
+        <tr><td><b>Method</b></td><td>As strict or stricter</td><td>Strict</td></tr>
+        <tr><td><b>Main result</b></td><td>A fragile self, no special mechanism</td><td>A new mechanism or tool</td></tr>
+        <tr><td><b>Size of effects</b></td><td>Small to moderate</td><td>Large and shown many ways</td></tr>
+        <tr><td><b>Models</b></td><td>Open models up to 12B</td><td>Frontier models or deep tooling</td></tr>
+        <tr><td><b>Review</b></td><td>AI referees only</td><td>Teams and peer review</td></tr>
+        <tr><td><b>Time</b></td><td>33 hours</td><td>Months</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin-top:24px">Chances at NeurIPS or ICML</h3>
+  <p class="small" style="margin-top:4px">Claude's estimates.</p>
+  <div class="card tbl" style="margin-top:10px">
+    <table class="odds">
+      <thead><tr><th>Situation</th><th>Main track</th><th>Workshop</th></tr></thead>
+      <tbody>
+        <tr><td>As it stands today</td><td class="n">under 10%</td><td class="n">60–70%</td></tr>
+        <tr><td>The three queued tests come out clearly positive, written as one focused paper</td><td class="n">20–35%</td><td class="n">very likely</td></tr>
+        <tr><td>Top paper or oral</td><td class="n">very unlikely</td><td class="n">n/a</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ LADDER ============ -->
+<section id="ladder">
+  <h2>How far it can go</h2>
+  <p class="sub">Read from the bottom up. Each step lists what it would take.</p>
+  <div class="ladder" style="margin-top:14px">
+    <div class="rung here"><div class="lvl">LEVEL 1</div><div class="t">A careful lab notebook</div><div class="need">Ten findings, all reproducible, loosely connected.</div><span class="herelab">You are here</span></div>
+    <div class="rung"><div class="lvl">LEVEL 2</div><div class="t">A workshop paper or strong technical post</div><div class="need">Pick one claim, write it up cleanly, have a human check the key numbers. Reachable in a few weeks with what exists.</div></div>
+    <div class="rung"><div class="lvl">LEVEL 3</div><div class="t">A main-track conference paper</div><div class="need">At least one queued test lands clearly, shown on a third and larger model, in normal chat settings, with a full comparison against recent papers.</div></div>
+    <div class="rung"><div class="lvl">LEVEL 4</div><div class="t">A result people remember</div><div class="need">A specific internal mechanism for the assistant self that can be switched in both directions, or a measured match between model changes and human psychedelic brain data. Neither is in sight yet.</div></div>
+  </div>
+
+  <h3 style="margin-top:24px">The two claims a paper could be built on</h3>
+  <div class="stack" style="margin-top:10px">
+    <div class="card"><h3>A. "The assistant self is a thin, first-word layer"</h3><p class="small">Built from results 1 to 5 and the drift observation. Strongest if the queued drift test confirms that ordinary long chats wear the self away. Practical and relevant to safety.</p></div>
+    <div class="card"><h3>B. "Models know more about their own text than they can report"</h3><p class="small">Built from results 6 and 7 and the queued unspoken-word test. Closest to the awareness question. Needs the most care on newness.</p></div>
+  </div>
+</section>
+
+<!-- ============ PLAN ============ -->
+<section id="plan">
+  <h2>How to go all in</h2>
+  <p class="sub">In order. The first two can start the moment the GPT limit resets.</p>
+  <ol class="steps" style="margin-top:14px">
+    <li><div><b>Resume the lead and finish the three queued tests</b><span>Send "Continue". Expected cost is roughly $75 at the average so far.</span></div></li>
+    <li><div><b>Start a second chat as paper writer and referee</b><span>It attacks each result from outside, checks newness against recent papers, and drafts the paper. It needs no cloud spend, so it does not compete with the lead.</span></div></li>
+    <li><div><b>Choose one claim</b><span>Decide between A and B once the three tests report. Everything else becomes supporting material or is dropped.</span></div></li>
+    <li><div><b>Make the chosen claim hard to dismiss</b><span>Add a third model family and a larger model, test in ordinary chat without supplied openings, and use the workspace lens to show where it happens inside.</span></div></li>
+    <li><div><b>Earn the word "psychedelic"</b><span>Test the signatures human studies report, such as more varied activity and weaker high-level expectations, on the model. Without this the link stays a metaphor. About $60 as a separate line.</span></div></li>
+    <li><div><b>Bring in a human check</b><span>A person re-reads a sample of the raw answers behind the main numbers. A submission needs human authors who stand behind the work.</span></div></li>
+    <li><div><b>Write for NeurIPS</b><span>Its deadline usually falls in May, which leaves time. ICML's usually falls in late January, which is too close.</span></div></li>
+  </ol>
+</section>
+
+<!-- ============ MONEY ============ -->
+<section id="money">
+  <h2>Money and housekeeping</h2>
+  <div class="card" style="margin-top:14px">
+    <div class="viz-title">Cloud budget, $500 total</div>
+    <div class="budget" role="img" aria-label="Between 167 and 203 dollars spent of 500, with a stop line at 450">
+      <div class="sure" style="width:33.4%"></div>
+      <div class="maybe" style="left:33.4%;width:7.2%"></div>
+      <div class="stop" style="left:90%"></div>
+    </div>
+    <div class="scale"><span>$0</span><span>$167–203 spent</span><span>stop $450</span><span>$500</span></div>
+    <p class="small">The solid part is the lead's lower estimate and the lighter part its upper estimate. It stops launching paid work when actual spend reaches $450. Roughly $250 remains.</p>
+    <div class="kv">
+      <div><div class="k">Check once</div><p>Open the AWS Billing page for the true figure, and the EC2 page (N. Virginia) to confirm no machines are running.</p></div>
+      <div><div class="k">Tidy up</div><p>The lead's work lives on its own branch and has not been merged into the main one.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WORDS ============ -->
+<section id="words">
+  <h2>Words used here</h2>
+  <div class="card" style="margin-top:14px">
+    <dl class="gloss">
+      <div><dt>Base model and chat model</dt><dd>The base model is the raw network trained on text. The chat model is the same network after extra training to behave as an assistant.</dd></div>
+      <div><dt>Nudge (perturbation)</dt><dd>A deliberate change to the numbers flowing inside the model while it runs. It is not a prompt and carries no meaning.</dd></div>
+      <div><dt>Random control</dt><dd>A random nudge of the same strength, used for comparison. A real effect must beat it.</dd></div>
+      <div><dt>Personal story</dt><dd>An answer where the model talks as if it had a human past, such as a childhood, instead of saying it is an AI.</dd></div>
+      <div><dt>Confirmed</dt><dd>The goal was fixed before the run, the run was repeated from scratch with matching results, and independent AI referees tried to break it.</dd></div>
+      <div><dt>Sealed test</dt><dd>A final test on questions held back and never looked at during development.</dd></div>
+      <div><dt>Workspace lens</dt><dd>A tool for reading what the model is "holding in mind" at a given moment, taken from recent interpretability research.</dd></div>
+      <div><dt>Word-piece (token)</dt><dd>The small chunk of text a model reads and writes one at a time. "First word" on this page means the first of these.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<footer>
+  Numbers come from the research lead's own saved records as of 27 December 2026, 13:41 UTC. Ratings and odds are Claude's estimates. No human has reviewed the experiments.
+</footer>
+
+</div>
+</body>
+</html>
