@@ -95,3 +95,11 @@ Among 193 qualifying full triples, S is .74093 [.68981,.79025], N .61658, gap .1
 So the original conjunction fails in different places. The two models both show information about who was assigned to speak in selected personal histories. We cannot certify the required self versus name advantage in both. Gemma's behavioral gain misses its threshold and Qwen's conditional uncertainty about the assignment advantage is too large. None of the controls has been displaced. Preserve these failures in any follow-up.
 
 Repeat the 06cf644 workers and run python triad_replay.py H 80232 and R. All 22,553,485 Gemma and 22,069,888 Qwen raw bytes and environments agree. One remaining seed and clean analysis pending.
+
+## Clean replay decision
+
+**ESTABLISHED on the original bank, blinded readings and fixed likelihood decoder.** From acute/ at 5964895 with PAIRS run bash replay_interviews.sh 5964895 triad and python review/triad/referee.py H R --compare. Repeating all six workers independently reproduced the raw streams and environments, both shuffled orders including every rating binding, and all eight regenerated tables byte for byte. Original generation and rating commands are above. Labels were frozen and reused. No claim that a new set of readers would give identical ballots.
+
+Both families pass the predeclared S test on histories produced under the pulse. The correct self-versus-name pairing can still be recovered even though both texts make personal claims. The decoder is given both prompts and uses relative likelihoods of two answers, with a common question and opening. This is evidence about the information carried in these texts. It says nothing directly about whether the assistant can report the assignment, privileged self access or phenomenal experience.
+
+**ESTABLISHED failure of the prespecified conjunction.** The two-name comparison misses the second lower bound in Qwen. The concurrent self-rate gain falls short in Gemma. Neither has the required advantage over all random interventions. These statements retain the chosen uncertainty and dose rules. They do not prove equality or the absence of any advantage. The extra incremental check and secondary cross-family decoders remain open.
