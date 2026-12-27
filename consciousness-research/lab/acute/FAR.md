@@ -25,3 +25,9 @@ This uses a tangent lower bound for the squared numerator and a chord upper boun
 ## Planned workers
 
 Run two forecast workers and two independent repeats. Run one worker per architecture per mask class for the answers and repeat all four. Twelve tagged jobs including repeats at $6 allowance each, same execution cap, shutdown and no credentials in the worker. Provision $428.92. No paid job before a separate code lock. The earliest supplementary forecast must precede the corresponding answer worker on both architectures. Results here do not replace the earlier tests.
+
+## Forecast worker lock
+
+From acute/ run mkdir -p /tmp/far-try and python far_predict.py g compute /tmp/far-try then python far_predict.py g table /tmp/far-try. Likewise q. The small weight checks pass both sign and sparse projections on four combined seeds including two new ones. Each mask is checked against the actual forward displacement on the first batch. No labels or model outputs from the new questions are used.
+
+On this revision run STUDY_MODEL=H bash remote.sh and R on independent workers twice. Store arrays in outputs/far_predict and outputs/far_predict_replay, with tangent.environment.txt alongside tangent.npz for each. Use python far_predict.py H table and repeat R, then python paired_replay.py far_predict H R. Require exactly the old clean scores, coefficients and layers. Matrix widths differ from the original forecast, so require each overlapping projection within 2e−5 absolute of the original 64 calibration seeds. Require exact agreement on all arrays and packages between the two new runs. The replay utility now explicitly checks the tangent array schema in addition to its original order array schema. Before any answer launch require committed tables and overlap checks. Replay is required before a positive claim.

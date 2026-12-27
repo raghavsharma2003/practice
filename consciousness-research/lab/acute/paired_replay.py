@@ -1,4 +1,4 @@
-"""Fresh worker checks for YOKED and ORDER. Include named arrays and environment."""
+"""Fresh worker checks for raw output streams and model arrays. Include named arrays and environment."""
 import sys,hashlib
 from pathlib import Path
 import numpy as np
@@ -7,7 +7,12 @@ from analyze import write
 
 def arrays(a,b):
     with np.load(a) as x,np.load(b) as y:
-        assert set(x)==set(y)=={'own','cross','first','special'}
+        if a.name.endswith('.order.npz'):
+            expected={'own','cross','first','special'}
+        else:
+            assert a.name.endswith('.tangent.npz')
+            expected={'layers','seeds','coeff','gap','projections','decisions','groups','regions'}
+        assert set(x)==set(y)==expected
         for name in sorted(x):
             v,w=x[name],y[name]
             assert v.shape==w.shape and v.dtype==w.dtype
@@ -21,7 +26,7 @@ def arrays(a,b):
 def audit(study,m):
     a=Path('outputs')/study
     b=Path('outputs')/(study+'_replay')
-    raw={'yoked':'rowdose','order':'order','forecast':'broad','tangent':'tangent','stranger':'stranger'}[study]
+    raw={'yoked':'rowdose','order':'order','forecast':'broad','tangent':'tangent','stranger':'stranger','far_predict':'tangent'}[study]
     name=m+'.'+raw
     env=name+'.environment.txt'
     checks=[compare(a/env,b/env)]

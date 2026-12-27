@@ -35,8 +35,8 @@ def predict(g,d,sign,subset):
     sub=(d2@subset).sqrt()
     return torch.stack((v0,v1*(d.shape[-1]/(d.shape[-1]//8))**.5,v1*norm/sub.clamp_min(1e-12)),0)
 
-def real_check(pred,g,d,j,seeds):
-    for i in [0,len(seeds)-1]:
+def real_check(pred,g,d,j,seeds,check_all=False):
+    for i in (range(len(seeds)) if check_all else [0,len(seeds)-1]):
         for slot,key in [(0,'sign_1'),(2,'lag_8')]:
             z=mask_change(d,seeds[i],j,0,key)
             actual=(g*z).sum(2)
@@ -90,7 +90,7 @@ def zones(rows,b):
     assert torch.equal(all_slots.long(),regions.sum(0))
     return regions.float()
 
-def assessment(m,path):
+def assessment(m,path,pending=NEW,check_all=False):
     large=m in 'RH'
     dev='cuda' if large else 'cpu'
     torch.manual_seed(772)
@@ -102,7 +102,7 @@ def assessment(m,path):
     model=load(m,1,dev)
     depth=len(model[0].layers)
     indices=list(range(depth//3)) if kind=='branch' else list(range(depth//3,2*depth//3))
-    seeds=OLD+NEW if large else OLD[:2]+NEW[:2]
+    seeds=OLD+pending if large else OLD[:2]+pending[:2]
     n=model[0].layers[indices[0]].mlp.down_proj.in_features
     matrices={j:random_units(n,j,dev,seeds) for j in indices}
     coeff=torch.zeros((len(indices),3,n),device=dev,dtype=torch.float64)
@@ -120,7 +120,7 @@ def assessment(m,path):
         for k,(j,g,d) in enumerate(details):
             assert torch.isfinite(g).all() and torch.isfinite(d).all()
             pred=predict(g,d,*matrices[j])
-            if i==0:real_check(pred,g,d,j,seeds)
+            if i==0:real_check(pred,g,d,j,seeds,check_all)
             total+=torch.einsum('gnts,ant->gans',pred,area).double()
             beta=torch.einsum('ant,ntu->anu',area,d*g).double()
             coeff[k]+=(beta[:,::2]-beta[:,1::2]).sum(1)/(len(entries)//2)
