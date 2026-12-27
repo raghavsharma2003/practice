@@ -16,7 +16,7 @@ source /opt/experiment/bin/activate
 export PIP_DISABLE_PIP_VERSION_CHECK=1
 python -m pip install -q --no-cache-dir requests==2.34.2
 : "${STUDY_MODEL:?use H for Gemma or R for Qwen}"
-python ../after/weights.py "${STUDY_MODEL}1" "${STUDY_MODEL}0" &
+python ../after/weights.py "${STUDY_MODEL}1" &
 fetch=$!
 echo "Installing GPU PyTorch"
 python -m pip install -q --no-cache-dir torch==2.8.0 --index-url https://download.pytorch.org/whl/cu128
@@ -26,4 +26,4 @@ python -m pip freeze >/opt/outputs/environment.txt
 python -c 'import torch,transformers; print(torch.__version__,transformers.__version__,torch.cuda.is_available());assert torch.cuda.is_available()'
 wait "$fetch"
 echo "Checkpoints verified"
-python stranger.py "$STUDY_MODEL" /opt/outputs
+python far.py "$STUDY_MODEL" sign /opt/outputs

@@ -43,3 +43,9 @@ Run python far.py H and R with pinned tokenizers. Each gives 192 role prompts, m
 ## Prediction freeze
 
 From acute/ at 827b5ce run the two forecast workers as specified above. At this revision run python far_predict.py H table and repeat R. The 128 candidate predictions for each family are fixed here. The clean arrays and seed overlaps pass. Maximum absolute projection deviations due to different matrix widths are .000005639 or less Gemma and .000011504 or less Qwen, both inside .00002. No fresh answer run has been launched. The independent forecast and answer workers are still needed for replication.
+
+## Response execution
+
+Both score tables were committed and pushed at 5e467cc. Use STUDY_MODEL=H bash remote.sh and R here for the sign responses and at the next revision for sparse. Repeat all four on independent workers. Preserve H.sign.far.txt.gz, H.sign.far.environment.txt and corresponding files for every class and model under outputs/far and outputs/far_replay. Use gzip -n -6 for archival. Keep the expected positive sign and sparse correlations at .40 or higher. The most fragile prediction remains Qwen sparse. No passing result without all the lower limits and the disputed-label checks above.
+
+With PAIRS in acute/ after both packets per model arrive use python stop_audit.py far, python far_stats.py H export /tmp/farH and the R equivalent. Bind each pair of masked votes to its packet as in TRIAD. Score by python far_stats.py H score and R. Require python review/far/referee.py H --packets /tmp/farH --votes review/far/H --compare and R. Repeat analysis on fresh tapes with bash replay_interviews.sh REV far.
