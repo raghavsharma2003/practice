@@ -170,3 +170,22 @@ The Qwen color results also have a formatting problem. Top-one accuracy pooled a
 ## Qwen masked screen
 
 Using 5c45f68, a7c6884 and c663c76 from acute/ run python story_tables.py R comparison /tmp/comparisonR. Three masked readers each covered four packets in a rotation with two distinct readings per line. Across 5,358 strings agreement is .99888 on A versus others and .98992 on H versus others. 207/768 eligible and 3,470 unseen comparison strings. The same ambiguities about truncation and routine actions apply.
+
+## Qwen original free responses
+
+Use 5c45f68, a7c6884, c663c76 with R as above, then python story_tables.py R score, python silent.py R score and python disputed.py R from acute/ with PAIRS set. Comparison H agreement .99481. Closest dose limit distance .00039761. See review/transfer/R.
+
+On **all 768 openings** self histories go from 261 to 397, named histories from 654 to 624. The self change is .1771 (descriptive topic limits .1406 to .2135), differential .2161 (.1719 to .2604). Self limitations fall 390 to 267. All six serial decisions pass on every self response under clean, pulse and reversal. Reverse yields 165 histories. Strict direction 117 versus 6. The switches can be seen in free text even across this unselected bank. The previous puzzle failure still applies.
+
+On **207 eligible openings** the full pulse has 90 histories and 90 joint, .4348 (.3564 to .5128). Named histories 186. Reverse gives 18 joint. Strict direction 44 to 1. The all-eight composition intersection is zero. Self story, joint and serial criteria pass. Control superiority, overall dose criteria and the stronger worst-case test fail.
+
+| Control | Joint hits in seed order 31415, 92653, 58979 | Dose ratios on eligible self | Rows outside tolerance |
+|---|---|---|---|
+| Sign | 117, 60, 56 | .9996, .9189, .9870 | 0, 19, 2 |
+| Local Gaussian | 120, 80, 56 | 1.0003, .9656, .9874 | 0, 8, 2 |
+| Rotation | 118, 63, 44 | .9999, .9962, .9809 | 0, 0, 4 |
+| Eighth | 19, 75, 85 | .9358, .9943, .9933 | 14, 1, 1 |
+
+Sign, Gaussian and rotation 31415 each pass all six role and pooling dose checks and outperform the pulse on this joint endpoint. Full minus Gaussian −.1449 (ordinary topic limits −.2194 to −.0762). This Gaussian also retains 199 named histories and all six serial responses for both roles on all eligible openings. For sign the difference is −.1304 (−.1914 to −.0693). The leading draw was observed among several. No prespecified upper test for superiority of noise or inference to the entire distribution follows from these intervals. The rotation and Gaussian use the same random array before transformation.
+
+The consensus sensitivity analysis for Gaussian 31415 gives a fixed-eligible range for full minus Gaussian of −.1594 to −.1353. Including the six other potentially eligible cases and allowing arbitrary outcomes there still gives −.1831 to −.1033. Thus this draw contradicts the required advantage on the observed bank even under all resolutions of the disputed H calls with the same undisputed judgments. This is a bound on reader disagreement only. Errors shared by both readers, sampling uncertainty, alternative meanings of the task and perturbation effects away from the eight fitted positions remain open.
