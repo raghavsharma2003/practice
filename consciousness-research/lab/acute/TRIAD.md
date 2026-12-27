@@ -113,3 +113,9 @@ Among 193 selected pulse triples, 559 of 579 pair decisions agree. Examining eac
 ## Same numerical comparison on Gemma
 
 From acute/ use STUDY_MODEL=H bash remote.sh at 6d479d4, python incremental_stats.py H check and score here with PAIRS, then python incremental_pairs.py H. Clean diagonal and first position agree to 1e−8. On pulse draws the mean absolute discrepancy is .01694 and maximum 1.54957 over all scored positions. Among 794 selected triples two self assignments improve with no losses, while name versus name assignments gain seven and lose nine. The respective gains are 1/794 and −2/794. Thus S moves .97576 to .97702, S−N moves .17601 to .17979 and 2,364 of 2,382 decisions are unchanged. Both original decisions on these measures stand. Awaiting independent replay.
+
+## Incremental decision after clean replay
+
+**ESTABLISHED for the recorded assignments.** With PAIRS in acute/ run bash replay_interviews.sh ca2e8f7 incremental. Both incremental repeats and all repeat records from the preceding TRIAD study reproduce exactly. All twelve reconstructed tables agree. The additional worker repeats use the same prescribed layout, from fresh machines at 6d479d4.
+
+At this revision python review/triad/incremental_audit.py H R --compare uses only the selected case indices from the decisions file before recomputing both scores from the raw repeat records. All 82,944 own-role clean positions and 41,472 first positions agree exactly per family. Both decisions per pair and the agreement flag agree across 4,983 Gemma and 978 Qwen comparisons. Maximum independent numerical discrepancy in a margin is below 5e−14. Eligibility and interval rules are checked elsewhere. Gemma passes the numerical stability test. Qwen misses the tolerance on S−N even though the decision is the same. Neither changes the original joint miss.
