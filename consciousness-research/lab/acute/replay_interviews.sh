@@ -10,7 +10,8 @@ case "${2:?stage}" in
     reporting) studies=(triad incremental reporting) ; extra=(review/triad incremental_inputs reporting_inputs) ;;
     recurrence) studies=(relay recurrence) ; extra=(outputs/transfer review/transfer review/relay review/recurrence) ;;
     triad) studies=(triad) ; extra=(review/triad) ;;
-    relay) studies=(relay) ; extra=(outputs/transfer review/transfer review/relay) ;;
+    relay) studies=(relay) ; extra=(outputs/transfer review/transfer review/relay outputs/{H,R}.attribution_overlap.csv outputs/branch_match.csv) ;;
+    unseeded) studies=(unseeded) ; extra=(review/unseeded) ;;
     incremental) studies=(triad incremental) ; extra=(review/triad incremental_inputs) ;;
     stranger) studies=(triad stranger) ; extra=(review/triad) ;;
     far) studies=(far_predict far) ; extra=(outputs/tangent review/far) ;;
@@ -46,7 +47,19 @@ for d in "${studies[@]}"; do
                 for seed in 912301 912302 912303; do python relay_stats.py "$m" replay "$seed"; done
             done
             files=(outputs/relay/*.csv)
-            expected=8 ;;
+            expected=8
+            if [[ "$2" == relay ]]; then
+                files+=(outputs/{H,R}.attribution_overlap.csv outputs/branch_match.csv)
+                expected=11
+            fi ;;
+        unseeded)
+            for m in H R; do
+                for seed in 823201 823202 823203; do
+                    for k in a b; do python unseeded_stats.py replay "$m" "$seed" "$k"; done
+                done
+            done
+            files=(outputs/unseeded/*.csv)
+            expected=2 ;;
         reporting)
             for m in H R; do python reporting_stats.py "$m" replay; done
             files=(outputs/reporting/*.csv)
@@ -86,6 +99,16 @@ for d in "${studies[@]}"; do
     mv "outputs/${d}_replay" "outputs/$d"
     rm -f -- outputs/"$d"/*.csv
     case "$d" in
+        unseeded)
+            for m in H R; do
+                for k in plain question; do
+                    python unseeded_stats.py export "$m" "$k" "$work/$k$m"
+                    flag=rebuild
+                    if [[ "$k" == question ]]; then flag=rebuild_question; fi
+                    python bind_votes.py "$flag" "$work/$k$m" "review/unseeded/$m/$k"
+                done
+            done
+            python unseeded_stats.py score ;;
         reporting)
             mv reporting_inputs "$work/original/"
             for m in H R; do
@@ -111,6 +134,10 @@ for d in "${studies[@]}"; do
                 python "${d}_stats.py" "$m" score
             done ;;
     esac
+    if [[ "$2" == relay ]]; then
+        for m in H R; do python attribution_overlap.py "$m"; done
+        python branch_match.py outputs/relay outputs/branch_match.csv
+    fi
     for f in "${files[@]}"; do
         cmp "$f" "$work/original/$f"
         echo "PASS $f"

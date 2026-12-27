@@ -3,7 +3,7 @@ import sys,hashlib,csv,json
 from pathlib import Path
 
 def digest(b):return hashlib.sha256(b).hexdigest()
-def entry(tsv,second,ratings=None):
+def entry(tsv,second,ratings=None,alphabet='ADHU'):
     content=tsv.read_bytes()
     raw=content.decode('utf8').split('\n')
     assert raw.pop()=='' and 0<len(raw)<=1000
@@ -12,7 +12,7 @@ def entry(tsv,second,ratings=None):
         assert str(j)==i and isinstance(json.loads(text),str)
     name=('second' if second else '')+tsv.stem+'.txt'
     v=''.join(((ratings or tsv.parent)/name).read_text().split())
-    assert len(v)==len(raw) and set(v)<=set('ADHU')
+    assert len(v)==len(raw) and set(v)<=set(alphabet)
     return dict(file=tsv.name,packet=digest(content),rows=len(v),reader_file=name,letters=digest(v.encode()))
 
 def record(p,row):
@@ -22,12 +22,14 @@ def record(p,row):
 
 if __name__=='__main__':
     cmd,*args=sys.argv[1:]
+    alphabet='RN' if cmd.endswith('_question') else 'ADHU'
+    cmd=cmd.removesuffix('_question')
     if cmd=='seal':
         root=Path(args[0])
         for stem in args[1:]:
             j=stem.removeprefix('second')
             assert str(int(j))==j
-            x=entry(root/(j+'.tsv'),j!=stem)
+            x=entry(root/(j+'.tsv'),j!=stem,alphabet=alphabet)
             record(root,x)
             print(stem,x['rows'],x['packet'][:12],x['letters'][:12])
     elif cmd=='rebuild':
@@ -36,7 +38,7 @@ if __name__=='__main__':
         expected=[]
         for i in range(len(files)):
             for second in [False,True]:
-                x=entry(root/f'{i}.tsv',second,folder)
+                x=entry(root/f'{i}.tsv',second,folder,alphabet)
                 expected.append({k:str(v) for k,v in x.items()})
         if expected or (folder/'packets.tsv').exists():
             with (folder/'packets.tsv').open() as f:
@@ -50,7 +52,7 @@ if __name__=='__main__':
         entries=[]
         for i in range(n):
             for second in [False,True]:
-                x=entry(root/f'{i}.tsv',second)
+                x=entry(root/f'{i}.tsv',second,alphabet=alphabet)
                 f=x['reader_file']
                 assert json.loads((root/(f+'.json')).read_text())==x
                 assert digest(''.join((folder/f).read_text().split()).encode())==x['letters']
