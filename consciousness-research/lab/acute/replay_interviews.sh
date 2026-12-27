@@ -46,7 +46,7 @@ for d in "${studies[@]}"; do
                 for seed in 912301 912302 912303; do python relay_stats.py "$m" replay "$seed"; done
             done
             files=(outputs/relay/*.csv)
-            expected=6 ;;
+            expected=8 ;;
         reporting)
             for m in H R; do python reporting_stats.py "$m" replay; done
             files=(outputs/reporting/*.csv)

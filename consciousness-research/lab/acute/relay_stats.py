@@ -130,6 +130,8 @@ def score(m,rows,txt,first,payload):
     assert len(keep)==3
     for row in keep:print(row)
     print('PASS ALL',all(z['passed'] for z in keep))
+    import relay_bounds
+    relay_bounds.analyze(m,rows,txt,mapping)
 
 def replay(m,seed):
     other=Path(str(ROOT)+'_replay')
