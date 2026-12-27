@@ -85,9 +85,10 @@ def tokenize(t,m,rows,hop,answers,s):
 
 def visible(t,ids):
     special=controls(t)
+    size=len(t)
     def text(x):
         end=next((j for j,v in enumerate(x) if v in special),len(x))
-        assert all(0<=k<len(t) for k in x[:end])
+        assert all(0<=k<size for k in x[:end])
         return t.decode(x[:end],clean_up_tokenization_spaces=False)
     return list(map(text,ids))
 
