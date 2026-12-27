@@ -8,6 +8,7 @@ rev=${1:?revision}
 case "${2:?stage}" in
     origins) studies=() ; extra=(outputs/transfer review/transfer) ;;
     reporting) studies=(triad incremental reporting) ; extra=(review/triad review/reporting incremental_inputs reporting_inputs elicitation{1,2,3}.txt) ;;
+    control) studies=(relay recurrence control) ; extra=(outputs/transfer review/transfer review/relay review/recurrence review/control control_inputs) ;;
     recurrence) studies=(relay recurrence) ; extra=(outputs/transfer review/transfer review/relay review/recurrence) ;;
     triad) studies=(triad) ; extra=(review/triad) ;;
     relay) studies=(relay) ; extra=(outputs/transfer review/transfer review/relay outputs/{H,R}.attribution_overlap.csv outputs/branch_match.csv) ;;
@@ -29,7 +30,7 @@ git archive "$rev" -- "${paths[@]}" | tar -x -C "$work"
 cd "$work/$lab"
 export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=4
 mkdir "$work/original"
-if [[ "$2" == relay || "$2" == recurrence || "$2" == origins ]]; then
+if [[ "$2" == relay || "$2" == recurrence || "$2" == control || "$2" == origins ]]; then
     mv relay_inputs.json "$work/original/"
     python relay_inputs.py
     cmp relay_inputs.json "$work/original/relay_inputs.json"
@@ -64,6 +65,12 @@ for d in "${studies[@]}"; do
             for m in H R; do python reporting_stats.py "$m" replay; done
             files=(outputs/reporting/*.csv)
             expected=8 ;;
+        control)
+            for m in H R; do
+                for seed in 912301 912302 912303; do python control_stats.py replay "$m" "$seed"; done
+            done
+            files=(outputs/control/*.csv outputs/control/*.jsonl)
+            expected=4 ;;
         recurrence)
             for m in H R; do
                 for seed in 912301 912302 912303; do
@@ -99,6 +106,8 @@ for d in "${studies[@]}"; do
     mv "outputs/${d}_replay" "outputs/$d"
     rm -f -- outputs/"$d"/*.csv
     case "$d" in
+        control)
+            for m in H R; do python control_stats.py score "$m"; done ;;
         unseeded)
             for m in H R; do
                 for k in plain question; do
