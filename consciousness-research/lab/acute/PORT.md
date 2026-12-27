@@ -32,3 +32,18 @@ Expect positive sensitivity on unfiltered direct prompts with attenuation on the
 In acute/ set PAIRS to the pinned tokenizer directory. Use python port.py H and python port.py R to rebuild inputs from TRANSFER. Only direct greedy IDs enter these files. The worker never receives scores or labels. Run python port_stats.py test for synthetic cancellations and a separate cell-by-cell KL computation. For the small model, use the earlier transfer fixture in /tmp/silentgrid with mkdir -p /tmp/porttoy then python port.py g /tmp/porttoy /tmp/silentgrid and python port_stats.py g /tmp/porttoy /tmp/silentgrid. In the first CPU draft the final float32 projection on 16 instead of eight rows differed by up to .000002595 KL, failing the required tolerance. Using the exact original projection size on the small case gave zero maximum error. Both implementations use 48 rows on the large runs. Keep the 1e−8 gate and check all identical path prefixes separately.
 
 On the revision adding these commands use STUDY_MODEL=H bash remote.sh and STUDY_MODEL=R bash remote.sh. Expect greater susceptibility to the full change for self on direct prompts, attenuation under the directory and at least one comparison of equal or greater size. Keep all four predeclared tests per presentation and every draw. Put .port.npz and .port.environment.txt in outputs/port, then run python port_stats.py H and R. The two fresh tagged workers have the same execution limit and shutdown. Allow an additional $12 for both, $439.60 cumulative provision including pending work. Reconcile the completed part of this provision before further reservations.
+
+## Both families, unselected
+
+OPEN. Workers at 2c81103, commands above, then python port_paths.py on this revision. Both diagonal errors were exactly zero. Values below are means, with simultaneous one-sided lower endpoints in parentheses. Separation is in nats over the path, other scores in nats per position. The final column ranks the speakers by change. Results for every control, assignment order, and first prediction are in outputs/port.
+
+|Model and presentation|Clean separation|Raw|Crossed|Change|Self ranked higher|
+|---|---:|---:|---:|---:|---:|
+|Gemma direct|17.722 (16.368)|.03387 (.02417)|.04312 (.03016)|.03850 (.02843)|75.13%|
+|Gemma directory|3.269 (2.858)|.00644 (.00361)|.02320 (.01835)|.01482 (.01188)|74.74%|
+|Qwen direct|5.693 (5.099)|−.00476 (−.01287)|.01216 (.00212)|.00370 (−.00499)|48.83%|
+|Qwen directory|.560 (.473)|−.00160 (−.00340)|−.00534 (−.00810)|−.00347 (−.00560)|39.32%|
+
+Every assignment check passes. Gemma direct clears all gates. Its directory raw contrast falls below .010. Qwen fails both presentations. The direct path log odds separating the two speakers shrink by 2.749 and 2.608 nats on average. Under the self instruction Gemma gains .373 nat on the named continuation and loses 1.192 on its own. Qwen loses .547 on the named continuation too, while losing 1.428 on its own. Reduced separation can coexist with worse fit to both speakers.
+
+Descriptive check on the highest eighth of change values within each presentation, chosen after seeing the means. On direct self prompts the respective losses on self paths are 2.621 and 3.261, against gains of .842 and .228 on named paths. For directory self prompts the self and named shifts are −.065 and +.215 for Gemma, −1.134 and −.951 for Qwen. Sorting on change selects extreme responses. The average is sensitive to the sample of prompts. The results do not give a portable ranking rule, a selective mechanism, or an independently replicated contrast.
