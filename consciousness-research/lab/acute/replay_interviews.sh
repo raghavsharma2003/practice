@@ -87,7 +87,7 @@ for d in "${studies[@]}"; do
         far)
             python far_replay.py H R
             files=(review/far/{H,R}/*.csv)
-            expected=4 ;;
+            expected=6 ;;
     esac
     [[ ${#files[@]} -eq "$expected" ]]
     for f in "${files[@]}"; do
@@ -132,7 +132,12 @@ for d in "${studies[@]}"; do
                     python bind_votes.py rebuild "$work/$d$m" "review/$d/$m"
                 fi
                 python "${d}_stats.py" "$m" score
-                if [[ "$d" == far ]]; then python far_rates.py "$m"; fi
+                if [[ "$d" == far ]]; then
+                    python far_rates.py "$m"
+                    python review/far/referee.py "$m" --packets "$work/$d$m" --votes "review/far/$m" --compare
+                    python review/far/disputes.py "$m" --packets "$work/$d$m" > "$work/$m.adverse.json"
+                    python far_compare.py "$work/$m.adverse.json"
+                fi
             done ;;
     esac
     if [[ "$2" == relay ]]; then

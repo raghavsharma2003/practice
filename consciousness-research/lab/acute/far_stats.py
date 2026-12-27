@@ -169,7 +169,7 @@ def statistics(x,y,delta,w,j):
         lo,hi,adj=np.quantile(np.concatenate(distribution),[.025,.975,.025/4])
         result.update({name+'_low':lo,name+'_high':hi,name+'_lower4':adj,name+'_adverse':adverse})
     r=float(safe_corr(x,full))
-    ordinary=r>=.40 and min(result['mask_lower4'],result['joint_lower4'])>0
+    ordinary=r>=.40 and all(np.isfinite(t) and t>0 for t in (result['mask_lower4'],result['joint_lower4']))
     robust=ordinary and cert and max(result['mask_adverse'],result['joint_adverse'])*160<len(j)
     return dict(r=r,active=len(delta),min_dot=positive,certificate=bound,
                 **result,ordinary=ordinary,robust=robust)
@@ -178,6 +178,7 @@ def panels():
     w=counts(bootstrap('transfer'))
     j=np.random.default_rng(6845321).integers(64,size=(100000,64))
     assert w.shape==(len(j),48)
+    assert (w.reshape(-1,3,16).sum(-1)==16).all()
     return w,j
 
 def summary(hist,no,ability,cost):
@@ -235,6 +236,7 @@ def score(m,a,ability,cost):
     for r in result:print(r)
 
 def test():
+    assert safe_corr(np.arange(64.),np.zeros(64))==0
     import itertools
     rng=np.random.default_rng(939)
     w,j=panels()
