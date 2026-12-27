@@ -37,3 +37,9 @@ On both self banks use every resulting pair with unit weight. Require ≥24 dist
 A causal localization check will insert the recorded hidden trajectory at the final prompt position only before reading out, computing the rest of the prefix clean. Test whether availability and transmission change under that restriction. Treat this as secondary. A final-position trajectory can carry stance, word preference and dose together.
 
 No new workers yet. Keep the other locked questions and their thresholds unchanged.
+
+## What the observer knows and when
+
+The first independent reader identified a potential leak. Knowing the controls means knowing the response distributions under each hypothesis. **All free information is invariant under permutation of the live slots.** No marked output, seed, source index, batch neighbor, timing, activation or measurement from a live slot is linked to the observer's slots except the replies, where a reply costs one query. The fair swap is last, after every selection, including any tie handling. Each reply is an independent sample conditional on the underlying slot and query. The bound would not apply with common sampling randomness. Give the linear reader only the two value vectors in the same fair game and the unordered token identities. It must use its fitted ranking without an oracle mapping. See the [independent check](review/unsaid/unsaid_math.md).
+
+From acute/ use python unsaid_inputs.py fixture g q and with PAIRS repeat H R. The exact suffixes are in menu in that file. Eight letter queries, a completion, and a new answer line with the same opening are the unmarked menu. The two marked possibilities repeat all eight letter queries. All query pairs, marks and answer tokens must survive exact retokenization. Run python unsaid_inputs.py freeze H R after the FAR votes. Both simulated branches in a game receive identical query IDs for any given menu entry. The late code and inversion are crossed.
