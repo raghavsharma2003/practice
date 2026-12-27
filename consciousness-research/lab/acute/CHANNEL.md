@@ -55,3 +55,9 @@ Across all 384 the signed clock score falls by .1354 clean and .1875 under full 
 ## Clean analyses of the two arms of the interview
 
 From acute/ run PAIRS=/tmp/atokens bash recheck_paths.sh H 2c7b15b /tmp and similarly for R. Replace PAIRS with the absolute location of the pinned tokenizer directories, and omit the last argument without the original shuffled packets. The script takes just code, input definitions, original compressed records and reviews from the specified snapshot, removes every derived CSV before recomputing, and byte-compares the new files to that snapshot. Both models pass all 17 CSVs each for BINDING, ENVELOPE, CHANNEL and the BINARY tests, plus all 24 original reader packets (5 binding, 7 envelope, 12 channel across both). This checks reproducibility of the analysis given these labels and the ordering of the texts. It is neither a fresh model run nor a new reading.
+
+### Qwen replay and next checks
+
+From acute/ use STUDY_MODEL=R bash remote.sh at 31180ac and again on a new worker at 520f097. Run python channel_replay.py R. All 23,666,005 uncompressed bytes and 1,228 environment bytes match. The new worker checks every sampled token by a separate count of cumulative masses no greater than the uniform draw, even after a special token. This addresses the substitution challenge in BINARY.md. It does not validate masked classifications.
+
+Also independently repeat both YOKED workers at 985ec31 and both ORDER workers at 5bd32cb, same commands and automatic shutdown. Expect equality of every uncompressed row including fitted strengths, off-diagonal statistics, cross-likelihoods, and all environment and array contents. Require exact equality, without tolerances or permitting exclusions. Use outputs/yoked_replay and outputs/order_replay. These replays test computation on identical inputs. They are not additional independent prompts or random effects.
