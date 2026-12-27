@@ -38,3 +38,7 @@ In acute/ run python overlap.py test g with the small ORDER test files in /tmp/o
 ### Gemma
 
 On 31180ac messages scored at 5bd32cb run python overlap.py H then python assignment_check.py H here in acute/. All ten k=0 original estimates match the separate channel analyses to within 1e−12. With the full pulse the common-prefix weighted differences are .00852 bit after one token and .00337 after four. Common masses .33594 and .13876. Simulation lower limits −.04813 and −.05105. Neither difference reaches .025 or has both positive limits. The descriptive ratios to common mass (.02535 and .02432) are different quantities. Failure to establish persistence on the common part does not establish its absence.
+
+### Qwen
+
+Use R as for Gemma. All original k=0 estimates agree within 1e−12. At one and four tokens, respectively, .39076 and .26696 common mass, .04894 and .02794 weighted information losses with topic lower .03581 and .02180. Size and topic tests pass here, with simulation lower −.00631 and −.02634. No certified loss on these matched initial continuations. Preserve both failures.
