@@ -81,7 +81,13 @@ for d in "${studies[@]}"; do
             for m in H R; do python far_predict.py "$m" table; done ;;
         *)
             if [[ "$d" != relay && "$d" != incremental ]]; then python stop_audit.py "$d"; fi
-            for m in H R; do python "${d}_stats.py" "$m" score; done ;;
+            for m in H R; do
+                if [[ "$d" != incremental ]]; then
+                    python "${d}_stats.py" "$m" export "$work/$d$m" > "$work/$d$m.log"
+                    python bind_votes.py rebuild "$work/$d$m" "review/$d/$m"
+                fi
+                python "${d}_stats.py" "$m" score
+            done ;;
     esac
     for f in "${files[@]}"; do
         cmp "$f" "$work/original/$f"

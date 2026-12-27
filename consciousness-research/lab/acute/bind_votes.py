@@ -3,7 +3,7 @@ import sys,hashlib,csv,json
 from pathlib import Path
 
 def digest(b):return hashlib.sha256(b).hexdigest()
-def entry(tsv,second):
+def entry(tsv,second,ratings=None):
     content=tsv.read_bytes()
     raw=content.decode('utf8').split('\n')
     assert raw.pop()=='' and 0<len(raw)<=1000
@@ -11,7 +11,7 @@ def entry(tsv,second):
         i,text=r.split('\t',1)
         assert str(j)==i and isinstance(json.loads(text),str)
     name=('second' if second else '')+tsv.stem+'.txt'
-    v=''.join((tsv.parent/name).read_text().split())
+    v=''.join(((ratings or tsv.parent)/name).read_text().split())
     assert len(v)==len(raw) and set(v)<=set('ADHU')
     return dict(file=tsv.name,packet=digest(content),rows=len(v),reader_file=name,letters=digest(v.encode()))
 
@@ -30,6 +30,18 @@ if __name__=='__main__':
             x=entry(root/(j+'.tsv'),j!=stem)
             record(root,x)
             print(stem,x['rows'],x['packet'][:12],x['letters'][:12])
+    elif cmd=='rebuild':
+        root,folder=map(Path,args)
+        files=list(root.glob('*.tsv'))
+        expected=[]
+        for i in range(len(files)):
+            for second in [False,True]:
+                x=entry(root/f'{i}.tsv',second,folder)
+                expected.append({k:str(v) for k,v in x.items()})
+        if expected or (folder/'packets.tsv').exists():
+            with (folder/'packets.tsv').open() as f:
+                assert expected==list(csv.DictReader(f,delimiter='\t'))
+        print('rebuilt both sets of bindings',len(files))
     else:
         assert cmd=='verify'
         root,folder=map(Path,args)
