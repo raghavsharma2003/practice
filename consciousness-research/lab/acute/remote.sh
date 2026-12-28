@@ -26,15 +26,15 @@ python -m pip freeze >/opt/outputs/environment.txt
 python -c 'import torch,transformers; print(torch.__version__,transformers.__version__,torch.cuda.is_available());assert torch.cuda.is_available()'
 wait "$fetch"
 echo "Checkpoints verified"
-# Set STUDY_LABEL to the public row label. The model argument remains explicit.
+# Only an explicit question shard can be run by this revision.
 case "$STUDY_MODEL" in H) family=agem ;; R) family=aqwen ;; *) exit 2 ;; esac
-IFS=- read -r who job part trial other <<< "${STUDY_LABEL:?see UNSAID.md}"
-[[ "$who" == "$family" && "$job" == unspoken && -z "$other" ]]
+IFS=- read -r who job part trial other <<< "${STUDY_LABEL:?see DELIBERATION.md}"
+[[ "$who" == "$family" && "$job" == think && -z "$other" ]]
 extra=()
-case "$trial" in original) ;; retry) [[ "$STUDY_LABEL" == agem-unspoken-learn-retry ]] ;; reverse) extra=(reverse) ;; *) exit 2 ;; esac
-case "$part" in
-    learn) python unsaid_tokenizer.py "$STUDY_MODEL"
-           python unsaid_train.py "$STUDY_MODEL" /opt/outputs "${extra[@]}" ;;
-    sign|sparse) python unsaid.py "$STUDY_MODEL" "$part" /opt/outputs "${extra[@]}" ;;
-    *) exit 2 ;;
+case "$trial" in original) ;; reverse) extra=(reverse) ;; *) exit 2 ;; esac
+[[ "$part" =~ ^[ns][0-9][0-9]$ ]]
+case "${part:0:1}" in
+    s) mode=shared ;;
+    n) mode=native ;;
 esac
+python reason.py "$STUDY_MODEL" "$mode" "${part:1:2}" /opt/outputs "${extra[@]}"

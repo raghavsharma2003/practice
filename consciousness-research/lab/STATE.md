@@ -2,6 +2,8 @@
 
 **OPEN — claim to test, December 28.** When a brief content-free disturbance changes the first word of a personal answer, a reader of the model’s stored values can identify the unspoken choice more accurately than even an optimal reader of three short reports. After the story is written, the model’s continuation probabilities can identify which role produced it more accurately than its explicit answer even after it reasons about the two possible sources.
 
+**OPEN — control replay and sizing.** In acute/ with PAIRS run python test_reason_join.py H R. All original source decisions are recovered and substituting the same answers in each slot gives zero gain. Run python reason_budget.py for sizing. No deliberation worker launched. Wait for the small fixture repeats and blind scoring check before scheduling.
+
 **OPEN — reporting gates tested without new outcomes.** Use python test_reason_stats.py in acute/ at this checkpoint. Synthetic tests cover reversed mappings, incomplete thoughts, identical texts, nonletters and a perfect pooled readout giving chance replies. No score for any new model output yet. [Implementation](acute/DELIBERATION.md).
 
 **OPEN — all deliberation requests reconstructed from frozen inputs.** In acute/ with PAIRS run python test_reason_inputs.py H R. All 10,728 Gemma and 2,616 Qwen original form 3 requests match token for token. [DELIBERATION](acute/DELIBERATION.md) adds complete prompt-order crossing and an independent native thinking challenge on Qwen. Actual writing, the control gates and the main decisions remain unmeasured. Only UNSAID is in the timed Spot queue.
