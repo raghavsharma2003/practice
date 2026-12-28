@@ -22,6 +22,7 @@ mv outputs/triad_replay outputs/triad
 mv outputs/reporting_replay outputs/reporting
 mv reporting_inputs "$work/inputs"
 python test_reason_stats.py
+python review/reason/think_read.py --test
 for m in "${models[@]}"; do
     python reporting_stats.py "$m" export
     cmp "$work/inputs/$m.json" "reporting_inputs/$m.json"
@@ -36,6 +37,8 @@ mv outputs/reason "$work/first"
 mv outputs/reason_replay outputs/reason
 for m in "${models[@]}"; do
     python reason_stats.py score "$m" "$mode"
+    python review/reason/think_read.py "$m" "$mode" "$work/check.csv" --source original
+    python reason_compare.py "$m" "$mode" "$work/check.csv"
     for x in pairs summary differences;do
         name="$m.$mode.$x.csv"
         cmp "$work/first/$name" "outputs/reason/$name"
