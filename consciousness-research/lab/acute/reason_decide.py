@@ -34,6 +34,17 @@ def column(group,k):
 
 def tab(data,m,mode,draws):
     assert all((v['model'],v['mode'])==(m,mode) for v in data)
+    # Enforce all physical displays before evaluating the visible controls.
+    # Independent of upstream checks on unique token sequences.
+    expected={(i,k,a,v) for i in range(dict(H=794,R=193)[m])
+              for k in range(3) for a in ARMS for v in (0,1) if not v or i%8==0}
+    actual={(r['index'],r['pair'],r['arm'],r['marked']) for r in data}
+    assert expected==actual and len(actual)==len(data)
+    meta={}
+    for r in data:
+        key=r['index'],r['pair']
+        info=tuple(r[k] for k in ('seed','topic','observer','stable'))
+        assert meta.setdefault(key,info)==info
     fields=list(data[0])
     outcomes=['literal','pooled']
     if mode=='native':outcomes+=['literal_low','literal_high','pooled_low','pooled_high']

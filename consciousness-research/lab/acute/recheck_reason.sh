@@ -22,6 +22,7 @@ mv outputs/triad_replay outputs/triad
 mv outputs/reporting_replay outputs/reporting
 mv reporting_inputs "$work/inputs"
 python test_reason_stats.py
+python review/reason/decision_ref.py
 python review/reason/think_read.py --test
 for m in "${models[@]}"; do
     python reporting_stats.py "$m" export
