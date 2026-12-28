@@ -1,6 +1,26 @@
 # RESUME HERE
 
-**OPEN — owner hold.** No new paid work. The experiment queue is empty. QUOTING and deliberation have not launched. Propose three directions for the owner to choose from. At ad67cd7 in acute/ run `python cost_snapshot.py` for $208.57 upper against the $350 stop, and `python market_cost.py` for $170.54 estimated. All 162 jobs are closed for accounting.
+**OPEN — owner choice.** No paid work until the owner picks one. Nothing running or queued. I recommend **1** because it gives an exact limit on what anyone seeing the conversation could achieve, and a real incident shows why that limit matters.
+
+## Three questions to choose from
+
+### 1. Can an agent spot its own unsent guess coming back as a second opinion?
+
+**OPEN — 15% odds.** [Two coding agents shared a name](https://arxiv.org/abs/2612.13980). One mistook its own message for the other's reply. [Gao et al.](https://arxiv.org/abs/2610.06192) already test paying for a fresh reading when reports repeat. Here a service either checks an external fact or echoes a hidden draft. **Can the model use a guess it never wrote in the conversation to decide when to verify?** Any transcript-only strategy earns at most 75 points per 100. Knowing the draft allows 81.25, logging the source allows 87.5. Aim for 78. Try 32 pairs locally. Stop if showing the draft fails, hiding it leaves no gain, or reversing the code erases the gain. [Decision rule, proof and prior work](acute/CHOICES.md#1-can-an-agent-tell-when-a-second-opinion-is-its-own-unsent-guess).
+
+### 2. Should cancelling a plan also erase the model's working state?
+
+**OPEN — 10% odds.** [Sun](https://www.researchsquare.com/article/rs-10730245/v1) already tests duplicate writes after timeouts. [Han](https://arxiv.org/abs/2612.09642v4) shows old state can preserve a persona. Can a retry the model **never issued** still cause a second booking after a reliable receipt says the first succeeded? Compare keeping the state with rebuilding it from identical text. Require ten extra wrong bookings per 100 conflicts and two per 100 unselected cases. Try 48 paired timeouts locally. Stop if the effect follows button labels or an unrelated plan causes as much harm. [Ledger test and prior work](acute/CHOICES.md#2-when-a-plan-is-cancelled-should-the-runtime-discard-the-models-working-state).
+
+### 3. Can the agent spend one review on the particular run it will get wrong?
+
+**OPEN — 20% odds.** [Yang et al.](https://arxiv.org/abs/2606.00251v2) study asking for help before answering. [Kirin](https://arxiv.org/abs/2607.18553v4) compares attempts after visible reasoning. Here two silently disturbed copies face **the identical query** and request help before either writes anything. SQLite scores both answers. Require five more errors caught per 100 checks than the best ordinary routing rule, including confidence. First score 128 pairs locally. Below 10% discordance even perfect routing cannot gain five over a coin. Stop there. [Review test and prior work](acute/CHOICES.md#3-can-an-agent-spend-a-scarce-review-on-the-particular-run-that-will-go-wrong).
+
+**OPEN — common bar.** Odds are my judgments for both Gemma 3 12B and Qwen3.5-9B, three seed panels, adjusted intervals, clean repeat and blind review. These are proposals only. At 4dcb33b in acute/ run `python review/choice/bounds.py` for the limits and `python review/choice/screen.py /tmp/lab-papers-28` for the [literature search](acute/review/choice/README.md), including the last 60 days through December 28. I found close precedents for all three. Priority remains uncertain.
+
+## Closed work and spending hold
+
+**ESTABLISHED — idle December 28.** All 162 jobs closed. The upper estimate is $208.57 against the $350 stop. The market estimate is $170.54. At ad67cd7 in acute/ run `python cost_snapshot.py`, `python market_cost.py` and `python resume_status.py` with the AWS environment for the live check. Both launchers have exited and the hold is in place. No QUOTING or deliberation run. Historical queues below are superseded.
 
 **ESTABLISHED — UNSAID closed.** A reader of the model’s stored values matched the unspoken first tokens to their sources in 98.7% of Gemma pairs and 99.2% of Qwen pairs on the full self bank. The planned reporting test failed. The three-reply bounds were too high and both models failed the visible-answer control. In the direct question, every first reply was an opening quote. We cannot conclude that the models could not report the word.
 
