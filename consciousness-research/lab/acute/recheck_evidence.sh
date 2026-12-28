@@ -9,7 +9,7 @@ work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 cd "$(git rev-parse --show-toplevel)"
 git rev-parse --verify "$rev^{commit}"
-git archive "$rev" -- "$lab/"{*.py,*.json,*.tsv,review/triad,review/evidence,outputs/triad_replay,outputs/reporting_replay,outputs/evidence,reporting_inputs,elicitation{1,2,3}.txt} | tar -xf - -C "$work"
+git archive "$rev" -- "$lab/"{*.py,*.json,*.tsv,review/triad,outputs/triad_replay,outputs/reporting_replay,outputs/evidence,reporting_inputs,elicitation{1,2,3}.txt} | tar -xf - -C "$work"
 cd "$work/$lab"
 export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=4
 mv outputs/evidence "$work/original"
