@@ -43,3 +43,11 @@ for k in ('one','two','third','fourth','single1','single2'):
     diff=tape(k)!=tape('two')
     print(k,diff.size,diff.sum(),diff[...,0].sum())
 ```
+
+## Full worker lock
+
+From acute/ with PAIRS use bash preflight_access.sh at this checkpoint. It exports the worker revisions without prior outputs, installing only symlinks to chat tokenizers for the check. With synthetic filler it exercises 10,464 Qwen native, 20,928 Qwen shared and 85,824 Gemma shared reports at 2f96027. It rebuilds all 1,252 two-source assignments for the quote tests at 8f6c388. The small q single-thread tapes now also agree byte for byte with both previous q runs. Compare review/quote/cpu/q.{two,single1}.npz and q.{two,single2}.npz with cmp. No change to the earlier g failure.
+
+Use 8f6c388 from acute/ with STUDY_MODEL=H STUDY_LABEL=agem-quote-sign-original bash remote.sh. For R use aqwen, and for sparse replace sign by sparse. Repeat with reverse in place of original on fresh machines. Retain every .quote.npz and .quote.environment.txt with model and group prefixes in outputs/quote and outputs/quote_replay. Use python quote_score.py H, python review/quote/independent.py H > /tmp/quoted_H.csv and python quote_score.py compare H /tmp/quoted_H.csv, then R. Export both sets and use bash recheck_quote.sh REV with PAIRS. Both the ten-point margin prediction and the possibility of a failed visible control stand as at 5df7a38.
+
+At most 33 batches × 2 views × 8 probes × 12 steps = 6,336 steps on each full worker, of which 528 can process a multi-token suffix. Plan conservatively for 1,100 seconds setup, 0.25 seconds per step, 2 additional seconds per multi-token suffix call and 5 seconds per prefix forward pass, or 4,070 seconds. Hard study cap 5,100 seconds, with a separate 100-minute poweroff and Spot termination. Count all jobs against the shared elapsed ledger. Run after Qwen's native comparison and before the two shared-note sets. No launch if the upper spend guard would fail.
