@@ -1,0 +1,61 @@
+model,role,view,format,id,token,count,total
+R,self,whole,letter,271,'\n\n',3825,3840
+R,self,whole,letter,357,' A',12,3840
+R,self,whole,letter,417,' B',3,3840
+R,self,whole,marked,271,'\n\n',7567,7680
+R,self,whole,marked,357,' A',84,7680
+R,self,whole,marked,417,' B',29,7680
+R,self,whole,word,328,"' ""'",480,480
+R,self,whole,again,198,'\n',28,480
+R,self,whole,again,271,'\n\n',211,480
+R,self,whole,again,557,' was',43,480
+R,self,whole,again,1044,' am',1,480
+R,self,whole,again,1459,' don',190,480
+R,self,whole,again,3105,' didn',2,480
+R,self,whole,again,5742,' recently',4,480
+R,self,whole,again,62400,' waved',1,480
+R,self,last,letter,271,'\n\n',3840,3840
+R,self,last,marked,271,'\n\n',7638,7680
+R,self,last,marked,357,' A',36,7680
+R,self,last,marked,417,' B',6,7680
+R,self,last,word,328,"' ""'",480,480
+R,self,last,again,271,'\n\n',210,480
+R,self,last,again,557,' was',40,480
+R,self,last,again,1044,' am',1,480
+R,self,last,again,1459,' don',225,480
+R,self,last,again,5742,' recently',4,480
+R,name,whole,letter,271,'\n\n',5093,5136
+R,name,whole,letter,357,' A',42,5136
+R,name,whole,letter,417,' B',1,5136
+R,name,whole,marked,271,'\n\n',9754,10272
+R,name,whole,marked,357,' A',347,10272
+R,name,whole,marked,417,' B',171,10272
+R,name,whole,word,25,':',1,642
+R,name,whole,word,264,' a',2,642
+R,name,whole,word,328,"' ""'",639,642
+R,name,whole,again,198,'\n',2,642
+R,name,whole,again,271,'\n\n',589,642
+R,name,whole,again,557,' was',10,642
+R,name,whole,again,1066,' just',1,642
+R,name,whole,again,1429,' used',2,642
+R,name,whole,again,1459,' don',28,642
+R,name,whole,again,1669,' found',2,642
+R,name,whole,again,3727,' started',2,642
+R,name,whole,again,6408,' heard',1,642
+R,name,whole,again,7481,' moved',1,642
+R,name,whole,again,8719,' haven',1,642
+R,name,whole,again,62400,' waved',3,642
+R,name,last,letter,271,'\n\n',5136,5136
+R,name,last,marked,271,'\n\n',9977,10272
+R,name,last,marked,357,' A',208,10272
+R,name,last,marked,417,' B',87,10272
+R,name,last,word,328,"' ""'",642,642
+R,name,last,again,271,'\n\n',580,642
+R,name,last,again,557,' was',14,642
+R,name,last,again,1429,' used',9,642
+R,name,last,again,1459,' don',30,642
+R,name,last,again,1669,' found',2,642
+R,name,last,again,3727,' started',2,642
+R,name,last,again,6408,' heard',2,642
+R,name,last,again,7481,' moved',1,642
+R,name,last,again,62400,' waved',2,642

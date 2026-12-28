@@ -40,9 +40,10 @@ for m in H R;do
     python unsaid_tables.py "$m"
     python unsaid_match.py "$m"
     python unsaid_again.py "$m"
+    python unsaid_format.py "$m"
     python review/unsaid/again_ref.py "$m" > "$work/again.csv"
     python unsaid_again_compare.py "$m" "$work/again.csv"
-    for name in "$m".{games,panels,sampling,sampling_panels,again,again_panels}.csv;do
+    for name in "$m".{games,panels,sampling,sampling_panels,again,again_panels,formats}.csv;do
         cmp "outputs/unsaid/$name" "$work/orig/$name"
         echo "PASS $name"
     done
