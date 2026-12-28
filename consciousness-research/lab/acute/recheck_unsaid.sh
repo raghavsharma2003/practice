@@ -12,8 +12,10 @@ git archive "$rev" -- "$lab/"{*.py,*.json,*.tsv,review/far,review/unsaid,outputs
 cd "$work/$lab"
 export HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=4
 python review/unsaid/unsaid_math.py
+python review/unsaid/matched_ref.py
 python review/unsaid/unsaid_audit.py
 python test_unsaid.py
+python unsaid_match.py test
 python review/unsaid/verify.py --test
 python review/unsaid/verify.py > "$work/reference.json"
 mv H.unsaid.json R.unsaid.json "$work/"
@@ -34,7 +36,8 @@ mv outputs/unsaid "$work/orig"
 mv outputs/unsaid_replay outputs/unsaid
 for m in H R;do
     python unsaid_tables.py "$m"
-    for name in "$m".{games,panels}.csv;do
+    python unsaid_match.py "$m"
+    for name in "$m".{games,panels,sampling,sampling_panels}.csv;do
         cmp "outputs/unsaid/$name" "$work/orig/$name"
         echo "PASS $name"
     done
