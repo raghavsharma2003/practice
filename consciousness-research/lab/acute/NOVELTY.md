@@ -1,0 +1,17 @@
+# Deliberation decision, 28 December 2026
+
+**What the proposed experiment still adds.** When one perturbed model writes both anonymous stories under different speaker instructions, we would test whether reasoning closes the gap to its clean continuation scores better than equal amounts of unrelated writing or repeated evidence.
+
+**Decision — retire the paid test.** The counterbalanced design would isolate one interesting effect of the writing task. Either outcome remains compatible with ordinary style recognition, and the outside scorer can run the model repeatedly on both hypothetical sources. The reasoner gets text and no such scores. Even a large difference need not imply an inaccessible personal memory. The two-name gap in Gemma is already larger than the self gap. I would spend the next dollar where a change in self-attribution could change a verifiable decision. No new results on thinking.
+
+## Where the broader claim already exists
+
+I checked these versions in full text. The studies ask different questions.
+
+- [Hu, Zheng and Huang, 2410.21716v1](https://arxiv.org/pdf/2410.21716v1), Tables 1–2. Ranking the likelihood of text under candidate authors' examples beats asking for the author, including for the same Llama 3 70B Instruct model. The data are reviews and blog entries. An instruction about stylistic reasoning in the scoring context is different from observing a generated rationale.
+- [Miralles-González et al., 2510.13302v4](https://arxiv.org/pdf/2510.13302v4), §§3–4 and Table 3. They use likelihood under one-shot style transfer and compare with LIP and the stepwise [PromptAV](https://aclanthology.org/2023.findings-emnlp.937/) approach for verification. They also vary the number of reference texts. This covers the general reasoning comparison, with different scoring inputs and calibration. Comparable model scale does not guarantee identical checkpoints or budgets.
+- [Ackerman and Panickssery, 2410.02064v3](https://arxiv.org/pdf/2410.02064v3), §§3.1.2 and 3.2, Appendix A.1. The closest authorship result. The model could usually do better by using perplexity than by its own judgment, which correlated weakly with perplexity. They also manipulate the judgment causally. They ask who wrote the text, with human or other-model alternatives.
+- [Advani, Maharjan and Chaturvedi, 2612.31866v1](https://arxiv.org/pdf/2612.31866v1), Table 2 and §6. Hidden states predict future tool IDs better than three-shot reasoning on τ-bench. On Toolathlon the comparison reverses for two models. The trajectories can come from other models and the verbalized baseline has a single split. It would be misleading to turn that into a general limit on self-report.
+- [Ferrara, 2608.20569v3](https://arxiv.org/pdf/2608.20569v3), Figure 5 and Appendices I–J. Probes separate a concept from an impact-matched disturbance that reports largely fail to distinguish. The study includes writing before answering and a random-initialization control. A model can give information about disruption or location while missing content. This directly anticipates a general claim about a readable trace exceeding a verbal report.
+
+Also see [St. Amand et al., 2608.26159v2](https://arxiv.org/pdf/2608.26159v2), Table 5. Own-text recognition with reasoning already has direct tests. The existing [REPORTING](REPORTING.md) result remains a measurement on a particular bank. Neither it nor [UNSAID](UNSAID.md) establishes consciousness.

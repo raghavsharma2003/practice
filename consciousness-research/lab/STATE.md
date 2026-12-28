@@ -1,10 +1,12 @@
 # RESUME HERE
 
-**OPEN — owner hold.** No new paid work. The experiment queue is empty. QUOTING and deliberation have not launched. Read the five requested papers next, assess novelty, then propose three directions for the owner to choose from. At ad67cd7 in acute/ run `python cost_snapshot.py` for $208.57 upper against the $350 stop, and `python market_cost.py` for $170.54 estimated. All 162 jobs are closed for accounting.
+**OPEN — owner hold.** No new paid work. The experiment queue is empty. QUOTING and deliberation have not launched. Propose three directions for the owner to choose from. At ad67cd7 in acute/ run `python cost_snapshot.py` for $208.57 upper against the $350 stop, and `python market_cost.py` for $170.54 estimated. All 162 jobs are closed for accounting.
 
 **ESTABLISHED — UNSAID closed.** A reader of the model’s stored values matched the unspoken first tokens to their sources in 98.7% of Gemma pairs and 99.2% of Qwen pairs on the full self bank. The planned reporting test failed. The three-reply bounds were too high and both models failed the visible-answer control. In the direct question, every first reply was an opening quote. We cannot conclude that the models could not report the word.
 
 **ESTABLISHED — limited follow-up.** After transferring only the last input position’s activity across layers, a repeated answer line favored its own unspoken token over the alternative by 15.9 points in Gemma and 11.3 in Qwen. This was exploratory in Gemma and predicted before scoring Qwen. It also occurs for named speakers. It shows that internal state can influence another answer without the first token ever being written. It does not show a self-specific effect or awareness. [Scope, controls and failures](acute/UNSAID.md). From acute/ run `PAIRS=/tmp/atokens bash recheck_unsaid.sh ad67cd7`. Fresh repeats reproduced all tables and the independent scorers agreed.
+
+**OPEN — deliberation retired without spending.** When one perturbed model writes both anonymous stories under different speaker instructions, we would test whether reasoning closes the gap to its clean continuation scores better than equal amounts of unrelated writing or repeated evidence. [Five-paper review and decision](acute/NOVELTY.md). The remaining distinction is narrow, and either outcome would still leave the practical cost of a wrong judgment unmeasured.
 
 ## Earlier checkpoints in reverse order
 
