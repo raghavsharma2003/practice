@@ -1,5 +1,11 @@
 # RESUME HERE
 
+**OPEN — claim to test, December 28.** When a brief content-free disturbance changes the first word of a personal answer, a reader of the model’s stored values can identify the unspoken choice more accurately than even an optimal reader of three short reports. After the story is written, the model’s continuation probabilities can identify which role produced it more accurately than its explicit answer even after it reasons about the two possible sources.
+
+**OPEN — how to try to break the claim.** These are different tasks with different information available to the observers. Neither tests experience. First run [UNSAID](acute/UNSAID.md) as locked at 2cd9884. Its within-prompt reversal removes the possibility that a reader is simply detecting which question was asked. Then attack the second sentence directly on the same [REPORTING](acute/REPORTING.md) stories by allowing deliberation, with a matched irrelevant text control, before interpreting a deficit. For the earlier three studies the order is UNSAID, PASSAGE, UNSEEDED. Defer PASSAGE until a discrimination result needs a causal explanation. Its projection tests a pathway but cannot establish verbal access. Drop UNSEEDED from the active plan because spontaneous history rates decide neither sentence. Keep graphs parked.
+
+**OPEN — resumed, replaces the December 27 pause and all prior spending limits.** From acute/ at 262288f run /workspace/aws-tools/bin/python resume_status.py. All project instances terminated and no launchers active on return. Use python market_cost.py for $166.77 estimated through shutdown, python cost_snapshot.py for $203.47 at the upper rate, 150 jobs closed. Stop at $350 incurred by the upper estimate, retaining shutdown headroom. Spot only in us-east-1, initially one 4-vCPU g6e.xlarge from about 05:15 UTC, at most two after capacity becomes available. No on-demand launches. Only our own ledger and tagged resources. The failed Gemma input job remains on record. No new job yet. Older ledger entries and schedules below are historical.
+
 **OPEN — PAUSED by owner, December 27 at 13:33 UTC. This supersedes all earlier queues.** First command on return, read only, from any directory
 
 ```bash
