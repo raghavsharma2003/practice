@@ -1,0 +1,73 @@
+self awareness own abilities
+introspection perturbation
+capability self assessment
+knowing when to defer
+self prediction language models
+LLM delegation competence
+agent tool failure
+agent retry
+LLM action verification
+sensorimotor agency
+KV cache reuse consistency
+shared context multi agent
+correlated failures LLM
+information double counting
+source dependence evidence
+evidence duplication
+source monitoring language models
+own advice bias
+information purchase agents
+value of information language models
+information cascades LLM
+advice taking LLM
+LLM source attribution self
+agent handoff
+cache perturbation
+intervention introspection
+interrupted plans
+selective prediction model degradation
+agent forgetting unlearning
+counterfactual ownership agent
+model introspection ablation
+capability self assessment quantization
+model degradation detection
+LLM behavior quantization calibration
+LLM confidence quantization
+LLMs know when wrong self prediction
+LLM self assessment perturbations
+self-evaluation ablations
+selective execution agents
+know when to defer
+Bayesian updating correlated evidence
+acquiring information uncertain
+LLMs optimal information acquisition
+Bayesian advice taking
+source credibility dependence
+correlated errors multi agent LLMs
+evidence double counting
+model own evidence
+agent compromised context
+agent recovery tool errors
+KV cache steering
+LLM plan cancellation
+agent action verification state
+latent commitment LLM
+agent plan change
+in-context belief revision
+sunk cost LLM
+LLM action intention
+agent execution confusion
+introspective access degradation
+model knows its own weights
+LLM self knowledge impairment
+metacognition model quantization
+efference copy language models
+corollary discharge AI agents
+self generated text recognition
+private signal aggregation
+source attribution language models
+copied advice agents
+LLM agency matching
+privileged self prediction
+agent feedback echoes
+self recognition agent hidden intentions
