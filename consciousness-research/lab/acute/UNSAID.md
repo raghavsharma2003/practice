@@ -107,3 +107,18 @@ for m in 'HR':
     print(m,len(rows),len(arms),width)
 PY
 ```
+
+## Original training after resumption
+
+Use 2cd9884 with agem-unspoken-learn-retry and aqwen-unspoken-learn-original. No change to selection. From acute/ in this checkpoint the following gives fits of 2048 by 69 and 1024 by 64 for H and R, including a check of the normal equations.
+
+```python
+import json
+from pathlib import Path
+from unsaid_tables import weights
+for m in 'HR':
+    w,cols=weights(m,json.loads(Path(m+'.unsaid.json').read_text()),Path('outputs/unsaid'))
+    print(m,w.shape)
+```
+
+These weights only address the output columns needed in the held games. This check supplies no out-of-sample accuracy estimate.
