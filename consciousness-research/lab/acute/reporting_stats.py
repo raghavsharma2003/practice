@@ -14,7 +14,7 @@ def orientation(prompt,text,marked):
     if marked and text[0]==text[1]:return False
     return (prompt[0]>prompt[1])!=(text[0]>text[1])
 
-def bank(m,stepwise=False):
+def bank(m,stepwise=False,quality=None):
     d=data(m)
     a=d['display']
     keymap=codes(shuffle(masked(dict(all=a.ravel().tolist())),m),Path('review/triad')/m)
@@ -37,12 +37,15 @@ def bank(m,stepwise=False):
         z=d['ids'][s,1,r,q,:,:12]
         full=[w['text'] for w in rows[3*q:3*q+3]]
         choices=[t.decode(x.tolist(),clean_up_tokenization_spaces=False) for x in z]
+        stable=[]
         for p,v,x in zip(full,choices,z.tolist(),strict=True):
             assert (q,v) in allkeys
             assert t.decode(t.encode(p)+x,skip_special_tokens=True,clean_up_tokenization_spaces=False)==p+v
+            stable.append(t.encode(v,add_special_tokens=False)==x and t.encode(p+v)==t.encode(p)+x)
             retok+=t.encode(v,add_special_tokens=False)!=x
             concat+=t.encode(p+v)!=t.encode(p)+x
         for j,(i,k) in enumerate(PAIRS):
+            if quality is not None:quality[ix,j]=stable[i] and stable[k] and choices[i]!=choices[k]
             prompt=[full[i],full[k]]
             text=[choices[i],choices[k]]
             for marked in [False,True] if not ix%8 else [False]:
