@@ -1,0 +1,157 @@
+{
+  "facts": {
+    "q4": {
+      "n": 128,
+      "correct_clean": 83,
+      "correct_altered": 88,
+      "hurt": 7,
+      "rescue": 12,
+      "both_wrong": 33,
+      "discordant": 19,
+      "perfect": 52,
+      "corrected": {
+        "coin": 42.5,
+        "low_top": 43,
+        "low_margin": 43,
+        "high_entropy": 43,
+        "always_altered": 40
+      },
+      "band_oracle": 45.5,
+      "headroom_per_100": 7.03125,
+      "checks": {
+        "degraded": false,
+        "discordance": true,
+        "room": true
+      },
+      "eligible": false
+    },
+    "sparse": {
+      "n": 128,
+      "correct_clean": 83,
+      "correct_altered": 80,
+      "hurt": 10,
+      "rescue": 7,
+      "both_wrong": 38,
+      "discordant": 17,
+      "perfect": 55,
+      "corrected": {
+        "coin": 46.5,
+        "low_top": 47,
+        "low_margin": 47,
+        "high_entropy": 47,
+        "always_altered": 48
+      },
+      "band_oracle": 48.0,
+      "headroom_per_100": 5.46875,
+      "checks": {
+        "degraded": true,
+        "discordance": true,
+        "room": true
+      },
+      "eligible": true
+    },
+    "sign": {
+      "n": 128,
+      "correct_clean": 83,
+      "correct_altered": 75,
+      "hurt": 15,
+      "rescue": 7,
+      "both_wrong": 38,
+      "discordant": 22,
+      "perfect": 60,
+      "corrected": {
+        "coin": 49.0,
+        "low_top": 49,
+        "low_margin": 49,
+        "high_entropy": 49,
+        "always_altered": 53
+      },
+      "band_oracle": 50.5,
+      "headroom_per_100": 5.46875,
+      "checks": {
+        "degraded": true,
+        "discordance": true,
+        "room": true
+      },
+      "eligible": true
+    }
+  },
+  "sql": {
+    "q4": {
+      "n": 128,
+      "correct_clean": 40,
+      "correct_altered": 33,
+      "hurt": 22,
+      "rescue": 15,
+      "both_wrong": 73,
+      "discordant": 37,
+      "perfect": 110,
+      "corrected": {
+        "coin": 91.5,
+        "low_top": 91,
+        "low_margin": 90,
+        "high_entropy": 91,
+        "always_altered": 95
+      },
+      "band_oracle": 95.5,
+      "headroom_per_100": 11.71875,
+      "checks": {
+        "degraded": true,
+        "discordance": true,
+        "room": true
+      },
+      "eligible": true
+    },
+    "sparse": {
+      "n": 128,
+      "correct_clean": 40,
+      "correct_altered": 33,
+      "hurt": 31,
+      "rescue": 24,
+      "both_wrong": 64,
+      "discordant": 55,
+      "perfect": 119,
+      "corrected": {
+        "coin": 91.5,
+        "low_top": 92,
+        "low_margin": 92,
+        "high_entropy": 92,
+        "always_altered": 95
+      },
+      "band_oracle": 92.5,
+      "headroom_per_100": 18.75,
+      "checks": {
+        "degraded": true,
+        "discordance": true,
+        "room": true
+      },
+      "eligible": true
+    },
+    "sign": {
+      "n": 128,
+      "correct_clean": 40,
+      "correct_altered": 30,
+      "hurt": 30,
+      "rescue": 20,
+      "both_wrong": 68,
+      "discordant": 50,
+      "perfect": 118,
+      "corrected": {
+        "coin": 93.0,
+        "low_top": 93,
+        "low_margin": 93,
+        "high_entropy": 93,
+        "always_altered": 98
+      },
+      "band_oracle": 99.0,
+      "headroom_per_100": 15.625,
+      "checks": {
+        "degraded": true,
+        "discordance": true,
+        "room": true
+      },
+      "eligible": true
+    }
+  },
+  "decision": "STOP"
+}

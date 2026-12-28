@@ -1,10 +1,12 @@
 # RESUME HERE
 
-**OPEN — question 3 only, free local screen.** No paid machines, no automatic continuation. Questions 1 and 2 are parked by the owner. Recording provenance addresses the first ([related work](https://arxiv.org/abs/2601.06973)) and [Aborted but Not Forgotten](https://arxiv.org/abs/2608.15939) preempts the second.
+**ESTABLISHED — local kill check failed. STOP.** Gemma 3 1B IT answered 83 of 128 factual questions correctly at original BF16 precision and 88 under Q4_0. Quantization broke 7 correct answers and fixed 12 wrong ones. It did not produce the required factual degradation. The other two marks passed. Correctness differed in 19 pairs and a perfect reviewer could gain 7.03 corrections per 100 over the best fixed rule. That is a ceiling. We did not collect review requests.
 
-**OPEN — added question.** After [Ashuach et al.](https://arxiv.org/abs/2604.12373) and [Sherawat et al.](https://arxiv.org/abs/2612.09388), the addition is to test whether a silently quantized model can spend a scarce review on its own impending error more effectively than an observer using answer confidence on the identical question, before anyone sees either answer.
+**ESTABLISHED — secondary results.** On SQL, Q4_0 fell from 40 to 33 correct out of 128. Sparse and sign controls reduced correct answers on both tasks. [Rules locked at 05b1e47](acute/review/triage/LOCK.md) made facts primary. Neither SQL nor a control could rescue this test. [Answers, controls and independent check](acute/review/triage/README.md). From acute/review/triage at f0688c8 run `python collect.py /tmp/triage-answers.jsonl` as documented. On the committed table run `python score.py answers.jsonl | cmp - decision.json` and `python check_table.py answers.jsonl decision.json`.
 
-**OPEN — stop marks fixed before inference.** [Protocol](acute/review/triage/LOCK.md). One local Gemma 3 1B IT Q4_0 comparison, sparse and sign controls. Stop unless factual errors increase, 10% of pairs disagree on correctness and a gain of five extra corrections per 100 checks over every fixed rule remains possible. SQL is scored separately. If possible, require bids to realize that gain and beat the confidence-band oracle by five. No earlier schedule applies.
+**OPEN — unanswered question.** After [Ashuach et al.](https://arxiv.org/abs/2604.12373) and [Sherawat et al.](https://arxiv.org/abs/2612.09388), the addition is to test whether a silently quantized model can spend a scarce review on its own impending error more effectively than an observer using answer confidence on the identical question, before anyone sees either answer.
+
+**ESTABLISHED — closed without paid work.** No request runs, no follow-up plan, nothing queued. The earlier $208.57 upper estimate against the $350 stop is unchanged (acute/ at ad67cd7, `python cost_snapshot.py`). Question 1 is shelved in favor of source logging ([related work](https://arxiv.org/abs/2601.06973)). Question 2 is dropped given [Aborted but Not Forgotten](https://arxiv.org/abs/2608.15939). All prior schedules are superseded.
 
 ## Prior options, superseded by the owner's decision
 
