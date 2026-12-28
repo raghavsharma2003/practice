@@ -82,3 +82,22 @@ Use python reason_budget.py for sizing. One ordering needs six Qwen native shard
 Run python review/reason/think_read.py --test. The independent path uses explicit source identities through display permutations, re-derives note slot boundaries without searching for a placeholder, checks the recorded inputs and recomputes literal, pooled and compliance scores. See [the review](review/reason/think_read.md). A first-stop rule is an ID rule. Some ordinary token strings can spell reserved delimiters. Count these separately, without dropping trials or reclassifying them after seeing responses. The active thinking mode and the disabled template differ even on an empty thought because of the newline boundary.
 
 After collection run python review/reason/think_read.py R native /tmp/independent.csv and python reason_compare.py R native /tmp/independent.csv, with corresponding commands for both shared tests. The isolated script includes these checks on replaced tapes. It also requires byte agreement of the two worker outputs and environments. Incomplete tasks fail coverage rather than silently disappearing.
+
+## Two-order smoke runs and worker lock
+
+Use acute/ at 927123b, with the small model directories at /workspace/pairs, no PAIRS override and OMP_NUM_THREADS=3. These ran from the same worker code as 1f2b917. Compare the two .think.txt files under the two fresh directories with cmp. Run for (m, mode) = (g, shared), (q, native) and (q, shared).
+
+```bash
+d=$(mktemp -d)
+mkdir "$d/one" "$d/two"
+python reason.py "$m" "$mode" 0 "$d/one"
+python reason.py "$m" "$mode" 0 "$d/two" reverse
+cmp "$d/one/$m.$mode.0.think.txt" "$d/two/$m.$mode.0.think.txt"
+python reason_stats.py dev "$m" "$mode" "$d/one"
+```
+
+All three matched and reconstructed all requests, 64, 32 and 64 respectively. These examples use 4 draft IDs and a 272-ID final width. Run the original blind checker fixtures with python review/reason/think_read.py --test. No score inference from the tiny fixtures.
+
+At this revision run STUDY_MODEL=R STUDY_LABEL=aqwen-think-n00-original bash remote.sh for the first native shard. Use n00 through n05 for all Qwen thinking shards and s00 through s02 for shared writing. Use STUDY_MODEL=H and agem-think-s00-original through s11 for Gemma. Replace original with reverse in each case on an independent machine. Write the .think.txt files as gzip with -n and package records as .think.environment.txt under outputs/reason and outputs/reason_replay. With PAIRS run python reason_stats.py check R native 0, replay in place of check and python reason_stats.py score R native, and corresponding commands for all other shards. See above for the required clean repeat and independent verification. Announce and keep any failures.
+
+I expect comparing the possible mappings to improve literal reports somewhat. I expect the 10-point deficit to persist in Gemma. With native Qwen and the smaller selected bank I expect neither conclusive recovery to within five points nor a secure 10-point deficit on both readouts. These expectations change no tests. Keep the six native shards and both shared families even if an earlier result appears decisive, subject to the $350 incurred upper ceiling. Use only us-east-1 Spot within the owner's allocation. The ceiling includes the 150 earlier workers, the UNSAID jobs and all repeats. A conditional plan of 42 workers at $6 each is not an estimate of incurred spend. Before any launch apply the local per-worker upper-rate guard with $40 ancillary headroom and $6 reserved for each running and proposed worker. The first 12-worker UNSAID plan has priority.
