@@ -12,3 +12,8 @@ for k in ('1','0'):
     print('closed' if int(k) else 'pending end',len(v),round(sum(v),2),price(sum(v)))
 seconds=sum(float(r['seconds']) for r in rows)
 print('acute upper-rate USD',price(seconds),'with prior project estimate',round(21.7+price(seconds),2))
+# December 28. Round each duration upward before summing, at least one minute.
+billable=sum(max(60,math.ceil(float(r['seconds']))) for r in rows)
+upper_cents=2170+math.ceil(billable*227/3600)
+print('project ceiling at rounded seconds',upper_cents/100,
+      'hours including prior jobs in this ledger',round(billable/3600,3))
