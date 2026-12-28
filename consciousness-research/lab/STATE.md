@@ -1,6 +1,12 @@
 # RESUME HERE
 
-**OPEN — owner choice.** No paid work until the owner picks one. Nothing running or queued. I recommend **1** because it gives an exact limit on what anyone seeing the conversation could achieve, and a real incident shows why that limit matters.
+**OPEN — question 3 only, free local screen.** No paid machines, no automatic continuation. Questions 1 and 2 are parked by the owner. Recording provenance addresses the first ([related work](https://arxiv.org/abs/2601.06973)) and [Aborted but Not Forgotten](https://arxiv.org/abs/2608.15939) preempts the second.
+
+**OPEN — added question.** After [Ashuach et al.](https://arxiv.org/abs/2604.12373) and [Sherawat et al.](https://arxiv.org/abs/2612.09388), the addition is to test whether a silently quantized model can spend a scarce review on its own impending error more effectively than an observer using answer confidence on the identical question, before anyone sees either answer.
+
+**OPEN — stop marks fixed before inference.** [Protocol](acute/review/triage/LOCK.md). One local Gemma 3 1B IT Q4_0 comparison, sparse and sign controls. Stop unless factual errors increase, 10% of pairs disagree on correctness and a gain of five extra corrections per 100 checks over every fixed rule remains possible. SQL is scored separately. If possible, require bids to realize that gain and beat the confidence-band oracle by five. No earlier schedule applies.
+
+## Prior options, superseded by the owner's decision
 
 ## Three questions to choose from
 
