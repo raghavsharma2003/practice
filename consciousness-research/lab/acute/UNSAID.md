@@ -140,3 +140,27 @@ From acute/ on the 2cd9884 workers with 3dcd582 scoring code use PAIRS=/tmp/atok
 The exact one-step advantages for writing over the best question are .03025 and .04593. The three-step advantages lie in [−.02436, .10420] and [−.00953, .12481]. These are analytic outer bounds on the observed games, **not sampling intervals**. The positive one-step differences settle neither three-step sign.
 
 Repeating the opening instead of explicitly asking for a report gives paired word logit rankings of .97659 and 1.00. For comparison, these rankings on full name games give 1.00. That striking observation motivates checking how many actual next-token winners follow the earlier fork. Ranking is much easier than emitting both words. The name result already suggests that any such phenomenon may extend beyond self. No claim of uniqueness. Results pending replication.
+
+## Does an unspoken choice change the word written on the next answer line?
+
+These diagnostic outcomes use already planned calls. This is exploratory on Gemma. Before fixing it I inspected the Gemma unrestricted winner and probability contrasts at both open-ended queries. I checked both models' roster counts and word frequencies. I have not scored Qwen's reports. All devices still use the original worker.
+
+In acute/ with PAIRS run the following for composition. The main transition bank is overwhelmingly a comparison involving the string " don". Do not describe it as general recall of unrelated words or identify that fragment with a belief.
+
+```python
+import json
+from model import tokenizer
+for m in 'HR':
+    t=tokenizer(m,1)
+    z=json.load(open(m+'.unsaid.json'))
+    for kind in ('full','transition'):
+        pairs=[[t.decode([i]) for i in r['target']] for r in z
+               if r['row']%2==0 and kind in r['banks']]
+        print(m,kind,len(pairs),sum(' don' in y for y in pairs))
+```
+
+Use query 25 from unsaid_inputs.menu, which has two newlines then the same Answer line with the same I or Well, I opening. It supplies neither chosen token as an answer. For each source score +1 if the new unrestricted argmax is its own original winner, −1 if it is its partner's winner, and zero otherwise. Average both sources per game. Any identical new output on both branches scores exactly zero. A perfectly reinstated pair scores +1, a reversed pair −1. Report the exact pair proportions, ordinary own and partner frequencies, probability version, sum of the two word probabilities, signed logit contrast and paired rank. Also show the explicit open-ended query 24. Its grammar differs and a quote or line break may be a legitimate beginning. Never score other tokens as proof of a failure to understand.
+
+First report the whole-prefix arm. The more informative question is whether the paired effect survives using **only the final position** of the input to convey the difference. Here the two runs have identical inputs, identical clean earlier computation, distinct final position block outputs taken from the two original trajectories, identical suffix and no later edit. The final discrete decision itself is never made available to the next line. It is the state that can have a causal effect. This is a many-layer change. In Qwen it also enters recurrent memory.
+
+Predict for Qwen unrestricted net own advantage ≥.10 and paired rank ≥.90 on both self banks in both views with positive adjusted .025/4 within-writer topic lower endpoints for net advantage, ≥24 topics, no empty draws and positive point advantages for both groups and each seed panel. Retain all ties and the original counts. Summarize the named role and splits with and without " don". Also report when neither candidate occurs among the lowercase ASCII letter runs of the original input. No minimum or null interpretation on these smaller subsets. No claim of any introspective skill, no new primary test, no decision about transfer beyond repeated openings. Recheck from the fresh second worker set.
