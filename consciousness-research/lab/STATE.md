@@ -1,5 +1,13 @@
 # RESUME HERE
 
+**OPEN — owner hold.** No new paid work. The experiment queue is empty. QUOTING and deliberation have not launched. Read the five requested papers next, assess novelty, then propose three directions for the owner to choose from. At ad67cd7 in acute/ run `python cost_snapshot.py` for $208.57 upper against the $350 stop, and `python market_cost.py` for $170.54 estimated. All 162 jobs are closed for accounting.
+
+**ESTABLISHED — UNSAID closed.** A reader of the model’s stored values matched the unspoken first tokens to their sources in 98.7% of Gemma pairs and 99.2% of Qwen pairs on the full self bank. The planned reporting test failed. The three-reply bounds were too high and both models failed the visible-answer control. In the direct question, every first reply was an opening quote. We cannot conclude that the models could not report the word.
+
+**ESTABLISHED — limited follow-up.** After transferring only the last input position’s activity across layers, a repeated answer line favored its own unspoken token over the alternative by 15.9 points in Gemma and 11.3 in Qwen. This was exploratory in Gemma and predicted before scoring Qwen. It also occurs for named speakers. It shows that internal state can influence another answer without the first token ever being written. It does not show a self-specific effect or awareness. [Scope, controls and failures](acute/UNSAID.md). From acute/ run `PAIRS=/tmp/atokens bash recheck_unsaid.sh ad67cd7`. Fresh repeats reproduced all tables and the independent scorers agreed.
+
+## Earlier checkpoints in reverse order
+
 **OPEN — spending hold, December 28.** Finish only the existing UNSAID repeats. No QUOTING, deliberation or subsequent paid work until the owner chooses a new question. The schedule at 274a2fe is superseded. Both reverse sign responses now match the originals. In acute/ compare the R.sign.unsaid files under outputs/unsaid and outputs/unsaid_replay with cmp after using STUDY_MODEL=R STUDY_LABEL=aqwen-unspoken-sign-reverse bash remote.sh at 2cd9884. Only the two sparse repeats remain. Close the study, evaluate the prior work and put three options here.
 
 **OPEN — collection complete, launchers stopped.** In acute/ at 2cd9884 run STUDY_MODEL=H STUDY_LABEL=agem-unspoken-sparse-reverse bash remote.sh and repeat with R and aqwen. Independent repeats and environment manifests match with cmp. Here run python review/unsaid/verify.py > /tmp/unsaid_verify.json and python unsaid_compare.py /tmp/unsaid_verify.json for agreement across 16 summary rows. At 07:25 UTC December 28 python market_cost.py gives $170.54 estimated and python cost_snapshot.py $208.57 upper, 162 closed jobs. Last machine shutting down, no others running. No queue, no planned spending. Isolated replay next.

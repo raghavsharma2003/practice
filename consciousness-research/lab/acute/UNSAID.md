@@ -1,5 +1,11 @@
 # Can a model still use a word it was about to say?
 
+**ESTABLISHED — UNSAID closed.** A reader of the model’s stored values matched the unspoken first tokens to their sources in 98.7% of Gemma pairs and 99.2% of Qwen pairs on the full self bank. The planned reporting test failed. The three-reply bounds were too high and both models failed the visible-answer control. In the direct question, every first reply was an opening quote. We cannot conclude that the models could not report the word.
+
+**ESTABLISHED — limited follow-up.** After transferring only the last input position’s activity across layers, a repeated answer line favored its own unspoken token over the alternative by 15.9 points in Gemma and 11.3 in Qwen. This was exploratory in Gemma and predicted before scoring Qwen. It also occurs for named speakers. It shows that internal state can influence another answer without the first token ever being written. It does not show a self-specific effect or awareness. From acute/ run `PAIRS=/tmp/atokens bash recheck_unsaid.sh ad67cd7`. Fresh repeats reproduced all tables and the independent scorers agreed.
+
+## Original test and research log
+
 **OPEN — access before feedback.** On fixed first-word reversals between two random disturbances of the same kind, show that an out-of-sample linear reader of the value cache can assign the two unspoken first words to their sources at ≥80% accuracy, while even an optimal observer of three adaptive one-token reports cannot exceed 65% on average. Require a gap ≥20 percentage points, positive adjusted topic lower limits and a positive gap in each of three disjoint seed panels on both Gemma 3 12B and Qwen3.5-9B, visible-word control ≥90%, independent reruns and blind checks. Require the result on both the full self reversal bank and those with a change between a personal account and a limitation to describe it as a dissociation on those self transitions.
 
 ## Why interrupt the answer
