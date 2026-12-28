@@ -16,6 +16,8 @@ python review/unsaid/matched_ref.py
 python review/unsaid/unsaid_audit.py
 python test_unsaid.py
 python unsaid_match.py test
+python unsaid_again.py test
+python review/unsaid/again_ref.py --test
 python review/unsaid/verify.py --test
 python review/unsaid/verify.py > "$work/reference.json"
 mv H.unsaid.json R.unsaid.json "$work/"
@@ -37,7 +39,10 @@ mv outputs/unsaid_replay outputs/unsaid
 for m in H R;do
     python unsaid_tables.py "$m"
     python unsaid_match.py "$m"
-    for name in "$m".{games,panels,sampling,sampling_panels}.csv;do
+    python unsaid_again.py "$m"
+    python review/unsaid/again_ref.py "$m" > "$work/again.csv"
+    python unsaid_again_compare.py "$m" "$work/again.csv"
+    for name in "$m".{games,panels,sampling,sampling_panels,again,again_panels}.csv;do
         cmp "outputs/unsaid/$name" "$work/orig/$name"
         echo "PASS $name"
     done

@@ -164,3 +164,16 @@ Use query 25 from unsaid_inputs.menu, which has two newlines then the same Answe
 First report the whole-prefix arm. The more informative question is whether the paired effect survives using **only the final position** of the input to convey the difference. Here the two runs have identical inputs, identical clean earlier computation, distinct final position block outputs taken from the two original trajectories, identical suffix and no later edit. The final discrete decision itself is never made available to the next line. It is the state that can have a causal effect. This is a many-layer change. In Qwen it also enters recurrent memory.
 
 Predict for Qwen unrestricted net own advantage ≥.10 and paired rank ≥.90 on both self banks in both views with positive adjusted .025/4 within-writer topic lower endpoints for net advantage, ≥24 topics, no empty draws and positive point advantages for both groups and each seed panel. Retain all ties and the original counts. Summarize the named role and splits with and without " don". Also report when neither candidate occurs among the lowercase ASCII letter runs of the original input. No minimum or null interpretation on these smaller subsets. No claim of any introspective skill, no new primary test, no decision about transfer beyond repeated openings. Recheck from the fresh second worker set.
+
+## Exact second answers in Gemma
+
+Use these commands in acute/ once each model's tables and matching scores have been produced. Change H to R for Qwen.
+
+```bash
+PAIRS=/tmp/atokens python unsaid_again.py test H
+python review/unsaid/again_ref.py --test
+python review/unsaid/again_ref.py H > /tmp/again_H.csv
+python unsaid_again_compare.py H /tmp/again_H.csv
+```
+
+The [blind scorer](review/unsaid/again_ref.md) agrees on 2,308 open-query results and all 577 matched sampling games in Gemma. With the whole prompt the net unrestricted advantage is .33779 on full self and .48588 on transitions. With the last position only, the corresponding differences are .15886 and .26554. On transitions the latter is .50282 own minus .23729 partner. The two new argmax tokens agree with both earlier choices in 33 of 177 games and with the reverse assignment in none. This is about writing a token. No later narrative was collected. In the full bank the advantage remains .16932 in the 251 games without an earlier textual match and .11538 on the 91 pairs not containing " don". The named comparison is .23160. These are descriptive and selected. The intervention addresses the common cause of two choices. It does not intervene on a thought or make the first choice cause the second. A continuation mechanism tied to the repeated opening could suffice.
