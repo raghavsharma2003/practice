@@ -26,3 +26,20 @@ For each role and game average over the two sources. Score +1 for the correspond
 Also generate an unmarked sentence request finished with a supplied space, double quote and the original opening, and a separate unmarked second answer line as in query 25 of UNSAID. For these two score the directly following first lexical item. These diagnostic cues deliberately reintroduce the opening but neither choice. Check the original unmarked word and answer-line first IDs against UNSAID. Report the last-position replay, transition games, names, openings, and presence of "don't" separately. Describe any advantage when the opening is supplied without attributing it to the noun change. Echoing a phrase, ordinary linguistic context or surface induction could explain such an advantage. The study has no new rating of later narratives.
 
 Expect the visible check to be harder for sentence than word. Even if average accuracy of a report is low, a reliable difference between states could survive. A marked failure leaves only a comparison of strings. The previously committed deliberation trial on a different task, with native chat formatting, remains essential. No change to its plan.
+
+## Before full collection
+
+From acute/ use the study environment with PAIRS=/tmp/atokens. Run python quote_inputs.py freeze H R, python quote_score.py test, python review/quote/independent.py --test and python test_quote_join.py H R. The last one uses invented replies in a temporary folder on all 577 and 675 real inputs, matching every endpoint on 1,154 and 1,350 views between implementations. The two unmarked prompts and each pair of marked prompts differ in exactly one token. The four worker sizes are 33, 29, 29, 30 batches of 32 games for Gemma signs and sparse then Qwen signs and sparse. No model weights used to size them. Each whole or last-position source has eight 12-token replies. Check byte identity and rebuild from fresh copies with bash recheck_quote.sh REV.
+
+The [blind review](review/quote/independent.md) notes that both questions happen to end in a word that can be a candidate, "was". A chosen answer is never fed back as the live continuation. This does not prevent either alternative from occurring in the fixed prompt itself. Add the subset with neither alternative among the lexical items of the two reporting suffixes. The late control explicitly mentions a word even for the sentence probe. Marking can therefore help one request differently. Split off a single initial I or Well, I. An isolated Well counts as an incomplete opening. None of the candidates is well. Use the special and thinking ID list plus a sensitivity that also stops at other added IDs beginning with angle or square brackets.
+
+For small development workers unset PAIRS. Under review/quote/cpu the names one, two, third, fourth store the short g outputs with OMP_NUM_THREADS=3. For each run python quote_run.py g sign DIR, adding reverse on two and fourth. First and third have the same order. The initial result changes 12 of 320 IDs relative to each of the following three. All first tokens agree. The q pair agrees. Under OMP_NUM_THREADS=1 and MKL_NUM_THREADS=1 the g pair (single1, single2) also matches the latter three exactly. Compare the saved arrays using the following. The original discrepancy remains unexplained, as did a small CPU discrepancy in REPORTING. These fixtures are for checking code and use placeholder targets. Require fresh GPU agreement for study conclusions. Do not select among mismatching real responses.
+
+```python
+import numpy as np
+def tape(label):
+    return np.load('review/quote/cpu/g.'+label+'.npz')['ids']
+for k in ('one','two','third','fourth','single1','single2'):
+    diff=tape(k)!=tape('two')
+    print(k,diff.size,diff.sum(),diff[...,0].sum())
+```

@@ -26,12 +26,17 @@ python -m pip freeze >/opt/outputs/environment.txt
 python -c 'import torch,transformers; print(torch.__version__,transformers.__version__,torch.cuda.is_available());assert torch.cuda.is_available()'
 wait "$fetch"
 echo "Checkpoints verified"
-# Only an explicit question shard can be run by this revision.
+# Explicit labels only. Never start a second task on the worker.
 case "$STUDY_MODEL" in H) family=agem ;; R) family=aqwen ;; *) exit 2 ;; esac
-IFS=- read -r who job part trial other <<< "${STUDY_LABEL:?see DELIBERATION.md}"
-[[ "$who" == "$family" && "$job" == think && -z "$other" ]]
+IFS=- read -r who job part trial other <<< "${STUDY_LABEL:?see DELIBERATION.md or QUOTING.md}"
+[[ "$who" == "$family" && -z "$other" ]]
 extra=()
 case "$trial" in original) ;; reverse) extra=(reverse) ;; *) exit 2 ;; esac
+if [[ "$job" == quote ]];then
+    [[ "$part" == sign || "$part" == sparse ]]
+    exec python quote_run.py "$STUDY_MODEL" "$part" /opt/outputs "${extra[@]}"
+fi
+[[ "$job" == think ]]
 [[ "$part" =~ ^[ns][0-9][0-9]$ ]]
 case "${part:0:1}" in
     s) mode=shared ;;

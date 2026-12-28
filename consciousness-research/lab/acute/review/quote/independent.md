@@ -1,0 +1,9 @@
+# Blind review of QUOTING at 5df7a38
+
+I wrote the reviewer from the frozen protocol, generation code, archive formats and input rosters. I ran only synthetic cases with both local tokenizers, without seeing study responses, project scores or inference. From `lab/acute` run `python review/quote/independent.py --test`, then replace `--test` with `H` or `R` for a per-game CSV. Set `PAIRS` to the local tokenizer directory.
+
+The reviewer pins the UNSAID rosters, checks FAR winners, extracts words from the raw continuation IDs and compares them to the display and frozen words. It rebuilds all eight suffixes, checks the one-token noun changes and verifies the input digests. Each unmarked score averages two signed matches. Mark accuracy divides by four, or by two for contradictory marks. A lone “Well” counts as an incomplete opening. The script prints to stderr whether treating additional bracketed reserved IDs as stops would change first items. Some tool and infill markers lack a special-token flag.
+
+- Both questions end in “was”, itself a possible target. No branch-specific answer is supplied. Constant echoes cancel, but state-dependent echoes can score. Check games with neither alternative in the question.
+- The mark explicitly describes a **word** even in the sentence condition. A model could copy this word, or begin a plausible sentence with a different word. Failed calibration limits interpretation to the strings produced. Even successful calibration leaves ordinary context reinstatement as an explanation.
+- The digest covers inputs. It cannot certify which cache, seed or view produced an ID sequence. Check the worker’s winner assertions, independent reversed repeats and prior first IDs separately. Keep the strict opening analysis because the noun can change quotation format.
